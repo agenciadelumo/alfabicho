@@ -119,7 +119,13 @@ namespace JogoDasSilabas
                 {
                     var certa = pecas.FirstOrDefault(p => (string)p.dado == esperada);
                     if (certa != null) Anim.Pulsar(certa.transform, 0.08f, 5f);
-                    Som.I.Falar(atual.audio, atual.texto);
+                    if (Libras.Ativo)
+                    {
+                        // ponte Libras → português: o intérprete mostra a mão da letra que falta
+                        Som.I.Falar(atual.audio, atual.texto, false);
+                        Interprete.I?.Soletrar(esperada);
+                    }
+                    else Som.I.Falar(atual.audio, atual.texto);
                 }
             }
         }

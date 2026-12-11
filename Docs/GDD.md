@@ -100,6 +100,11 @@ Cada criança escolhe a versão do jogo ao criar o perfil (dá para trocar nas O
 - **Mãos que falam** — alfabeto manual: mão → letra, letra → mão (distratores com mãos parecidas: A/E/S, M/N, R/U/V...) e palavra soletrada → palavra/figura.
 - **Conhecer** ganha a mão da letra embaixo do bichinho.
 
+**Os dois objetivos, brincadeira por brincadeira**
+- *Criança surda aprendendo português (Libras → português escrito):* toda palavra aparece como figura + sinal + palavra escrita. O **Caça-som vira Caça-letra** (a pista é a letra escrita e a mão, sempre à vista; ao errar, aparece o nome escrito da figura tocada). No **Ditado** a palavra é sinalizada e, depois de dois erros, o intérprete mostra a mão da letra que falta (datilologia → letra escrita). Leitura mágica e Qual é o sinal? treinam ler a palavra escrita.
+- *Criança ouvinte acompanhando o avatar:* a voz e o sinal saem juntos e a Pipoca espera o sinal terminar; quando a tela já mostra um sinal grande, o canto não repete (sem dois avatares ao mesmo tempo).
+- **Meus sinais** (aba do Álbum): dicionário com as palavras das letras já abertas — figura, sinal grande, palavra escrita com a letra destacada, voz, e botões "Sinal" e "Soletrar". Caderno de vocabulário para a criança surda e de revisão de sinais para a ouvinte.
+
 **De onde vêm os sinais.** Pesquisa do que existe de aberto no Brasil:
 - **Suíte VLibras** (UFPB / Governo Federal) — o melhor disponível e livre (LGPL-3.0): tradutor português → glosa, dicionário com cerca de 21 mil sinais e avatares 3D (Ícaro, Hosana, Guga). É o que usamos: `github.com/spbgovbr-vlibras`.
 - V-LIBRASIL (UFPE) e MINDS-Libras (UFMG): bases de vídeo de sinais para pesquisa (licença de pesquisa, não podem ir num produto).

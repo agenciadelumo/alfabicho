@@ -249,8 +249,9 @@ namespace JogoDasSilabas
                 rotulo.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(420, 80), new Vector2(0, -50));
             }
             // depois de soletrar, o sinal da palavra (quando existe): datilologia → sinal → palavra escrita
-            if (tela != null && Libras.Tem(Libras.IdPalavra(atual))) tela.Tocar(Libras.IdPalavra(atual));
-            yield return Som.I.FalarEEsperar(atual.audio, atual.texto);
+            float d = tela != null && Libras.Tem(Libras.IdPalavra(atual)) ? tela.Tocar(Libras.IdPalavra(atual)) : 0f;
+            float v = Som.I.Falar(atual.audio, atual.texto, false);
+            yield return new WaitForSecondsRealtime(Mathf.Max(d, v) + 0.2f);
             yield return Acertou(rt);
         }
 

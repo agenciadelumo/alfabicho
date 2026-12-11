@@ -111,9 +111,10 @@ namespace JogoDasSilabas
         /// Nas versões em Libras o intérprete sinaliza junto, e a duração passa a ser a maior das duas
         /// (quem espera a fala espera também a mão terminar).
         /// </summary>
-        public float Falar(string caminho, string textoReserva = null)
+        public float Falar(string caminho, string textoReserva = null, bool sinalizar = true)
         {
-            float sinal = Interprete.I != null ? Interprete.I.AoFalar(caminho, textoReserva) : 0f;
+            // sinalizar = false: a própria tela já mostra o sinal em tamanho grande (não duplica no canto)
+            float sinal = sinalizar && Interprete.I != null ? Interprete.I.AoFalar(caminho, textoReserva) : 0f;
             return Mathf.Max(sinal, Voz(caminho, textoReserva));
         }
 
@@ -141,9 +142,9 @@ namespace JogoDasSilabas
         }
 
         /// <summary>Corrotina que fala e espera terminar.</summary>
-        public IEnumerator FalarEEsperar(string caminho, string textoReserva = null, float folga = 0.15f)
+        public IEnumerator FalarEEsperar(string caminho, string textoReserva = null, float folga = 0.15f, bool sinalizar = true)
         {
-            float d = Falar(caminho, textoReserva);
+            float d = Falar(caminho, textoReserva, sinalizar);
             yield return new WaitForSecondsRealtime(d + folga);
         }
 

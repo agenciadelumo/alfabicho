@@ -69,6 +69,13 @@ namespace JogoDasSilabas
                     else
                     {
                         Responder(Dominio.Som(letra), false, opcoes.Count, Alfabeto.Inicial(p).ToString());
+                        // versões em Libras: o nome escrito da figura tocada ensina a palavra (e a letra com que começa)
+                        if (Libras.Ativo && rt.Find("Nome") == null)
+                        {
+                            var nome = UIKit.Texto(rt, Destacar(p.texto, Alfabeto.Get(Alfabeto.Inicial(p)) ?? letra), 50, Cores.Contorno);
+                            nome.name = "Nome";
+                            nome.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(420, 70), new Vector2(0, -44));
+                        }
                         if (Errou(rt)) Anim.Pulsar(cartas[alvo], 0.06f, 5f);
                     }
                 });
@@ -79,6 +86,19 @@ namespace JogoDasSilabas
             // o bichinho da letra fica no alto, como "dica" visual
             var bicho = Bicho(area, letra, new Vector2(0.5f, 0.86f), 200);
             bicho.aoTocar = () => Som.I.Falar(letra.audioSom, letra.som);
+            // criança surda: o "som" vira a letra escrita e a mão do alfabeto manual, sempre à vista
+            if (Libras.Surdo)
+            {
+                var tile = Tile(area, letra.letra + letra.minuscula, letra.ordem, 150);
+                tile.Posicionar(new Vector2(0.5f, 0.86f), tile.sizeDelta, new Vector2(-260, -40));
+                var mao = Libras.Mao(letra.C);
+                if (mao != null)
+                {
+                    var img = UIKit.Imagem(area, "Mao", mao, Color.white);
+                    img.rectTransform.Posicionar(new Vector2(0.5f, 0.86f), new Vector2(170, 170), new Vector2(260, -40));
+                    img.raycastTarget = false;
+                }
+            }
             if (indice > 0) yield return FalarSom();
             while (!certo) yield return null;
             while (Anim.Ocupado(this, "comemorar")) yield return null;

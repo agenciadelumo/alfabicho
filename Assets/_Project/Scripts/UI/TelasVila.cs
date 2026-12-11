@@ -28,7 +28,13 @@ namespace JogoDasSilabas
             (Atividade.Maos, "Mãos que falam", null, "mao", Cores.Verde),
         };
 
-        static (Atividade a, string nome, string glifo, string icone, Color cor) Info(Atividade a) => InfoAtividades.First(x => x.a == a);
+        static (Atividade a, string nome, string glifo, string icone, Color cor) Info(Atividade a)
+        {
+            var i = InfoAtividades.First(x => x.a == a);
+            // para a criança surda o Caça-som é de letra (a pista é a letra escrita e a mão, não o som)
+            if (a == Atividade.CacaSom && Libras.Surdo) i.nome = "Caça-letra";
+            return i;
+        }
 
         bool cumprimentouVila;
         List<(Letra letra, Atividade atividade)> missao;
@@ -1051,10 +1057,14 @@ namespace JogoDasSilabas
         }
 
         // ================================================================== Álbum
-        void MostrarAlbum(bool medalhas = false)
+        void MostrarAlbum(bool medalhas) => MostrarAlbum(medalhas ? 1 : 0);
+
+        /// <summary>Álbum: 0 = figurinhas, 1 = medalhas, 2 = meus sinais (só nas versões em Libras).</summary>
+        void MostrarAlbum(int aba = 0)
         {
             Cenario.I?.Definir("Cenarios/praca", 0.4f);
             var c = Perfis.Atual;
+            if (aba == 2 && !Libras.Ativo) aba = 0;
             TrocarTela(tela =>
             {
                 PosicionarPipoca(new Vector2(0.06f, 0.01f), 0.55f);
@@ -1062,16 +1072,24 @@ namespace JogoDasSilabas
                 var painel = Pele.Painel(tela, "Painel", new Vector2(1600, 880)).rectTransform;
                 painel.Posicionar(new Vector2(0.57f, 0.45f), painel.sizeDelta);
 
-                var aba1 = UIKit.Botao(tela, "Figurinhas", new Vector2(330, 110), medalhas ? Cores.Cinza : Cores.Coral, () => MostrarAlbum(false),
-                    $"Figurinhas {Dominio.TotalAmigas}/26");
-                ((RectTransform)aba1.transform).Posicionar(new Vector2(0.57f, 1f), new Vector2(330, 110), new Vector2(-180, -95));
-                var aba2 = UIKit.Botao(tela, "Medalhas", new Vector2(330, 110), medalhas ? Cores.Coral : Cores.Cinza, () => MostrarAlbum(true),
-                    $"Medalhas {c.medalhas.Count}/{Conquistas.Todas.Count}");
-                ((RectTransform)aba2.transform).Posicionar(new Vector2(0.57f, 1f), new Vector2(330, 110), new Vector2(180, -95));
+                var abas = new List<(string nome, string rotulo)>
+                {
+                    ("Figurinhas", $"Figurinhas {Dominio.TotalAmigas}/26"),
+                    ("Medalhas", $"Medalhas {c.medalhas.Count}/{Conquistas.Todas.Count}"),
+                };
+                if (Libras.Ativo) abas.Add(("Sinais", "Meus sinais"));
+                float passo = abas.Count == 3 ? 345f : 360f;
+                for (int i = 0; i < abas.Count; i++)
+                {
+                    int idx = i;
+                    var b = UIKit.Botao(tela, abas[i].nome, new Vector2(330, 110), aba == i ? Cores.Coral : Cores.Cinza, () => MostrarAlbum(idx), abas[i].rotulo);
+                    ((RectTransform)b.transform).Posicionar(new Vector2(0.57f, 1f), new Vector2(330, 110), new Vector2((i - (abas.Count - 1) / 2f) * passo, -95));
+                }
 
-                if (!medalhas) Figurinhas(painel);
-                else Medalhas(painel, c);
-                StartCoroutine(Pipoca.Dizer("album"));
+                if (aba == 0) Figurinhas(painel);
+                else if (aba == 1) Medalhas(painel, c);
+                else MeusSinais(painel);
+                if (aba != 2) StartCoroutine(Pipoca.Dizer("album"));
             });
         }
 
