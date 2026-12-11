@@ -82,6 +82,30 @@ PALAVRAS = {
     ],
 }
 
+# Como a voz deve falar cada sílaba DENTRO da palavra (acento marca a vogal tônica
+# e o timbre aberto/fechado). Referência: silabação usada na alfabetização e no
+# GraphoGame Brasil — cada sílaba limpa, pausa curta, e depois a palavra inteira.
+PRONUNCIA = {
+    "bola": "bó la", "casa": "cá sa", "dado": "dá do", "gato": "gá to",
+    "pato": "pá to", "sapo": "sá po", "vaca": "vá ca", "faca": "fá ca",
+    "bolo": "bô lo", "mala": "má la", "uva": "ú va", "dedo": "dê do",
+    "foca": "fó ca", "rato": "rá to", "pipa": "pí pa", "lua": "lú a",
+    "boneca": "bo né ca", "macaco": "ma cá co", "sapato": "sa pá to",
+    "janela": "ja né la", "tomate": "to má te", "cavalo": "ca vá lo",
+    "girafa": "gi rá fa", "banana": "ba nâ na", "panela": "pa né la",
+    "peteca": "pe té ca", "caneca": "ca né ca", "coruja": "co rú ja",
+    "camelo": "ca mê lo", "jacare": "ja ca ré", "pipoca": "pi pó ca",
+    "menina": "me ní na",
+    "galinha": "ga lí nha", "minhoca": "mi nhó ca", "abelha": "a bê lha",
+    "ovelha": "o vê lha", "coelho": "co ê lho", "chave": "chá ve",
+    "chinelo": "chi né lo", "joaninha": "jo a ní nha", "aranha": "a râ nha",
+    "palhaco": "pa lhá ço", "folha": "fô lha", "ninho": "ní nho",
+    "sorvete": "sor vê te", "porco": "pôr co", "prato": "prá to",
+    "livro": "lí vro", "estrela": "es trê la", "flor": "flôr",
+    "cachorro": "ca chôr ro", "aviao": "a vi ão", "dragao": "dra gão",
+    "trem": "trem", "pao": "pão", "bicicleta": "bi ci clé ta",
+}
+
 NOMES_NIVEIS = {
     1: "Sílabas simples",
     2: "Palavras maiores",
@@ -136,7 +160,13 @@ def main() -> None:
                 "categoria": categoria,
                 "imagem": f"Palavras/{pid}",
                 "audio": f"Voz/palavra_{pid}",
+                # "pi · pó · ca... Pipoca!" (silabação + palavra)
+                "audioSoletrar": f"Voz/soletrar_{pid}",
+                # cada sílaba recortada do áudio de soletrar, na pronúncia da palavra
+                "audioSilabas": [f"Voz/sil_{pid}_{i + 1}" for i in range(len(partes))],
+                "falar": PRONUNCIA[pid].split(),
             })
+            assert len(PRONUNCIA[pid].split()) == len(partes), pid
             for s in partes:
                 silabas.setdefault(s, slug(s))
 
@@ -144,7 +174,7 @@ def main() -> None:
         "versao": 1,
         "niveis": [{"nivel": n, "nome": nome} for n, nome in NOMES_NIVEIS.items()],
         "palavras": palavras,
-        "silabas": [{"texto": s, "audio": f"Voz/silaba_{sid}"} for s, sid in sorted(silabas.items())],
+        "silabas": sorted(silabas),  # usadas como distratores
         "falas": [{"id": fid, "texto": t, "audio": f"Voz/fala_{fid}"} for fid, t in FALAS],
     }
     saida = RAIZ / "Assets/_Project/Resources/Data/palavras.json"
@@ -153,10 +183,9 @@ def main() -> None:
     with open(RAIZ / "Docs/lista_audios.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["arquivo", "tipo", "texto_falado"])
-        for s, sid in sorted(silabas.items()):
-            w.writerow([f"silaba_{sid}", "silaba", s])
         for p in palavras:
             w.writerow([f"palavra_{p['id']}", "palavra", p["texto"]])
+            w.writerow([f"soletrar_{p['id']}", "soletrar", " · ".join(p["falar"]) + " ... " + p["texto"]])
         for fid, t in FALAS:
             w.writerow([f"fala_{fid}", "fala", t])
 
@@ -168,8 +197,9 @@ def main() -> None:
                 texto = hifenizada.replace("-", "")
                 w.writerow([slug(texto), nivel, texto, desc])
 
-    print(f"{len(palavras)} palavras · {len(silabas)} sílabas · {len(FALAS)} falas "
-          f"= {len(palavras) + len(silabas) + len(FALAS)} áudios de voz")
+    print(f"{len(palavras)} palavras (+{len(palavras)} soletradas) · {len(FALAS)} falas "
+          f"= {2 * len(palavras) + len(FALAS)} áudios de voz · "
+          f"{sum(len(p['silabas']) for p in palavras)} recortes de sílaba")
 
 
 if __name__ == "__main__":

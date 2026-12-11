@@ -1,0 +1,172 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace JogoDasSilabas
+{
+    /// <summary>
+    /// Modo 4 — Memória: pares de figura + palavra escrita (separada em sílabas).
+    /// Ao virar, a Pipoca fala a palavra — a criança liga som, imagem e escrita.
+    /// </summary>
+    public class ModoMemoria : ModoBase
+    {
+        int pares;
+        int achados;
+        bool travado;
+        Carta primeira;
+
+        protected override int Rodadas => 1;
+        protected override string FalaInstrucao => "instr_memoria";
+
+        class Carta
+        {
+            public RectTransform rt;
+            public GameObject verso, frente;
+            public Palavra palavra;
+            public bool figura, aberta, feita;
+        }
+
+        protected override void MarcarProgresso(int feitas) => barra.Marcar(achados);
+
+        protected override int CalcularEstrelas()
+        {
+            if (erros <= pares / 2) return 3;
+            if (erros <= pares + 2) return 2;
+            return 1;
+        }
+
+        protected override IEnumerator Rodada(int indice)
+        {
+            pares = nivel <= 1 ? 4 : 6;
+            barra.Configurar(pares);
+            achados = 0;
+            var palavras = Sortear(pares);
+            var cartas = new List<Carta>();
+            foreach (var p in palavras)
+            {
+                cartas.Add(new Carta { palavra = p, figura = true });
+                cartas.Add(new Carta { palavra = p, figura = false });
+            }
+            Sorteio.Embaralhar(cartas);
+
+            int colunas = 4;
+            int linhas = cartas.Count / colunas;
+            float tam = linhas >= 3 ? 230f : 270f;
+            for (int i = 0; i < cartas.Count; i++)
+            {
+                int col = i % colunas, lin = i / colunas;
+                var pos = new Vector2((col - (colunas - 1) / 2f) * (tam + 40f), ((linhas - 1) / 2f - lin) * (tam + 30f));
+                MontarCarta(cartas[i], pos, tam, i);
+            }
+            yield return new WaitUntil(() => achados >= pares);
+            yield return new WaitForSecondsRealtime(0.4f);
+        }
+
+        void MontarCarta(Carta c, Vector2 pos, float tam, int ordem)
+        {
+            c.rt = UIKit.Novo("Carta", area);
+            c.rt.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(tam, tam), pos);
+
+            var verso = UIKit.Imagem(c.rt, "Verso", Formas.Arredondado, Cores.Roxo, true);
+            verso.rectTransform.Esticar();
+            var est = UIKit.Imagem(verso.transform, "Estrela", Formas.Estrela, new Color(1, 1, 1, 0.5f));
+            est.rectTransform.Esticar(tam * 0.25f);
+            est.raycastTarget = false;
+            c.verso = verso.gameObject;
+
+            var frente = UIKit.Imagem(c.rt, "Frente", Formas.Arredondado, Color.white, true);
+            frente.rectTransform.Esticar();
+            if (c.figura)
+            {
+                var img = UIKit.Imagem(frente.transform, "Figura", Banco.Imagem(c.palavra));
+                img.rectTransform.Esticar(tam * 0.1f);
+                img.raycastTarget = false;
+            }
+            else
+            {
+                // palavra escrita com as sílabas coloridas (ex.: <color>pi</color><color>po</color>…)
+                var sb = new System.Text.StringBuilder();
+                for (int i = 0; i < c.palavra.Quantas; i++)
+                {
+                    sb.Append("<color=#").Append(ColorUtility.ToHtmlStringRGB(Cores.Escurecer(Cores.DaSilaba(i), 0.85f))).Append('>')
+                      .Append(c.palavra.silabas[i]).Append("</color>");
+                    if (i < c.palavra.Quantas - 1) sb.Append("<color=#B8B0A6>-</color>");
+                }
+                var t = UIKit.Texto(frente.transform, sb.ToString(), tam * 0.26f, Cores.Contorno);
+                t.rectTransform.Esticar(12);
+                t.enableAutoSizing = true;
+                t.fontSizeMin = 24;
+                t.fontSizeMax = tam * 0.28f;
+            }
+            c.frente = frente.gameObject;
+            c.frente.SetActive(false);
+
+            var sombra = c.rt.gameObject.AddComponent<Image>();
+            sombra.color = new Color(0, 0, 0, 0f); // área de toque
+            var b = c.rt.gameObject.AddComponent<Botao>();
+            b.somAoTocar = false;
+            b.aoTocar = () => Tocar(c);
+            Anim.Pop(c.rt, 0.35f, 0.05f * ordem);
+        }
+
+        void Tocar(Carta c)
+        {
+            if (travado || c.aberta || c.feita) return;
+            StartCoroutine(Virar(c, true));
+            if (primeira == null)
+            {
+                primeira = c;
+                return;
+            }
+            var a = primeira;
+            primeira = null;
+            StartCoroutine(Comparar(a, c));
+        }
+
+        IEnumerator Virar(Carta c, bool abrir)
+        {
+            c.aberta = abrir;
+            Som.I.Efeito("carta_virar");
+            yield return Anim.Escala(c.rt, new Vector3(0f, 1.05f, 1f), 0.12f, Ease.InCubic);
+            c.frente.SetActive(abrir);
+            c.verso.SetActive(!abrir);
+            yield return Anim.Escala(c.rt, Vector3.one, 0.16f, Ease.OutBack);
+            if (abrir) Som.I.Falar(c.palavra.audio, c.palavra.texto);
+        }
+
+        IEnumerator Comparar(Carta a, Carta b)
+        {
+            travado = true;
+            yield return new WaitForSecondsRealtime(0.9f);
+            if (a.palavra == b.palavra)
+            {
+                a.feita = b.feita = true;
+                achados++;
+                barra.Marcar(achados);
+                Anim.Pulo(a.rt);
+                Anim.Pulo(b.rt);
+                a.frente.GetComponent<Image>().color = Color.Lerp(Color.white, Cores.Acerto, 0.25f);
+                b.frente.GetComponent<Image>().color = Color.Lerp(Color.white, Cores.Acerto, 0.25f);
+                travado = false;
+                yield return Acertou(b.rt);
+                yield return Soletrar(a.palavra);
+            }
+            else
+            {
+                erros++;
+                Som.I.Efeito("erro", 0f);
+                Pipoca.Pensar();
+                yield return new WaitForSecondsRealtime(0.5f);
+                StartCoroutine(Virar(a, false));
+                yield return Virar(b, false);
+                travado = false;
+            }
+        }
+
+        public override void RepetirAudio()
+        {
+            Pipoca.DizerSemEsperar(FalaInstrucao, Pipoca.Apontando);
+        }
+    }
+}
