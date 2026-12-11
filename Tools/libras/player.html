@@ -4,7 +4,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#FFF6E5}
 <body><div id="g"></div><script src="unity-loader.js"></script><script>
 window.estado={carregado:false,tocando:false,eventos:[]};
 window.onLoadPlayer=()=>{estado.carregado=true;estado.eventos.push('load')};
-window.onPlayingStateChange=(...d)=>{estado.eventos.push('st:'+JSON.stringify(d));estado.tocando=!!d[0];estado.ultimo=d;};
+window.onPlayingStateChange=(...d)=>{estado.eventos.push('st:'+JSON.stringify(d));estado.tocando=(d[0]===true||d[0]==='True');estado.ultimo=d;};
 window.CounterGloss=(...d)=>{estado.eventos.push('cg:'+JSON.stringify(d))};
 window.GetAvatar=(d)=>{estado.avatar=d};window.FinishWelcome=()=>{};
 window.gi=UnityLoader.instantiate("g","playerweb.json",{onProgress:(_,p)=>{estado.prog=p}});

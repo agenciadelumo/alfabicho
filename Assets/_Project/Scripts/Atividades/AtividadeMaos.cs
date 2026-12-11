@@ -68,12 +68,23 @@ namespace JogoDasSilabas
             cartao.rectTransform.Posicionar(new Vector2(0.5f, 0.72f), new Vector2(380, 380));
             cartao.transform.SetSiblingIndex(mao.transform.GetSiblingIndex());
             Anim.Pop(mao.transform, 0.4f);
+            bool certo = false;
+
+            // H, J, K, X, Z e Ç se fazem com movimento: a foto parada não basta, então o vídeo do sinal
+            // fica repetindo no lugar dela (auditoria dos sinais, Docs/auditoria_libras.md)
+            if (ComMovimento.IndexOf(letra.C) >= 0 && Libras.Tem(Libras.IdLetra(letra.C)))
+            {
+                var sinal = PainelSinal.Criar(area, "SinalLetra", 330);
+                ((RectTransform)sinal.transform).Posicionar(new Vector2(0.5f, 0.72f), new Vector2(330, 330));
+                sinal.Velocidade = 0.8f;
+                mao.enabled = false;
+                StartCoroutine(RepetirSinal(sinal, Libras.IdLetra(letra.C), () => certo));
+            }
 
             var letras = Distratoras(Dominio.Opcoes - 1);
             letras.Add(letra.C);
             Sorteio.Embaralhar(letras);
             var xs = PosicoesEmLinha(letras.Select(_ => 200f).ToList(), 60);
-            bool certo = false;
             RectTransform certa = null;
             for (int i = 0; i < letras.Count; i++)
             {
@@ -101,6 +112,18 @@ namespace JogoDasSilabas
             }
             while (!certo) yield return null;
             while (Anim.Ocupado(this, "comemorar")) yield return null;
+        }
+
+        const string ComMovimento = "HJKXZÇ";
+
+        IEnumerator RepetirSinal(PainelSinal sinal, string id, System.Func<bool> fim)
+        {
+            while (sinal != null && !fim())
+            {
+                float d = sinal.Tocar(id);
+                float t = 0f;
+                while (t < d + 0.8f && sinal != null && !fim()) { t += Time.deltaTime; yield return null; }
+            }
         }
 
         // ---------------- letra → mão ----------------

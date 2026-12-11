@@ -16,7 +16,12 @@ RAIZ = Path(__file__).resolve().parents[2]
 VIDEOS = RAIZ / "Assets/StreamingAssets/Libras"
 MAOS = RAIZ / "Assets/_Project/Resources/Libras/Maos"
 LADO = 360
-ANTES, DEPOIS = 0.12, 0.35  # folga antes e depois do sinal
+ANTES, DEPOIS = 0.12, 0.35  # folga antes e depois do sinal (em segundos do vídeo final)
+# o avatar fica no meio e embaixo da captura: recorte quadrado do tronco (cabeça às mãos abertas)
+RECORTE = "crop=iw*0.68:iw*0.68:iw*0.16:ih*0.19"
+# dentro do recorte do tronco, a mão das letras (o avatar faz o alfabeto manual na altura do peito)
+RECORTE_MAO = RECORTE + ",crop=iw*0.52:iw*0.52:iw*0.06:ih*0.33"
+
 
 
 def ff(*args):
@@ -44,12 +49,13 @@ def main():
         webm = pasta / "webm" / f"{cid}.webm"
         if not webm.exists():
             continue
-        ini = max(0.0, m["inicio"] - ANTES)
-        fim = m["fim"] + DEPOIS
+        acel = m.get("acelerar", 1.0)  # gravado em câmera lenta: volta à velocidade (com mais quadros)
+        ini = max(0.0, m["inicio"] - ANTES * acel)
+        fim = m["fim"] + DEPOIS * acel
         mp4 = VIDEOS / f"{cid}.mp4"
         if not mp4.exists() or mp4.stat().st_mtime < webm.stat().st_mtime:
             ff("-i", str(webm), "-ss", f"{ini:.3f}", "-to", f"{fim:.3f}", "-an",
-               "-vf", f"scale={LADO}:{LADO}:flags=lanczos,fps=30,format=yuv420p",
+               "-vf", f"{RECORTE},setpts=(PTS-STARTPTS)/{acel},scale={LADO}:{LADO}:flags=lanczos,fps=30,format=yuv420p",
                "-c:v", "libx264", "-profile:v", "baseline", "-level", "3.1", "-preset", "slow", "-crf", "30",
                "-movflags", "+faststart", str(mp4))
         clipes.append({"id": cid, "texto": m["texto"], "glosa": m["glosa"], "seg": round(duracao(mp4), 2)})
@@ -58,12 +64,12 @@ def main():
         if cid.startswith("letra_") and len(cid) == len("letra_a"):
             meio = (m["inicio"] + m["fim"]) / 2
             ff("-ss", f"{meio:.3f}", "-i", str(webm), "-frames:v", "1",
-               "-vf", f"scale={LADO * 2}:{LADO * 2}:flags=lanczos", str(MAOS / f"{cid[-1].upper()}.png"))
+               "-vf", f"{RECORTE_MAO},scale=400:400:flags=lanczos", str(MAOS / f"{cid[-1].upper()}.png"))
 
     # o avatar parado: primeiro quadro de uma fala qualquer (antes de começar a sinalizar)
     ref = pasta / "webm" / "fala_ola.webm"
     if ref.exists():
-        ff("-i", str(ref), "-frames:v", "1", "-vf", f"scale={LADO * 2}:{LADO * 2}:flags=lanczos",
+        ff("-i", str(ref), "-frames:v", "1", "-vf", f"{RECORTE},scale={LADO * 2}:{LADO * 2}:flags=lanczos",
            str(RAIZ / "Assets/_Project/Resources/Libras/avatar.png"))
 
     manifesto = {
