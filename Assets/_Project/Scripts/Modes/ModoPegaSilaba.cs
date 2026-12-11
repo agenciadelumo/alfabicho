@@ -69,6 +69,7 @@ namespace JogoDasSilabas
             yield return new WaitUntil(() => resolvido);
             StopCoroutine(gerador);
             foreach (var b in buracos) if (b.rotina != null) StopCoroutine(b.rotina);
+            while (Som.I.Falando) yield return null; // deixa a última sílaba terminar antes da Pipoca falar
             yield return Acertou((RectTransform)fig.transform);
             yield return Soletrar(atual);
         }
@@ -121,7 +122,8 @@ namespace JogoDasSilabas
             var certas = faltam.FindAll(s => !naTela.Contains(s));
             float chance = dica ? 0.75f : 0.5f;
             if (certas.Count > 0 && Random.value < chance) return Sorteio.Um(certas);
-            var d = Banco.Distratores(atual.silabas[Sorteio.Entre(0, atual.Quantas)], 3, atual.silabas);
+            // sem sílabas que soam como as da palavra ("ka" em "casa"): pegá-las não pode contar como erro
+            var d = DistratoresSilaba(atual.silabas[Sorteio.Entre(0, atual.Quantas)], 3, atual.silabas);
             d.RemoveAll(naTela.Contains);
             return d.Count > 0 ? d[0] : Sorteio.Um(atual.silabas);
         }
@@ -162,6 +164,7 @@ namespace JogoDasSilabas
             if (!pego)
             {
                 yield return Anim.Mover(bicho, new Vector2(0, -200), 0.2f, Ease.InCubic);
+                if (pego) yield break; // tocada enquanto descia: o Pegar já cuida (e pode já ter destruído)
                 Destroy(bicho.gameObject);
                 b.ocupado = false;
             }

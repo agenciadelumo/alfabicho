@@ -17,6 +17,7 @@ namespace JogoDasSilabas
         protected override int Rodadas => 4;
         List<Palavra> palavras;
         Palavra atual;
+        Coroutine silabas; // sílaba por sílaba (dica): para ao acertar, senão corta a palavra e a comemoração
 
         protected override IEnumerator Instrucao()
         {
@@ -50,7 +51,7 @@ namespace JogoDasSilabas
             var txt = UIKit.Texto(placa.transform, sb.ToString(), 130, Color.white, TextAlignmentOptions.Center, 0.18f);
             txt.characterSpacing = 6;
             Anim.Pop(placa.transform, 0.4f);
-            placa.gameObject.AddComponent<Toque>().acao = () => StartCoroutine(Som.I.FalarSilabas(atual));
+            placa.gameObject.AddComponent<Toque>().acao = FalarSilabas;
 
             // figuras: a certa + parecidas (mesma inicial, mesmo tamanho)
             var candidatas = Banco.Palavras.Where(p => p != atual && TemImagem(p) && p.imagem != atual.imagem)
@@ -74,6 +75,7 @@ namespace JogoDasSilabas
                     if (p == atual)
                     {
                         certo = true;
+                        if (silabas != null) StopCoroutine(silabas);
                         Responder(Dominio.PalavraId(atual), errosNaRodada == 0, opcoes.Count);
                         if (errosNaRodada == 0) Perfis.Atual.palavrasLidas++;
                         Anim.Rodar(this, "comemorar", Comemorar(rt));
@@ -84,7 +86,7 @@ namespace JogoDasSilabas
                         if (Errou(rt))
                         {
                             Anim.Pulsar(cartaCerta, 0.06f, 5f);
-                            StartCoroutine(Som.I.FalarSilabas(atual));
+                            FalarSilabas();
                         }
                     }
                 });
@@ -102,6 +104,13 @@ namespace JogoDasSilabas
             yield return Acertou(rt);
         }
 
-        public override void RepetirAudio() => StartCoroutine(Som.I.FalarSilabas(atual));
+        void FalarSilabas()
+        {
+            if (atual == null) return;
+            if (silabas != null) StopCoroutine(silabas);
+            silabas = StartCoroutine(Som.I.FalarSilabas(atual));
+        }
+
+        public override void RepetirAudio() => FalarSilabas();
     }
 }

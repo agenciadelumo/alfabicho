@@ -139,7 +139,7 @@ namespace JogoDasSilabas
                     rt.Posicionar(new Vector2(x, y), new Vector2(400, 300));
                     Anim.Pop(rt, 0.4f, 0.1f + i * 0.08f);
 
-                    var ic = UIKit.Imagem(b.Conteudo, "Icone", Resources.Load<Sprite>("Palavras/" + m.icone));
+                    var ic = UIKit.Imagem(b.Conteudo, "Icone", Resources.Load<Sprite>("Palavras/" + m.icone) ?? Formas.Estrela); // sem a figura: estrela, não um quadrado branco
                     ic.rectTransform.Posicionar(new Vector2(0.5f, 0.62f), new Vector2(170, 170));
                     var nome = UIKit.Texto(b.Conteudo, m.nome, 50, Color.white, TextAlignmentOptions.Center, 0.2f);
                     nome.rectTransform.Posicionar(new Vector2(0.5f, 0.17f), new Vector2(380, 70));
@@ -246,6 +246,8 @@ namespace JogoDasSilabas
             yield return new WaitForSecondsRealtime(0.5f);
             for (int i = 0; i < estrelas; i++)
             {
+                // a criança pode ter tocado em "Seguir"/"De novo" antes do fim: a tela (e as estrelas) já se foram
+                if (linha == null || i >= linha.childCount) yield break;
                 var e = linha.GetChild(i).GetComponent<Image>();
                 Pele.PintarEstrela(e, true);
                 Anim.Pop(e.transform, 0.4f);
@@ -253,6 +255,7 @@ namespace JogoDasSilabas
                 Efeitos.Brilho(e.rectTransform, 8);
                 yield return new WaitForSecondsRealtime(0.45f);
             }
+            if (linha == null) yield break;
             Efeitos.Confete();
             Pipoca.Comemorar();
             yield return Pipoca.Dizer("fim_fase", Pipoca.Comemorando);
@@ -299,6 +302,9 @@ namespace JogoDasSilabas
         {
             var prof = painel.Find("Professor");
             if (prof != null) Destroy(prof.gameObject);
+            // "Apagar tudo" ocupa o lugar de "Créditos" (os dois ficavam sobrepostos)
+            var creditos = painel.Find("Creditos");
+            if (creditos != null) creditos.gameObject.SetActive(false);
             Chave(painel, "Liberar todas as letras e níveis", 0.22f, () => Progresso.TodosLiberados, v => Progresso.TodosLiberados = v);
             var painelProf = UIKit.Botao(painel, "PainelProf", new Vector2(460, 100), Cores.Roxo, MostrarPainelProfessor, "Painel do professor");
             ((RectTransform)painelProf.transform).Posicionar(new Vector2(0.3f, 0.1f), new Vector2(460, 100));
@@ -316,20 +322,21 @@ namespace JogoDasSilabas
         void Nivelador(RectTransform pai, string rotulo, float y, Func<float> ler, Action<float> gravar)
         {
             var t = UIKit.Texto(pai, rotulo, 50, Cores.Contorno, TextAlignmentOptions.Right);
-            t.rectTransform.Posicionar(new Vector2(0.28f, y), new Vector2(360, 80));
+            // termina antes do 1º bloco (x = 0,38 − 45 px), senão o texto fica embaixo do botão "0"
+            t.rectTransform.Posicionar(new Vector2(0.2f, y), new Vector2(300, 80));
             const int passos = 5;
             var blocos = new Botao[passos + 1];
             for (int i = 0; i <= passos; i++)
             {
                 int idx = i;
-                var b = UIKit.Botao(pai, rotulo + i, new Vector2(90, 80), Cores.Azul, () =>
+                var b = UIKit.Botao(pai, rotulo + i, new Vector2(90, 90), Cores.Azul, () =>
                 {
                     gravar(idx / (float)passos);
                     PlayerPrefs.Save();
                     Pintar();
                     if (rotulo == "Voz") Pipoca.DizerSemEsperar("acerto_1");
                 }, i == 0 ? "0" : null);
-                ((RectTransform)b.transform).Posicionar(new Vector2(0.38f + i * 0.085f, y), new Vector2(90, 80 + i * 6));
+                ((RectTransform)b.transform).Posicionar(new Vector2(0.38f + i * 0.085f, y), new Vector2(90, 90 + i * 6));
                 blocos[i] = b;
             }
             void Pintar()
@@ -344,6 +351,9 @@ namespace JogoDasSilabas
         {
             var t = UIKit.Texto(pai, rotulo, 46, Cores.Contorno, TextAlignmentOptions.Right);
             t.rectTransform.Posicionar(new Vector2(0.4f, y), new Vector2(640, 80));
+            t.enableAutoSizing = true;
+            t.fontSizeMin = 28;
+            t.fontSizeMax = 46;
             Botao b = null;
             b = UIKit.Botao(pai, rotulo, new Vector2(200, 90), ler() ? Cores.Acerto : Cores.Cinza, () =>
             {

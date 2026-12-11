@@ -25,19 +25,19 @@ namespace JogoDasSilabas
 
         protected override void Preparar()
         {
-            // palavras com primeira sílaba diferente entre si
+            // palavras com primeira sílaba diferente entre si (no som: "la" e "lá" contam como iguais)
             var pool = Banco.DoNivel(nivel);
-            for (int n = nivel - 1; n >= 1 && pool.Select(p => p.silabas[0]).Distinct().Count() < Rodadas; n--) pool.AddRange(Banco.DoNivel(n));
+            for (int n = nivel - 1; n >= 1 && pool.Select(p => SomSilaba(p.silabas[0])).Distinct().Count() < Rodadas; n--) pool.AddRange(Banco.DoNivel(n));
             Sorteio.Embaralhar(pool);
             palavras = new List<Palavra>();
             var usadas = new HashSet<string>();
             foreach (var p in pool)
             {
-                if (usadas.Add(p.silabas[0])) palavras.Add(p);
+                if (usadas.Add(SomSilaba(p.silabas[0]))) palavras.Add(p);
                 if (palavras.Count == Rodadas) break;
             }
             fatias = palavras.Select(p => p.silabas[0]).ToList();
-            foreach (var d in Banco.Distratores(fatias[0], Fatias, fatias))
+            foreach (var d in DistratoresSilaba(fatias[0], Fatias, fatias))
             {
                 if (fatias.Count >= Fatias) break;
                 fatias.Add(d);
@@ -56,7 +56,9 @@ namespace JogoDasSilabas
             yield return new WaitUntil(() => girou);
 
             // figuras: 1 certa + 2 que começam com outra sílaba
-            var outras = Banco.Palavras.Where(p => p.silabas[0] != atual.silabas[0] && p != atual).ToList();
+            // distratoras que começam com o mesmo som também estariam certas ("ca" × karatê, "la" × lápis, "so" × sorvete)
+            var som = SomSilaba(atual.silabas[0]);
+            var outras = Banco.Palavras.Where(p => p != atual && !SomSilaba(p.silabas[0]).StartsWith(som) && Banco.Imagem(p) != null).ToList();
             var opcoes = Sorteio.Alguns(outras, 2);
             opcoes.Add(atual);
             Sorteio.Embaralhar(opcoes);
@@ -175,6 +177,7 @@ namespace JogoDasSilabas
         IEnumerator Dica()
         {
             yield return new WaitForSecondsRealtime(1.5f);
+            if (resolvido || ocupado) yield break; // já acertou: não corta a comemoração
             int i = figuras.FindIndex(x => x.name == "Figura_" + atual.id);
             if (i >= 0) Anim.Pulsar(figuras[i], 0.08f, 6f);
             Som.I.Falar(atual.audioSilabas[0], atual.silabas[0]);

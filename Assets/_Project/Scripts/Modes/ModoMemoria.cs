@@ -13,6 +13,7 @@ namespace JogoDasSilabas
     {
         int pares;
         int achados;
+        int comparando; // comparações (com a comemoração) ainda em andamento
         bool travado;
         Carta primeira;
 
@@ -39,9 +40,10 @@ namespace JogoDasSilabas
         protected override IEnumerator Rodada(int indice)
         {
             pares = nivel <= 1 ? 4 : 6;
-            barra.Configurar(pares);
             achados = 0;
             var palavras = Sortear(pares);
+            pares = palavras.Count; // banco com menos palavras: senão a rodada nunca termina
+            barra.Configurar(pares);
             var cartas = new List<Carta>();
             foreach (var p in palavras)
             {
@@ -59,7 +61,8 @@ namespace JogoDasSilabas
                 var pos = new Vector2((col - (colunas - 1) / 2f) * (tam + 40f), ((linhas - 1) / 2f - lin) * (tam + 30f));
                 MontarCarta(cartas[i], pos, tam, i);
             }
-            yield return new WaitUntil(() => achados >= pares);
+            // espera a comemoração do último par (senão a tela troca no meio da fala da Pipoca)
+            yield return new WaitUntil(() => achados >= pares && comparando == 0);
             yield return new WaitForSecondsRealtime(0.4f);
         }
 
@@ -138,6 +141,7 @@ namespace JogoDasSilabas
         IEnumerator Comparar(Carta a, Carta b)
         {
             travado = true;
+            comparando++;
             yield return new WaitForSecondsRealtime(0.9f);
             if (a.palavra == b.palavra)
             {
@@ -151,6 +155,7 @@ namespace JogoDasSilabas
                 travado = false;
                 yield return Acertou(b.rt);
                 yield return Soletrar(a.palavra);
+                comparando--;
             }
             else
             {
@@ -161,6 +166,7 @@ namespace JogoDasSilabas
                 StartCoroutine(Virar(a, false));
                 yield return Virar(b, false);
                 travado = false;
+                comparando--;
             }
         }
 

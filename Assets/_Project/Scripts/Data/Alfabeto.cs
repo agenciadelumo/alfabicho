@@ -43,7 +43,7 @@ namespace JogoDasSilabas
 
         public char C => letra[0];
         public Color Cor => Cores.Hex(cor);
-        public Sprite Sprite => Resources.Load<Sprite>(imagem);
+        public Sprite Sprite => string.IsNullOrEmpty(imagem) ? null : Resources.Load<Sprite>(imagem);
         public bool TemFamilia => familia != null && familia.Length > 0;
 
         /// <summary>Palavras da letra (inclui o próprio bicho).</summary>
@@ -52,7 +52,7 @@ namespace JogoDasSilabas
             var l = new List<Palavra>();
             var bicho = Banco.Palavra(animal);
             if (bicho != null) l.Add(bicho);
-            foreach (var id in palavras)
+            foreach (var id in palavras ?? new string[0])
             {
                 var p = Banco.Palavra(id);
                 if (p != null && !l.Contains(p)) l.Add(p);

@@ -25,6 +25,7 @@ namespace JogoDasSilabas
 
         Action<int> aoTerminar;
         int ultimoAcerto = -1;
+        readonly List<RectTransform> emVoo = new List<RectTransform>(); // peças a caminho da vaga (na camada de efeitos)
         protected float inicioRodada;
 
         /// <summary>Segundos desde o começo da rodada (o motor adaptativo pesa acertos lentos).</summary>
@@ -66,8 +67,28 @@ namespace JogoDasSilabas
                 MarcarProgresso(i + 1);
                 yield return new WaitForSecondsRealtime(0.5f);
                 UIKit.Limpar(area);
+                LimparSoltas();
             }
             aoTerminar?.Invoke(CalcularEstrelas());
+        }
+
+        /// <summary>
+        /// Saiu no meio (voltar/fim): a comemoração roda no Anim e não para sozinha, e as peças arrastadas
+        /// (ficam direto no Canvas) ou voando (camada de efeitos) estão fora da tela; sem isso ficariam por cima da próxima tela.
+        /// </summary>
+        protected virtual void OnDestroy()
+        {
+            Anim.Parar(this, "comemorar");
+            LimparSoltas();
+        }
+
+        void LimparSoltas()
+        {
+            foreach (var p in emVoo) if (p != null) Destroy(p.gameObject);
+            emVoo.Clear();
+            if (Jogo.I == null || Jogo.I.Raiz == null) return;
+            foreach (Transform t in Jogo.I.Raiz)
+                if (t.GetComponent<Arrastavel>() != null) Destroy(t.gameObject);
         }
 
         protected virtual void MarcarProgresso(int feitas) => barra.Marcar(feitas);
@@ -121,10 +142,12 @@ namespace JogoDasSilabas
         {
             var a = peca.GetComponent<Arrastavel>();
             if (a != null) a.ativo = false;
+            emVoo.Add(peca);
             peca.SetParent(Jogo.I.CamadaEfeitos, true);
             yield return Anim.MoverPara(peca, vaga, 0.28f, Ease.OutCubic);
             Som.I.Efeito("encaixe");
             peca.SetParent(vaga.parent, true);
+            emVoo.Remove(peca);
             peca.anchorMin = peca.anchorMax = vaga.anchorMin;
             peca.anchoredPosition = vaga.anchoredPosition;
             vaga.gameObject.SetActive(false);
@@ -182,6 +205,42 @@ namespace JogoDasSilabas
                 for (int n = nivel - 1; n >= 1 && lista.Count < quantas; n--) lista.AddRange(Banco.DoNivel(n, minSilabas));
             }
             return Sorteio.Alguns(lista, quantas);
+        }
+
+        /// <summary>
+        /// Chave do som da sílaba (sem acento; c/k/qu, ç/s, g/j, ch/x, h mudo, y/i, w/u). Duas sílabas com a mesma
+        /// chave soam (quase) iguais: "ca"×"ka", "gi"×"ji", "po"×"pó", "la"×"lá".
+        /// </summary>
+        protected static string SomSilaba(string s)
+        {
+            var t = Alfabeto.Normalizar(s.Replace('ç', 's').Replace('Ç', 's'));
+            var sb = new System.Text.StringBuilder();
+            for (int i = 0; i < t.Length; i++)
+            {
+                char c = t[i], d = i + 1 < t.Length ? t[i + 1] : ' ', e = i + 2 < t.Length ? t[i + 2] : ' ';
+                bool antesEI = d == 'e' || d == 'i';
+                if (c == 'h' && (i == 0 || (t[i - 1] != 'c' && t[i - 1] != 'l' && t[i - 1] != 'n'))) continue; // h mudo
+                if (c == 'c' && d == 'h') { sb.Append('x'); i++; continue; }
+                if ((c == 'q' || c == 'g') && d == 'u' && (e == 'e' || e == 'i')) { sb.Append(c == 'q' ? 'k' : 'g'); i++; continue; }
+                if (c == 'c' || c == 'q') sb.Append(c == 'c' && antesEI ? 's' : 'k');
+                else if (c == 'g' && antesEI) sb.Append('j');
+                else if (c == 'y') sb.Append('i');
+                else if (c == 'w') sb.Append('u');
+                else if (c == 's' && d == 's') { sb.Append('s'); i++; }
+                else sb.Append(c);
+            }
+            return sb.ToString();
+        }
+
+        /// <summary>Distratores de sílaba sem repetir o som da certa, das sílabas da palavra nem entre si.</summary>
+        protected static List<string> DistratoresSilaba(string correta, int quantas, ICollection<string> evitar = null)
+        {
+            var sons = new HashSet<string> { SomSilaba(correta) };
+            if (evitar != null) foreach (var e in evitar) sons.Add(SomSilaba(e));
+            var res = new List<string>();
+            foreach (var d in Banco.Distratores(correta, quantas + 12, evitar))
+                if (res.Count < quantas && sons.Add(SomSilaba(d))) res.Add(d);
+            return res;
         }
 
         protected Image Figura(Palavra p, Transform pai, Vector2 ancora, float tamanho, Vector2 deslocamento = default)

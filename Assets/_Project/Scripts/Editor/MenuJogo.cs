@@ -15,6 +15,8 @@ namespace JogoDasSilabas.EditorTools
         [MenuItem("Alfabicho/Criar cena principal")]
         public static void CriarCena()
         {
+            // NewScene(Single) descartaria sem aviso o que estiver aberto e não salvo
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             var cena = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var cam = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
             cam.tag = "MainCamera";
@@ -49,6 +51,8 @@ namespace JogoDasSilabas.EditorTools
             PlayerSettings.allowedAutorotateToLandscapeLeft = true;
             PlayerSettings.allowedAutorotateToLandscapeRight = true;
             PlayerSettings.runInBackground = false;
+            // WebGL: se o servidor não mandar o cabeçalho Content-Encoding, o build comprimido não abre
+            PlayerSettings.WebGL.decompressionFallback = true;
 
             var icone = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Project/Resources/Marca/icone_alfabicho.png");
             if (icone != null) PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { icone }, IconKind.Any);

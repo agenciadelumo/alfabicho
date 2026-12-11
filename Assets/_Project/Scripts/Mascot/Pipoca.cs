@@ -25,6 +25,7 @@ namespace JogoDasSilabas
         string poseBase = Acenando;
         float tempo;
         Coroutine falaAtual;
+        int falaSeq; // cada fala ganha um número: só a mais recente esconde o balão
 
         public static Pipoca Criar(Transform pai)
         {
@@ -141,20 +142,40 @@ namespace JogoDasSilabas
 
         public IEnumerator DizerAudio(string audio, string texto, string pose = FalandoPose)
         {
-            var anterior = poseBase;
+            int minha = ++falaSeq;
             Pose(pose, false);
             MostrarBalao(texto);
             float d = Som.I != null ? Som.I.Falar(audio, texto) : 1f;
             yield return new WaitForSecondsRealtime(d + 0.1f);
+            // outra fala começou (ou a tela mudou) no meio desta: o balão e a pose agora são dela
+            if (minha != falaSeq) yield break;
             EsconderBalao();
-            Pose(anterior, false);
+            Pose(poseBase, false);
         }
 
         /// <summary>Fala sem bloquear quem chamou.</summary>
         public void DizerSemEsperar(string falaId, string pose = FalandoPose)
         {
             if (falaAtual != null) StopCoroutine(falaAtual);
+            falaAtual = null;
+            if (!isActiveAndEnabled)
+            {
+                // Pipoca escondida (ex.: casa da letra): só a voz, sem balão
+                var f = Banco.Fala(falaId);
+                if (f != null) Som.I?.Falar(f.audio, f.texto);
+                return;
+            }
             falaAtual = StartCoroutine(Dizer(falaId, pose));
+        }
+
+        /// <summary>Interrompe a fala em andamento (troca de tela): esconde o balão e volta à pose base.</summary>
+        public void Calar()
+        {
+            falaSeq++;
+            if (falaAtual != null) StopCoroutine(falaAtual);
+            falaAtual = null;
+            EsconderBalao();
+            Pose(poseBase, false);
         }
 
         public void Comemorar()
@@ -162,19 +183,26 @@ namespace JogoDasSilabas
             Pose(Comemorando, false);
             Som.I?.Efeito("pipoca_pulo");
             Anim.Pulo(corpoRT, 1.2f);
-            StartCoroutine(VoltarPose(1.2f));
+            VoltarPoseDepois(1.2f);
         }
 
         public void Pensar()
         {
             Pose(Pensando, false);
-            StartCoroutine(VoltarPose(1.5f));
+            VoltarPoseDepois(1.5f);
         }
 
         public void Apontar()
         {
             Pose(Apontando, false);
-            StartCoroutine(VoltarPose(2f));
+            VoltarPoseDepois(2f);
+        }
+
+        // com a Pipoca escondida não dá para iniciar corrotina nela (erro no console e a pose não voltava)
+        void VoltarPoseDepois(float t)
+        {
+            if (isActiveAndEnabled) StartCoroutine(VoltarPose(t));
+            else Pose(poseBase, false);
         }
 
         IEnumerator VoltarPose(float t)

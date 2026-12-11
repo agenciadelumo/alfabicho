@@ -86,7 +86,7 @@ namespace JogoDasSilabas
         public static Fala Fala(string id)
         {
             _ = D;
-            return falas.TryGetValue(id, out var f) ? f : null;
+            return id != null && falas.TryGetValue(id, out var f) ? f : null;
         }
 
         public static Palavra Palavra(string id)
@@ -95,7 +95,7 @@ namespace JogoDasSilabas
             return id != null && porId.TryGetValue(id, out var p) ? p : null;
         }
 
-        public static Sprite Imagem(Palavra p) => Resources.Load<Sprite>(p.imagem);
+        public static Sprite Imagem(Palavra p) => string.IsNullOrEmpty(p?.imagem) ? null : Resources.Load<Sprite>(p.imagem);
 
         /// <summary>Sílabas parecidas com a correta (mesma consoante ou mesma vogal) para servirem de distrator.</summary>
         public static List<string> Distratores(string correta, int quantas, ICollection<string> evitar = null)

@@ -65,7 +65,8 @@ namespace JogoDasSilabas
             foreach (var l in Dominio.Distratoras(Alfabeto.Get(Alfabeto.Normalizar(alvo.Substring(0, 1))[0]) ?? letra, 6))
             {
                 if (extras <= 0) break;
-                if (letras.Contains(l.letra)) continue;
+                // "A" sobrando numa palavra com "Ã" (ou "O" com "Ô"...) seria uma opção quase igual à certa
+                if (letras.Any(x => Alfabeto.Normalizar(x).ToUpperInvariant() == l.letra)) continue;
                 letras.Add(l.letra);
                 extras--;
             }
@@ -96,7 +97,11 @@ namespace JogoDasSilabas
 
         void Tentar(Arrastavel a)
         {
-            if (resolvido || ocupado || proxima >= alvo.Length) return;
+            if (resolvido || ocupado || proxima >= alvo.Length)
+            {
+                a.Voltar(); // solta durante o encaixe de outra peça: não pode ficar largada fora do lugar
+                return;
+            }
             var rt = (RectTransform)a.transform;
             var esperada = Esperada;
             var l = Alfabeto.Get(Alfabeto.Normalizar(esperada)[0]);

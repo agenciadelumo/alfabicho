@@ -29,6 +29,10 @@ namespace JogoDasSilabas
 
                 var painel = Pele.Painel(tela, "Painel", new Vector2(1780, 960), false).rectTransform;
                 painel.Posicionar(new Vector2(0.52f, 0.46f), painel.sizeDelta);
+                // 1780 px não cabem em 4:3 (~1660 de largura) e em 20:9 (~970 de altura) o título cobria as letras
+                var areaTela = tela.rect.size;
+                if (areaTela.x > 0f && areaTela.y > 0f)
+                    painel.localScale = Vector3.one * Mathf.Min(1f, (areaTela.x - 60f) / painel.sizeDelta.x, (areaTela.y - 170f) / painel.sizeDelta.y);
                 var titulo = UIKit.Texto(tela, "Painel do professor", 64, Color.white, TextAlignmentOptions.Center, 0.2f);
                 titulo.rectTransform.Posicionar(new Vector2(0.52f, 1f), new Vector2(1000, 100), new Vector2(0, -80));
 

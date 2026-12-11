@@ -134,7 +134,7 @@ namespace JogoDasSilabas
         {
             var e = C.letras.FirstOrDefault(x => x.letra == l.letra);
             if (e == null) return 0f;
-            float est = e.estrelas.Sum() / 21f;
+            float est = e.estrelas.Sum() / (3f * Atividades(l).Count); // letras sem Junta-junta (K, W, Y) também chegam a 100%
             float bkt = (P(Som(l)) + P(Forma(l))) / 2f;
             return Mathf.Clamp01(e.amiga ? Mathf.Max(0.5f, (est + bkt) / 2f) : (est + bkt) / 2f);
         }
@@ -275,7 +275,9 @@ namespace JogoDasSilabas
             {
                 if (lista.Count >= 6) break;
                 var rev = RevisaoDe(h);
-                if (rev.letra != null && rev.letra != atual && !lista.Contains(rev)) lista.Add(rev);
+                // só revisões que dá para jogar (ex.: "silaba:" de letra sem família não vira Junta-junta)
+                if (rev.letra != null && rev.letra != atual && !lista.Contains(rev)
+                    && Liberada(rev.letra) && Disponivel(rev.letra, rev.atividade)) lista.Add(rev);
             }
 
             // desafio misturado
@@ -296,7 +298,7 @@ namespace JogoDasSilabas
         static (Letra letra, Atividade atividade) RevisaoDe(Habilidade h)
         {
             var partes = h.id.Split(':');
-            if (partes.Length != 2) return (null, Atividade.Conhecer);
+            if (partes.Length != 2 || partes[1].Length == 0) return (null, Atividade.Conhecer);
             switch (partes[0])
             {
                 case "som": return (Alfabeto.Get(partes[1][0]), Atividade.CacaSom);
@@ -339,7 +341,7 @@ namespace JogoDasSilabas
             if (antes == c) return DominioLetra(l);
             var e = c.letras.FirstOrDefault(x => x.letra == l.letra);
             if (e == null) return 0f;
-            float est = e.estrelas.Sum() / 21f;
+            float est = e.estrelas.Sum() / (3f * Atividades(l).Count); // letras sem Junta-junta (K, W, Y) também chegam a 100%
             float Pc(string id) => c.habilidades.FirstOrDefault(x => x.id == id)?.p ?? 0f;
             float bkt = (Pc(Som(l)) + Pc(Forma(l))) / 2f;
             return Mathf.Clamp01(e.amiga ? Mathf.Max(0.5f, (est + bkt) / 2f) : (est + bkt) / 2f);

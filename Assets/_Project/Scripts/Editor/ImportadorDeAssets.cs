@@ -59,8 +59,11 @@ namespace JogoDasSilabas.EditorTools
             int i = s.IndexOf("\"" + nome + "\": {", System.StringComparison.Ordinal);
             if (i < 0) return Vector4.zero;
             int a = s.IndexOf("\"borda\"", i, System.StringComparison.Ordinal);
+            int fim = s.IndexOf('}', i); // a borda tem que ser desta entrada, não da seguinte
+            if (a < 0 || (fim >= 0 && a > fim)) return Vector4.zero;
             a = s.IndexOf('[', a);
-            int b = s.IndexOf(']', a);
+            int b = a < 0 ? -1 : s.IndexOf(']', a);
+            if (a < 0 || b < 0) return Vector4.zero;
             var p = s.Substring(a + 1, b - a - 1).Split(',');
             if (p.Length != 4) return Vector4.zero;
             float F(string t) => float.Parse(t.Trim(), System.Globalization.CultureInfo.InvariantCulture);

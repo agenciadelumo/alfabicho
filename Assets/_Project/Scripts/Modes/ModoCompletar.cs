@@ -59,7 +59,7 @@ namespace JogoDasSilabas
             // opções (mesma cor da vaga, para a cor não entregar a resposta)
             string certa = atual.silabas[falta];
             var textos = new List<string> { certa };
-            textos.AddRange(Banco.Distratores(certa, nivel >= 3 ? 3 : 2, atual.silabas));
+            textos.AddRange(DistratoresSilaba(certa, nivel >= 3 ? 3 : 2, atual.silabas)); // sem "ka" para "ca", "pó" para "po"...
             Sorteio.Embaralhar(textos);
             var lOp = new List<float>();
             foreach (var t in textos) lOp.Add(LarguraCartao(t, Tam));
@@ -88,7 +88,11 @@ namespace JogoDasSilabas
 
         void Tentar(Arrastavel a)
         {
-            if (resolvido || ocupado) return;
+            if (resolvido || ocupado)
+            {
+                a.Voltar(); // solta durante o encaixe de outra peça: não pode ficar largada fora do lugar
+                return;
+            }
             var rt = (RectTransform)a.transform;
             if ((string)a.dado == atual.silabas[falta])
             {

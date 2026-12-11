@@ -45,9 +45,11 @@ namespace JogoDasSilabas
                 foreach (var r in Alfabeto.Regioes)
                 {
                     var reg = r;
+                    // "da Praça das Vogais" / "do Bosque Cantante" (não "de Praça…")
+                    string de = !string.IsNullOrEmpty(reg.nome) && reg.nome.Split(' ')[0].EndsWith("a") ? "da " : "do ";
                     todas.Add(new Medalha
                     {
-                        id = "regiao_" + reg.id, nome = reg.nome, descricao = "Fez amizade com todos de " + reg.nome, icone = "medalha",
+                        id = "regiao_" + reg.id, nome = reg.nome, descricao = "Fez amizade com todos " + de + reg.nome, icone = "medalha",
                         conquistou = c => reg.letras.All(L => c.letras.Any(e => e.letra == L && e.amiga)),
                     });
                 }

@@ -100,7 +100,11 @@ namespace JogoDasSilabas
 
         void Tentar(Arrastavel a)
         {
-            if (resolvido || ocupado) return;
+            if (resolvido || ocupado)
+            {
+                a.Voltar(); // solta durante o encaixe de outra peça: não pode ficar largada fora do lugar
+                return;
+            }
             var rt = (RectTransform)a.transform;
             int n = pecas.Count;
             string resto = Silaba.Substring(1).ToUpperInvariant();

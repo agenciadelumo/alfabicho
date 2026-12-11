@@ -332,12 +332,14 @@ namespace JogoDasSilabas
         public void OnDrag(PointerEventData e)
         {
             if (!ativo || !arrastou) return;
+            if (Orfa()) return;
             rt.position += (Vector3)(e.delta);
         }
 
         public void OnEndDrag(PointerEventData e)
         {
             if (!ativo || !arrastou) return;
+            if (Orfa()) return;
             Anim.Escala(rt, Vector3.one, 0.12f);
             aoSoltar?.Invoke(this, e.position);
         }
@@ -348,9 +350,21 @@ namespace JogoDasSilabas
             aoTocar?.Invoke(this);
         }
 
+        /// <summary>
+        /// Durante o arrasto a peça fica na raiz do Canvas; se a tela dela foi trocada nesse meio-tempo,
+        /// a peça ficaria "solta" por cima das telas seguintes. Nesse caso ela some.
+        /// </summary>
+        bool Orfa()
+        {
+            if (paiOriginal != null || rt.parent != canvas?.transform) return false;
+            Destroy(gameObject);
+            return true;
+        }
+
         /// <summary>Volta para onde estava (encaixe errado).</summary>
         public void Voltar()
         {
+            if (Orfa()) return;
             if (paiOriginal == null) return;
             rt.SetParent(paiOriginal, true);
             rt.SetSiblingIndex(indiceOriginal);
@@ -361,13 +375,13 @@ namespace JogoDasSilabas
         {
             var ini = rt.position;
             float t = 0f;
-            while (t < 0.3f)
+            while (t < 0.3f && rt != null)
             {
                 t += Time.unscaledDeltaTime;
                 rt.position = Vector3.LerpUnclamped(ini, destinoMundo, Ease.OutBack(t / 0.3f));
                 yield return null;
             }
-            rt.anchoredPosition = posOriginal;
+            if (rt != null) rt.anchoredPosition = posOriginal;
         }
     }
 }

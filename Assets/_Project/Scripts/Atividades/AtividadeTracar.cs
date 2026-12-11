@@ -51,9 +51,10 @@ namespace JogoDasSilabas
             while (!terminou) yield return null;
             Responder(Dominio.Forma(letra), errosNaRodada <= 3, 3);
             bicho.falando = true;
-            Som.I.Falar(letra.audioSom, letra.som);
-            yield return Acertou(caixa);
+            // espera o som da letra: a fala da Pipoca no Acertou cortaria o áudio logo no começo
+            yield return Som.I.FalarEEsperar(letra.audioSom, letra.som);
             bicho.falando = false;
+            yield return Acertou(caixa);
         }
 
         public override void RepetirAudio() => StartCoroutine(Pipoca.Dizer(FalaInstrucao));
@@ -74,6 +75,7 @@ namespace JogoDasSilabas
         RectTransform rt, marcador, seta;
         Color cor;
         int traco, ponto;
+        int dedo; // só o dedo que começou o traço desenha (a palma ou outro dedo não interrompe nem conta desvio)
         bool desenhando, fora, acabou;
 
         public void Montar(Traco[] tracos, Color cor, float forcaGuia, bool comSetas)
@@ -151,6 +153,7 @@ namespace JogoDasSilabas
             if (Vector2.Distance(p, tracos[traco].Ponto(ponto)) < Tolerancia * 1.8f)
             {
                 desenhando = true;
+                dedo = e.pointerId;
                 fora = false;
                 Avancar(p);
             }
@@ -158,7 +161,7 @@ namespace JogoDasSilabas
 
         public void OnDrag(PointerEventData e)
         {
-            if (!desenhando || acabou) return;
+            if (!desenhando || acabou || e.pointerId != dedo) return;
             var p = Norm(e);
             Avancar(p);
             if (!desenhando) return;
@@ -175,7 +178,10 @@ namespace JogoDasSilabas
             else if (menor < Tolerancia * 1.5f) fora = false;
         }
 
-        public void OnPointerUp(PointerEventData e) => desenhando = false;
+        public void OnPointerUp(PointerEventData e)
+        {
+            if (e.pointerId == dedo) desenhando = false;
+        }
 
         void Avancar(Vector2 p)
         {

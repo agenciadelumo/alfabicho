@@ -19,7 +19,20 @@ namespace JogoDasSilabas
         {
             var ps = letra.Palavras();
             corretas = new List<Palavra>();
-            while (corretas.Count < Rodadas) corretas.AddRange(Sorteio.Alguns(ps, Mathf.Min(ps.Count, Rodadas - corretas.Count)));
+            while (corretas.Count < Rodadas)
+            {
+                var lote = Sorteio.Alguns(ps, ps.Count);
+                // letra com poucas palavras: não repetir a mesma figura em duas rodadas seguidas
+                if (lote.Count > 1 && corretas.Count > 0 && lote[0] == corretas[corretas.Count - 1]) (lote[0], lote[1]) = (lote[1], lote[0]);
+                corretas.AddRange(lote.Take(Rodadas - corretas.Count));
+            }
+        }
+
+        /// <summary>Primeiro som da palavra (C×K×Q, J×GI, X×CH, I×HI×Y, U×W soam igual).</summary>
+        static string SomInicial(Palavra p)
+        {
+            var s = SomSilaba(p.silabas.Length > 0 ? p.silabas[0] : p.texto);
+            return s.Length > 0 ? s.Substring(0, 1) : s;
         }
 
         protected override IEnumerator Rodada(int indice)
@@ -27,10 +40,12 @@ namespace JogoDasSilabas
             int n = Dominio.Opcoes;
             var alvo = corretas[indice];
             var opcoes = new List<Palavra> { alvo };
+            string somAlvo = SomInicial(alvo);
             foreach (var l in Dominio.Distratoras(letra, 6))
             {
                 if (opcoes.Count >= n) break;
-                var cand = Alfabeto.ComecamCom(l.C).Where(p => Banco.Imagem(p) != null).ToList();
+                // distrator que começa com o mesmo som também estaria certo (ex.: J e "girafa", X e "chave")
+                var cand = Alfabeto.ComecamCom(l.C).Where(p => Banco.Imagem(p) != null && SomInicial(p) != somAlvo).ToList();
                 if (cand.Count > 0) opcoes.Add(Sorteio.Um(cand));
             }
             Sorteio.Embaralhar(opcoes);

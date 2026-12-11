@@ -22,7 +22,12 @@ namespace JogoDasSilabas
         readonly List<BalaoLetra> baloes = new List<BalaoLetra>();
         List<Letra> distratoras;
 
-        protected override void Preparar() => distratoras = Dominio.Distratoras(letra, 3);
+        // "I" maiúsculo e "l" minúsculo são o mesmo risco na fonte: um não serve de balão "errado" para o outro
+        protected override void Preparar()
+        {
+            distratoras = Dominio.Distratoras(letra, 4).FindAll(d => !((d.C == 'I' && letra.C == 'L') || (d.C == 'L' && letra.C == 'I')));
+            if (distratoras.Count > 3) distratoras.RemoveRange(3, distratoras.Count - 3);
+        }
 
         protected override int CalcularEstrelas()
         {

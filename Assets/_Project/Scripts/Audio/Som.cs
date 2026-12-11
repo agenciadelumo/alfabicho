@@ -87,6 +87,7 @@ namespace JogoDasSilabas
         {
             var c = Clip("Musica/" + nome);
             if (c == null || musica.clip == c && musica.isPlaying) return;
+            musica.loop = !nome.StartsWith("vinheta"); // vinheta toca uma vez só (não fica repetindo a cada 8 s)
             musica.clip = c;
             musica.Play();
         }
@@ -139,7 +140,8 @@ namespace JogoDasSilabas
         {
             for (int i = 0; i < p.Quantas; i++)
             {
-                yield return FalarEEsperar(p.audioSilabas[i], p.silabas[i], pausa);
+                string audio = p.audioSilabas != null && i < p.audioSilabas.Length ? p.audioSilabas[i] : null;
+                yield return FalarEEsperar(audio, p.silabas[i], pausa);
             }
         }
     }

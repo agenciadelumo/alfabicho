@@ -63,8 +63,11 @@ namespace JogoDasSilabas
         {
             var chave = (dono.GetInstanceID(), canal);
             Parar(dono, canal);
+            // marca antes de começar: se a rotina terminar já no primeiro passo (ex.: alvo destruído),
+            // o Envolver remove a marca e não fica uma entrada "ocupada" para sempre
+            I.ativos[chave] = null;
             var c = I.StartCoroutine(Envolver(chave, rotina));
-            I.ativos[chave] = c;
+            if (I.ativos.ContainsKey(chave)) I.ativos[chave] = c;
             return c;
         }
 

@@ -111,7 +111,14 @@ namespace JogoDasSilabas
             if (cache.TryGetValue(id, out var c)) return c;
             var json = PlayerPrefs.GetString("crianca_" + id, "");
             if (string.IsNullOrEmpty(json)) return null;
-            c = JsonUtility.FromJson<Crianca>(json);
+            try { c = JsonUtility.FromJson<Crianca>(json); }
+            catch (Exception e)
+            {
+                // perfil corrompido não pode impedir o jogo de abrir
+                Debug.LogWarning($"Perfis: não consegui ler o perfil {id}: {e.Message}");
+                return null;
+            }
+            if (c == null) return null;
             foreach (var e in c.letras)
                 if (e.estrelas == null || e.estrelas.Length < 7) Array.Resize(ref e.estrelas, 7);
             cache[id] = c;
@@ -139,7 +146,9 @@ namespace JogoDasSilabas
         /// <summary>Escolhe a criança. Devolve true se ela voltou num dia novo (a Pipoca comemora).</summary>
         public static bool Selecionar(Crianca c)
         {
+            var anterior = atual;
             AcumularTempo();
+            if (anterior != null && anterior != c) Salvar(anterior); // o tempo somado à criança anterior não se perde
             atual = c;
             PlayerPrefs.SetString("perfil_atual", c.id);
             int hoje = Hoje;
@@ -158,6 +167,12 @@ namespace JogoDasSilabas
             if (atual == null) return;
             if (inicioSessao > 0f) atual.segundosUso += Mathf.RoundToInt(Time.unscaledTime - inicioSessao);
             inicioSessao = Time.unscaledTime;
+        }
+
+        /// <summary>Volta a contar a partir de agora (o app voltou do segundo plano: aquele tempo não conta).</summary>
+        public static void RecomecarContagem()
+        {
+            if (inicioSessao > 0f) inicioSessao = Time.unscaledTime;
         }
 
         public static void Salvar(Crianca c = null)

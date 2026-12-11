@@ -78,7 +78,7 @@ namespace JogoDasSilabas
             missaoIndice = -1;
             Som.I.TocarMusica(final ? "vinheta_vitoria" : "tema_menu");
             Cenario.I?.Definir("Cenarios/praca", 0.55f);
-            Action voltar = () => { if (Perfis.Atual != null && final) MostrarVila(); else MostrarAbertura(); };
+            Action voltar = () => { if (final && Perfis.Atual != null) MostrarVila(); else MostrarAbertura(); };
             TrocarTela(tela =>
             {
                 PosicionarPipoca(new Vector2(0.1f, 0.03f), 0.8f, true, true);
@@ -118,14 +118,18 @@ namespace JogoDasSilabas
                 rolo.sizeDelta = new Vector2(1200, alturaTotal);
                 rolo.anchoredPosition = new Vector2(0, -1080f);
 
-                Anim.Rodar(rolo, "rolar", Rolar(rolo, alturaTotal));
+                // para quando o centro do bloco da Delumo chega ao meio da janela (540 px do topo)
+                Anim.Rodar(rolo, "rolar", Rolar(rolo, -y + delumo / 2f - 540f));
             });
         }
 
         /// <summary>Uma linha de texto centralizada no rolo; devolve o novo y.</summary>
         static float Linha(RectTransform rolo, string texto, float tam, Color cor, float y, float contorno)
         {
-            float alt = tam * (texto.Length > 60 ? 3.4f : 1.45f);
+            // estimativa de linhas: ~0,5·tam de largura média por letra numa caixa de 1150 px
+            int porLinha = Mathf.Max(1, Mathf.FloorToInt(1150f / (tam * 0.52f)));
+            int linhas = Mathf.Max(1, Mathf.CeilToInt(texto.Length / (float)porLinha));
+            float alt = tam * (1.3f * linhas + 0.15f);
             var t = UIKit.Texto(rolo, texto, tam, cor, TextAlignmentOptions.Center, contorno);
             t.rectTransform.Posicionar(new Vector2(0.5f, 1f), new Vector2(1150, alt), new Vector2(0, y - alt / 2f));
             t.enableWordWrapping = true;
@@ -138,13 +142,18 @@ namespace JogoDasSilabas
             var spr = Marca.Delumo;
             if (spr != null)
             {
-                float larg = Mathf.Min(720f, spr.rect.width);
+                // o logotipo é branco: vai sobre uma placa escura para ler bem em qualquer cenário
+                float larg = Mathf.Min(760f, spr.rect.width);
                 float alt = larg * spr.rect.height / spr.rect.width;
-                var img = UIKit.Imagem(rolo, "Delumo", spr);
+                var placaLogo = UIKit.Imagem(rolo, "PlacaDelumo", Formas.Arredondado, new Color(0.16f, 0.12f, 0.24f, 0.92f), true);
+                placaLogo.raycastTarget = false;
+                var tamPlaca = new Vector2(larg + 120f, alt + 100f);
+                placaLogo.rectTransform.Posicionar(new Vector2(0.5f, 1f), tamPlaca, new Vector2(0, y - tamPlaca.y / 2f));
+                var img = UIKit.Imagem(placaLogo.rectTransform, "Delumo", spr);
                 img.raycastTarget = false;
                 img.preserveAspect = true;
-                img.rectTransform.Posicionar(new Vector2(0.5f, 1f), new Vector2(larg, alt), new Vector2(0, y - alt / 2f));
-                return alt;
+                img.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(larg, alt));
+                return tamPlaca.y;
             }
             var placa = Pele.Painel(rolo, "Delumo", new Vector2(760, 230), false).rectTransform;
             placa.Posicionar(new Vector2(0.5f, 1f), placa.sizeDelta, new Vector2(0, y - 115f));
@@ -153,11 +162,9 @@ namespace JogoDasSilabas
             return 230f;
         }
 
-        IEnumerator Rolar(RectTransform rolo, float altura)
+        IEnumerator Rolar(RectTransform rolo, float alvo)
         {
             const float vel = 95f;
-            // para quando o bloco da Delumo chega ao meio da janela
-            float alvo = altura - 540f - 200f;
             while (rolo != null && rolo.anchoredPosition.y < alvo)
             {
                 var p = rolo.anchoredPosition;

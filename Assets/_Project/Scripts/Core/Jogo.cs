@@ -38,7 +38,9 @@ namespace JogoDasSilabas
                 return;
             }
             I = this;
-            Application.targetFrameRate = 60;
+#if !UNITY_WEBGL
+            Application.targetFrameRate = 60; // no WebGL o navegador cadencia os quadros (requestAnimationFrame)
+#endif
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             Som.Criar();
             GarantirCamera();
@@ -47,6 +49,23 @@ namespace JogoDasSilabas
         }
 
         void Start() => StartCoroutine(Inicio());
+
+        // guarda o tempo de uso e o progresso quando o app vai para o segundo plano ou fecha
+        void OnApplicationPause(bool pausado)
+        {
+            if (pausado)
+            {
+                Perfis.AcumularTempo();
+                Perfis.Salvar();
+            }
+            else Perfis.RecomecarContagem();
+        }
+
+        void OnApplicationQuit()
+        {
+            Perfis.AcumularTempo();
+            Perfis.Salvar();
+        }
 
         /// <summary>Vídeo de abertura (dá para pular) e depois a tela de título.</summary>
         IEnumerator Inicio()
@@ -58,8 +77,13 @@ namespace JogoDasSilabas
 
         void GarantirCamera()
         {
-            if (Camera.main != null) return;
-            var go = new GameObject("Main Camera", typeof(Camera));
+            if (Camera.main != null)
+            {
+                // sem AudioListener na cena o jogo fica mudo
+                if (FindAnyObjectByType<AudioListener>() == null) Camera.main.gameObject.AddComponent<AudioListener>();
+                return;
+            }
+            var go = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
             go.tag = "MainCamera";
             var cam = go.GetComponent<Camera>();
             cam.orthographic = true;
@@ -132,6 +156,7 @@ namespace JogoDasSilabas
         {
             trocando = true;
             Som.I.Calar();
+            Pipoca.Calar(); // não deixa o balão (e a pose) da tela anterior para trás
             Som.I.Efeito("transicao", 0f);
             if (telaAtual != null)
             {
@@ -143,8 +168,11 @@ namespace JogoDasSilabas
             telaAtual = UIKit.Novo("Tela", camadaTelas).Esticar();
             var cg = telaAtual.gameObject.AddComponent<CanvasGroup>();
             cg.alpha = 0f;
-            montar(telaAtual);
+            cg.blocksRaycasts = false; // um toque no fade-in fazia a ação do botão, mas a troca era ignorada
+            try { montar(telaAtual); }
+            catch (Exception e) { Debug.LogException(e); } // uma tela com erro não pode travar todas as trocas
             yield return Anim.Fade(cg, 1f, 0.25f);
+            if (cg != null) cg.blocksRaycasts = true;
             trocando = false;
         }
     }

@@ -196,7 +196,9 @@ namespace JogoDasSilabas
             float fase = Random.value * 6f;
             float t = 0f;
             float x0 = rt.anchoredPosition.x;
-            while (rt != null && rt.anchoredPosition.y > -Jogo.Resolucao.y - 100)
+            // a altura real da camada (em 4:3 o Canvas tem ~1250 de altura): sumia antes de chegar ao chão
+            float fim = -(rt.parent is RectTransform pai ? Mathf.Max(pai.rect.height, Jogo.Resolucao.y) : Jogo.Resolucao.y) - 100f;
+            while (rt != null && rt.anchoredPosition.y > fim)
             {
                 t += Time.unscaledDeltaTime;
                 var p = rt.anchoredPosition;

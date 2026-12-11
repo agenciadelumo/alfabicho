@@ -47,8 +47,9 @@ namespace JogoDasSilabas
             var textos = new List<(string txt, int pos)>();
             for (int i = 0; i < atual.Quantas; i++) textos.Add((atual.silabas[i], i));
             if (nivel >= 2)
-                foreach (var d in Banco.Distratores(atual.silabas[0], 1, atual.silabas)) textos.Add((d, -1));
-            do Sorteio.Embaralhar(textos); while (textos.Count > 1 && EstaEmOrdem(textos));
+                foreach (var d in DistratoresSilaba(atual.silabas[0], 1, atual.silabas)) textos.Add((d, -1));
+            int tentativas = 0;
+            do Sorteio.Embaralhar(textos); while (textos.Count > 1 && EstaEmOrdem(textos, atual.silabas) && ++tentativas < 30);
 
             var lp = new List<float>();
             foreach (var t in textos) lp.Add(LarguraCartao(t.txt, Tam));
@@ -80,13 +81,14 @@ namespace JogoDasSilabas
             yield return new WaitUntil(() => resolvido);
         }
 
-        static bool EstaEmOrdem(List<(string txt, int pos)> l)
+        /// <summary>Já aparece na ordem? Compara o texto: em "ca-ne-ca" trocar os dois "ca" continua em ordem.</summary>
+        static bool EstaEmOrdem(List<(string txt, int pos)> l, string[] silabas)
         {
             int esperado = 0;
             foreach (var t in l)
             {
                 if (t.pos < 0) continue;
-                if (t.pos != esperado) return false;
+                if (t.txt != silabas[esperado]) return false;
                 esperado++;
             }
             return true;
@@ -94,7 +96,11 @@ namespace JogoDasSilabas
 
         void Tentar(Arrastavel a)
         {
-            if (resolvido || ocupado || proxima >= atual.Quantas) return;
+            if (resolvido || ocupado || proxima >= atual.Quantas)
+            {
+                a.Voltar(); // solta durante o encaixe de outra peça: não pode ficar largada fora do lugar
+                return;
+            }
             var rt = (RectTransform)a.transform;
             if ((string)a.dado == atual.silabas[proxima])
             {
