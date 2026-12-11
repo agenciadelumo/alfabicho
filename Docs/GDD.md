@@ -79,3 +79,38 @@ O **Painel do Professor** (segurar 3 segundos para abrir) mostra o mapa de calor
 - Animação: no Unity, respiração, pulo, piscar, achatar e esticar, boca no ritmo da voz, confete e desfile. Mais um vídeo de abertura gerado por IA.
 - Voz (ElevenLabs, pt-BR): apresentação e som de cada letra, famílias silábicas (ma-me-mi-mo-mu) e palavras soletradas ("pi · pó · ca... Pipoca!").
 - Música e efeitos: Higgsfield (ElevenLabs Music e Mirelo).
+
+## 8. Versões em Libras (inclusão de crianças surdas)
+Cada criança escolhe a versão do jogo ao criar o perfil (dá para trocar nas Opções; o Painel do Professor mostra qual é):
+
+| Versão | Para quem | Como funciona |
+|---|---|---|
+| **Português** | criança ouvinte | a alfabetização de sempre, com a voz da Pipoca |
+| **Libras** | criança surda | Libras é a 1ª língua (L1) e o português escrito a 2ª (L2): tudo é sinalizado, a legenda mostra o português escrito, os retornos são visuais (borda da tela acende, "certo" grande) e as falas que pedem para "escutar" viram "olhe/veja o sinal" |
+| **Aprender Libras** | criança ouvinte | aprende a ler em português e aprende Libras junto (voz + intérprete + brincadeiras de sinal e de alfabeto manual) |
+
+**Intérprete no canto inferior direito** (UI/Interprete.cs), em todas as telas das versões em Libras:
+- tudo o que a Pipoca e os bichinhos falam passa por ele (Som.Falar): se o sinal está gravado, sinaliza; letras e sílabas são soletradas com as mãos (datilologia), destacando na legenda a letra da vez;
+- legenda em português escrito embaixo (a ponte L1 → L2);
+- botões: repetir, devagar (0,6×) e esconder (vira uma bolinha com a mão); tocar no avatar também repete;
+- na versão Libras, quem espera a fala espera também o sinal terminar.
+
+**Brincadeiras novas na casa de cada letra** (só nas versões em Libras; contam para a amizade):
+- **Qual é o sinal?** — o avatar faz o sinal de uma palavra da letra; a criança surda escolhe a palavra escrita (distratores com a mesma inicial, para ler a palavra toda), a ouvinte escolhe a figura.
+- **Mãos que falam** — alfabeto manual: mão → letra, letra → mão (distratores com mãos parecidas: A/E/S, M/N, R/U/V...) e palavra soletrada → palavra/figura.
+- **Conhecer** ganha a mão da letra embaixo do bichinho.
+
+**De onde vêm os sinais.** Pesquisa do que existe de aberto no Brasil:
+- **Suíte VLibras** (UFPB / Governo Federal) — o melhor disponível e livre (LGPL-3.0): tradutor português → glosa, dicionário com cerca de 21 mil sinais e avatares 3D (Ícaro, Hosana, Guga). É o que usamos: `github.com/spbgovbr-vlibras`.
+- V-LIBRASIL (UFPE) e MINDS-Libras (UFMG): bases de vídeo de sinais para pesquisa (licença de pesquisa, não podem ir num produto).
+- Hand Talk (Hugo e Maya): o mais conhecido, mas é proprietário.
+- Alfalibras, Casa dos Bichos (INES) e outros: referências pedagógicas de alfabetização bilíngue.
+
+Os sinais **não** são gerados por IA de vídeo (ela inventa mãos e erra a configuração de mão). O avatar do VLibras é gravado sinalizando cada item e vira vídeo: funciona sem internet em WebGL, Android, iOS e Windows.
+
+**Pipeline** (`Tools/libras/`):
+1. `python3 Tools/libras/lista_libras.py` → `Docs/lista_libras.json` (225 itens: 26 letras, 26 apresentações, 120 palavras, 53 falas; os ids são os mesmos dos áudios de voz).
+2. `node Tools/libras/gravar_libras.js <vlibras-web-browsers/public/unity> <saída> guga` → o player oficial do VLibras roda no Chromium; cada item é traduzido para glosa e gravado (MediaRecorder do canvas).
+3. `python3 Tools/libras/montar_libras.py <saída> guga` → `StreamingAssets/Libras/<id>.mp4`, `Resources/Data/libras.json` (manifesto com duração), `Resources/Libras/Maos/<L>.png` e `Resources/Libras/avatar.png`.
+
+Sem os vídeos o jogo continua funcionando: o intérprete soletra com as mãos o que puder e mostra a legenda; as brincadeiras de Libras só aparecem quando os sinais/mãos existem.

@@ -259,7 +259,7 @@ fala_ouca,fala,Ouça:
 fala_fim_fase,fala,Você terminou a fase! Ganhou estrelas!
 fala_novo_nivel,fala,Um novo nível foi liberado!
 fala_tchau,fala,Até a próxima! Tchau!
-fala_ola_vila,fala,Oi! Eu sou a Pipoca! Bem-vindo à Vila das Letras! Vamos fazer amizade com as letras?
+fala_ola_vila,fala,"Oi! Eu sou a Pipoca! Bem-vindo ao Alfabicho, a Vila das Letras! Vamos fazer amizade com as letras?"
 fala_quem_joga,fala,Quem vai brincar hoje?
 fala_novo_perfil,fala,Escolha um bichinho para ser você!
 fala_vila_escolha,fala,Escolha um lugar da vila!
@@ -283,3 +283,12 @@ fala_album,fala,Este é o seu álbum de figurinhas!
 fala_sondagem,fala,Vamos ver o que você já sabe? É só uma brincadeira!
 fala_sondagem_fim,fala,Pronto! Agora eu sei por onde começar!
 fala_ilha,fala,Bem-vindo à Ilha das Sílabas!
+fala_erro_2_surdo,fala,"Hmm, olhe outra vez."
+fala_dica_surdo,fala,"Olhe bem a palavra, letra por letra."
+fala_ouca_surdo,fala,Veja:
+fala_instr_conhecer_surdo,fala,Toque nas letras e nas figuras para ver o sinal!
+fala_instr_caca_som_surdo,fala,Qual figura começa com esta letra?
+fala_instr_ditado_surdo,fala,Veja o sinal e monte a palavra com as letras!
+fala_instr_sinal,fala,Veja o sinal e toque na figura certa!
+fala_instr_sinal_surdo,fala,Veja o sinal e toque na palavra certa!
+fala_instr_maos,fala,Olhe as mãos e encontre a letra!

@@ -1,0 +1,1155 @@
+{
+ "itens": [
+  {
+   "id": "letra_a",
+   "texto": "A",
+   "glosa": "A",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_e",
+   "texto": "E",
+   "glosa": "E",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_i",
+   "texto": "I",
+   "glosa": "I",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_o",
+   "texto": "O",
+   "glosa": "O",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_u",
+   "texto": "U",
+   "glosa": "U",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_m",
+   "texto": "M",
+   "glosa": "M",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_p",
+   "texto": "P",
+   "glosa": "P",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_l",
+   "texto": "L",
+   "glosa": "L",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_t",
+   "texto": "T",
+   "glosa": "T",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_b",
+   "texto": "B",
+   "glosa": "B",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_d",
+   "texto": "D",
+   "glosa": "D",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_f",
+   "texto": "F",
+   "glosa": "F",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_v",
+   "texto": "V",
+   "glosa": "V",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_n",
+   "texto": "N",
+   "glosa": "N",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_s",
+   "texto": "S",
+   "glosa": "S",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_r",
+   "texto": "R",
+   "glosa": "R",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_c",
+   "texto": "C",
+   "glosa": "C",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_g",
+   "texto": "G",
+   "glosa": "G",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_j",
+   "texto": "J",
+   "glosa": "J",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_z",
+   "texto": "Z",
+   "glosa": "Z",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_x",
+   "texto": "X",
+   "glosa": "X",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_h",
+   "texto": "H",
+   "glosa": "H",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_q",
+   "texto": "Q",
+   "glosa": "Q",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_k",
+   "texto": "K",
+   "glosa": "K",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_w",
+   "texto": "W",
+   "glosa": "W",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_y",
+   "texto": "Y",
+   "glosa": "Y",
+   "tipo": "letra"
+  },
+  {
+   "id": "letra_a_ola",
+   "texto": "Oi! Eu sou a Aninha, a abelha! Eu sou a letra A!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_e_ola",
+   "texto": "Oi! Eu sou o Edu, o elefante! Eu sou a letra E!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_i_ola",
+   "texto": "Oi! Eu sou a Iara, a iguana! Eu sou a letra I!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_o_ola",
+   "texto": "Oi! Eu sou a Olívia, a ovelha! Eu sou a letra O!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_u_ola",
+   "texto": "Oi! Eu sou o Uli, o urso! Eu sou a letra U!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_m_ola",
+   "texto": "Oi! Eu sou o Miro, o macaco! Eu sou a letra M!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_p_ola",
+   "texto": "Oi! Eu sou o Pepeu, o pato! Eu sou a letra P!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_l_ola",
+   "texto": "Oi! Eu sou o Léo, o leão! Eu sou a letra L!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_t_ola",
+   "texto": "Oi! Eu sou o Tito, o tatu! Eu sou a letra T!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_b_ola",
+   "texto": "Oi! Eu sou a Bia, a baleia! Eu sou a letra B!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_d_ola",
+   "texto": "Oi! Eu sou o Dino, o dinossauro! Eu sou a letra D!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_f_ola",
+   "texto": "Oi! Eu sou a Fifi, a foca! Eu sou a letra F!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_v_ola",
+   "texto": "Oi! Eu sou a Vivi, a vaca! Eu sou a letra V!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_n_ola",
+   "texto": "Oi! Eu sou o Nino, o narval! Eu sou a letra N!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_s_ola",
+   "texto": "Oi! Eu sou o Sami, o sapo! Eu sou a letra S!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_r_ola",
+   "texto": "Oi! Eu sou a Rita, a raposa! Eu sou a letra R!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_c_ola",
+   "texto": "Oi! Eu sou o Cacá, o coelho! Eu sou a letra C!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_g_ola",
+   "texto": "Oi! Eu sou o Gugu, o gato! Eu sou a letra G!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_j_ola",
+   "texto": "Oi! Eu sou o Juca, o jacaré! Eu sou a letra J!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_z_ola",
+   "texto": "Oi! Eu sou a Zazá, a zebra! Eu sou a letra Z!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_x_ola",
+   "texto": "Oi! Eu sou o Xuxu, o xexéu! Eu sou a letra X!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_h_ola",
+   "texto": "Oi! Eu sou o Hugo, o hipopótamo! Eu sou a letra H!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_q_ola",
+   "texto": "Oi! Eu sou o Quico, o quati! Eu sou a letra Q!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_k_ola",
+   "texto": "Oi! Eu sou o Kiko, o kiwi! Eu sou a letra K!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_w_ola",
+   "texto": "Oi! Eu sou o Wil, o wombat! Eu sou a letra W!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "letra_y_ola",
+   "texto": "Oi! Eu sou a Yuki, a yak! Eu sou a letra Y!",
+   "tipo": "apresentacao"
+  },
+  {
+   "id": "palavra_baleia",
+   "texto": "baleia",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_dinossauro",
+   "texto": "dinossauro",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_elefante",
+   "texto": "elefante",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_hipopotamo",
+   "texto": "hipopótamo",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_iguana",
+   "texto": "iguana",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_kiwi",
+   "texto": "kiwi",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_leao",
+   "texto": "leão",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_narval",
+   "texto": "narval",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_quati",
+   "texto": "quati",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_raposa",
+   "texto": "raposa",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_tatu",
+   "texto": "tatu",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_urso",
+   "texto": "urso",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_wombat",
+   "texto": "wombat",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_xexeu",
+   "texto": "xexéu",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_yak",
+   "texto": "yak",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_zebra",
+   "texto": "zebra",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_anel",
+   "texto": "anel",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_escada",
+   "texto": "escada",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_escova",
+   "texto": "escova",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_ilha",
+   "texto": "ilha",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_ioio",
+   "texto": "ioiô",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_iglu",
+   "texto": "iglu",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_ima",
+   "texto": "ímã",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_ovo",
+   "texto": "ovo",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_olho",
+   "texto": "olho",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_onibus",
+   "texto": "ônibus",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_unha",
+   "texto": "unha",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_umbigo",
+   "texto": "umbigo",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_mesa",
+   "texto": "mesa",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_moto",
+   "texto": "moto",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_lapis",
+   "texto": "lápis",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_lata",
+   "texto": "lata",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_tapete",
+   "texto": "tapete",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_tesoura",
+   "texto": "tesoura",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_fada",
+   "texto": "fada",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_vela",
+   "texto": "vela",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_vaso",
+   "texto": "vaso",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_violao",
+   "texto": "violão",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_navio",
+   "texto": "navio",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_nuvem",
+   "texto": "nuvem",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_nariz",
+   "texto": "nariz",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_sol",
+   "texto": "sol",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_saia",
+   "texto": "saia",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_rosa",
+   "texto": "rosa",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_roda",
+   "texto": "roda",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_rei",
+   "texto": "rei",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_cama",
+   "texto": "cama",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_gota",
+   "texto": "gota",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_gorro",
+   "texto": "gorro",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_jarra",
+   "texto": "jarra",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_jipe",
+   "texto": "jipe",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_ziper",
+   "texto": "zíper",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_xicara",
+   "texto": "xícara",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_xampu",
+   "texto": "xampu",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_helicoptero",
+   "texto": "helicóptero",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_queijo",
+   "texto": "queijo",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_quadro",
+   "texto": "quadro",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_karate",
+   "texto": "karatê",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_suco",
+   "texto": "suco",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_mapa",
+   "texto": "mapa",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_pena",
+   "texto": "pena",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_bota",
+   "texto": "bota",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_fogo",
+   "texto": "fogo",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_cubo",
+   "texto": "cubo",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_bola",
+   "texto": "bola",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_casa",
+   "texto": "casa",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_dado",
+   "texto": "dado",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_gato",
+   "texto": "gato",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_pato",
+   "texto": "pato",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_sapo",
+   "texto": "sapo",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_vaca",
+   "texto": "vaca",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_faca",
+   "texto": "faca",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_bolo",
+   "texto": "bolo",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_mala",
+   "texto": "mala",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_uva",
+   "texto": "uva",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_dedo",
+   "texto": "dedo",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_foca",
+   "texto": "foca",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_rato",
+   "texto": "rato",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_pipa",
+   "texto": "pipa",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_lua",
+   "texto": "lua",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_boneca",
+   "texto": "boneca",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_macaco",
+   "texto": "macaco",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_sapato",
+   "texto": "sapato",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_janela",
+   "texto": "janela",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_tomate",
+   "texto": "tomate",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_cavalo",
+   "texto": "cavalo",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_girafa",
+   "texto": "girafa",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_banana",
+   "texto": "banana",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_panela",
+   "texto": "panela",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_peteca",
+   "texto": "peteca",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_caneca",
+   "texto": "caneca",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_coruja",
+   "texto": "coruja",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_camelo",
+   "texto": "camelo",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_jacare",
+   "texto": "jacaré",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_pipoca",
+   "texto": "pipoca",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_menina",
+   "texto": "menina",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_galinha",
+   "texto": "galinha",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_minhoca",
+   "texto": "minhoca",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_abelha",
+   "texto": "abelha",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_ovelha",
+   "texto": "ovelha",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_coelho",
+   "texto": "coelho",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_chave",
+   "texto": "chave",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_chinelo",
+   "texto": "chinelo",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_joaninha",
+   "texto": "joaninha",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_aranha",
+   "texto": "aranha",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_palhaco",
+   "texto": "palhaço",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_folha",
+   "texto": "folha",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_ninho",
+   "texto": "ninho",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_sorvete",
+   "texto": "sorvete",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_porco",
+   "texto": "porco",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_prato",
+   "texto": "prato",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_livro",
+   "texto": "livro",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_estrela",
+   "texto": "estrela",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_flor",
+   "texto": "flor",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_cachorro",
+   "texto": "cachorro",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_aviao",
+   "texto": "avião",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_dragao",
+   "texto": "dragão",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_trem",
+   "texto": "trem",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_pao",
+   "texto": "pão",
+   "tipo": "palavra"
+  },
+  {
+   "id": "palavra_bicicleta",
+   "texto": "bicicleta",
+   "tipo": "palavra"
+  },
+  {
+   "id": "fala_ola",
+   "texto": "Oi! Eu sou a Pipoca! Vamos brincar com as sílabas?",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_escolha_jogo",
+   "texto": "Escolha uma brincadeira!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_completar",
+   "texto": "Qual sílaba está faltando? Toque na sílaba certa!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_montar",
+   "texto": "Arraste as sílabas na ordem certa para formar a palavra!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_toupeira",
+   "texto": "Pegue as sílabas que aparecem na palavra!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_memoria",
+   "texto": "Encontre os pares: a figura e a palavra!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_roleta",
+   "texto": "Gire a roleta! Depois toque na figura que começa com essa sílaba!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_acerto_1",
+   "texto": "Muito bem!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_acerto_2",
+   "texto": "Isso mesmo!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_acerto_3",
+   "texto": "Você é demais!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_acerto_4",
+   "texto": "Parabéns!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_acerto_5",
+   "texto": "Uau, que rápido!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_erro_1",
+   "texto": "Quase! Tente de novo.",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_erro_2",
+   "texto": "Hmm, escute outra vez.",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_erro_3",
+   "texto": "Vamos tentar juntos?",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_dica",
+   "texto": "Escute bem a palavra, sílaba por sílaba.",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_ouca",
+   "texto": "Ouça:",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_fim_fase",
+   "texto": "Você terminou a fase! Ganhou estrelas!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_novo_nivel",
+   "texto": "Um novo nível foi liberado!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_tchau",
+   "texto": "Até a próxima! Tchau!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_ola_vila",
+   "texto": "Oi! Eu sou a Pipoca! Bem-vindo ao Alfabicho, a Vila das Letras! Vamos fazer amizade com as letras?",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_quem_joga",
+   "texto": "Quem vai brincar hoje?",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_novo_perfil",
+   "texto": "Escolha um bichinho para ser você!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_vila_escolha",
+   "texto": "Escolha um lugar da vila!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_regiao_escolha",
+   "texto": "Com qual letra você quer brincar?",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_casa_letra",
+   "texto": "Escolha uma brincadeira!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_conhecer",
+   "texto": "Toque nas letras e nas figuras para ouvir!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_tracar",
+   "texto": "Passe o dedo por cima da letra, seguindo os pontinhos!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_caca_som",
+   "texto": "Qual figura começa com este som?",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_estoura",
+   "texto": "Estoure só os balões com esta letra!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_junta",
+   "texto": "Junte as letras para formar a sílaba!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_leitura",
+   "texto": "Leia a palavra e toque na figura certa!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_ditado",
+   "texto": "Escute a palavra e monte com as letras!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_amizade",
+   "texto": "Oba! Vocês agora são amigos! Ganhou uma figurinha nova!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_medalha",
+   "texto": "Uau! Você ganhou uma medalha!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_missao",
+   "texto": "Esta é a missão de hoje! Vamos lá?",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_missao_fim",
+   "texto": "Missão cumprida! Você é incrível!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_regiao_completa",
+   "texto": "Você fez amizade com todos daqui! Vamos fazer uma festa!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_volte_amanha",
+   "texto": "Que bom te ver de novo!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_dormindo",
+   "texto": "Esse bichinho ainda está dormindo. Faça amizade com os outros primeiro!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_album",
+   "texto": "Este é o seu álbum de figurinhas!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_sondagem",
+   "texto": "Vamos ver o que você já sabe? É só uma brincadeira!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_sondagem_fim",
+   "texto": "Pronto! Agora eu sei por onde começar!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_ilha",
+   "texto": "Bem-vindo à Ilha das Sílabas!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_erro_2_surdo",
+   "texto": "Hmm, olhe outra vez.",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_dica_surdo",
+   "texto": "Olhe bem a palavra, letra por letra.",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_ouca_surdo",
+   "texto": "Veja:",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_conhecer_surdo",
+   "texto": "Toque nas letras e nas figuras para ver o sinal!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_caca_som_surdo",
+   "texto": "Qual figura começa com esta letra?",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_ditado_surdo",
+   "texto": "Veja o sinal e monte a palavra com as letras!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_sinal",
+   "texto": "Veja o sinal e toque na figura certa!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_sinal_surdo",
+   "texto": "Veja o sinal e toque na palavra certa!",
+   "tipo": "fala"
+  },
+  {
+   "id": "fala_instr_maos",
+   "texto": "Olhe as mãos e encontre a letra!",
+   "tipo": "fala"
+  }
+ ]
+}

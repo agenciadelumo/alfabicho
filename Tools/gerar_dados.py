@@ -199,6 +199,17 @@ FALAS = [
     ("sondagem", "Vamos ver o que você já sabe? É só uma brincadeira!"),
     ("sondagem_fim", "Pronto! Agora eu sei por onde começar!"),
     ("ilha", "Bem-vindo à Ilha das Sílabas!"),
+    # ---- versões em Libras ----
+    # "_surdo": versão visual de uma fala, usada quando a criança é surda (Banco.Fala escolhe sozinho)
+    ("erro_2_surdo", "Hmm, olhe outra vez."),
+    ("dica_surdo", "Olhe bem a palavra, letra por letra."),
+    ("ouca_surdo", "Veja:"),
+    ("instr_conhecer_surdo", "Toque nas letras e nas figuras para ver o sinal!"),
+    ("instr_caca_som_surdo", "Qual figura começa com esta letra?"),
+    ("instr_ditado_surdo", "Veja o sinal e monte a palavra com as letras!"),
+    ("instr_sinal", "Veja o sinal e toque na figura certa!"),
+    ("instr_sinal_surdo", "Veja o sinal e toque na palavra certa!"),
+    ("instr_maos", "Olhe as mãos e encontre a letra!"),
 ]
 
 

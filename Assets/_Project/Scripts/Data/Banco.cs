@@ -86,7 +86,10 @@ namespace JogoDasSilabas
         public static Fala Fala(string id)
         {
             _ = D;
-            return id != null && falas.TryGetValue(id, out var f) ? f : null;
+            if (id == null) return null;
+            // criança surda: falas que pedem para "escutar" têm uma versão visual ("olhe", "veja o sinal")
+            if (Libras.Surdo && falas.TryGetValue(id + "_surdo", out var fs)) return fs;
+            return falas.TryGetValue(id, out var f) ? f : null;
         }
 
         public static Palavra Palavra(string id)

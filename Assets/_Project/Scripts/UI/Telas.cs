@@ -282,10 +282,15 @@ namespace JogoDasSilabas
                 var titulo = UIKit.Texto(painel, "Opções", 80, Cores.Contorno);
                 titulo.rectTransform.Posicionar(new Vector2(0.5f, 0.92f), new Vector2(800, 110));
 
-                Nivelador(painel, "Música", 0.76f, () => Progresso.VolumeMusica, v => Progresso.VolumeMusica = v);
-                Nivelador(painel, "Efeitos", 0.62f, () => Progresso.VolumeEfeitos, v => Progresso.VolumeEfeitos = v);
-                Nivelador(painel, "Voz", 0.48f, () => Progresso.VolumeVoz, v => Progresso.VolumeVoz = v);
-                Chave(painel, "Modo calmo (sem pressa)", 0.34f, () => Progresso.ModoCalmo, v => Progresso.ModoCalmo = v);
+                Nivelador(painel, "Música", 0.79f, () => Progresso.VolumeMusica, v => Progresso.VolumeMusica = v);
+                Nivelador(painel, "Efeitos", 0.68f, () => Progresso.VolumeEfeitos, v => Progresso.VolumeEfeitos = v);
+                Nivelador(painel, "Voz", 0.57f, () => Progresso.VolumeVoz, v => Progresso.VolumeVoz = v);
+                Chave(painel, "Modo calmo (sem pressa)", 0.46f, () => Progresso.ModoCalmo, v => Progresso.ModoCalmo = v);
+                // versão do jogo da criança atual: Português, Libras (surdo) ou Aprender Libras
+                var nome = Perfis.AtualSeHouver?.apelido;
+                var rotLingua = UIKit.Texto(painel, nome != null ? $"Língua de {nome}:" : "Língua:", 40, Cores.Contorno);
+                rotLingua.rectTransform.Posicionar(new Vector2(0.5f, 0.375f), new Vector2(1000, 56));
+                EscolhaLingua(painel, new Vector2(0, -178), false, 360f, false);
 
                 var creditos = UIKit.Botao(painel, "Creditos", new Vector2(300, 100), Cores.Azul, () => MostrarCreditos(), "Créditos");
                 ((RectTransform)creditos.transform).Posicionar(new Vector2(0.8f, 0.12f), new Vector2(300, 100));
@@ -305,7 +310,7 @@ namespace JogoDasSilabas
             // "Apagar tudo" ocupa o lugar de "Créditos" (os dois ficavam sobrepostos)
             var creditos = painel.Find("Creditos");
             if (creditos != null) creditos.gameObject.SetActive(false);
-            Chave(painel, "Liberar todas as letras e níveis", 0.22f, () => Progresso.TodosLiberados, v => Progresso.TodosLiberados = v);
+            Chave(painel, "Liberar todas as letras e níveis", 0.2f, () => Progresso.TodosLiberados, v => Progresso.TodosLiberados = v);
             var painelProf = UIKit.Botao(painel, "PainelProf", new Vector2(460, 100), Cores.Roxo, MostrarPainelProfessor, "Painel do professor");
             ((RectTransform)painelProf.transform).Posicionar(new Vector2(0.3f, 0.1f), new Vector2(460, 100));
             var apagar = UIKit.Botao(painel, "Apagar", new Vector2(420, 100), Cores.Coral, null, "Apagar tudo (segure)");

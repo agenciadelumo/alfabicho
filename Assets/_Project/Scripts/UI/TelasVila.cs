@@ -24,6 +24,8 @@ namespace JogoDasSilabas
             (Atividade.Junta, "Junta-junta", "M+A", null, Cores.Amarelo),
             (Atividade.Leitura, "Leitura mágica", null, "album", Cores.Azul),
             (Atividade.Ditado, "Ditado", "ABC", null, Cores.Coral),
+            (Atividade.Sinal, "Qual é o sinal?", null, "play", Cores.Roxo),
+            (Atividade.Maos, "Mãos que falam", null, "mao", Cores.Verde),
         };
 
         static (Atividade a, string nome, string glifo, string icone, Color cor) Info(Atividade a) => InfoAtividades.First(x => x.a == a);
@@ -223,13 +225,18 @@ namespace JogoDasSilabas
             {
                 PosicionarPipoca(new Vector2(0.08f, 0.02f), 0.7f);
                 Pipoca.Pose(Pipoca.Apontando);
-                BotaoVoltar(tela, () => { if (Perfis.Lista().Count > 0) MostrarPerfis(); else MostrarAbertura(); });
+                BotaoVoltar(tela, () =>
+                {
+                    Libras.Experimentar(null);
+                    if (Perfis.Lista().Count > 0) MostrarPerfis(); else MostrarAbertura();
+                });
 
                 var titulo = UIKit.Texto(tela, "Escolha seu bichinho!", 80, Color.white, TextAlignmentOptions.Center, 0.22f);
-                titulo.rectTransform.Posicionar(new Vector2(0.55f, 0.9f), new Vector2(1300, 120));
+                titulo.rectTransform.Posicionar(new Vector2(0.55f, 0.91f), new Vector2(1300, 120));
 
-                var painel = Pele.Painel(tela, "Painel", new Vector2(1560, 600));
-                painel.rectTransform.Posicionar(new Vector2(0.55f, 0.53f), painel.rectTransform.sizeDelta);
+                var painel = Pele.Painel(tela, "Painel", new Vector2(1560, 690));
+                painel.rectTransform.Posicionar(new Vector2(0.55f, 0.535f), painel.rectTransform.sizeDelta);
+                EscolhaLingua(painel.transform, new Vector2(0, -268), true);
                 string escolhido = Alfabeto.Letras.Count > 0 ? Alfabeto.Letras[UnityEngine.Random.Range(0, Alfabeto.Letras.Count)].letra : "A";
                 var marcas = new Dictionary<string, RectTransform>();
                 var letras = Alfabeto.Letras.OrderBy(l => l.letra).ToList();
@@ -240,7 +247,7 @@ namespace JogoDasSilabas
                     int naLinha = Mathf.Min(9, letras.Count - linha * 9);
                     var img = UIKit.Imagem(painel.transform, "Op_" + l.letra, l.Sprite);
                     img.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(130, 130),
-                        new Vector2((col - (naLinha - 1) / 2f) * 148f, 150f - linha * 150f));
+                        new Vector2((col - (naLinha - 1) / 2f) * 148f, 195f - linha * 145f));
                     var toque = img.gameObject.AddComponent<Toque>();
                     toque.acao = () =>
                     {
@@ -275,6 +282,55 @@ namespace JogoDasSilabas
                 ((RectTransform)sei.transform).Posicionar(new Vector2(0.58f, 0.14f), new Vector2(360, 130), new Vector2(505, 0));
                 StartCoroutine(Pipoca.Dizer("novo_perfil", Pipoca.Apontando));
             });
+        }
+
+        /// <summary>
+        /// As três versões do jogo: Português, Libras (criança surda) e Aprender Libras (criança ouvinte).
+        /// Na criação do perfil, experimenta a língua (o intérprete aparece na hora); nas Opções, muda a da criança.
+        /// </summary>
+        void EscolhaLingua(Transform pai, Vector2 pos, bool experimentar, float largura = 440f, bool descricao = true)
+        {
+            var linha = UIKit.Novo("Lingua", pai);
+            linha.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(largura * 3 + 60, 96), pos);
+            var atual = experimentar ? Libras.Padrao : Libras.Atual;
+            var botoes = new Dictionary<Lingua, Botao>();
+            TextMeshProUGUI desc = null;
+            if (descricao)
+            {
+                desc = UIKit.Texto(pai, Libras.Descricao(atual), 30, Cores.Contorno);
+                desc.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(1400, 44), pos + new Vector2(0, -66));
+                desc.enableAutoSizing = true;
+                desc.fontSizeMin = 20;
+                desc.fontSizeMax = 30;
+            }
+            var cores = new[] { Cores.Azul, Cores.Roxo, Cores.Verde };
+            var linguas = new[] { Lingua.Portugues, Lingua.Surdo, Lingua.AprendeLibras };
+            void Pintar()
+            {
+                foreach (var kv in botoes)
+                {
+                    bool sel = kv.Key == atual;
+                    kv.Value.Pintar(sel ? cores[(int)kv.Key] : Cores.Cinza);
+                    kv.Value.transform.localScale = Vector3.one * (sel ? 1.06f : 0.94f);
+                }
+                if (desc != null) desc.text = Libras.Descricao(atual);
+            }
+            for (int i = 0; i < linguas.Length; i++)
+            {
+                var lg = linguas[i];
+                var b = UIKit.Botao(linha, "L_" + lg, new Vector2(largura, 84), cores[i], () =>
+                {
+                    atual = lg;
+                    if (experimentar) Libras.Experimentar(lg);
+                    else if (Perfis.AtualSeHouver != null) Libras.Definir(Perfis.AtualSeHouver, lg);
+                    else { Libras.Padrao = lg; Interprete.I?.Atualizar(); }
+                    Pintar();
+                    if (Libras.Ativo) Interprete.I?.Sinalizar("fala_ola", Libras.Descricao(lg), false);
+                }, Libras.NomeCurto(lg));
+                ((RectTransform)b.transform).Posicionar(new Vector2(0.5f, 0.5f), new Vector2(largura, 84), new Vector2((i - 1) * (largura + 30f), 0));
+                botoes[lg] = b;
+            }
+            Pintar();
         }
 
         static TMP_InputField CampoTexto(Transform pai, string dica, Vector2 ancora, Vector2 tamanho)
@@ -653,19 +709,25 @@ namespace JogoDasSilabas
 
                 // painel de brincadeiras
                 var painel = Pele.Painel(tela, "Painel", new Vector2(1120, 780));
-                painel.rectTransform.Posicionar(new Vector2(0.67f, 0.46f), painel.rectTransform.sizeDelta);
+                // com o intérprete de Libras no canto direito, o painel chega um pouco para a esquerda
+                painel.rectTransform.Posicionar(new Vector2(Libras.Ativo ? 0.62f : 0.67f, 0.46f), painel.rectTransform.sizeDelta);
                 var est = Dominio.Estado(l);
                 var lista = Dominio.Atividades(l);
+                // até 8 brincadeiras: 4 + 4; com as de Libras (9): 5 em cima e 4 embaixo (a de baixo
+                // fica mais estreita e não passa por baixo do intérprete)
+                int primeira = lista.Count > 8 ? 5 : 4;
+                float passo = primeira == 5 ? 205f : 240f;
+                var tamBotao = primeira == 5 ? new Vector2(196, 206) : new Vector2(220, 210);
                 for (int i = 0; i < lista.Count; i++)
                 {
                     var info = Info(lista[i]);
-                    int linha = i < 4 ? 0 : 1;
-                    int naLinha = linha == 0 ? Mathf.Min(4, lista.Count) : lista.Count - 4;
-                    int col = linha == 0 ? i : i - 4;
-                    var pos = new Vector2((col - (naLinha - 1) / 2f) * 240f, linha == 0 ? 150f : -130f);
-                    var b = UIKit.Botao(painel.transform, "At_" + info.a, new Vector2(220, 210), info.cor, () => IniciarAtividade(l, info.a));
+                    int linha = i < primeira ? 0 : 1;
+                    int naLinha = linha == 0 ? Mathf.Min(primeira, lista.Count) : lista.Count - primeira;
+                    int col = linha == 0 ? i : i - primeira;
+                    var pos = new Vector2((col - (naLinha - 1) / 2f) * passo, linha == 0 ? 150f : -130f);
+                    var b = UIKit.Botao(painel.transform, "At_" + info.a, tamBotao, info.cor, () => IniciarAtividade(l, info.a));
                     var rt = (RectTransform)b.transform;
-                    rt.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(220, 210), pos);
+                    rt.Posicionar(new Vector2(0.5f, 0.5f), tamBotao, pos);
                     Anim.Pop(rt, 0.35f, 0.2f + i * 0.06f);
                     if (info.icone != null)
                     {
@@ -688,7 +750,7 @@ namespace JogoDasSilabas
 
                 // corações da amizade: Conhecer, Traçar e mais 2 brincadeiras
                 // (sem traçado são 3 outras, como em Dominio.Concluir: senão os 4 enchiam antes da amizade)
-                int outras = Enumerable.Range(2, 5).Count(i => est.estrelas[i] > 0);
+                int outras = Enumerable.Range(2, est.estrelas.Length - 2).Count(i => est.estrelas[i] > 0);
                 bool semTraco = !Dominio.Disponivel(l, Atividade.Tracar);
                 bool[] cheios =
                 {
@@ -745,6 +807,8 @@ namespace JogoDasSilabas
                     Atividade.Estoura => tela.gameObject.AddComponent<AtividadeEstoura>(),
                     Atividade.Junta => tela.gameObject.AddComponent<AtividadeJunta>(),
                     Atividade.Leitura => tela.gameObject.AddComponent<AtividadeLeitura>(),
+                    Atividade.Sinal => tela.gameObject.AddComponent<AtividadeSinal>(),
+                    Atividade.Maos => tela.gameObject.AddComponent<AtividadeMaos>(),
                     _ => tela.gameObject.AddComponent<AtividadeDitado>(),
                 };
                 BotaoVoltar(tela, () =>
@@ -766,7 +830,7 @@ namespace JogoDasSilabas
         {
             var area = UIKit.Novo("Area", tela).Esticar();
             area.offsetMin = new Vector2(260, 20);   // espaço da Pipoca à esquerda
-            area.offsetMax = new Vector2(-40, -170); // barra de cima
+            area.offsetMax = new Vector2(-40 - Interprete.Reserva, -170); // barra de cima (e o intérprete de Libras à direita)
             return area;
         }
 

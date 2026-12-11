@@ -78,6 +78,22 @@ namespace JogoDasSilabas
                 };
                 tiles.Add(t);
             }
+            // versões em Libras: a mão da letra no alfabeto manual, embaixo do bichinho
+            var mao = Libras.Ativo ? Libras.Mao(letra.C) : null;
+            if (mao != null)
+            {
+                var cartao = UIKit.Imagem(area, "Mao", Formas.Arredondado, Cores.Creme, true);
+                cartao.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(230, 230), new Vector2(0, -290));
+                var img = UIKit.Imagem(cartao.transform, "Imagem", mao, Color.white);
+                img.rectTransform.Esticar(18);
+                img.raycastTarget = false;
+                Anim.Pop(cartao.transform, 0.4f, 0.3f);
+                cartao.gameObject.AddComponent<Toque>().acao = () =>
+                {
+                    Anim.Pulo(cartao.rectTransform, 0.8f);
+                    Som.I.Falar(letra.audioNome, letra.letra); // o intérprete faz a letra com a mão
+                };
+            }
             float espera = 0f;
             while (tocadas.Count < 2)
             {

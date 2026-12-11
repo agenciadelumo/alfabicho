@@ -175,6 +175,7 @@ namespace JogoDasSilabas
         {
             Som.I.Efeito("acerto", 0f);
             if (onde != null) Efeitos.Brilho(onde);
+            if (Libras.Surdo) Clarao.Mostrar(jogo.CamadaEfeitos, Cores.Acerto, onde); // retorno que se vê (o "plim" não é ouvido)
             Pipoca.Comemorar();
             int i;
             do i = UnityEngine.Random.Range(1, 6); while (i == ultimoAcerto);
@@ -189,6 +190,7 @@ namespace JogoDasSilabas
             errosNaRodada++;
             Som.I.Efeito("erro", 0f);
             if (onde != null) Anim.Tremer(onde);
+            if (Libras.Surdo) Clarao.Mostrar(jogo.CamadaEfeitos, Cores.Coral, null, 0.16f);
             Pipoca.Pensar();
             Pipoca.DizerSemEsperar(errosNaRodada >= 3 ? "erro_3" : "erro_" + Mathf.Clamp(errosNaRodada, 1, 2), Pipoca.Pensando);
             return errosNaRodada >= 2;
@@ -267,5 +269,47 @@ namespace JogoDasSilabas
         }
 
         protected float Calmo(float normal) => Progresso.ModoCalmo ? normal * 1.6f : normal;
+    }
+
+    /// <summary>
+    /// Retorno visual para a criança surda: a borda da tela acende (verde no acerto, coral no erro)
+    /// e, no acerto, um "certo" grande pula em cima da peça.
+    /// </summary>
+    public class Clarao : MonoBehaviour
+    {
+        CanvasGroup cg;
+        float t, dur = 0.7f, forca;
+
+        public static void Mostrar(RectTransform camada, Color cor, RectTransform onde = null, float forca = 0.3f)
+        {
+            if (camada == null) return;
+            var raiz = UIKit.Novo("Clarao", camada).Esticar();
+            var c = raiz.gameObject.AddComponent<Clarao>();
+            c.forca = forca;
+            c.cg = raiz.gameObject.AddComponent<CanvasGroup>();
+            c.cg.blocksRaycasts = false;
+            c.cg.interactable = false;
+            var moldura = UIKit.Imagem(raiz, "Moldura", Formas.MolduraArredondada, cor, true);
+            moldura.preserveAspect = false;
+            moldura.rectTransform.Esticar(-30);
+            moldura.pixelsPerUnitMultiplier = 0.25f; // borda bem grossa
+            moldura.raycastTarget = false;
+            if (onde != null)
+            {
+                var ok = UIKit.Imagem(raiz, "Certo", Pele.IcCerto, Color.white);
+                ok.rectTransform.sizeDelta = new Vector2(180, 180);
+                ok.rectTransform.position = onde.TransformPoint(onde.rect.center);
+                ok.raycastTarget = false;
+                Anim.Pop(ok.transform, 0.35f);
+            }
+        }
+
+        void Update()
+        {
+            t += Time.unscaledDeltaTime;
+            float k = t / dur;
+            cg.alpha = forca * 3f * Mathf.Clamp01(1f - k) * Mathf.Clamp01(k * 8f);
+            if (k >= 1f) Destroy(gameObject);
+        }
     }
 }

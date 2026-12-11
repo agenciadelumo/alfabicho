@@ -63,6 +63,7 @@ namespace JogoDasSilabas
             ("Personagens, cenários e interface", "Arte criada com Higgsfield · Nano Banana"),
             ("Vozes em português do Brasil", "ElevenLabs · voz Nandinha"),
             ("Vídeos de abertura e das fases", "HappyWan no ElevenLabs"),
+            ("Sinais em Libras", "Avatar da Suíte VLibras (UFPB / Governo Federal) · software livre LGPL-3.0"),
             ("Mascote", "Pipoca, a capivara"),
             ("Os 26 amigos", "Abelha, Elefante, Iguana, Ovelha, Urso, Macaco, Pato, Leão, Tatu, Baleia, Dinossauro, Foca, Vaca, Narval, Sapo, Raposa, Coelho, Gato, Jacaré, Zebra, Xexéu, Hipopótamo, Quati, Kiwi, Wombat e Iaque"),
             ("Feito com", "Unity"),

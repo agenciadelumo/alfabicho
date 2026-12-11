@@ -38,7 +38,7 @@ namespace JogoDasSilabas
         }
 
         // "já vi este vídeo" é por criança: cada uma assiste à chegada em cada região uma vez
-        static string Chave(string nome) => "video_" + (Perfis.Atual?.id ?? "geral") + "_" + nome;
+        static string Chave(string nome) => "video_" + (Perfis.AtualSeHouver?.id ?? "geral") + "_" + nome;
         public static bool Visto(string nome) => PlayerPrefs.GetInt(Chave(nome), 0) == 1;
         public static void MarcarVisto(string nome)
         {

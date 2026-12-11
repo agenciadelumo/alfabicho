@@ -106,8 +106,18 @@ namespace JogoDasSilabas
 
         // ---------- voz ----------
 
-        /// <summary>Toca um áudio de voz. Devolve a duração (ou uma estimativa, se o arquivo faltar).</summary>
+        /// <summary>
+        /// Toca um áudio de voz. Devolve a duração (ou uma estimativa, se o arquivo faltar).
+        /// Nas versões em Libras o intérprete sinaliza junto, e a duração passa a ser a maior das duas
+        /// (quem espera a fala espera também a mão terminar).
+        /// </summary>
         public float Falar(string caminho, string textoReserva = null)
+        {
+            float sinal = Interprete.I != null ? Interprete.I.AoFalar(caminho, textoReserva) : 0f;
+            return Mathf.Max(sinal, Voz(caminho, textoReserva));
+        }
+
+        float Voz(string caminho, string textoReserva)
         {
             voz.Stop();
             var c = Clip(caminho);
@@ -127,6 +137,7 @@ namespace JogoDasSilabas
         {
             voz.Stop();
             fimVozSimulada = 0f;
+            Interprete.I?.Parar();
         }
 
         /// <summary>Corrotina que fala e espera terminar.</summary>

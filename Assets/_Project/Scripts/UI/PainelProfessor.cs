@@ -110,7 +110,8 @@ namespace JogoDasSilabas
             int minutos = Mathf.RoundToInt(c.segundosUso / 60f);
             string texto =
                 $"<b>{c.apelido}</b>   ·   Nível de escrita estimado: <b>{Dominio.NivelEscrita(c)}</b>" +
-                (string.IsNullOrEmpty(c.sondagem) ? "" : $"  (sondagem: {c.sondagem})") + "\n" +
+                (string.IsNullOrEmpty(c.sondagem) ? "" : $"  (sondagem: {c.sondagem})") +
+                $"   ·   Versão: <b>{Libras.Nome((Lingua)c.lingua)}</b>\n" +
                 $"Letras amigas: <b>{amigas}/26</b>   ·   Palavras lidas: <b>{c.palavrasLidas}</b>   ·   Letras traçadas: <b>{c.tracados}</b>\n" +
                 $"Tempo de uso: <b>{minutos} min</b>   ·   Dias seguidos: <b>{c.diasSeguidos}</b>   ·   Missões: <b>{c.missoes}</b>   ·   Medalhas: <b>{c.medalhas.Count}</b>\n" +
                 $"Trocas mais frequentes: <b>{confTxt}</b>\n" +

@@ -146,6 +146,8 @@ namespace JogoDasSilabas
                 case Atividade.Tracar: return l.tracos != null && l.tracos.Length > 0;
                 case Atividade.Junta: return l.TemFamilia;
                 case Atividade.Ditado: return l.Palavras().Any(p => p.texto.Length <= 6);
+                case Atividade.Sinal: return Libras.Ativo && l.Palavras().Count(p => Libras.Tem(Libras.IdPalavra(p))) >= 1;
+                case Atividade.Maos: return Libras.Ativo && Libras.Mao(l.C) != null;
                 default: return true;
             }
         }
@@ -178,9 +180,12 @@ namespace JogoDasSilabas
             {
                 bool conhecer = e.estrelas[(int)Atividade.Conhecer] > 0;
                 bool tracar = !Disponivel(l, Atividade.Tracar) || e.estrelas[(int)Atividade.Tracar] > 0;
-                int outras = Enumerable.Range(2, 5).Count(i => e.estrelas[i] > 0);
+                int outras = Enumerable.Range(2, e.estrelas.Length - 2).Count(i => e.estrelas[i] > 0);
                 int precisa = Disponivel(l, Atividade.Tracar) ? 2 : 3;
-                if (conhecer && tracar && outras >= precisa)
+                // nas versões em Libras, a amizade também pede uma brincadeira de Libras
+                bool libras = !(Disponivel(l, Atividade.Sinal) || Disponivel(l, Atividade.Maos))
+                              || e.estrelas[(int)Atividade.Sinal] > 0 || e.estrelas[(int)Atividade.Maos] > 0;
+                if (conhecer && tracar && outras >= precisa && libras)
                 {
                     e.amiga = true;
                     r.novaAmizade = true;
@@ -290,7 +295,8 @@ namespace JogoDasSilabas
                     continue;
                 }
                 var l = Sorteio.Um(amigas);
-                lista.Add((l, Sorteio.Um(new[] { Atividade.Leitura, Atividade.Ditado, Atividade.CacaSom })));
+                var desafios = new[] { Atividade.Leitura, Atividade.Ditado, Atividade.CacaSom }.Where(a => Disponivel(l, a)).ToList();
+                lista.Add((l, desafios.Count > 0 ? Sorteio.Um(desafios) : Atividade.Leitura));
             }
             return lista;
         }

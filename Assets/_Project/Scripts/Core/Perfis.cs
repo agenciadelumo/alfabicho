@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace JogoDasSilabas
 {
-    /// <summary>As 7 brincadeiras da casa de cada letra (GDD v2, seção 3).</summary>
+    /// <summary>As brincadeiras da casa de cada letra (GDD v2, seção 3): 7 de português + 2 de Libras.</summary>
     public enum Atividade
     {
         Conhecer = 0,
@@ -15,6 +15,9 @@ namespace JogoDasSilabas
         Junta = 4,
         Leitura = 5,
         Ditado = 6,
+        // versões em Libras (só aparecem para crianças com Lingua Surdo ou AprendeLibras)
+        Sinal = 7,   // "Qual é o sinal?": vê o sinal do intérprete e acha a palavra/figura
+        Maos = 8,    // "Mãos que soletram": alfabeto manual (datilologia) ↔ letras e palavras
     }
 
     [Serializable]
@@ -40,7 +43,8 @@ namespace JogoDasSilabas
     public class EstadoLetra
     {
         public string letra;
-        public int[] estrelas = new int[7];
+        public static int Total => Enum.GetValues(typeof(Atividade)).Length;
+        public int[] estrelas = new int[Total];
         public bool amiga;
         public bool liberada;
     }
@@ -63,6 +67,7 @@ namespace JogoDasSilabas
         public int missaoDia = -1;
         public int opcoes = 2;            // nº de alternativas (2..4), ajustado pelo motor
         public string sondagem = "";      // nível de escrita estimado na sondagem inicial
+        public int lingua;                // Lingua: 0 português, 1 criança surda (Libras + português escrito), 2 aprender Libras
         public List<int> recentes = new List<int>(); // últimos acertos (1) e erros (0)
         public List<string> medalhas = new List<string>();
         public List<Habilidade> habilidades = new List<Habilidade>();
@@ -106,6 +111,17 @@ namespace JogoDasSilabas
 
         public static string AtualId => Atual.id;
 
+        /// <summary>A criança escolhida, sem criar um perfil "Amigo" se ainda não houver nenhuma.</summary>
+        public static Crianca AtualSeHouver
+        {
+            get
+            {
+                if (atual != null) return atual;
+                var id = PlayerPrefs.GetString("perfil_atual", "");
+                return string.IsNullOrEmpty(id) ? null : (atual = Carregar(id));
+            }
+        }
+
         static Crianca Carregar(string id)
         {
             if (cache.TryGetValue(id, out var c)) return c;
@@ -120,7 +136,7 @@ namespace JogoDasSilabas
             }
             if (c == null) return null;
             foreach (var e in c.letras)
-                if (e.estrelas == null || e.estrelas.Length < 7) Array.Resize(ref e.estrelas, 7);
+                if (e.estrelas == null || e.estrelas.Length < EstadoLetra.Total) Array.Resize(ref e.estrelas, EstadoLetra.Total);
             cache[id] = c;
             return c;
         }
@@ -133,6 +149,7 @@ namespace JogoDasSilabas
                 id = Guid.NewGuid().ToString("N").Substring(0, 8),
                 apelido = string.IsNullOrWhiteSpace(apelido) ? (Alfabeto.Get(avatar[0])?.nome ?? "Amigo") : apelido.Trim(),
                 avatar = avatar,
+                lingua = (int)Libras.Padrao, // escolhida na tela de criar perfil
                 criadoDia = Hoje,
                 ultimoDia = -1,
             };
@@ -158,6 +175,9 @@ namespace JogoDasSilabas
             c.ultimoDia = hoje;
             inicioSessao = Time.unscaledTime;
             Salvar(c);
+            Libras.Previa = null;
+            Libras.Padrao = (Lingua)c.lingua;
+            Interprete.I?.Atualizar(); // o intérprete de Libras aparece ou some conforme a criança
             return diaNovo;
         }
 
@@ -189,6 +209,13 @@ namespace JogoDasSilabas
             ids.Remove(c.id);
             PlayerPrefs.SetString("perfis", string.Join(",", ids));
             PlayerPrefs.DeleteKey("crianca_" + c.id);
+            // o resto que é guardado por criança: estrelas da Ilha das Sílabas e vídeos já vistos
+            for (int m = 0; m < Progresso.ModosPorNivel; m++)
+                for (int n = 1; n <= Banco.TotalNiveis; n++)
+                    PlayerPrefs.DeleteKey($"{c.id}_estrelas_{m}_{n}");
+            var videos = new List<string> { Cinema.Abertura, Cinema.Encerramento, Cinema.Fase("ilha") };
+            foreach (var r in Alfabeto.Regioes) videos.Add(Cinema.Fase(r.id));
+            foreach (var v in videos) PlayerPrefs.DeleteKey("video_" + c.id + "_" + v);
             cache.Remove(c.id);
             if (atual == c)
             {

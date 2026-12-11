@@ -3041,6 +3041,51 @@
       "id": "ilha",
       "texto": "Bem-vindo à Ilha das Sílabas!",
       "audio": "Voz/fala_ilha"
+    },
+    {
+      "id": "erro_2_surdo",
+      "texto": "Hmm, olhe outra vez.",
+      "audio": "Voz/fala_erro_2_surdo"
+    },
+    {
+      "id": "dica_surdo",
+      "texto": "Olhe bem a palavra, letra por letra.",
+      "audio": "Voz/fala_dica_surdo"
+    },
+    {
+      "id": "ouca_surdo",
+      "texto": "Veja:",
+      "audio": "Voz/fala_ouca_surdo"
+    },
+    {
+      "id": "instr_conhecer_surdo",
+      "texto": "Toque nas letras e nas figuras para ver o sinal!",
+      "audio": "Voz/fala_instr_conhecer_surdo"
+    },
+    {
+      "id": "instr_caca_som_surdo",
+      "texto": "Qual figura começa com esta letra?",
+      "audio": "Voz/fala_instr_caca_som_surdo"
+    },
+    {
+      "id": "instr_ditado_surdo",
+      "texto": "Veja o sinal e monte a palavra com as letras!",
+      "audio": "Voz/fala_instr_ditado_surdo"
+    },
+    {
+      "id": "instr_sinal",
+      "texto": "Veja o sinal e toque na figura certa!",
+      "audio": "Voz/fala_instr_sinal"
+    },
+    {
+      "id": "instr_sinal_surdo",
+      "texto": "Veja o sinal e toque na palavra certa!",
+      "audio": "Voz/fala_instr_sinal_surdo"
+    },
+    {
+      "id": "instr_maos",
+      "texto": "Olhe as mãos e encontre a letra!",
+      "audio": "Voz/fala_instr_maos"
     }
   ]
 }

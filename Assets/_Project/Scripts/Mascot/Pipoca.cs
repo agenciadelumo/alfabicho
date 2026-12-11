@@ -52,9 +52,13 @@ namespace JogoDasSilabas
             corpoRT.pivot = new Vector2(0.5f, 0f);
             corpoRT.sizeDelta = new Vector2(420, 420);
             corpoRT.anchoredPosition = Vector2.zero;
-            corpo.raycastTarget = true;
-            // tocar na Pipoca = ela dá uma risadinha
-            var b = corpo.gameObject.AddComponent<Botao>();
+            corpo.raycastTarget = false;
+            // tocar na Pipoca = ela dá uma risadinha. A área de toque é só o corpo dela (o quadrado de
+            // 420 px inteiro, com as partes transparentes, engolia os toques dos botões por perto)
+            var toque = UIKit.Imagem(rt, "AreaToque", null, new Color(1f, 1f, 1f, 0f));
+            toque.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(210, 290), new Vector2(0, 160));
+            toque.raycastTarget = true;
+            var b = toque.gameObject.AddComponent<Botao>();
             b.somAoTocar = false;
             b.aoTocar = () =>
             {

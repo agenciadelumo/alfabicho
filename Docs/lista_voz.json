@@ -2057,6 +2057,51 @@
    "arquivo": "fala_ilha",
    "texto": "Bem-vindo à Ilha das Sílabas!",
    "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_erro_2_surdo",
+   "texto": "Hmm, olhe outra vez.",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_dica_surdo",
+   "texto": "Olhe bem a palavra, letra por letra.",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_ouca_surdo",
+   "texto": "Veja:",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_conhecer_surdo",
+   "texto": "Toque nas letras e nas figuras para ver o sinal!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_caca_som_surdo",
+   "texto": "Qual figura começa com esta letra?",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_ditado_surdo",
+   "texto": "Veja o sinal e monte a palavra com as letras!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_sinal",
+   "texto": "Veja o sinal e toque na figura certa!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_sinal_surdo",
+   "texto": "Veja o sinal e toque na palavra certa!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_maos",
+   "texto": "Olhe as mãos e encontre a letra!",
+   "tipo": "fala"
   }
  ],
  "copias": {

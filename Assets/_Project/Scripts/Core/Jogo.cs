@@ -18,7 +18,7 @@ namespace JogoDasSilabas
         public Canvas Canvas { get; private set; }
         public RectTransform Raiz { get; private set; }
 
-        RectTransform camadaTelas, camadaPipoca, camadaEfeitos;
+        RectTransform camadaTelas, camadaPipoca, camadaInterprete, camadaEfeitos;
         RectTransform telaAtual;
         bool trocando;
 
@@ -126,9 +126,11 @@ namespace JogoDasSilabas
 
             camadaTelas = UIKit.Novo("Telas", seguro).Esticar();
             camadaPipoca = UIKit.Novo("CamadaPipoca", seguro).Esticar();
+            camadaInterprete = UIKit.Novo("CamadaInterprete", seguro).Esticar();
             camadaEfeitos = UIKit.Novo("Efeitos", Raiz).Esticar();
 
             Pipoca = Pipoca.Criar(camadaPipoca);
+            Interprete.Criar(camadaInterprete); // avatar de Libras no canto inferior direito (versões em Libras)
         }
 
         /// <summary>Coloca a Pipoca num ponto da tela (âncora 0..1).</summary>
