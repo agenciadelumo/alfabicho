@@ -92,7 +92,7 @@ namespace JogoDasSilabas
         public Letra[] letras;
     }
 
-    /// <summary>A Vila das Letras: lida de Resources/Data/letras.json (gerado por Tools/gerar_letras.py).</summary>
+    /// <summary>A Vila das Letras (mundo do Alfabicho): lida de Resources/Data/letras.json (gerado por Tools/gerar_letras.py).</summary>
     public static class Alfabeto
     {
         static LetrasJson dados;

@@ -175,7 +175,7 @@ FALAS = [
     ("novo_nivel", "Um novo nível foi liberado!"),
     ("tchau", "Até a próxima! Tchau!"),
     # ---- plataforma Vila das Letras ----
-    ("ola_vila", "Oi! Eu sou a Pipoca! Bem-vindo à Vila das Letras! Vamos fazer amizade com as letras?"),
+    ("ola_vila", "Oi! Eu sou a Pipoca! Bem-vindo ao Alfabicho, a Vila das Letras! Vamos fazer amizade com as letras?"),
     ("quem_joga", "Quem vai brincar hoje?"),
     ("novo_perfil", "Escolha um bichinho para ser você!"),
     ("vila_escolha", "Escolha um lugar da vila!"),

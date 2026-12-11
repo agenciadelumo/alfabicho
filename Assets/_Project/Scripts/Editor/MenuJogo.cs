@@ -1,4 +1,7 @@
+using System;
+using System.Reflection;
 using UnityEditor;
+using UnityEditor.Build;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
@@ -9,7 +12,7 @@ namespace JogoDasSilabas.EditorTools
         const string CaminhoCena = "Assets/_Project/Scenes/Principal.unity";
 
         /// <summary>Cria a cena principal (câmera + Jogo) e coloca nas Build Settings.</summary>
-        [MenuItem("Jogo das Sílabas/Criar cena principal")]
+        [MenuItem("Alfabicho/Criar cena principal")]
         public static void CriarCena()
         {
             var cena = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -26,14 +29,65 @@ namespace JogoDasSilabas.EditorTools
             Debug.Log("Cena criada em " + CaminhoCena + " — aperte Play!");
         }
 
-        [MenuItem("Jogo das Sílabas/Apagar progresso salvo")]
+        /// <summary>
+        /// Deixa o projeto pronto de uma vez: TextMesh Pro Essentials, dados do produto (Alfabicho / Delumo),
+        /// orientação paisagem e a cena principal. Pode ser chamado pela linha de comando:
+        /// unity run &lt;projeto&gt; -- -executeMethod JogoDasSilabas.EditorTools.MenuJogo.PrepararProjeto
+        /// </summary>
+        [MenuItem("Alfabicho/Preparar projeto (tudo)")]
+        public static void PrepararProjeto()
+        {
+            ImportarEssenciaisTMP();
+
+            PlayerSettings.productName = "Alfabicho";
+            PlayerSettings.companyName = "Delumo";
+            foreach (var alvo in new[] { NamedBuildTarget.Android, NamedBuildTarget.iOS, NamedBuildTarget.Standalone })
+                PlayerSettings.SetApplicationIdentifier(alvo, "com.delumo.alfabicho");
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
+            PlayerSettings.allowedAutorotateToPortrait = false;
+            PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
+            PlayerSettings.allowedAutorotateToLandscapeLeft = true;
+            PlayerSettings.allowedAutorotateToLandscapeRight = true;
+            PlayerSettings.runInBackground = false;
+
+            var icone = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Project/Resources/Marca/icone_alfabicho.png");
+            if (icone != null) PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { icone }, IconKind.Any);
+
+            CriarCena();
+            AssetDatabase.SaveAssets();
+            Debug.Log("Alfabicho: projeto preparado. Aperte Play!");
+        }
+
+        /// <summary>Importa o pacote "TMP Essential Resources" se ainda não estiver no projeto.</summary>
+        public static void ImportarEssenciaisTMP()
+        {
+            if (AssetDatabase.FindAssets("t:TMP_Settings").Length > 0) return;
+            // por reflexão: o nome do assembly do editor do TMP mudou entre versões do Unity
+            Type t = null;
+            foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                t = asm.GetType("TMPro.TMP_PackageResourceImporter");
+                if (t != null) break;
+            }
+            var m = t?.GetMethod("ImportResources", BindingFlags.Public | BindingFlags.Static);
+            if (m == null)
+            {
+                Debug.LogWarning("Não achei o importador do TextMesh Pro. Use Window → TextMeshPro → Import TMP Essential Resources.");
+                return;
+            }
+            m.Invoke(null, new object[] { true, false, false });
+            AssetDatabase.Refresh();
+            Debug.Log("TMP Essential Resources importados.");
+        }
+
+        [MenuItem("Alfabicho/Apagar progresso salvo")]
         public static void ApagarProgresso()
         {
             PlayerPrefs.DeleteAll();
             Debug.Log("Progresso apagado.");
         }
 
-        [MenuItem("Jogo das Sílabas/Reimportar arte e sons")]
+        [MenuItem("Alfabicho/Reimportar arte e sons")]
         public static void Reimportar()
         {
             AssetDatabase.ImportAsset("Assets/_Project/Resources", ImportAssetOptions.ImportRecursive | ImportAssetOptions.ForceUpdate);

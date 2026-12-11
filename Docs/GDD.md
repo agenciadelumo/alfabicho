@@ -1,6 +1,6 @@
-# Vila das Letras: plataforma de alfabetização (GDD v2)
+# Alfabicho: plataforma de alfabetização (GDD v2)
 
-> O "Jogo das Sílabas" virou uma plataforma: **cada letra é um bichinho** que mora na Vila das Letras.
+> O "Jogo das Sílabas" virou uma plataforma: **cada letra é um bichinho** que mora na Vila das Letras, o mundo do **Alfabicho**.
 > A criança faz amizade com a bicharada aprendendo o som, o traçado e as sílabas de cada letra.
 > No fim, ela chega à **Ilha das Sílabas**, que é o jogo de sílabas original (5 modos; ver `GDD_v1_JogoDasSilabas.md`).
 

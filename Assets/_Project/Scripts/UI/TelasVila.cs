@@ -9,7 +9,7 @@ using UnityEngine.UI;
 namespace JogoDasSilabas
 {
     /// <summary>
-    /// Telas da plataforma Vila das Letras (GDD v2, seção 6):
+    /// Telas do Alfabicho (GDD v2, seção 6). O mundo do jogo é a Vila das Letras:
     /// Abertura → Perfis → Vila (mapa) → Região → Casa da Letra → Atividade → Resultado.
     /// Também: Missão do Dia, Álbum (figurinhas e medalhas), Sondagem e a festa da região.
     /// </summary>
@@ -44,9 +44,8 @@ namespace JogoDasSilabas
                 PosicionarPipoca(new Vector2(0.17f, 0.1f), 1.15f);
                 Pipoca.Pose(Pipoca.Acenando);
 
-                // título: peças de letra caindo e quicando
-                TituloDeTiles(tela, "VILA DAS", new Vector2(0.6f, 0.8f), 0f);
-                TituloDeTiles(tela, "LETRAS", new Vector2(0.6f, 0.63f), 0.55f);
+                // logotipo do Alfabicho (sem a imagem, o nome cai em peças de letra)
+                LogoAlfabicho(tela, new Vector2(0.6f, 0.71f), 1080f);
 
                 var jogar = UIKit.Botao(tela, "Jogar", new Vector2(440, 190), Cores.Acerto, () =>
                 {
@@ -492,6 +491,8 @@ namespace JogoDasSilabas
         // ================================================================== Região
         void MostrarRegiao(Regiao r)
         {
+            // primeira visita da criança à região: vídeo de chegada
+            if (VideoAntes(Cinema.Fase(r.id), () => MostrarRegiao(r))) return;
             missaoIndice = -1;
             Cenario.I?.Definir(r.cenario, 0f);
             TrocarTela(tela =>
@@ -772,6 +773,7 @@ namespace JogoDasSilabas
             if (r.novaAmizade) yield return Amizade(l);
             if (r.regiaoCompleta) yield return Festa(Alfabeto.Regiao(l.regiao));
             foreach (var m in r.medalhas) yield return MostrarMedalha(m);
+            yield return TalvezFinal();
         }
 
         /// <summary>Figurinha nova: o card do bichinho entra girando, com confete.</summary>

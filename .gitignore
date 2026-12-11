@@ -16,3 +16,7 @@
 # Ferramentas
 Tools/_brutos/
 __pycache__/
+
+# Masters dos vídeos (189 MB) — as versões comprimidas ficam em Assets/StreamingAssets/Videos
+Art/_Fontes/videos/
+entrega/

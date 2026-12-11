@@ -24,7 +24,7 @@ namespace JogoDasSilabas.EditorTools
             ti.alphaSource = TextureImporterAlphaSource.FromInput;
             ti.wrapMode = TextureWrapMode.Clamp;
             ti.filterMode = FilterMode.Bilinear;
-            ti.maxTextureSize = assetPath.Contains("/Cenarios/") ? 2048 : 1024;
+            ti.maxTextureSize = assetPath.Contains("/Cenarios/") || assetPath.Contains("/Marca/") ? 2048 : 1024;
             ti.textureCompression = TextureImporterCompression.Compressed;
             ti.crunchedCompression = true;
             ti.compressionQuality = 60;

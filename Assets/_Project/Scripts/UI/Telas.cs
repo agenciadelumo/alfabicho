@@ -47,6 +47,7 @@ namespace JogoDasSilabas
 
         public void MostrarMapa()
         {
+            if (VideoAntes(Cinema.Fase("ilha"), MostrarMapa)) return;
             Som.I.TocarMusica("tema_menu");
             Cenario.I?.Definir("Cenarios/ilha", 0.1f);
             TrocarTela(tela =>
@@ -283,9 +284,12 @@ namespace JogoDasSilabas
                 Nivelador(painel, "Voz", 0.48f, () => Progresso.VolumeVoz, v => Progresso.VolumeVoz = v);
                 Chave(painel, "Modo calmo (sem pressa)", 0.34f, () => Progresso.ModoCalmo, v => Progresso.ModoCalmo = v);
 
+                var creditos = UIKit.Botao(painel, "Creditos", new Vector2(300, 100), Cores.Azul, () => MostrarCreditos(), "Créditos");
+                ((RectTransform)creditos.transform).Posicionar(new Vector2(0.8f, 0.12f), new Vector2(300, 100));
+
                 // Área do professor: segure 3 segundos (evita que a criança apague o progresso sem querer)
                 var prof = UIKit.Botao(painel, "Professor", new Vector2(560, 100), Cores.Roxo, null, "Área do professor (segure)");
-                ((RectTransform)prof.transform).Posicionar(new Vector2(0.5f, 0.12f), new Vector2(560, 100));
+                ((RectTransform)prof.transform).Posicionar(new Vector2(0.38f, 0.12f), new Vector2(560, 100));
                 var seg = prof.gameObject.AddComponent<Segurar>();
                 seg.aoCompletar = () => AreaProfessor(painel);
             });

@@ -46,7 +46,15 @@ namespace JogoDasSilabas
             MontarCanvas();
         }
 
-        void Start() => MostrarAbertura();
+        void Start() => StartCoroutine(Inicio());
+
+        /// <summary>Vídeo de abertura (dá para pular) e depois a tela de título.</summary>
+        IEnumerator Inicio()
+        {
+            Som.I.TocarMusica("tema_menu");
+            yield return Cinema.Tocar(Cinema.Abertura);
+            MostrarAbertura();
+        }
 
         void GarantirCamera()
         {

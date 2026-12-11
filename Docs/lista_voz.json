@@ -1,0 +1,3100 @@
+{
+ "voz": "Nandinha",
+ "voice_id": "2X9Z76WMMBAwEqPIZQjd",
+ "modelo": "eleven_multilingual_v2",
+ "clipes": [
+  {
+   "arquivo": "silaba_ba",
+   "texto": "bá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_lei_c",
+   "texto": "lêi.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_a",
+   "texto": "á.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_baleia",
+   "texto": "baleia.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_di",
+   "texto": "dí.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_nos",
+   "texto": "nôs.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_sau",
+   "texto": "sáu.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_ro",
+   "texto": "rô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_dinossauro",
+   "texto": "dinossauro.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_e",
+   "texto": "ê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_le",
+   "texto": "lê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_fan_c",
+   "texto": "fân.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_te",
+   "texto": "tê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_elefante",
+   "texto": "elefante.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_i",
+   "texto": "í.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_po",
+   "texto": "pô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_po_a",
+   "texto": "pó.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_ta",
+   "texto": "tá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_mo",
+   "texto": "mô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_hipopotamo",
+   "texto": "hipopótamo.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_gua_c",
+   "texto": "guâ.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_na",
+   "texto": "ná.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_iguana",
+   "texto": "iguana.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_qui",
+   "texto": "quí.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_ui",
+   "texto": "úi.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_kiwi",
+   "texto": "kiwi.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ao_t",
+   "texto": "ão.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_leao",
+   "texto": "leão.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_nar",
+   "texto": "nár.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_val",
+   "texto": "vál.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_narval",
+   "texto": "narval.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_qua",
+   "texto": "quá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_ti",
+   "texto": "tí.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_quati",
+   "texto": "quati.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ra",
+   "texto": "rá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_sa",
+   "texto": "sá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_raposa",
+   "texto": "raposa.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_tu",
+   "texto": "tú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_tatu",
+   "texto": "tatu.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ur",
+   "texto": "úr.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_so",
+   "texto": "sô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_urso",
+   "texto": "urso.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_uom",
+   "texto": "uôm.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_bat",
+   "texto": "bát.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_wombat",
+   "texto": "wombat.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_xe",
+   "texto": "xê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_xeu",
+   "texto": "xéu.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_xexeu",
+   "texto": "xexéu.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_iak",
+   "texto": "iák.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_yak",
+   "texto": "yak.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ze",
+   "texto": "zê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_bra",
+   "texto": "brá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_zebra",
+   "texto": "zebra.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_nel_a",
+   "texto": "nél.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_anel",
+   "texto": "anel.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_es",
+   "texto": "ês.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_ca",
+   "texto": "cá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_da",
+   "texto": "dá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_escada",
+   "texto": "escada.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_co",
+   "texto": "cô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_va",
+   "texto": "vá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_escova",
+   "texto": "escova.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_lha",
+   "texto": "lhá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_ilha",
+   "texto": "ilha.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_o",
+   "texto": "ô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_io",
+   "texto": "iô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_ioio",
+   "texto": "ioiô.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_glu",
+   "texto": "glú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_iglu",
+   "texto": "iglu.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ma_t",
+   "texto": "mã.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_ima",
+   "texto": "ímã.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_vo",
+   "texto": "vô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_ovo",
+   "texto": "ovo.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_lho",
+   "texto": "lhô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_olho",
+   "texto": "olho.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ni",
+   "texto": "ní.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_bus",
+   "texto": "bús.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_onibus",
+   "texto": "ônibus.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_u",
+   "texto": "ú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_nha",
+   "texto": "nhá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_unha",
+   "texto": "unha.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_um",
+   "texto": "úm.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_bi",
+   "texto": "bí.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_go",
+   "texto": "gô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_umbigo",
+   "texto": "umbigo.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_me",
+   "texto": "mê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_mesa",
+   "texto": "mesa.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_mo_a",
+   "texto": "mó.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_to",
+   "texto": "tô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_moto",
+   "texto": "moto.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_la",
+   "texto": "lá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_pis",
+   "texto": "pís.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_lapis",
+   "texto": "lápis.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_lata",
+   "texto": "lata.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_pe",
+   "texto": "pê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_tapete",
+   "texto": "tapete.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_sou_c",
+   "texto": "sôu.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_tesoura",
+   "texto": "tesoura.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_fa",
+   "texto": "fá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_fada",
+   "texto": "fada.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ve_a",
+   "texto": "vé.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_vela",
+   "texto": "vela.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_vaso",
+   "texto": "vaso.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_vi",
+   "texto": "ví.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_lao_t",
+   "texto": "lão.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_violao",
+   "texto": "violão.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_navio",
+   "texto": "navio.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_nu",
+   "texto": "nú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_vem",
+   "texto": "vêm.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_nuvem",
+   "texto": "nuvem.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_riz",
+   "texto": "ríz.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_nariz",
+   "texto": "nariz.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_sol_a",
+   "texto": "sól.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_sol",
+   "texto": "sol.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_sai",
+   "texto": "sái.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_saia",
+   "texto": "saia.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ro_a",
+   "texto": "ró.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_rosa",
+   "texto": "rosa.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_roda",
+   "texto": "roda.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_rei_c",
+   "texto": "rêi.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_rei",
+   "texto": "rei.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ca_c",
+   "texto": "câ.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_ma",
+   "texto": "má.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_cama",
+   "texto": "cama.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_gota",
+   "texto": "gota.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_gor",
+   "texto": "gôr.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_gorro",
+   "texto": "gorro.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_jar",
+   "texto": "jár.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_jarra",
+   "texto": "jarra.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ji",
+   "texto": "jí.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_jipe",
+   "texto": "jipe.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_zi",
+   "texto": "zí.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_per",
+   "texto": "pêr.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_ziper",
+   "texto": "zíper.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_xi",
+   "texto": "xí.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_xicara",
+   "texto": "xícara.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_xam",
+   "texto": "xám.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_pu",
+   "texto": "pú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_xampu",
+   "texto": "xampu.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_li",
+   "texto": "lí.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_cop_a",
+   "texto": "cóp.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_helicoptero",
+   "texto": "helicóptero.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_quei_c",
+   "texto": "quêi.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_jo",
+   "texto": "jô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_queijo",
+   "texto": "queijo.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_dro",
+   "texto": "drô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_quadro",
+   "texto": "quadro.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_karate",
+   "texto": "karatê.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_su",
+   "texto": "sú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_suco",
+   "texto": "suco.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_pa",
+   "texto": "pá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_mapa",
+   "texto": "mapa.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_pena",
+   "texto": "pena.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_bo_a",
+   "texto": "bó.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_bota",
+   "texto": "bota.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_fo",
+   "texto": "fô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_fogo",
+   "texto": "fogo.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_cu",
+   "texto": "cú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_bo",
+   "texto": "bô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_cubo",
+   "texto": "cubo.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_bola",
+   "texto": "bola.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_casa",
+   "texto": "casa.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_do",
+   "texto": "dô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_dado",
+   "texto": "dado.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ga",
+   "texto": "gá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_gato",
+   "texto": "gato.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_pato",
+   "texto": "pato.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_sapo",
+   "texto": "sapo.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_vaca",
+   "texto": "vaca.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_faca",
+   "texto": "faca.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_lo",
+   "texto": "lô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_bolo",
+   "texto": "bolo.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_mala",
+   "texto": "mala.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_uva",
+   "texto": "uva.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_de",
+   "texto": "dê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_dedo",
+   "texto": "dedo.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_fo_a",
+   "texto": "fó.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_foca",
+   "texto": "foca.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_rato",
+   "texto": "rato.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_pi",
+   "texto": "pí.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_pipa",
+   "texto": "pipa.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_lu",
+   "texto": "lú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_lua",
+   "texto": "lua.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ne_a",
+   "texto": "né.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_boneca",
+   "texto": "boneca.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_macaco",
+   "texto": "macaco.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_sapato",
+   "texto": "sapato.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ja",
+   "texto": "já.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_janela",
+   "texto": "janela.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_tomate",
+   "texto": "tomate.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_cavalo",
+   "texto": "cavalo.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_gi",
+   "texto": "gí.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_girafa",
+   "texto": "girafa.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_na_c",
+   "texto": "nâ.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_banana",
+   "texto": "banana.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_panela",
+   "texto": "panela.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_te_a",
+   "texto": "té.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_peteca",
+   "texto": "peteca.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_caneca",
+   "texto": "caneca.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ru",
+   "texto": "rú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_coruja",
+   "texto": "coruja.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_camelo",
+   "texto": "camelo.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_re_a",
+   "texto": "ré.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_jacare",
+   "texto": "jacaré.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_pipoca",
+   "texto": "pipoca.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_menina",
+   "texto": "menina.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_galinha",
+   "texto": "galinha.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_mi",
+   "texto": "mí.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_nho_a",
+   "texto": "nhó.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_minhoca",
+   "texto": "minhoca.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_be",
+   "texto": "bê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_abelha",
+   "texto": "abelha.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ve",
+   "texto": "vê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_ovelha",
+   "texto": "ovelha.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_coelho",
+   "texto": "coelho.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_cha",
+   "texto": "chá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_chave",
+   "texto": "chave.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_chi",
+   "texto": "chí.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_chinelo",
+   "texto": "chinelo.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_joaninha",
+   "texto": "joaninha.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ra_c",
+   "texto": "râ.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_aranha",
+   "texto": "aranha.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_cco",
+   "texto": "çô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_palhaco",
+   "texto": "palhaço.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_folha",
+   "texto": "folha.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_nho",
+   "texto": "nhô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_ninho",
+   "texto": "ninho.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_sor",
+   "texto": "sôr.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_sorvete",
+   "texto": "sorvete.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_por",
+   "texto": "pôr.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_porco",
+   "texto": "porco.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_pra",
+   "texto": "prá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_prato",
+   "texto": "prato.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_vro",
+   "texto": "vrô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_livro",
+   "texto": "livro.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_tre",
+   "texto": "trê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_estrela",
+   "texto": "estrela.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_flor",
+   "texto": "flôr.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_flor",
+   "texto": "flor.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_chor",
+   "texto": "chôr.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_cachorro",
+   "texto": "cachorro.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "palavra_aviao",
+   "texto": "avião.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_dra",
+   "texto": "drá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_gao_t",
+   "texto": "gão.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_dragao",
+   "texto": "dragão.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_trem",
+   "texto": "trêm.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_trem",
+   "texto": "trem.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_pao_t",
+   "texto": "pão.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_pao",
+   "texto": "pão.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ci",
+   "texto": "cí.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_cle_a",
+   "texto": "clé.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "palavra_bicicleta",
+   "texto": "bicicleta.",
+   "tipo": "palavra"
+  },
+  {
+   "arquivo": "silaba_ai",
+   "texto": "ái.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_au",
+   "texto": "áu.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_a_ola",
+   "texto": "Oi! Eu sou a Aninha, a abelha! Eu sou a letra A!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_a_som",
+   "texto": "A! Aaaa, de abelha!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_a_nome",
+   "texto": "á.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_ei_c",
+   "texto": "êi.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_eu_c",
+   "texto": "êu.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_e_ola",
+   "texto": "Oi! Eu sou o Edu, o elefante! Eu sou a letra E!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_e_som",
+   "texto": "É! Ééé, de elefante!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_e_nome",
+   "texto": "é.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_ia",
+   "texto": "ía.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_io_a",
+   "texto": "ío.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_i_ola",
+   "texto": "Oi! Eu sou a Iara, a iguana! Eu sou a letra I!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_i_som",
+   "texto": "I! Iiii, de iguana!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_i_nome",
+   "texto": "í.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_oi_c",
+   "texto": "ôi.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_ou_c",
+   "texto": "ôu.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_o_ola",
+   "texto": "Oi! Eu sou a Olívia, a ovelha! Eu sou a letra O!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_o_som",
+   "texto": "Ô! Ôôô, de ovelha!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_o_nome",
+   "texto": "ó.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_ua",
+   "texto": "úa.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_u_ola",
+   "texto": "Oi! Eu sou o Uli, o urso! Eu sou a letra U!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_u_som",
+   "texto": "U! Uuuu, de urso!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_u_nome",
+   "texto": "ú.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_mu",
+   "texto": "mú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_m_ola",
+   "texto": "Oi! Eu sou o Miro, o macaco! Eu sou a letra M!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_m_som",
+   "texto": "O M faz mmmm, de macaco!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_m_nome",
+   "texto": "ême.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_p_ola",
+   "texto": "Oi! Eu sou o Pepeu, o pato! Eu sou a letra P!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_p_som",
+   "texto": "O P faz pa, pe, pi, po, pu, de pato!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_p_nome",
+   "texto": "pê.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_l_ola",
+   "texto": "Oi! Eu sou o Léo, o leão! Eu sou a letra L!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_l_som",
+   "texto": "O L faz llll, de leão!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_l_nome",
+   "texto": "éle.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_t_ola",
+   "texto": "Oi! Eu sou o Tito, o tatu! Eu sou a letra T!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_t_som",
+   "texto": "O T faz ta, te, ti, to, tu, de tatu!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_t_nome",
+   "texto": "tê.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_bu",
+   "texto": "bú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_b_ola",
+   "texto": "Oi! Eu sou a Bia, a baleia! Eu sou a letra B!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_b_som",
+   "texto": "O B faz ba, be, bi, bo, bu, de baleia!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_b_nome",
+   "texto": "bê.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_du",
+   "texto": "dú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_d_ola",
+   "texto": "Oi! Eu sou o Dino, o dinossauro! Eu sou a letra D!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_d_som",
+   "texto": "O D faz da, de, di, do, du, de dinossauro!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_d_nome",
+   "texto": "dê.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_fe",
+   "texto": "fê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_fi",
+   "texto": "fí.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_fu",
+   "texto": "fú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_f_ola",
+   "texto": "Oi! Eu sou a Fifi, a foca! Eu sou a letra F!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_f_som",
+   "texto": "O F faz ffff, de foca!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_f_nome",
+   "texto": "éfe.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_vu",
+   "texto": "vú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_v_ola",
+   "texto": "Oi! Eu sou a Vivi, a vaca! Eu sou a letra V!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_v_som",
+   "texto": "O V faz vvvv, de vaca!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_v_nome",
+   "texto": "vê.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_ne",
+   "texto": "nê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_no",
+   "texto": "nô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_n_ola",
+   "texto": "Oi! Eu sou o Nino, o narval! Eu sou a letra N!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_n_som",
+   "texto": "O N faz nnnn, de narval!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_n_nome",
+   "texto": "ene.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_se",
+   "texto": "sê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_si",
+   "texto": "sí.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_s_ola",
+   "texto": "Oi! Eu sou o Sami, o sapo! Eu sou a letra S!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_s_som",
+   "texto": "O S faz ssss, de sapo!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_s_nome",
+   "texto": "ésse.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_re",
+   "texto": "rê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_ri",
+   "texto": "rí.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_r_ola",
+   "texto": "Oi! Eu sou a Rita, a raposa! Eu sou a letra R!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_r_som",
+   "texto": "O R faz ra, re, ri, ro, ru, de raposa!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_r_nome",
+   "texto": "érre.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_c_ola",
+   "texto": "Oi! Eu sou o Cacá, o coelho! Eu sou a letra C!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_c_som",
+   "texto": "O C faz ca, co, cu, de coelho!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_c_nome",
+   "texto": "cê.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_gu",
+   "texto": "gú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_g_ola",
+   "texto": "Oi! Eu sou o Gugu, o gato! Eu sou a letra G!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_g_som",
+   "texto": "O G faz ga, go, gu, de gato!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_g_nome",
+   "texto": "gê.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_je",
+   "texto": "jê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_ju",
+   "texto": "jú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_j_ola",
+   "texto": "Oi! Eu sou o Juca, o jacaré! Eu sou a letra J!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_j_som",
+   "texto": "O J faz jjjj, de jacaré!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_j_nome",
+   "texto": "jóta.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_za",
+   "texto": "zá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_zo",
+   "texto": "zô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_zu",
+   "texto": "zú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_z_ola",
+   "texto": "Oi! Eu sou a Zazá, a zebra! Eu sou a letra Z!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_z_som",
+   "texto": "O Z faz zzzz, de zebra!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_z_nome",
+   "texto": "zê.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_xa",
+   "texto": "xá.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_xo",
+   "texto": "xô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_xu",
+   "texto": "xú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_x_ola",
+   "texto": "Oi! Eu sou o Xuxu, o xexéu! Eu sou a letra X!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_x_som",
+   "texto": "O X faz xxxx, de xexéu!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_x_nome",
+   "texto": "xis.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_ha",
+   "texto": "há.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_he",
+   "texto": "hê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_hi",
+   "texto": "hí.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_ho",
+   "texto": "hô.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "silaba_hu",
+   "texto": "hú.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_h_ola",
+   "texto": "Oi! Eu sou o Hugo, o hipopótamo! Eu sou a letra H!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_h_som",
+   "texto": "O H é mudinho! Não faz som. Hipopótamo!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_h_nome",
+   "texto": "agá.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "silaba_que",
+   "texto": "quê.",
+   "tipo": "silaba"
+  },
+  {
+   "arquivo": "letra_q_ola",
+   "texto": "Oi! Eu sou o Quico, o quati! Eu sou a letra Q!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_q_som",
+   "texto": "O Q anda sempre com o U: qua, que, qui, de quati!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_q_nome",
+   "texto": "quê.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_k_ola",
+   "texto": "Oi! Eu sou o Kiko, o kiwi! Eu sou a letra K!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_k_som",
+   "texto": "O K veio de longe! Faz cá, de kiwi!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_k_nome",
+   "texto": "cá.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_w_ola",
+   "texto": "Oi! Eu sou o Wil, o wombat! Eu sou a letra W!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_w_som",
+   "texto": "O W veio de longe! Faz u, de wombat!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_w_nome",
+   "texto": "dáblio.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_y_ola",
+   "texto": "Oi! Eu sou a Yuki, a yak! Eu sou a letra Y!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_y_som",
+   "texto": "O Y veio de longe! Faz i, de yak!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_y_nome",
+   "texto": "ípsilon.",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "fala_ola",
+   "texto": "Oi! Eu sou a Pipoca! Vamos brincar com as sílabas?",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_escolha_jogo",
+   "texto": "Escolha uma brincadeira!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_completar",
+   "texto": "Qual sílaba está faltando? Toque na sílaba certa!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_montar",
+   "texto": "Arraste as sílabas na ordem certa para formar a palavra!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_toupeira",
+   "texto": "Pegue as sílabas que aparecem na palavra!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_memoria",
+   "texto": "Encontre os pares: a figura e a palavra!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_roleta",
+   "texto": "Gire a roleta! Depois toque na figura que começa com essa sílaba!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_acerto_1",
+   "texto": "Muito bem!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_acerto_2",
+   "texto": "Isso mesmo!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_acerto_3",
+   "texto": "Você é demais!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_acerto_4",
+   "texto": "Parabéns!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_acerto_5",
+   "texto": "Uau, que rápido!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_erro_1",
+   "texto": "Quase! Tente de novo.",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_erro_2",
+   "texto": "Hmm, escute outra vez.",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_erro_3",
+   "texto": "Vamos tentar juntos?",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_dica",
+   "texto": "Escute bem a palavra, sílaba por sílaba.",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_ouca",
+   "texto": "Ouça:",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_fim_fase",
+   "texto": "Você terminou a fase! Ganhou estrelas!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_novo_nivel",
+   "texto": "Um novo nível foi liberado!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_tchau",
+   "texto": "Até a próxima! Tchau!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_ola_vila",
+   "texto": "Oi! Eu sou a Pipoca! Bem-vindo ao Alfabicho, a Vila das Letras! Vamos fazer amizade com as letras?",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_quem_joga",
+   "texto": "Quem vai brincar hoje?",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_novo_perfil",
+   "texto": "Escolha um bichinho para ser você!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_vila_escolha",
+   "texto": "Escolha um lugar da vila!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_regiao_escolha",
+   "texto": "Com qual letra você quer brincar?",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_casa_letra",
+   "texto": "Escolha uma brincadeira!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_conhecer",
+   "texto": "Toque nas letras e nas figuras para ouvir!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_tracar",
+   "texto": "Passe o dedo por cima da letra, seguindo os pontinhos!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_caca_som",
+   "texto": "Qual figura começa com este som?",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_estoura",
+   "texto": "Estoure só os balões com esta letra!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_junta",
+   "texto": "Junte as letras para formar a sílaba!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_leitura",
+   "texto": "Leia a palavra e toque na figura certa!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_instr_ditado",
+   "texto": "Escute a palavra e monte com as letras!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_amizade",
+   "texto": "Oba! Vocês agora são amigos! Ganhou uma figurinha nova!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_medalha",
+   "texto": "Uau! Você ganhou uma medalha!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_missao",
+   "texto": "Esta é a missão de hoje! Vamos lá?",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_missao_fim",
+   "texto": "Missão cumprida! Você é incrível!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_regiao_completa",
+   "texto": "Você fez amizade com todos daqui! Vamos fazer uma festa!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_volte_amanha",
+   "texto": "Que bom te ver de novo!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_dormindo",
+   "texto": "Esse bichinho ainda está dormindo. Faça amizade com os outros primeiro!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_album",
+   "texto": "Este é o seu álbum de figurinhas!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_sondagem",
+   "texto": "Vamos ver o que você já sabe? É só uma brincadeira!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_sondagem_fim",
+   "texto": "Pronto! Agora eu sei por onde começar!",
+   "tipo": "fala"
+  },
+  {
+   "arquivo": "fala_ilha",
+   "texto": "Bem-vindo à Ilha das Sílabas!",
+   "tipo": "fala"
+  }
+ ],
+ "copias": {
+  "sil_baleia_1": "silaba_ba",
+  "sil_baleia_2": "silaba_lei_c",
+  "sil_baleia_3": "silaba_a",
+  "sil_dinossauro_1": "silaba_di",
+  "sil_dinossauro_2": "silaba_nos",
+  "sil_dinossauro_3": "silaba_sau",
+  "sil_dinossauro_4": "silaba_ro",
+  "sil_elefante_1": "silaba_e",
+  "sil_elefante_2": "silaba_le",
+  "sil_elefante_3": "silaba_fan_c",
+  "sil_elefante_4": "silaba_te",
+  "sil_hipopotamo_1": "silaba_i",
+  "sil_hipopotamo_2": "silaba_po",
+  "sil_hipopotamo_3": "silaba_po_a",
+  "sil_hipopotamo_4": "silaba_ta",
+  "sil_hipopotamo_5": "silaba_mo",
+  "sil_iguana_1": "silaba_i",
+  "sil_iguana_2": "silaba_gua_c",
+  "sil_iguana_3": "silaba_na",
+  "sil_kiwi_1": "silaba_qui",
+  "sil_kiwi_2": "silaba_ui",
+  "sil_leao_1": "silaba_le",
+  "sil_leao_2": "silaba_ao_t",
+  "sil_narval_1": "silaba_nar",
+  "sil_narval_2": "silaba_val",
+  "sil_quati_1": "silaba_qua",
+  "sil_quati_2": "silaba_ti",
+  "sil_raposa_1": "silaba_ra",
+  "sil_raposa_2": "silaba_po",
+  "sil_raposa_3": "silaba_sa",
+  "sil_tatu_1": "silaba_ta",
+  "sil_tatu_2": "silaba_tu",
+  "sil_urso_1": "silaba_ur",
+  "sil_urso_2": "silaba_so",
+  "sil_wombat_1": "silaba_uom",
+  "sil_wombat_2": "silaba_bat",
+  "sil_xexeu_1": "silaba_xe",
+  "sil_xexeu_2": "silaba_xeu",
+  "sil_yak_1": "silaba_iak",
+  "sil_zebra_1": "silaba_ze",
+  "sil_zebra_2": "silaba_bra",
+  "sil_anel_1": "silaba_a",
+  "sil_anel_2": "silaba_nel_a",
+  "sil_escada_1": "silaba_es",
+  "sil_escada_2": "silaba_ca",
+  "sil_escada_3": "silaba_da",
+  "sil_escova_1": "silaba_es",
+  "sil_escova_2": "silaba_co",
+  "sil_escova_3": "silaba_va",
+  "sil_ilha_1": "silaba_i",
+  "sil_ilha_2": "silaba_lha",
+  "sil_ioio_1": "silaba_i",
+  "sil_ioio_2": "silaba_o",
+  "sil_ioio_3": "silaba_io",
+  "sil_iglu_1": "silaba_i",
+  "sil_iglu_2": "silaba_glu",
+  "sil_ima_1": "silaba_i",
+  "sil_ima_2": "silaba_ma_t",
+  "sil_ovo_1": "silaba_o",
+  "sil_ovo_2": "silaba_vo",
+  "sil_olho_1": "silaba_o",
+  "sil_olho_2": "silaba_lho",
+  "sil_onibus_1": "silaba_o",
+  "sil_onibus_2": "silaba_ni",
+  "sil_onibus_3": "silaba_bus",
+  "sil_unha_1": "silaba_u",
+  "sil_unha_2": "silaba_nha",
+  "sil_umbigo_1": "silaba_um",
+  "sil_umbigo_2": "silaba_bi",
+  "sil_umbigo_3": "silaba_go",
+  "sil_mesa_1": "silaba_me",
+  "sil_mesa_2": "silaba_sa",
+  "sil_moto_1": "silaba_mo_a",
+  "sil_moto_2": "silaba_to",
+  "sil_lapis_1": "silaba_la",
+  "sil_lapis_2": "silaba_pis",
+  "sil_lata_1": "silaba_la",
+  "sil_lata_2": "silaba_ta",
+  "sil_tapete_1": "silaba_ta",
+  "sil_tapete_2": "silaba_pe",
+  "sil_tapete_3": "silaba_te",
+  "sil_tesoura_1": "silaba_te",
+  "sil_tesoura_2": "silaba_sou_c",
+  "sil_tesoura_3": "silaba_ra",
+  "sil_fada_1": "silaba_fa",
+  "sil_fada_2": "silaba_da",
+  "sil_vela_1": "silaba_ve_a",
+  "sil_vela_2": "silaba_la",
+  "sil_vaso_1": "silaba_va",
+  "sil_vaso_2": "silaba_so",
+  "sil_violao_1": "silaba_vi",
+  "sil_violao_2": "silaba_o",
+  "sil_violao_3": "silaba_lao_t",
+  "sil_navio_1": "silaba_na",
+  "sil_navio_2": "silaba_vi",
+  "sil_navio_3": "silaba_o",
+  "sil_nuvem_1": "silaba_nu",
+  "sil_nuvem_2": "silaba_vem",
+  "sil_nariz_1": "silaba_na",
+  "sil_nariz_2": "silaba_riz",
+  "sil_sol_1": "silaba_sol_a",
+  "sil_saia_1": "silaba_sai",
+  "sil_saia_2": "silaba_a",
+  "sil_rosa_1": "silaba_ro_a",
+  "sil_rosa_2": "silaba_sa",
+  "sil_roda_1": "silaba_ro_a",
+  "sil_roda_2": "silaba_da",
+  "sil_rei_1": "silaba_rei_c",
+  "sil_cama_1": "silaba_ca_c",
+  "sil_cama_2": "silaba_ma",
+  "sil_gota_1": "silaba_go",
+  "sil_gota_2": "silaba_ta",
+  "sil_gorro_1": "silaba_gor",
+  "sil_gorro_2": "silaba_ro",
+  "sil_jarra_1": "silaba_jar",
+  "sil_jarra_2": "silaba_ra",
+  "sil_jipe_1": "silaba_ji",
+  "sil_jipe_2": "silaba_pe",
+  "sil_ziper_1": "silaba_zi",
+  "sil_ziper_2": "silaba_per",
+  "sil_xicara_1": "silaba_xi",
+  "sil_xicara_2": "silaba_ca",
+  "sil_xicara_3": "silaba_ra",
+  "sil_xampu_1": "silaba_xam",
+  "sil_xampu_2": "silaba_pu",
+  "sil_helicoptero_1": "silaba_e",
+  "sil_helicoptero_2": "silaba_li",
+  "sil_helicoptero_3": "silaba_cop_a",
+  "sil_helicoptero_4": "silaba_te",
+  "sil_helicoptero_5": "silaba_ro",
+  "sil_queijo_1": "silaba_quei_c",
+  "sil_queijo_2": "silaba_jo",
+  "sil_quadro_1": "silaba_qua",
+  "sil_quadro_2": "silaba_dro",
+  "sil_karate_1": "silaba_ca",
+  "sil_karate_2": "silaba_ra",
+  "sil_karate_3": "silaba_te",
+  "sil_suco_1": "silaba_su",
+  "sil_suco_2": "silaba_co",
+  "sil_mapa_1": "silaba_ma",
+  "sil_mapa_2": "silaba_pa",
+  "sil_pena_1": "silaba_pe",
+  "sil_pena_2": "silaba_na",
+  "sil_bota_1": "silaba_bo_a",
+  "sil_bota_2": "silaba_ta",
+  "sil_fogo_1": "silaba_fo",
+  "sil_fogo_2": "silaba_go",
+  "sil_cubo_1": "silaba_cu",
+  "sil_cubo_2": "silaba_bo",
+  "sil_bola_1": "silaba_bo_a",
+  "sil_bola_2": "silaba_la",
+  "sil_casa_1": "silaba_ca",
+  "sil_casa_2": "silaba_sa",
+  "sil_dado_1": "silaba_da",
+  "sil_dado_2": "silaba_do",
+  "sil_gato_1": "silaba_ga",
+  "sil_gato_2": "silaba_to",
+  "sil_pato_1": "silaba_pa",
+  "sil_pato_2": "silaba_to",
+  "sil_sapo_1": "silaba_sa",
+  "sil_sapo_2": "silaba_po",
+  "sil_vaca_1": "silaba_va",
+  "sil_vaca_2": "silaba_ca",
+  "sil_faca_1": "silaba_fa",
+  "sil_faca_2": "silaba_ca",
+  "sil_bolo_1": "silaba_bo",
+  "sil_bolo_2": "silaba_lo",
+  "sil_mala_1": "silaba_ma",
+  "sil_mala_2": "silaba_la",
+  "sil_uva_1": "silaba_u",
+  "sil_uva_2": "silaba_va",
+  "sil_dedo_1": "silaba_de",
+  "sil_dedo_2": "silaba_do",
+  "sil_foca_1": "silaba_fo_a",
+  "sil_foca_2": "silaba_ca",
+  "sil_rato_1": "silaba_ra",
+  "sil_rato_2": "silaba_to",
+  "sil_pipa_1": "silaba_pi",
+  "sil_pipa_2": "silaba_pa",
+  "sil_lua_1": "silaba_lu",
+  "sil_lua_2": "silaba_a",
+  "sil_boneca_1": "silaba_bo",
+  "sil_boneca_2": "silaba_ne_a",
+  "sil_boneca_3": "silaba_ca",
+  "sil_macaco_1": "silaba_ma",
+  "sil_macaco_2": "silaba_ca",
+  "sil_macaco_3": "silaba_co",
+  "sil_sapato_1": "silaba_sa",
+  "sil_sapato_2": "silaba_pa",
+  "sil_sapato_3": "silaba_to",
+  "sil_janela_1": "silaba_ja",
+  "sil_janela_2": "silaba_ne_a",
+  "sil_janela_3": "silaba_la",
+  "sil_tomate_1": "silaba_to",
+  "sil_tomate_2": "silaba_ma",
+  "sil_tomate_3": "silaba_te",
+  "sil_cavalo_1": "silaba_ca",
+  "sil_cavalo_2": "silaba_va",
+  "sil_cavalo_3": "silaba_lo",
+  "sil_girafa_1": "silaba_gi",
+  "sil_girafa_2": "silaba_ra",
+  "sil_girafa_3": "silaba_fa",
+  "sil_banana_1": "silaba_ba",
+  "sil_banana_2": "silaba_na_c",
+  "sil_banana_3": "silaba_na",
+  "sil_panela_1": "silaba_pa",
+  "sil_panela_2": "silaba_ne_a",
+  "sil_panela_3": "silaba_la",
+  "sil_peteca_1": "silaba_pe",
+  "sil_peteca_2": "silaba_te_a",
+  "sil_peteca_3": "silaba_ca",
+  "sil_caneca_1": "silaba_ca",
+  "sil_caneca_2": "silaba_ne_a",
+  "sil_caneca_3": "silaba_ca",
+  "sil_coruja_1": "silaba_co",
+  "sil_coruja_2": "silaba_ru",
+  "sil_coruja_3": "silaba_ja",
+  "sil_camelo_1": "silaba_ca",
+  "sil_camelo_2": "silaba_me",
+  "sil_camelo_3": "silaba_lo",
+  "sil_jacare_1": "silaba_ja",
+  "sil_jacare_2": "silaba_ca",
+  "sil_jacare_3": "silaba_re_a",
+  "sil_pipoca_1": "silaba_pi",
+  "sil_pipoca_2": "silaba_po_a",
+  "sil_pipoca_3": "silaba_ca",
+  "sil_menina_1": "silaba_me",
+  "sil_menina_2": "silaba_ni",
+  "sil_menina_3": "silaba_na",
+  "sil_galinha_1": "silaba_ga",
+  "sil_galinha_2": "silaba_li",
+  "sil_galinha_3": "silaba_nha",
+  "sil_minhoca_1": "silaba_mi",
+  "sil_minhoca_2": "silaba_nho_a",
+  "sil_minhoca_3": "silaba_ca",
+  "sil_abelha_1": "silaba_a",
+  "sil_abelha_2": "silaba_be",
+  "sil_abelha_3": "silaba_lha",
+  "sil_ovelha_1": "silaba_o",
+  "sil_ovelha_2": "silaba_ve",
+  "sil_ovelha_3": "silaba_lha",
+  "sil_coelho_1": "silaba_co",
+  "sil_coelho_2": "silaba_e",
+  "sil_coelho_3": "silaba_lho",
+  "sil_chave_1": "silaba_cha",
+  "sil_chave_2": "silaba_ve",
+  "sil_chinelo_1": "silaba_chi",
+  "sil_chinelo_2": "silaba_ne_a",
+  "sil_chinelo_3": "silaba_lo",
+  "sil_joaninha_1": "silaba_jo",
+  "sil_joaninha_2": "silaba_a",
+  "sil_joaninha_3": "silaba_ni",
+  "sil_joaninha_4": "silaba_nha",
+  "sil_aranha_1": "silaba_a",
+  "sil_aranha_2": "silaba_ra_c",
+  "sil_aranha_3": "silaba_nha",
+  "sil_palhaco_1": "silaba_pa",
+  "sil_palhaco_2": "silaba_lha",
+  "sil_palhaco_3": "silaba_cco",
+  "sil_folha_1": "silaba_fo",
+  "sil_folha_2": "silaba_lha",
+  "sil_ninho_1": "silaba_ni",
+  "sil_ninho_2": "silaba_nho",
+  "sil_sorvete_1": "silaba_sor",
+  "sil_sorvete_2": "silaba_ve",
+  "sil_sorvete_3": "silaba_te",
+  "sil_porco_1": "silaba_por",
+  "sil_porco_2": "silaba_co",
+  "sil_prato_1": "silaba_pra",
+  "sil_prato_2": "silaba_to",
+  "sil_livro_1": "silaba_li",
+  "sil_livro_2": "silaba_vro",
+  "sil_estrela_1": "silaba_es",
+  "sil_estrela_2": "silaba_tre",
+  "sil_estrela_3": "silaba_la",
+  "sil_flor_1": "silaba_flor",
+  "sil_cachorro_1": "silaba_ca",
+  "sil_cachorro_2": "silaba_chor",
+  "sil_cachorro_3": "silaba_ro",
+  "sil_aviao_1": "silaba_a",
+  "sil_aviao_2": "silaba_vi",
+  "sil_aviao_3": "silaba_ao_t",
+  "sil_dragao_1": "silaba_dra",
+  "sil_dragao_2": "silaba_gao_t",
+  "sil_trem_1": "silaba_trem",
+  "sil_pao_1": "silaba_pao_t",
+  "sil_bicicleta_1": "silaba_bi",
+  "sil_bicicleta_2": "silaba_ci",
+  "sil_bicicleta_3": "silaba_cle_a",
+  "sil_bicicleta_4": "silaba_ta",
+  "familia_ai": "silaba_ai",
+  "familia_au": "silaba_au",
+  "familia_ei": "silaba_ei_c",
+  "familia_eu": "silaba_eu_c",
+  "familia_ia": "silaba_ia",
+  "familia_io": "silaba_io_a",
+  "familia_oi": "silaba_oi_c",
+  "familia_ou": "silaba_ou_c",
+  "familia_ui": "silaba_ui",
+  "familia_ua": "silaba_ua",
+  "familia_ma": "silaba_ma",
+  "familia_me": "silaba_me",
+  "familia_mi": "silaba_mi",
+  "familia_mo": "silaba_mo",
+  "familia_mu": "silaba_mu",
+  "familia_pa": "silaba_pa",
+  "familia_pe": "silaba_pe",
+  "familia_pi": "silaba_pi",
+  "familia_po": "silaba_po",
+  "familia_pu": "silaba_pu",
+  "familia_la": "silaba_la",
+  "familia_le": "silaba_le",
+  "familia_li": "silaba_li",
+  "familia_lo": "silaba_lo",
+  "familia_lu": "silaba_lu",
+  "familia_ta": "silaba_ta",
+  "familia_te": "silaba_te",
+  "familia_ti": "silaba_ti",
+  "familia_to": "silaba_to",
+  "familia_tu": "silaba_tu",
+  "familia_ba": "silaba_ba",
+  "familia_be": "silaba_be",
+  "familia_bi": "silaba_bi",
+  "familia_bo": "silaba_bo",
+  "familia_bu": "silaba_bu",
+  "familia_da": "silaba_da",
+  "familia_de": "silaba_de",
+  "familia_di": "silaba_di",
+  "familia_do": "silaba_do",
+  "familia_du": "silaba_du",
+  "familia_fa": "silaba_fa",
+  "familia_fe": "silaba_fe",
+  "familia_fi": "silaba_fi",
+  "familia_fo": "silaba_fo",
+  "familia_fu": "silaba_fu",
+  "familia_va": "silaba_va",
+  "familia_ve": "silaba_ve",
+  "familia_vi": "silaba_vi",
+  "familia_vo": "silaba_vo",
+  "familia_vu": "silaba_vu",
+  "familia_na": "silaba_na",
+  "familia_ne": "silaba_ne",
+  "familia_ni": "silaba_ni",
+  "familia_no": "silaba_no",
+  "familia_nu": "silaba_nu",
+  "familia_sa": "silaba_sa",
+  "familia_se": "silaba_se",
+  "familia_si": "silaba_si",
+  "familia_so": "silaba_so",
+  "familia_su": "silaba_su",
+  "familia_ra": "silaba_ra",
+  "familia_re": "silaba_re",
+  "familia_ri": "silaba_ri",
+  "familia_ro": "silaba_ro",
+  "familia_ru": "silaba_ru",
+  "familia_ca": "silaba_ca",
+  "familia_co": "silaba_co",
+  "familia_cu": "silaba_cu",
+  "familia_ga": "silaba_ga",
+  "familia_go": "silaba_go",
+  "familia_gu": "silaba_gu",
+  "familia_ja": "silaba_ja",
+  "familia_je": "silaba_je",
+  "familia_ji": "silaba_ji",
+  "familia_jo": "silaba_jo",
+  "familia_ju": "silaba_ju",
+  "familia_za": "silaba_za",
+  "familia_ze": "silaba_ze",
+  "familia_zi": "silaba_zi",
+  "familia_zo": "silaba_zo",
+  "familia_zu": "silaba_zu",
+  "familia_xa": "silaba_xa",
+  "familia_xe": "silaba_xe",
+  "familia_xi": "silaba_xi",
+  "familia_xo": "silaba_xo",
+  "familia_xu": "silaba_xu",
+  "familia_ha": "silaba_ha",
+  "familia_he": "silaba_he",
+  "familia_hi": "silaba_hi",
+  "familia_ho": "silaba_ho",
+  "familia_hu": "silaba_hu",
+  "familia_qua": "silaba_qua",
+  "familia_que": "silaba_que",
+  "familia_qui": "silaba_qui"
+ },
+ "soletrar": {
+  "baleia": [
+   "silaba_ba",
+   "silaba_lei_c",
+   "silaba_a",
+   "palavra_baleia"
+  ],
+  "dinossauro": [
+   "silaba_di",
+   "silaba_nos",
+   "silaba_sau",
+   "silaba_ro",
+   "palavra_dinossauro"
+  ],
+  "elefante": [
+   "silaba_e",
+   "silaba_le",
+   "silaba_fan_c",
+   "silaba_te",
+   "palavra_elefante"
+  ],
+  "hipopotamo": [
+   "silaba_i",
+   "silaba_po",
+   "silaba_po_a",
+   "silaba_ta",
+   "silaba_mo",
+   "palavra_hipopotamo"
+  ],
+  "iguana": [
+   "silaba_i",
+   "silaba_gua_c",
+   "silaba_na",
+   "palavra_iguana"
+  ],
+  "kiwi": [
+   "silaba_qui",
+   "silaba_ui",
+   "palavra_kiwi"
+  ],
+  "leao": [
+   "silaba_le",
+   "silaba_ao_t",
+   "palavra_leao"
+  ],
+  "narval": [
+   "silaba_nar",
+   "silaba_val",
+   "palavra_narval"
+  ],
+  "quati": [
+   "silaba_qua",
+   "silaba_ti",
+   "palavra_quati"
+  ],
+  "raposa": [
+   "silaba_ra",
+   "silaba_po",
+   "silaba_sa",
+   "palavra_raposa"
+  ],
+  "tatu": [
+   "silaba_ta",
+   "silaba_tu",
+   "palavra_tatu"
+  ],
+  "urso": [
+   "silaba_ur",
+   "silaba_so",
+   "palavra_urso"
+  ],
+  "wombat": [
+   "silaba_uom",
+   "silaba_bat",
+   "palavra_wombat"
+  ],
+  "xexeu": [
+   "silaba_xe",
+   "silaba_xeu",
+   "palavra_xexeu"
+  ],
+  "yak": [
+   "silaba_iak",
+   "palavra_yak"
+  ],
+  "zebra": [
+   "silaba_ze",
+   "silaba_bra",
+   "palavra_zebra"
+  ],
+  "anel": [
+   "silaba_a",
+   "silaba_nel_a",
+   "palavra_anel"
+  ],
+  "escada": [
+   "silaba_es",
+   "silaba_ca",
+   "silaba_da",
+   "palavra_escada"
+  ],
+  "escova": [
+   "silaba_es",
+   "silaba_co",
+   "silaba_va",
+   "palavra_escova"
+  ],
+  "ilha": [
+   "silaba_i",
+   "silaba_lha",
+   "palavra_ilha"
+  ],
+  "ioio": [
+   "silaba_i",
+   "silaba_o",
+   "silaba_io",
+   "palavra_ioio"
+  ],
+  "iglu": [
+   "silaba_i",
+   "silaba_glu",
+   "palavra_iglu"
+  ],
+  "ima": [
+   "silaba_i",
+   "silaba_ma_t",
+   "palavra_ima"
+  ],
+  "ovo": [
+   "silaba_o",
+   "silaba_vo",
+   "palavra_ovo"
+  ],
+  "olho": [
+   "silaba_o",
+   "silaba_lho",
+   "palavra_olho"
+  ],
+  "onibus": [
+   "silaba_o",
+   "silaba_ni",
+   "silaba_bus",
+   "palavra_onibus"
+  ],
+  "unha": [
+   "silaba_u",
+   "silaba_nha",
+   "palavra_unha"
+  ],
+  "umbigo": [
+   "silaba_um",
+   "silaba_bi",
+   "silaba_go",
+   "palavra_umbigo"
+  ],
+  "mesa": [
+   "silaba_me",
+   "silaba_sa",
+   "palavra_mesa"
+  ],
+  "moto": [
+   "silaba_mo_a",
+   "silaba_to",
+   "palavra_moto"
+  ],
+  "lapis": [
+   "silaba_la",
+   "silaba_pis",
+   "palavra_lapis"
+  ],
+  "lata": [
+   "silaba_la",
+   "silaba_ta",
+   "palavra_lata"
+  ],
+  "tapete": [
+   "silaba_ta",
+   "silaba_pe",
+   "silaba_te",
+   "palavra_tapete"
+  ],
+  "tesoura": [
+   "silaba_te",
+   "silaba_sou_c",
+   "silaba_ra",
+   "palavra_tesoura"
+  ],
+  "fada": [
+   "silaba_fa",
+   "silaba_da",
+   "palavra_fada"
+  ],
+  "vela": [
+   "silaba_ve_a",
+   "silaba_la",
+   "palavra_vela"
+  ],
+  "vaso": [
+   "silaba_va",
+   "silaba_so",
+   "palavra_vaso"
+  ],
+  "violao": [
+   "silaba_vi",
+   "silaba_o",
+   "silaba_lao_t",
+   "palavra_violao"
+  ],
+  "navio": [
+   "silaba_na",
+   "silaba_vi",
+   "silaba_o",
+   "palavra_navio"
+  ],
+  "nuvem": [
+   "silaba_nu",
+   "silaba_vem",
+   "palavra_nuvem"
+  ],
+  "nariz": [
+   "silaba_na",
+   "silaba_riz",
+   "palavra_nariz"
+  ],
+  "sol": [
+   "silaba_sol_a",
+   "palavra_sol"
+  ],
+  "saia": [
+   "silaba_sai",
+   "silaba_a",
+   "palavra_saia"
+  ],
+  "rosa": [
+   "silaba_ro_a",
+   "silaba_sa",
+   "palavra_rosa"
+  ],
+  "roda": [
+   "silaba_ro_a",
+   "silaba_da",
+   "palavra_roda"
+  ],
+  "rei": [
+   "silaba_rei_c",
+   "palavra_rei"
+  ],
+  "cama": [
+   "silaba_ca_c",
+   "silaba_ma",
+   "palavra_cama"
+  ],
+  "gota": [
+   "silaba_go",
+   "silaba_ta",
+   "palavra_gota"
+  ],
+  "gorro": [
+   "silaba_gor",
+   "silaba_ro",
+   "palavra_gorro"
+  ],
+  "jarra": [
+   "silaba_jar",
+   "silaba_ra",
+   "palavra_jarra"
+  ],
+  "jipe": [
+   "silaba_ji",
+   "silaba_pe",
+   "palavra_jipe"
+  ],
+  "ziper": [
+   "silaba_zi",
+   "silaba_per",
+   "palavra_ziper"
+  ],
+  "xicara": [
+   "silaba_xi",
+   "silaba_ca",
+   "silaba_ra",
+   "palavra_xicara"
+  ],
+  "xampu": [
+   "silaba_xam",
+   "silaba_pu",
+   "palavra_xampu"
+  ],
+  "helicoptero": [
+   "silaba_e",
+   "silaba_li",
+   "silaba_cop_a",
+   "silaba_te",
+   "silaba_ro",
+   "palavra_helicoptero"
+  ],
+  "queijo": [
+   "silaba_quei_c",
+   "silaba_jo",
+   "palavra_queijo"
+  ],
+  "quadro": [
+   "silaba_qua",
+   "silaba_dro",
+   "palavra_quadro"
+  ],
+  "karate": [
+   "silaba_ca",
+   "silaba_ra",
+   "silaba_te",
+   "palavra_karate"
+  ],
+  "suco": [
+   "silaba_su",
+   "silaba_co",
+   "palavra_suco"
+  ],
+  "mapa": [
+   "silaba_ma",
+   "silaba_pa",
+   "palavra_mapa"
+  ],
+  "pena": [
+   "silaba_pe",
+   "silaba_na",
+   "palavra_pena"
+  ],
+  "bota": [
+   "silaba_bo_a",
+   "silaba_ta",
+   "palavra_bota"
+  ],
+  "fogo": [
+   "silaba_fo",
+   "silaba_go",
+   "palavra_fogo"
+  ],
+  "cubo": [
+   "silaba_cu",
+   "silaba_bo",
+   "palavra_cubo"
+  ],
+  "bola": [
+   "silaba_bo_a",
+   "silaba_la",
+   "palavra_bola"
+  ],
+  "casa": [
+   "silaba_ca",
+   "silaba_sa",
+   "palavra_casa"
+  ],
+  "dado": [
+   "silaba_da",
+   "silaba_do",
+   "palavra_dado"
+  ],
+  "gato": [
+   "silaba_ga",
+   "silaba_to",
+   "palavra_gato"
+  ],
+  "pato": [
+   "silaba_pa",
+   "silaba_to",
+   "palavra_pato"
+  ],
+  "sapo": [
+   "silaba_sa",
+   "silaba_po",
+   "palavra_sapo"
+  ],
+  "vaca": [
+   "silaba_va",
+   "silaba_ca",
+   "palavra_vaca"
+  ],
+  "faca": [
+   "silaba_fa",
+   "silaba_ca",
+   "palavra_faca"
+  ],
+  "bolo": [
+   "silaba_bo",
+   "silaba_lo",
+   "palavra_bolo"
+  ],
+  "mala": [
+   "silaba_ma",
+   "silaba_la",
+   "palavra_mala"
+  ],
+  "uva": [
+   "silaba_u",
+   "silaba_va",
+   "palavra_uva"
+  ],
+  "dedo": [
+   "silaba_de",
+   "silaba_do",
+   "palavra_dedo"
+  ],
+  "foca": [
+   "silaba_fo_a",
+   "silaba_ca",
+   "palavra_foca"
+  ],
+  "rato": [
+   "silaba_ra",
+   "silaba_to",
+   "palavra_rato"
+  ],
+  "pipa": [
+   "silaba_pi",
+   "silaba_pa",
+   "palavra_pipa"
+  ],
+  "lua": [
+   "silaba_lu",
+   "silaba_a",
+   "palavra_lua"
+  ],
+  "boneca": [
+   "silaba_bo",
+   "silaba_ne_a",
+   "silaba_ca",
+   "palavra_boneca"
+  ],
+  "macaco": [
+   "silaba_ma",
+   "silaba_ca",
+   "silaba_co",
+   "palavra_macaco"
+  ],
+  "sapato": [
+   "silaba_sa",
+   "silaba_pa",
+   "silaba_to",
+   "palavra_sapato"
+  ],
+  "janela": [
+   "silaba_ja",
+   "silaba_ne_a",
+   "silaba_la",
+   "palavra_janela"
+  ],
+  "tomate": [
+   "silaba_to",
+   "silaba_ma",
+   "silaba_te",
+   "palavra_tomate"
+  ],
+  "cavalo": [
+   "silaba_ca",
+   "silaba_va",
+   "silaba_lo",
+   "palavra_cavalo"
+  ],
+  "girafa": [
+   "silaba_gi",
+   "silaba_ra",
+   "silaba_fa",
+   "palavra_girafa"
+  ],
+  "banana": [
+   "silaba_ba",
+   "silaba_na_c",
+   "silaba_na",
+   "palavra_banana"
+  ],
+  "panela": [
+   "silaba_pa",
+   "silaba_ne_a",
+   "silaba_la",
+   "palavra_panela"
+  ],
+  "peteca": [
+   "silaba_pe",
+   "silaba_te_a",
+   "silaba_ca",
+   "palavra_peteca"
+  ],
+  "caneca": [
+   "silaba_ca",
+   "silaba_ne_a",
+   "silaba_ca",
+   "palavra_caneca"
+  ],
+  "coruja": [
+   "silaba_co",
+   "silaba_ru",
+   "silaba_ja",
+   "palavra_coruja"
+  ],
+  "camelo": [
+   "silaba_ca",
+   "silaba_me",
+   "silaba_lo",
+   "palavra_camelo"
+  ],
+  "jacare": [
+   "silaba_ja",
+   "silaba_ca",
+   "silaba_re_a",
+   "palavra_jacare"
+  ],
+  "pipoca": [
+   "silaba_pi",
+   "silaba_po_a",
+   "silaba_ca",
+   "palavra_pipoca"
+  ],
+  "menina": [
+   "silaba_me",
+   "silaba_ni",
+   "silaba_na",
+   "palavra_menina"
+  ],
+  "galinha": [
+   "silaba_ga",
+   "silaba_li",
+   "silaba_nha",
+   "palavra_galinha"
+  ],
+  "minhoca": [
+   "silaba_mi",
+   "silaba_nho_a",
+   "silaba_ca",
+   "palavra_minhoca"
+  ],
+  "abelha": [
+   "silaba_a",
+   "silaba_be",
+   "silaba_lha",
+   "palavra_abelha"
+  ],
+  "ovelha": [
+   "silaba_o",
+   "silaba_ve",
+   "silaba_lha",
+   "palavra_ovelha"
+  ],
+  "coelho": [
+   "silaba_co",
+   "silaba_e",
+   "silaba_lho",
+   "palavra_coelho"
+  ],
+  "chave": [
+   "silaba_cha",
+   "silaba_ve",
+   "palavra_chave"
+  ],
+  "chinelo": [
+   "silaba_chi",
+   "silaba_ne_a",
+   "silaba_lo",
+   "palavra_chinelo"
+  ],
+  "joaninha": [
+   "silaba_jo",
+   "silaba_a",
+   "silaba_ni",
+   "silaba_nha",
+   "palavra_joaninha"
+  ],
+  "aranha": [
+   "silaba_a",
+   "silaba_ra_c",
+   "silaba_nha",
+   "palavra_aranha"
+  ],
+  "palhaco": [
+   "silaba_pa",
+   "silaba_lha",
+   "silaba_cco",
+   "palavra_palhaco"
+  ],
+  "folha": [
+   "silaba_fo",
+   "silaba_lha",
+   "palavra_folha"
+  ],
+  "ninho": [
+   "silaba_ni",
+   "silaba_nho",
+   "palavra_ninho"
+  ],
+  "sorvete": [
+   "silaba_sor",
+   "silaba_ve",
+   "silaba_te",
+   "palavra_sorvete"
+  ],
+  "porco": [
+   "silaba_por",
+   "silaba_co",
+   "palavra_porco"
+  ],
+  "prato": [
+   "silaba_pra",
+   "silaba_to",
+   "palavra_prato"
+  ],
+  "livro": [
+   "silaba_li",
+   "silaba_vro",
+   "palavra_livro"
+  ],
+  "estrela": [
+   "silaba_es",
+   "silaba_tre",
+   "silaba_la",
+   "palavra_estrela"
+  ],
+  "flor": [
+   "silaba_flor",
+   "palavra_flor"
+  ],
+  "cachorro": [
+   "silaba_ca",
+   "silaba_chor",
+   "silaba_ro",
+   "palavra_cachorro"
+  ],
+  "aviao": [
+   "silaba_a",
+   "silaba_vi",
+   "silaba_ao_t",
+   "palavra_aviao"
+  ],
+  "dragao": [
+   "silaba_dra",
+   "silaba_gao_t",
+   "palavra_dragao"
+  ],
+  "trem": [
+   "silaba_trem",
+   "palavra_trem"
+  ],
+  "pao": [
+   "silaba_pao_t",
+   "palavra_pao"
+  ],
+  "bicicleta": [
+   "silaba_bi",
+   "silaba_ci",
+   "silaba_cle_a",
+   "silaba_ta",
+   "palavra_bicicleta"
+  ]
+ }
+}
