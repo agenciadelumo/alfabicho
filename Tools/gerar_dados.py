@@ -16,6 +16,31 @@ RAIZ = Path(__file__).resolve().parent.parent
 # nível: 1 = CV 2 sílabas · 2 = CV 3 sílabas · 3 = NH/LH/CH · 4 = sílabas complexas
 # (palavra separada por hífen, categoria, descrição para a ilustração)
 PALAVRAS = {
+    # nível 0 = vocabulário da Bicharada das Letras (figuras usadas nas atividades de letras)
+    0: [
+        ("ba-lei-a", "animal", "bicho B"), ("di-nos-sau-ro", "animal", "bicho D"),
+        ("e-le-fan-te", "animal", "bicho E"), ("hi-po-pó-ta-mo", "animal", "bicho H"),
+        ("i-gua-na", "animal", "bicho I"), ("ki-wi", "animal", "bicho K"), ("le-ão", "animal", "bicho L"),
+        ("nar-val", "animal", "bicho N"), ("qua-ti", "animal", "bicho Q"), ("ra-po-sa", "animal", "bicho R"),
+        ("ta-tu", "animal", "bicho T"), ("ur-so", "animal", "bicho U"), ("wom-bat", "animal", "bicho W"),
+        ("xe-xéu", "animal", "bicho X"), ("yak", "animal", "bicho Y"), ("ze-bra", "animal", "bicho Z"),
+        ("a-nel", "objeto", "ring"), ("es-ca-da", "objeto", "ladder"), ("es-co-va", "objeto", "toothbrush"),
+        ("i-lha", "lugar", "island"), ("i-o-iô", "brinquedo", "yo-yo"), ("i-glu", "lugar", "igloo"),
+        ("í-mã", "objeto", "magnet"), ("o-vo", "comida", "egg"), ("o-lho", "corpo", "eye"),
+        ("ô-ni-bus", "transporte", "bus"), ("u-nha", "corpo", "nails"), ("um-bi-go", "corpo", "belly button"),
+        ("me-sa", "objeto", "table"), ("mo-to", "transporte", "motorcycle"), ("lá-pis", "objeto", "pencil"),
+        ("la-ta", "objeto", "tin can"), ("ta-pe-te", "objeto", "rug"), ("te-sou-ra", "objeto", "scissors"),
+        ("fa-da", "personagem", "fairy"), ("ve-la", "objeto", "candle"), ("va-so", "objeto", "flower pot"),
+        ("vi-o-lão", "objeto", "guitar"), ("na-vi-o", "transporte", "ship"), ("nu-vem", "natureza", "cloud"),
+        ("na-riz", "corpo", "nose"), ("sol", "natureza", "sun"), ("sai-a", "roupa", "skirt"),
+        ("ro-sa", "natureza", "rose"), ("ro-da", "objeto", "wheel"), ("rei", "personagem", "king"),
+        ("ca-ma", "objeto", "bed"), ("go-ta", "natureza", "water drop"), ("gor-ro", "roupa", "beanie"),
+        ("jar-ra", "objeto", "jug"), ("ji-pe", "transporte", "jeep"), ("zí-per", "objeto", "zipper"),
+        ("xí-ca-ra", "objeto", "teacup"), ("xam-pu", "objeto", "shampoo"), ("he-li-cóp-te-ro", "transporte", "helicopter"),
+        ("quei-jo", "comida", "cheese"), ("qua-dro", "objeto", "painting"), ("ka-ra-tê", "esporte", "karate"),
+        ("su-co", "comida", "juice"), ("ma-pa", "objeto", "map"), ("pe-na", "natureza", "feather"),
+        ("bo-ta", "roupa", "boot"), ("fo-go", "natureza", "campfire"), ("cu-bo", "brinquedo", "cube"),
+    ],
     1: [
         ("bo-la", "brinquedo", "a colorful ball"),
         ("ca-sa", "lugar", "a small cozy house"),
@@ -86,6 +111,20 @@ PALAVRAS = {
 # e o timbre aberto/fechado). Referência: silabação usada na alfabetização e no
 # GraphoGame Brasil — cada sílaba limpa, pausa curta, e depois a palavra inteira.
 PRONUNCIA = {
+    "baleia": "ba lêi a", "dinossauro": "di nos sáu ro", "elefante": "e le fân te",
+    "hipopotamo": "i po pó ta mo", "iguana": "i guâ na", "kiwi": "quí ui", "leao": "le ão",
+    "narval": "nar vál", "quati": "qua tí", "raposa": "ra pô sa", "tatu": "ta tú", "urso": "úr so",
+    "wombat": "uôm bat", "xexeu": "xe xéu", "yak": "iák", "zebra": "zê bra",
+    "anel": "a nél", "escada": "es cá da", "escova": "es cô va", "ilha": "í lha", "ioio": "i o iô",
+    "iglu": "i glú", "ima": "í mã", "ovo": "ô vo", "olho": "ô lho", "onibus": "ô ni bus",
+    "unha": "ú nha", "umbigo": "um bí go", "mesa": "mê sa", "moto": "mó to", "lapis": "lá pis",
+    "lata": "lá ta", "tapete": "ta pê te", "tesoura": "te sôu ra", "fada": "fá da", "vela": "vé la",
+    "vaso": "vá so", "violao": "vi o lão", "navio": "na ví o", "nuvem": "nú vem", "nariz": "na ríz",
+    "sol": "sól", "saia": "sái a", "rosa": "ró sa", "roda": "ró da", "rei": "rêi", "cama": "câ ma",
+    "gota": "gô ta", "gorro": "gôr ro", "jarra": "jár ra", "jipe": "jí pe", "ziper": "zí per",
+    "xicara": "xí ca ra", "xampu": "xam pú", "helicoptero": "e li cóp te ro", "queijo": "quêi jo",
+    "quadro": "quá dro", "karate": "ca ra tê", "suco": "sú co", "mapa": "má pa", "pena": "pê na",
+    "bota": "bó ta", "fogo": "fô go", "cubo": "cú bo",
     "bola": "bó la", "casa": "cá sa", "dado": "dá do", "gato": "gá to",
     "pato": "pá to", "sapo": "sá po", "vaca": "vá ca", "faca": "fá ca",
     "bolo": "bô lo", "mala": "má la", "uva": "ú va", "dedo": "dê do",
@@ -135,6 +174,31 @@ FALAS = [
     ("fim_fase", "Você terminou a fase! Ganhou estrelas!"),
     ("novo_nivel", "Um novo nível foi liberado!"),
     ("tchau", "Até a próxima! Tchau!"),
+    # ---- plataforma Vila das Letras ----
+    ("ola_vila", "Oi! Eu sou a Pipoca! Bem-vindo à Vila das Letras! Vamos fazer amizade com as letras?"),
+    ("quem_joga", "Quem vai brincar hoje?"),
+    ("novo_perfil", "Escolha um bichinho para ser você!"),
+    ("vila_escolha", "Escolha um lugar da vila!"),
+    ("regiao_escolha", "Com qual letra você quer brincar?"),
+    ("casa_letra", "Escolha uma brincadeira!"),
+    ("instr_conhecer", "Toque nas letras e nas figuras para ouvir!"),
+    ("instr_tracar", "Passe o dedo por cima da letra, seguindo os pontinhos!"),
+    ("instr_caca_som", "Qual figura começa com este som?"),
+    ("instr_estoura", "Estoure só os balões com esta letra!"),
+    ("instr_junta", "Junte as letras para formar a sílaba!"),
+    ("instr_leitura", "Leia a palavra e toque na figura certa!"),
+    ("instr_ditado", "Escute a palavra e monte com as letras!"),
+    ("amizade", "Oba! Vocês agora são amigos! Ganhou uma figurinha nova!"),
+    ("medalha", "Uau! Você ganhou uma medalha!"),
+    ("missao", "Esta é a missão de hoje! Vamos lá?"),
+    ("missao_fim", "Missão cumprida! Você é incrível!"),
+    ("regiao_completa", "Você fez amizade com todos daqui! Vamos fazer uma festa!"),
+    ("volte_amanha", "Que bom te ver de novo!"),
+    ("dormindo", "Esse bichinho ainda está dormindo. Faça amizade com os outros primeiro!"),
+    ("album", "Este é o seu álbum de figurinhas!"),
+    ("sondagem", "Vamos ver o que você já sabe? É só uma brincadeira!"),
+    ("sondagem_fim", "Pronto! Agora eu sei por onde começar!"),
+    ("ilha", "Bem-vindo à Ilha das Sílabas!"),
 ]
 
 
@@ -158,7 +222,8 @@ def main() -> None:
                 "silabas": partes,
                 "nivel": nivel,
                 "categoria": categoria,
-                "imagem": f"Palavras/{pid}",
+                # os bichos da Bicharada usam a arte do personagem
+                "imagem": f"Letras/{desc[-1]}" if desc.startswith("bicho ") else f"Palavras/{pid}",
                 "audio": f"Voz/palavra_{pid}",
                 # "pi · pó · ca... Pipoca!" (silabação + palavra)
                 "audioSoletrar": f"Voz/soletrar_{pid}",

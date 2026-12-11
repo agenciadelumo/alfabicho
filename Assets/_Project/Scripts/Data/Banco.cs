@@ -52,6 +52,7 @@ namespace JogoDasSilabas
     {
         static BancoJson dados;
         static Dictionary<string, Fala> falas;
+        static Dictionary<string, Palavra> porId;
 
         static BancoJson D
         {
@@ -66,6 +67,7 @@ namespace JogoDasSilabas
                 }
                 else dados = JsonUtility.FromJson<BancoJson>(txt.text);
                 falas = dados.falas.ToDictionary(f => f.id);
+                porId = dados.palavras.ToDictionary(p => p.id);
                 return dados;
             }
         }
@@ -85,6 +87,12 @@ namespace JogoDasSilabas
         {
             _ = D;
             return falas.TryGetValue(id, out var f) ? f : null;
+        }
+
+        public static Palavra Palavra(string id)
+        {
+            _ = D;
+            return id != null && porId.TryGetValue(id, out var p) ? p : null;
         }
 
         public static Sprite Imagem(Palavra p) => Resources.Load<Sprite>(p.imagem);

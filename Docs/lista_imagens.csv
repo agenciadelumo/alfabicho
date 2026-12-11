@@ -1,4 +1,68 @@
 arquivo,nivel,palavra,descricao
+baleia,0,baleia,bicho B
+dinossauro,0,dinossauro,bicho D
+elefante,0,elefante,bicho E
+hipopotamo,0,hipopótamo,bicho H
+iguana,0,iguana,bicho I
+kiwi,0,kiwi,bicho K
+leao,0,leão,bicho L
+narval,0,narval,bicho N
+quati,0,quati,bicho Q
+raposa,0,raposa,bicho R
+tatu,0,tatu,bicho T
+urso,0,urso,bicho U
+wombat,0,wombat,bicho W
+xexeu,0,xexéu,bicho X
+yak,0,yak,bicho Y
+zebra,0,zebra,bicho Z
+anel,0,anel,ring
+escada,0,escada,ladder
+escova,0,escova,toothbrush
+ilha,0,ilha,island
+ioio,0,ioiô,yo-yo
+iglu,0,iglu,igloo
+ima,0,ímã,magnet
+ovo,0,ovo,egg
+olho,0,olho,eye
+onibus,0,ônibus,bus
+unha,0,unha,nails
+umbigo,0,umbigo,belly button
+mesa,0,mesa,table
+moto,0,moto,motorcycle
+lapis,0,lápis,pencil
+lata,0,lata,tin can
+tapete,0,tapete,rug
+tesoura,0,tesoura,scissors
+fada,0,fada,fairy
+vela,0,vela,candle
+vaso,0,vaso,flower pot
+violao,0,violão,guitar
+navio,0,navio,ship
+nuvem,0,nuvem,cloud
+nariz,0,nariz,nose
+sol,0,sol,sun
+saia,0,saia,skirt
+rosa,0,rosa,rose
+roda,0,roda,wheel
+rei,0,rei,king
+cama,0,cama,bed
+gota,0,gota,water drop
+gorro,0,gorro,beanie
+jarra,0,jarra,jug
+jipe,0,jipe,jeep
+ziper,0,zíper,zipper
+xicara,0,xícara,teacup
+xampu,0,xampu,shampoo
+helicoptero,0,helicóptero,helicopter
+queijo,0,queijo,cheese
+quadro,0,quadro,painting
+karate,0,karatê,karate
+suco,0,suco,juice
+mapa,0,mapa,map
+pena,0,pena,feather
+bota,0,bota,boot
+fogo,0,fogo,campfire
+cubo,0,cubo,cube
 bola,1,bola,a colorful ball
 casa,1,casa,a small cozy house
 dado,1,dado,a dice

@@ -6,7 +6,10 @@ using UnityEngine.UI;
 
 namespace JogoDasSilabas
 {
-    /// <summary>Telas: Abertura → Mapa de níveis → Escolha da brincadeira → Jogo → Resultado (+ Opções).</summary>
+    /// <summary>
+    /// Ilha das Sílabas (o jogo de sílabas original): Mapa de níveis → Escolha da brincadeira → Jogo → Resultado.
+    /// Também as Opções. A abertura e a Vila ficam em TelasVila.cs.
+    /// </summary>
     public partial class Jogo
     {
         int nivelAtual = 1;
@@ -20,45 +23,6 @@ namespace JogoDasSilabas
             (Modo.Memoria, "Memória", "instr_memoria", "coruja", Cores.Roxo),
             (Modo.Roleta, "Roleta", "instr_roleta", "pipa", Cores.Rosa),
         };
-
-        // ------------------------------------------------------------------ Abertura
-        public void MostrarAbertura()
-        {
-            TrocarTela(tela =>
-            {
-                PosicionarPipoca(new Vector2(0.27f, 0.12f), 1.25f);
-                Pipoca.Pose(Pipoca.Acenando);
-
-                var titulo = UIKit.Texto(tela, "Jogo das\nSílabas", 170, Cores.Amarelo, TextAlignmentOptions.Center, 0.25f);
-                titulo.rectTransform.Posicionar(new Vector2(0.66f, 0.68f), new Vector2(1000, 420));
-                titulo.lineSpacing = -25;
-                Anim.Pop(titulo.rectTransform, 0.6f, 0.2f);
-                Anim.Rodar(titulo.rectTransform, "flutuar", Flutuar(titulo.rectTransform, 10f, 1.4f));
-
-                var jogar = UIKit.Botao(tela, "Jogar", new Vector2(420, 190), Cores.Acerto, () =>
-                {
-                    Som.I.TocarMusica("tema_menu");
-                    StartCoroutine(AberturaParaMapa());
-                }, null, Formas.Triangulo);
-                ((RectTransform)jogar.transform).Posicionar(new Vector2(0.66f, 0.28f), new Vector2(420, 190));
-                Anim.Pop(jogar.transform, 0.5f, 0.6f);
-                StartCoroutine(PulsarDepois(jogar.transform, 1.2f));
-
-                var opcoes = UIKit.Botao(tela, "Opcoes", new Vector2(120, 120), Cores.Cinza, MostrarOpcoes, null, Formas.Engrenagem);
-                ((RectTransform)opcoes.transform).Posicionar(new Vector2(1f, 1f), new Vector2(120, 120), new Vector2(-90, -90));
-            });
-        }
-
-        IEnumerator AberturaParaMapa()
-        {
-            if (!jaCumprimentou)
-            {
-                jaCumprimentou = true;
-                Pipoca.Comemorar();
-                yield return Pipoca.Dizer("ola");
-            }
-            MostrarMapa();
-        }
 
         static IEnumerator PulsarDepois(Transform t, float atraso)
         {
@@ -79,15 +43,23 @@ namespace JogoDasSilabas
         }
 
         // ------------------------------------------------------------------ Mapa
+        bool cumprimentouIlha;
+
         public void MostrarMapa()
         {
             Som.I.TocarMusica("tema_menu");
+            Cenario.I?.Definir("Cenarios/ilha", 0.1f);
             TrocarTela(tela =>
             {
                 PosicionarPipoca(new Vector2(0.1f, 0.04f), 0.85f);
                 Pipoca.Pose(Pipoca.Apontando);
 
-                BotaoVoltar(tela, MostrarAbertura);
+                BotaoVoltar(tela, () => MostrarVila());
+                if (!cumprimentouIlha)
+                {
+                    cumprimentouIlha = true;
+                    StartCoroutine(Pipoca.Dizer("ilha"));
+                }
 
                 int n = Banco.TotalNiveis;
                 // ilhas em zigue-zague, como uma trilha
@@ -120,7 +92,7 @@ namespace JogoDasSilabas
             rt.Posicionar(ancora, new Vector2(300, 300));
             Anim.Pop(rt, 0.45f, 0.1f + ordem * 0.12f);
 
-            var face = b.face;
+            var face = b.Conteudo;
             if (livre)
             {
                 var num = UIKit.Texto(face, nivel.ToString(), 150, Color.white, TextAlignmentOptions.Center, 0.2f);
@@ -128,20 +100,24 @@ namespace JogoDasSilabas
             }
             else
             {
-                var cad = UIKit.Imagem(face, "Cadeado", Formas.Cadeado, Color.white);
+                var cad = UIKit.Imagem(face, "Cadeado", Pele.IcCadeado, Color.white);
                 cad.rectTransform.Posicionar(new Vector2(0.5f, 0.55f), new Vector2(130, 130));
             }
-            var nome = UIKit.Texto(rt, Banco.NomeNivel(nivel), 40, Cores.Contorno);
-            nome.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(380, 60), new Vector2(0, -40));
+            var placa = Pele.Painel(rt, "Placa", new Vector2(380, 80), false);
+            placa.rectTransform.Posicionar(new Vector2(0.5f, 0f), placa.rectTransform.sizeDelta, new Vector2(0, -40));
+            placa.raycastTarget = false;
+            var nome = UIKit.Texto(placa.transform, Banco.NomeNivel(nivel), 36, Cores.Contorno);
             var est = UIKit.Texto(face, $"{Progresso.EstrelasDoNivel(nivel)}/15", 36, Color.white, TextAlignmentOptions.Center, 0.2f);
             est.rectTransform.Posicionar(new Vector2(0.58f, 0.2f), new Vector2(160, 60));
             var estIc = UIKit.Imagem(face, "Estrela", Formas.Estrela, Cores.Amarelo);
+            Pele.PintarEstrela(estIc, true);
             estIc.rectTransform.Posicionar(new Vector2(0.32f, 0.2f), new Vector2(54, 54));
         }
 
         // ------------------------------------------------------------------ Escolha
         public void MostrarEscolha()
         {
+            Cenario.I?.Definir("Cenarios/ilha", 0.25f);
             TrocarTela(tela =>
             {
                 PosicionarPipoca(new Vector2(0.1f, 0.04f), 0.85f);
@@ -162,11 +138,11 @@ namespace JogoDasSilabas
                     rt.Posicionar(new Vector2(x, y), new Vector2(400, 300));
                     Anim.Pop(rt, 0.4f, 0.1f + i * 0.08f);
 
-                    var ic = UIKit.Imagem(b.face, "Icone", Resources.Load<Sprite>("Palavras/" + m.icone));
+                    var ic = UIKit.Imagem(b.Conteudo, "Icone", Resources.Load<Sprite>("Palavras/" + m.icone));
                     ic.rectTransform.Posicionar(new Vector2(0.5f, 0.62f), new Vector2(170, 170));
-                    var nome = UIKit.Texto(b.face, m.nome, 50, Color.white, TextAlignmentOptions.Center, 0.2f);
+                    var nome = UIKit.Texto(b.Conteudo, m.nome, 50, Color.white, TextAlignmentOptions.Center, 0.2f);
                     nome.rectTransform.Posicionar(new Vector2(0.5f, 0.17f), new Vector2(380, 70));
-                    Estrelas(b.face, Progresso.Estrelas(m.modo, nivelAtual), new Vector2(0.5f, 1f), 58, new Vector2(0, 8));
+                    Estrelas(rt, Progresso.Estrelas(m.modo, nivelAtual), new Vector2(0.5f, 1f), 58, new Vector2(0, 8));
                 }
                 StartCoroutine(Pipoca.Dizer("escolha_jogo", Pipoca.Joinha));
             });
@@ -179,7 +155,8 @@ namespace JogoDasSilabas
             linha.Posicionar(ancora, new Vector2(tamanho * 3.3f, tamanho), deslocamento);
             for (int i = 0; i < 3; i++)
             {
-                var e = UIKit.Imagem(linha, "E" + i, Formas.Estrela, i < cheias ? Cores.Amarelo : new Color(1, 1, 1, 0.45f));
+                var e = UIKit.Imagem(linha, "E" + i, Formas.Estrela, Color.white);
+                Pele.PintarEstrela(e, i < cheias);
                 e.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(tamanho, tamanho), new Vector2((i - 1) * tamanho * 1.1f, i == 1 ? tamanho * 0.15f : 0f));
             }
             return linha;
@@ -187,16 +164,22 @@ namespace JogoDasSilabas
 
         void BotaoVoltar(RectTransform tela, Action acao)
         {
-            var b = UIKit.Botao(tela, "Voltar", new Vector2(130, 130), Cores.Coral, acao, null, Formas.Triangulo);
+            var icone = Pele.IcVoltar;
+            var b = UIKit.Botao(tela, "Voltar", new Vector2(130, 130), Cores.Coral, acao, null, icone, Formas.Circulo);
             var rt = (RectTransform)b.transform;
             rt.Posicionar(new Vector2(0f, 1f), new Vector2(130, 130), new Vector2(95, -95));
-            rt.Find("Face/Icone").localEulerAngles = new Vector3(0, 0, 180);
+            if (icone == Formas.Triangulo)
+            {
+                var ic = b.Conteudo.Find("Icone");
+                if (ic != null) ic.localEulerAngles = new Vector3(0, 0, 180);
+            }
         }
 
         // ------------------------------------------------------------------ Jogo
         public void IniciarModo(Modo modo)
         {
             Som.I.TocarMusica("trilha_jogo");
+            Cenario.I?.Definir("Cenarios/ilha", 0.45f);
             TrocarTela(tela =>
             {
                 PosicionarPipoca(new Vector2(0.09f, 0.02f), 0.7f);
@@ -216,8 +199,7 @@ namespace JogoDasSilabas
                 };
 
                 BotaoVoltar(tela, MostrarEscolha);
-                var ouvir = UIKit.Botao(tela, "Ouvir", new Vector2(130, 130), Cores.Azul, m.RepetirAudio, null, Formas.AltoFalante);
-                ((RectTransform)ouvir.transform).Posicionar(new Vector2(1f, 1f), new Vector2(130, 130), new Vector2(-95, -95));
+                BotaoOuvir(tela, m.RepetirAudio);
 
                 m.Iniciar(this, modo, nivelAtual, area, CriarBarraProgresso(tela), estrelas => MostrarResultado(modo, estrelas));
             });
@@ -240,11 +222,8 @@ namespace JogoDasSilabas
                 PosicionarPipoca(new Vector2(0.2f, 0.06f), 1.05f);
                 Pipoca.Pose(Pipoca.Comemorando);
 
-                var painel = UIKit.Imagem(tela, "Painel", Formas.Arredondado, Cores.Creme, true).rectTransform;
-                painel.Posicionar(new Vector2(0.64f, 0.52f), new Vector2(900, 700));
-                var sombra = painel.gameObject.AddComponent<Shadow>();
-                sombra.effectColor = new Color(0, 0, 0, 0.25f);
-                sombra.effectDistance = new Vector2(0, -12);
+                var painel = Pele.Painel(tela, "Painel", new Vector2(960, 720)).rectTransform;
+                painel.Posicionar(new Vector2(0.64f, 0.52f), painel.sizeDelta);
                 Anim.Pop(painel, 0.45f);
 
                 var titulo = UIKit.Texto(painel, "Muito bem!", 100, Cores.Coral, TextAlignmentOptions.Center, 0.15f);
@@ -255,7 +234,7 @@ namespace JogoDasSilabas
 
                 var denovo = UIKit.Botao(painel, "DeNovo", new Vector2(220, 170), Cores.Azul, () => IniciarModo(modo), null, Formas.Repetir);
                 ((RectTransform)denovo.transform).Posicionar(new Vector2(0.3f, 0.17f), new Vector2(220, 170));
-                var seguir = UIKit.Botao(painel, "Seguir", new Vector2(220, 170), Cores.Acerto, MostrarEscolha, null, Formas.Triangulo);
+                var seguir = UIKit.Botao(painel, "Seguir", new Vector2(220, 170), Cores.Acerto, MostrarEscolha, null, Pele.IcPlay);
                 ((RectTransform)seguir.transform).Posicionar(new Vector2(0.7f, 0.17f), new Vector2(220, 170));
             });
         }
@@ -267,7 +246,7 @@ namespace JogoDasSilabas
             for (int i = 0; i < estrelas; i++)
             {
                 var e = linha.GetChild(i).GetComponent<Image>();
-                e.color = Cores.Amarelo;
+                Pele.PintarEstrela(e, true);
                 Anim.Pop(e.transform, 0.4f);
                 Som.I.Efeito("estrela", 0f);
                 Efeitos.Brilho(e.rectTransform, 8);
@@ -286,14 +265,15 @@ namespace JogoDasSilabas
         // ------------------------------------------------------------------ Opções
         public void MostrarOpcoes()
         {
+            Cenario.I?.Definir("Cenarios/praca", 0.35f);
             TrocarTela(tela =>
             {
                 PosicionarPipoca(new Vector2(0.1f, 0.04f), 0.8f, true, true);
                 Pipoca.Pose(Pipoca.Joinha);
                 BotaoVoltar(tela, MostrarAbertura);
 
-                var painel = UIKit.Imagem(tela, "Painel", Formas.Arredondado, Cores.Creme, true).rectTransform;
-                painel.Posicionar(new Vector2(0.56f, 0.48f), new Vector2(1180, 820));
+                var painel = Pele.Painel(tela, "Painel", new Vector2(1240, 900)).rectTransform;
+                painel.Posicionar(new Vector2(0.56f, 0.48f), painel.sizeDelta);
 
                 var titulo = UIKit.Texto(painel, "Opções", 80, Cores.Contorno);
                 titulo.rectTransform.Posicionar(new Vector2(0.5f, 0.92f), new Vector2(800, 110));
@@ -315,14 +295,18 @@ namespace JogoDasSilabas
         {
             var prof = painel.Find("Professor");
             if (prof != null) Destroy(prof.gameObject);
-            Chave(painel, "Liberar todos os níveis", 0.2f, () => Progresso.TodosLiberados, v => Progresso.TodosLiberados = v);
-            var apagar = UIKit.Botao(painel, "Apagar", new Vector2(420, 90), Cores.Coral, () =>
+            Chave(painel, "Liberar todas as letras e níveis", 0.22f, () => Progresso.TodosLiberados, v => Progresso.TodosLiberados = v);
+            var painelProf = UIKit.Botao(painel, "PainelProf", new Vector2(460, 100), Cores.Roxo, MostrarPainelProfessor, "Painel do professor");
+            ((RectTransform)painelProf.transform).Posicionar(new Vector2(0.3f, 0.1f), new Vector2(460, 100));
+            var apagar = UIKit.Botao(painel, "Apagar", new Vector2(420, 100), Cores.Coral, null, "Apagar tudo (segure)");
+            ((RectTransform)apagar.transform).Posicionar(new Vector2(0.72f, 0.1f), new Vector2(420, 100));
+            var seg = apagar.gameObject.AddComponent<Segurar>();
+            seg.aoCompletar = () =>
             {
                 Progresso.ApagarTudo();
                 Som.I.Efeito("erro");
                 MostrarAbertura();
-            }, "Apagar progresso");
-            ((RectTransform)apagar.transform).Posicionar(new Vector2(0.5f, 0.07f), new Vector2(420, 90));
+            };
         }
 
         void Nivelador(RectTransform pai, string rotulo, float y, Func<float> ler, Action<float> gravar)
@@ -330,7 +314,7 @@ namespace JogoDasSilabas
             var t = UIKit.Texto(pai, rotulo, 50, Cores.Contorno, TextAlignmentOptions.Right);
             t.rectTransform.Posicionar(new Vector2(0.28f, y), new Vector2(360, 80));
             const int passos = 5;
-            var blocos = new Image[passos + 1];
+            var blocos = new Botao[passos + 1];
             for (int i = 0; i <= passos; i++)
             {
                 int idx = i;
@@ -342,12 +326,12 @@ namespace JogoDasSilabas
                     if (rotulo == "Voz") Pipoca.DizerSemEsperar("acerto_1");
                 }, i == 0 ? "0" : null);
                 ((RectTransform)b.transform).Posicionar(new Vector2(0.38f + i * 0.085f, y), new Vector2(90, 80 + i * 6));
-                blocos[i] = b.face.GetComponent<Image>();
+                blocos[i] = b;
             }
             void Pintar()
             {
                 int atual = Mathf.RoundToInt(ler() * passos);
-                for (int i = 0; i <= passos; i++) blocos[i].color = i <= atual && atual > 0 && i > 0 ? Cores.Azul : (i == 0 && atual == 0 ? Cores.Coral : Cores.Cinza);
+                for (int i = 0; i <= passos; i++) blocos[i].Pintar(i <= atual && atual > 0 && i > 0 ? Cores.Azul : (i == 0 && atual == 0 ? Cores.Coral : Cores.Cinza));
             }
             Pintar();
         }
@@ -361,7 +345,7 @@ namespace JogoDasSilabas
             {
                 gravar(!ler());
                 PlayerPrefs.Save();
-                b.face.GetComponent<Image>().color = ler() ? Cores.Acerto : Cores.Cinza;
+                b.Pintar(ler() ? Cores.Acerto : Cores.Cinza);
                 b.face.GetComponentInChildren<TextMeshProUGUI>().text = ler() ? "Sim" : "Não";
             }, ler() ? "Sim" : "Não");
             ((RectTransform)b.transform).Posicionar(new Vector2(0.82f, y), new Vector2(200, 90));
@@ -372,16 +356,19 @@ namespace JogoDasSilabas
     public class BarraProgresso : MonoBehaviour
     {
         Image[] bolinhas = new Image[0];
+        bool[] cheias;
 
         public void Configurar(int total)
         {
             UIKit.Limpar(transform);
+            cheias = null;
             bolinhas = new Image[total];
             var rt = (RectTransform)transform;
             for (int i = 0; i < total; i++)
             {
                 var b = UIKit.Imagem(rt, "B" + i, Formas.Circulo, new Color(1, 1, 1, 0.6f));
-                b.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(54, 54), new Vector2((i - (total - 1) / 2f) * 80f, 0));
+                if (Pele.Ativa) Pele.PintarEstrela(b, false);
+                b.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(64, 64), new Vector2((i - (total - 1) / 2f) * 80f, 0));
                 bolinhas[i] = b;
             }
         }
@@ -391,10 +378,13 @@ namespace JogoDasSilabas
             for (int i = 0; i < bolinhas.Length; i++)
             {
                 bool cheia = i < feitas;
-                var cor = cheia ? Cores.Amarelo : new Color(1, 1, 1, 0.6f);
-                if (bolinhas[i].color != cor && cheia) Anim.Pop(bolinhas[i].transform, 0.3f);
-                bolinhas[i].color = cor;
+                bool era = cheias != null && i < cheias.Length && cheias[i];
+                if (cheia && !era) Anim.Pop(bolinhas[i].transform, 0.3f);
+                if (Pele.Ativa) Pele.PintarEstrela(bolinhas[i], cheia);
+                else bolinhas[i].color = cheia ? Cores.Amarelo : new Color(1, 1, 1, 0.6f);
             }
+            cheias = new bool[bolinhas.Length];
+            for (int i = 0; i < cheias.Length; i++) cheias[i] = i < feitas;
         }
     }
 

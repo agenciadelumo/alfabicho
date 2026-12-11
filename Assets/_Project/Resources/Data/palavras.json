@@ -20,6 +20,1413 @@
   ],
   "palavras": [
     {
+      "id": "baleia",
+      "texto": "baleia",
+      "silabas": [
+        "ba",
+        "lei",
+        "a"
+      ],
+      "nivel": 0,
+      "categoria": "animal",
+      "imagem": "Letras/B",
+      "audio": "Voz/palavra_baleia",
+      "audioSoletrar": "Voz/soletrar_baleia",
+      "audioSilabas": [
+        "Voz/sil_baleia_1",
+        "Voz/sil_baleia_2",
+        "Voz/sil_baleia_3"
+      ],
+      "falar": [
+        "ba",
+        "lêi",
+        "a"
+      ]
+    },
+    {
+      "id": "dinossauro",
+      "texto": "dinossauro",
+      "silabas": [
+        "di",
+        "nos",
+        "sau",
+        "ro"
+      ],
+      "nivel": 0,
+      "categoria": "animal",
+      "imagem": "Letras/D",
+      "audio": "Voz/palavra_dinossauro",
+      "audioSoletrar": "Voz/soletrar_dinossauro",
+      "audioSilabas": [
+        "Voz/sil_dinossauro_1",
+        "Voz/sil_dinossauro_2",
+        "Voz/sil_dinossauro_3",
+        "Voz/sil_dinossauro_4"
+      ],
+      "falar": [
+        "di",
+        "nos",
+        "sáu",
+        "ro"
+      ]
+    },
+    {
+      "id": "elefante",
+      "texto": "elefante",
+      "silabas": [
+        "e",
+        "le",
+        "fan",
+        "te"
+      ],
+      "nivel": 0,
+      "categoria": "animal",
+      "imagem": "Letras/E",
+      "audio": "Voz/palavra_elefante",
+      "audioSoletrar": "Voz/soletrar_elefante",
+      "audioSilabas": [
+        "Voz/sil_elefante_1",
+        "Voz/sil_elefante_2",
+        "Voz/sil_elefante_3",
+        "Voz/sil_elefante_4"
+      ],
+      "falar": [
+        "e",
+        "le",
+        "fân",
+        "te"
+      ]
+    },
+    {
+      "id": "hipopotamo",
+      "texto": "hipopótamo",
+      "silabas": [
+        "hi",
+        "po",
+        "pó",
+        "ta",
+        "mo"
+      ],
+      "nivel": 0,
+      "categoria": "animal",
+      "imagem": "Letras/H",
+      "audio": "Voz/palavra_hipopotamo",
+      "audioSoletrar": "Voz/soletrar_hipopotamo",
+      "audioSilabas": [
+        "Voz/sil_hipopotamo_1",
+        "Voz/sil_hipopotamo_2",
+        "Voz/sil_hipopotamo_3",
+        "Voz/sil_hipopotamo_4",
+        "Voz/sil_hipopotamo_5"
+      ],
+      "falar": [
+        "i",
+        "po",
+        "pó",
+        "ta",
+        "mo"
+      ]
+    },
+    {
+      "id": "iguana",
+      "texto": "iguana",
+      "silabas": [
+        "i",
+        "gua",
+        "na"
+      ],
+      "nivel": 0,
+      "categoria": "animal",
+      "imagem": "Letras/I",
+      "audio": "Voz/palavra_iguana",
+      "audioSoletrar": "Voz/soletrar_iguana",
+      "audioSilabas": [
+        "Voz/sil_iguana_1",
+        "Voz/sil_iguana_2",
+        "Voz/sil_iguana_3"
+      ],
+      "falar": [
+        "i",
+        "guâ",
+        "na"
+      ]
+    },
+    {
+      "id": "kiwi",
+      "texto": "kiwi",
+      "silabas": [
+        "ki",
+        "wi"
+      ],
+      "nivel": 0,
+      "categoria": "animal",
+      "imagem": "Letras/K",
+      "audio": "Voz/palavra_kiwi",
+      "audioSoletrar": "Voz/soletrar_kiwi",
+      "audioSilabas": [
+        "Voz/sil_kiwi_1",
+        "Voz/sil_kiwi_2"
+      ],
+      "falar": [
+        "quí",
+        "ui"
+      ]
+    },
+    {
+      "id": "leao",
+      "texto": "leão",
+      "silabas": [
+        "le",
+        "ão"
+      ],
+      "nivel": 0,
+      "categoria": "animal",
+      "imagem": "Letras/L",
+      "audio": "Voz/palavra_leao",
+      "audioSoletrar": "Voz/soletrar_leao",
+      "audioSilabas": [
+        "Voz/sil_leao_1",
+        "Voz/sil_leao_2"
+      ],
+      "falar": [
+        "le",
+        "ão"
+      ]
+    },
+    {
+      "id": "narval",
+      "texto": "narval",
+      "silabas": [
+        "nar",
+        "val"
+      ],
+      "nivel": 0,
+      "categoria": "animal",
+      "imagem": "Letras/N",
+      "audio": "Voz/palavra_narval",
+      "audioSoletrar": "Voz/soletrar_narval",
+      "audioSilabas": [
+        "Voz/sil_narval_1",
+        "Voz/sil_narval_2"
+      ],
+      "falar": [
+        "nar",
+        "vál"
+      ]
+    },
+    {
+      "id": "quati",
+      "texto": "quati",
+      "silabas": [
+        "qua",
+        "ti"
+      ],
+      "nivel": 0,
+      "categoria": "animal",
+      "imagem": "Letras/Q",
+      "audio": "Voz/palavra_quati",
+      "audioSoletrar": "Voz/soletrar_quati",
+      "audioSilabas": [
+        "Voz/sil_quati_1",
+        "Voz/sil_quati_2"
+      ],
+      "falar": [
+        "qua",
+        "tí"
+      ]
+    },
+    {
+      "id": "raposa",
+      "texto": "raposa",
+      "silabas": [
+        "ra",
+        "po",
+        "sa"
+      ],
+      "nivel": 0,
+      "categoria": "animal",
+      "imagem": "Letras/R",
+      "audio": "Voz/palavra_raposa",
+      "audioSoletrar": "Voz/soletrar_raposa",
+      "audioSilabas": [
+        "Voz/sil_raposa_1",
+        "Voz/sil_raposa_2",
+        "Voz/sil_raposa_3"
+      ],
+      "falar": [
+        "ra",
+        "pô",
+        "sa"
+      ]
+    },
+    {
+      "id": "tatu",
+      "texto": "tatu",
+      "silabas": [
+        "ta",
+        "tu"
+      ],
+      "nivel": 0,
+      "categoria": "animal",
+      "imagem": "Letras/T",
+      "audio": "Voz/palavra_tatu",
+      "audioSoletrar": "Voz/soletrar_tatu",
+      "audioSilabas": [
+        "Voz/sil_tatu_1",
+        "Voz/sil_tatu_2"
+      ],
+      "falar": [
+        "ta",
+        "tú"
+      ]
+    },
+    {
+      "id": "urso",
+      "texto": "urso",
+      "silabas": [
+        "ur",
+        "so"
+      ],
+      "nivel": 0,
+      "categoria": "animal",
+      "imagem": "Letras/U",
+      "audio": "Voz/palavra_urso",
+      "audioSoletrar": "Voz/soletrar_urso",
+      "audioSilabas": [
+        "Voz/sil_urso_1",
+        "Voz/sil_urso_2"
+      ],
+      "falar": [
+        "úr",
+        "so"
+      ]
+    },
+    {
+      "id": "wombat",
+      "texto": "wombat",
+      "silabas": [
+        "wom",
+        "bat"
+      ],
+      "nivel": 0,
+      "categoria": "animal",
+      "imagem": "Letras/W",
+      "audio": "Voz/palavra_wombat",
+      "audioSoletrar": "Voz/soletrar_wombat",
+      "audioSilabas": [
+        "Voz/sil_wombat_1",
+        "Voz/sil_wombat_2"
+      ],
+      "falar": [
+        "uôm",
+        "bat"
+      ]
+    },
+    {
+      "id": "xexeu",
+      "texto": "xexéu",
+      "silabas": [
+        "xe",
+        "xéu"
+      ],
+      "nivel": 0,
+      "categoria": "animal",
+      "imagem": "Letras/X",
+      "audio": "Voz/palavra_xexeu",
+      "audioSoletrar": "Voz/soletrar_xexeu",
+      "audioSilabas": [
+        "Voz/sil_xexeu_1",
+        "Voz/sil_xexeu_2"
+      ],
+      "falar": [
+        "xe",
+        "xéu"
+      ]
+    },
+    {
+      "id": "yak",
+      "texto": "yak",
+      "silabas": [
+        "yak"
+      ],
+      "nivel": 0,
+      "categoria": "animal",
+      "imagem": "Letras/Y",
+      "audio": "Voz/palavra_yak",
+      "audioSoletrar": "Voz/soletrar_yak",
+      "audioSilabas": [
+        "Voz/sil_yak_1"
+      ],
+      "falar": [
+        "iák"
+      ]
+    },
+    {
+      "id": "zebra",
+      "texto": "zebra",
+      "silabas": [
+        "ze",
+        "bra"
+      ],
+      "nivel": 0,
+      "categoria": "animal",
+      "imagem": "Letras/Z",
+      "audio": "Voz/palavra_zebra",
+      "audioSoletrar": "Voz/soletrar_zebra",
+      "audioSilabas": [
+        "Voz/sil_zebra_1",
+        "Voz/sil_zebra_2"
+      ],
+      "falar": [
+        "zê",
+        "bra"
+      ]
+    },
+    {
+      "id": "anel",
+      "texto": "anel",
+      "silabas": [
+        "a",
+        "nel"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/anel",
+      "audio": "Voz/palavra_anel",
+      "audioSoletrar": "Voz/soletrar_anel",
+      "audioSilabas": [
+        "Voz/sil_anel_1",
+        "Voz/sil_anel_2"
+      ],
+      "falar": [
+        "a",
+        "nél"
+      ]
+    },
+    {
+      "id": "escada",
+      "texto": "escada",
+      "silabas": [
+        "es",
+        "ca",
+        "da"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/escada",
+      "audio": "Voz/palavra_escada",
+      "audioSoletrar": "Voz/soletrar_escada",
+      "audioSilabas": [
+        "Voz/sil_escada_1",
+        "Voz/sil_escada_2",
+        "Voz/sil_escada_3"
+      ],
+      "falar": [
+        "es",
+        "cá",
+        "da"
+      ]
+    },
+    {
+      "id": "escova",
+      "texto": "escova",
+      "silabas": [
+        "es",
+        "co",
+        "va"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/escova",
+      "audio": "Voz/palavra_escova",
+      "audioSoletrar": "Voz/soletrar_escova",
+      "audioSilabas": [
+        "Voz/sil_escova_1",
+        "Voz/sil_escova_2",
+        "Voz/sil_escova_3"
+      ],
+      "falar": [
+        "es",
+        "cô",
+        "va"
+      ]
+    },
+    {
+      "id": "ilha",
+      "texto": "ilha",
+      "silabas": [
+        "i",
+        "lha"
+      ],
+      "nivel": 0,
+      "categoria": "lugar",
+      "imagem": "Palavras/ilha",
+      "audio": "Voz/palavra_ilha",
+      "audioSoletrar": "Voz/soletrar_ilha",
+      "audioSilabas": [
+        "Voz/sil_ilha_1",
+        "Voz/sil_ilha_2"
+      ],
+      "falar": [
+        "í",
+        "lha"
+      ]
+    },
+    {
+      "id": "ioio",
+      "texto": "ioiô",
+      "silabas": [
+        "i",
+        "o",
+        "iô"
+      ],
+      "nivel": 0,
+      "categoria": "brinquedo",
+      "imagem": "Palavras/ioio",
+      "audio": "Voz/palavra_ioio",
+      "audioSoletrar": "Voz/soletrar_ioio",
+      "audioSilabas": [
+        "Voz/sil_ioio_1",
+        "Voz/sil_ioio_2",
+        "Voz/sil_ioio_3"
+      ],
+      "falar": [
+        "i",
+        "o",
+        "iô"
+      ]
+    },
+    {
+      "id": "iglu",
+      "texto": "iglu",
+      "silabas": [
+        "i",
+        "glu"
+      ],
+      "nivel": 0,
+      "categoria": "lugar",
+      "imagem": "Palavras/iglu",
+      "audio": "Voz/palavra_iglu",
+      "audioSoletrar": "Voz/soletrar_iglu",
+      "audioSilabas": [
+        "Voz/sil_iglu_1",
+        "Voz/sil_iglu_2"
+      ],
+      "falar": [
+        "i",
+        "glú"
+      ]
+    },
+    {
+      "id": "ima",
+      "texto": "ímã",
+      "silabas": [
+        "í",
+        "mã"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/ima",
+      "audio": "Voz/palavra_ima",
+      "audioSoletrar": "Voz/soletrar_ima",
+      "audioSilabas": [
+        "Voz/sil_ima_1",
+        "Voz/sil_ima_2"
+      ],
+      "falar": [
+        "í",
+        "mã"
+      ]
+    },
+    {
+      "id": "ovo",
+      "texto": "ovo",
+      "silabas": [
+        "o",
+        "vo"
+      ],
+      "nivel": 0,
+      "categoria": "comida",
+      "imagem": "Palavras/ovo",
+      "audio": "Voz/palavra_ovo",
+      "audioSoletrar": "Voz/soletrar_ovo",
+      "audioSilabas": [
+        "Voz/sil_ovo_1",
+        "Voz/sil_ovo_2"
+      ],
+      "falar": [
+        "ô",
+        "vo"
+      ]
+    },
+    {
+      "id": "olho",
+      "texto": "olho",
+      "silabas": [
+        "o",
+        "lho"
+      ],
+      "nivel": 0,
+      "categoria": "corpo",
+      "imagem": "Palavras/olho",
+      "audio": "Voz/palavra_olho",
+      "audioSoletrar": "Voz/soletrar_olho",
+      "audioSilabas": [
+        "Voz/sil_olho_1",
+        "Voz/sil_olho_2"
+      ],
+      "falar": [
+        "ô",
+        "lho"
+      ]
+    },
+    {
+      "id": "onibus",
+      "texto": "ônibus",
+      "silabas": [
+        "ô",
+        "ni",
+        "bus"
+      ],
+      "nivel": 0,
+      "categoria": "transporte",
+      "imagem": "Palavras/onibus",
+      "audio": "Voz/palavra_onibus",
+      "audioSoletrar": "Voz/soletrar_onibus",
+      "audioSilabas": [
+        "Voz/sil_onibus_1",
+        "Voz/sil_onibus_2",
+        "Voz/sil_onibus_3"
+      ],
+      "falar": [
+        "ô",
+        "ni",
+        "bus"
+      ]
+    },
+    {
+      "id": "unha",
+      "texto": "unha",
+      "silabas": [
+        "u",
+        "nha"
+      ],
+      "nivel": 0,
+      "categoria": "corpo",
+      "imagem": "Palavras/unha",
+      "audio": "Voz/palavra_unha",
+      "audioSoletrar": "Voz/soletrar_unha",
+      "audioSilabas": [
+        "Voz/sil_unha_1",
+        "Voz/sil_unha_2"
+      ],
+      "falar": [
+        "ú",
+        "nha"
+      ]
+    },
+    {
+      "id": "umbigo",
+      "texto": "umbigo",
+      "silabas": [
+        "um",
+        "bi",
+        "go"
+      ],
+      "nivel": 0,
+      "categoria": "corpo",
+      "imagem": "Palavras/umbigo",
+      "audio": "Voz/palavra_umbigo",
+      "audioSoletrar": "Voz/soletrar_umbigo",
+      "audioSilabas": [
+        "Voz/sil_umbigo_1",
+        "Voz/sil_umbigo_2",
+        "Voz/sil_umbigo_3"
+      ],
+      "falar": [
+        "um",
+        "bí",
+        "go"
+      ]
+    },
+    {
+      "id": "mesa",
+      "texto": "mesa",
+      "silabas": [
+        "me",
+        "sa"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/mesa",
+      "audio": "Voz/palavra_mesa",
+      "audioSoletrar": "Voz/soletrar_mesa",
+      "audioSilabas": [
+        "Voz/sil_mesa_1",
+        "Voz/sil_mesa_2"
+      ],
+      "falar": [
+        "mê",
+        "sa"
+      ]
+    },
+    {
+      "id": "moto",
+      "texto": "moto",
+      "silabas": [
+        "mo",
+        "to"
+      ],
+      "nivel": 0,
+      "categoria": "transporte",
+      "imagem": "Palavras/moto",
+      "audio": "Voz/palavra_moto",
+      "audioSoletrar": "Voz/soletrar_moto",
+      "audioSilabas": [
+        "Voz/sil_moto_1",
+        "Voz/sil_moto_2"
+      ],
+      "falar": [
+        "mó",
+        "to"
+      ]
+    },
+    {
+      "id": "lapis",
+      "texto": "lápis",
+      "silabas": [
+        "lá",
+        "pis"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/lapis",
+      "audio": "Voz/palavra_lapis",
+      "audioSoletrar": "Voz/soletrar_lapis",
+      "audioSilabas": [
+        "Voz/sil_lapis_1",
+        "Voz/sil_lapis_2"
+      ],
+      "falar": [
+        "lá",
+        "pis"
+      ]
+    },
+    {
+      "id": "lata",
+      "texto": "lata",
+      "silabas": [
+        "la",
+        "ta"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/lata",
+      "audio": "Voz/palavra_lata",
+      "audioSoletrar": "Voz/soletrar_lata",
+      "audioSilabas": [
+        "Voz/sil_lata_1",
+        "Voz/sil_lata_2"
+      ],
+      "falar": [
+        "lá",
+        "ta"
+      ]
+    },
+    {
+      "id": "tapete",
+      "texto": "tapete",
+      "silabas": [
+        "ta",
+        "pe",
+        "te"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/tapete",
+      "audio": "Voz/palavra_tapete",
+      "audioSoletrar": "Voz/soletrar_tapete",
+      "audioSilabas": [
+        "Voz/sil_tapete_1",
+        "Voz/sil_tapete_2",
+        "Voz/sil_tapete_3"
+      ],
+      "falar": [
+        "ta",
+        "pê",
+        "te"
+      ]
+    },
+    {
+      "id": "tesoura",
+      "texto": "tesoura",
+      "silabas": [
+        "te",
+        "sou",
+        "ra"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/tesoura",
+      "audio": "Voz/palavra_tesoura",
+      "audioSoletrar": "Voz/soletrar_tesoura",
+      "audioSilabas": [
+        "Voz/sil_tesoura_1",
+        "Voz/sil_tesoura_2",
+        "Voz/sil_tesoura_3"
+      ],
+      "falar": [
+        "te",
+        "sôu",
+        "ra"
+      ]
+    },
+    {
+      "id": "fada",
+      "texto": "fada",
+      "silabas": [
+        "fa",
+        "da"
+      ],
+      "nivel": 0,
+      "categoria": "personagem",
+      "imagem": "Palavras/fada",
+      "audio": "Voz/palavra_fada",
+      "audioSoletrar": "Voz/soletrar_fada",
+      "audioSilabas": [
+        "Voz/sil_fada_1",
+        "Voz/sil_fada_2"
+      ],
+      "falar": [
+        "fá",
+        "da"
+      ]
+    },
+    {
+      "id": "vela",
+      "texto": "vela",
+      "silabas": [
+        "ve",
+        "la"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/vela",
+      "audio": "Voz/palavra_vela",
+      "audioSoletrar": "Voz/soletrar_vela",
+      "audioSilabas": [
+        "Voz/sil_vela_1",
+        "Voz/sil_vela_2"
+      ],
+      "falar": [
+        "vé",
+        "la"
+      ]
+    },
+    {
+      "id": "vaso",
+      "texto": "vaso",
+      "silabas": [
+        "va",
+        "so"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/vaso",
+      "audio": "Voz/palavra_vaso",
+      "audioSoletrar": "Voz/soletrar_vaso",
+      "audioSilabas": [
+        "Voz/sil_vaso_1",
+        "Voz/sil_vaso_2"
+      ],
+      "falar": [
+        "vá",
+        "so"
+      ]
+    },
+    {
+      "id": "violao",
+      "texto": "violão",
+      "silabas": [
+        "vi",
+        "o",
+        "lão"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/violao",
+      "audio": "Voz/palavra_violao",
+      "audioSoletrar": "Voz/soletrar_violao",
+      "audioSilabas": [
+        "Voz/sil_violao_1",
+        "Voz/sil_violao_2",
+        "Voz/sil_violao_3"
+      ],
+      "falar": [
+        "vi",
+        "o",
+        "lão"
+      ]
+    },
+    {
+      "id": "navio",
+      "texto": "navio",
+      "silabas": [
+        "na",
+        "vi",
+        "o"
+      ],
+      "nivel": 0,
+      "categoria": "transporte",
+      "imagem": "Palavras/navio",
+      "audio": "Voz/palavra_navio",
+      "audioSoletrar": "Voz/soletrar_navio",
+      "audioSilabas": [
+        "Voz/sil_navio_1",
+        "Voz/sil_navio_2",
+        "Voz/sil_navio_3"
+      ],
+      "falar": [
+        "na",
+        "ví",
+        "o"
+      ]
+    },
+    {
+      "id": "nuvem",
+      "texto": "nuvem",
+      "silabas": [
+        "nu",
+        "vem"
+      ],
+      "nivel": 0,
+      "categoria": "natureza",
+      "imagem": "Palavras/nuvem",
+      "audio": "Voz/palavra_nuvem",
+      "audioSoletrar": "Voz/soletrar_nuvem",
+      "audioSilabas": [
+        "Voz/sil_nuvem_1",
+        "Voz/sil_nuvem_2"
+      ],
+      "falar": [
+        "nú",
+        "vem"
+      ]
+    },
+    {
+      "id": "nariz",
+      "texto": "nariz",
+      "silabas": [
+        "na",
+        "riz"
+      ],
+      "nivel": 0,
+      "categoria": "corpo",
+      "imagem": "Palavras/nariz",
+      "audio": "Voz/palavra_nariz",
+      "audioSoletrar": "Voz/soletrar_nariz",
+      "audioSilabas": [
+        "Voz/sil_nariz_1",
+        "Voz/sil_nariz_2"
+      ],
+      "falar": [
+        "na",
+        "ríz"
+      ]
+    },
+    {
+      "id": "sol",
+      "texto": "sol",
+      "silabas": [
+        "sol"
+      ],
+      "nivel": 0,
+      "categoria": "natureza",
+      "imagem": "Palavras/sol",
+      "audio": "Voz/palavra_sol",
+      "audioSoletrar": "Voz/soletrar_sol",
+      "audioSilabas": [
+        "Voz/sil_sol_1"
+      ],
+      "falar": [
+        "sól"
+      ]
+    },
+    {
+      "id": "saia",
+      "texto": "saia",
+      "silabas": [
+        "sai",
+        "a"
+      ],
+      "nivel": 0,
+      "categoria": "roupa",
+      "imagem": "Palavras/saia",
+      "audio": "Voz/palavra_saia",
+      "audioSoletrar": "Voz/soletrar_saia",
+      "audioSilabas": [
+        "Voz/sil_saia_1",
+        "Voz/sil_saia_2"
+      ],
+      "falar": [
+        "sái",
+        "a"
+      ]
+    },
+    {
+      "id": "rosa",
+      "texto": "rosa",
+      "silabas": [
+        "ro",
+        "sa"
+      ],
+      "nivel": 0,
+      "categoria": "natureza",
+      "imagem": "Palavras/rosa",
+      "audio": "Voz/palavra_rosa",
+      "audioSoletrar": "Voz/soletrar_rosa",
+      "audioSilabas": [
+        "Voz/sil_rosa_1",
+        "Voz/sil_rosa_2"
+      ],
+      "falar": [
+        "ró",
+        "sa"
+      ]
+    },
+    {
+      "id": "roda",
+      "texto": "roda",
+      "silabas": [
+        "ro",
+        "da"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/roda",
+      "audio": "Voz/palavra_roda",
+      "audioSoletrar": "Voz/soletrar_roda",
+      "audioSilabas": [
+        "Voz/sil_roda_1",
+        "Voz/sil_roda_2"
+      ],
+      "falar": [
+        "ró",
+        "da"
+      ]
+    },
+    {
+      "id": "rei",
+      "texto": "rei",
+      "silabas": [
+        "rei"
+      ],
+      "nivel": 0,
+      "categoria": "personagem",
+      "imagem": "Palavras/rei",
+      "audio": "Voz/palavra_rei",
+      "audioSoletrar": "Voz/soletrar_rei",
+      "audioSilabas": [
+        "Voz/sil_rei_1"
+      ],
+      "falar": [
+        "rêi"
+      ]
+    },
+    {
+      "id": "cama",
+      "texto": "cama",
+      "silabas": [
+        "ca",
+        "ma"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/cama",
+      "audio": "Voz/palavra_cama",
+      "audioSoletrar": "Voz/soletrar_cama",
+      "audioSilabas": [
+        "Voz/sil_cama_1",
+        "Voz/sil_cama_2"
+      ],
+      "falar": [
+        "câ",
+        "ma"
+      ]
+    },
+    {
+      "id": "gota",
+      "texto": "gota",
+      "silabas": [
+        "go",
+        "ta"
+      ],
+      "nivel": 0,
+      "categoria": "natureza",
+      "imagem": "Palavras/gota",
+      "audio": "Voz/palavra_gota",
+      "audioSoletrar": "Voz/soletrar_gota",
+      "audioSilabas": [
+        "Voz/sil_gota_1",
+        "Voz/sil_gota_2"
+      ],
+      "falar": [
+        "gô",
+        "ta"
+      ]
+    },
+    {
+      "id": "gorro",
+      "texto": "gorro",
+      "silabas": [
+        "gor",
+        "ro"
+      ],
+      "nivel": 0,
+      "categoria": "roupa",
+      "imagem": "Palavras/gorro",
+      "audio": "Voz/palavra_gorro",
+      "audioSoletrar": "Voz/soletrar_gorro",
+      "audioSilabas": [
+        "Voz/sil_gorro_1",
+        "Voz/sil_gorro_2"
+      ],
+      "falar": [
+        "gôr",
+        "ro"
+      ]
+    },
+    {
+      "id": "jarra",
+      "texto": "jarra",
+      "silabas": [
+        "jar",
+        "ra"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/jarra",
+      "audio": "Voz/palavra_jarra",
+      "audioSoletrar": "Voz/soletrar_jarra",
+      "audioSilabas": [
+        "Voz/sil_jarra_1",
+        "Voz/sil_jarra_2"
+      ],
+      "falar": [
+        "jár",
+        "ra"
+      ]
+    },
+    {
+      "id": "jipe",
+      "texto": "jipe",
+      "silabas": [
+        "ji",
+        "pe"
+      ],
+      "nivel": 0,
+      "categoria": "transporte",
+      "imagem": "Palavras/jipe",
+      "audio": "Voz/palavra_jipe",
+      "audioSoletrar": "Voz/soletrar_jipe",
+      "audioSilabas": [
+        "Voz/sil_jipe_1",
+        "Voz/sil_jipe_2"
+      ],
+      "falar": [
+        "jí",
+        "pe"
+      ]
+    },
+    {
+      "id": "ziper",
+      "texto": "zíper",
+      "silabas": [
+        "zí",
+        "per"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/ziper",
+      "audio": "Voz/palavra_ziper",
+      "audioSoletrar": "Voz/soletrar_ziper",
+      "audioSilabas": [
+        "Voz/sil_ziper_1",
+        "Voz/sil_ziper_2"
+      ],
+      "falar": [
+        "zí",
+        "per"
+      ]
+    },
+    {
+      "id": "xicara",
+      "texto": "xícara",
+      "silabas": [
+        "xí",
+        "ca",
+        "ra"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/xicara",
+      "audio": "Voz/palavra_xicara",
+      "audioSoletrar": "Voz/soletrar_xicara",
+      "audioSilabas": [
+        "Voz/sil_xicara_1",
+        "Voz/sil_xicara_2",
+        "Voz/sil_xicara_3"
+      ],
+      "falar": [
+        "xí",
+        "ca",
+        "ra"
+      ]
+    },
+    {
+      "id": "xampu",
+      "texto": "xampu",
+      "silabas": [
+        "xam",
+        "pu"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/xampu",
+      "audio": "Voz/palavra_xampu",
+      "audioSoletrar": "Voz/soletrar_xampu",
+      "audioSilabas": [
+        "Voz/sil_xampu_1",
+        "Voz/sil_xampu_2"
+      ],
+      "falar": [
+        "xam",
+        "pú"
+      ]
+    },
+    {
+      "id": "helicoptero",
+      "texto": "helicóptero",
+      "silabas": [
+        "he",
+        "li",
+        "cóp",
+        "te",
+        "ro"
+      ],
+      "nivel": 0,
+      "categoria": "transporte",
+      "imagem": "Palavras/helicoptero",
+      "audio": "Voz/palavra_helicoptero",
+      "audioSoletrar": "Voz/soletrar_helicoptero",
+      "audioSilabas": [
+        "Voz/sil_helicoptero_1",
+        "Voz/sil_helicoptero_2",
+        "Voz/sil_helicoptero_3",
+        "Voz/sil_helicoptero_4",
+        "Voz/sil_helicoptero_5"
+      ],
+      "falar": [
+        "e",
+        "li",
+        "cóp",
+        "te",
+        "ro"
+      ]
+    },
+    {
+      "id": "queijo",
+      "texto": "queijo",
+      "silabas": [
+        "quei",
+        "jo"
+      ],
+      "nivel": 0,
+      "categoria": "comida",
+      "imagem": "Palavras/queijo",
+      "audio": "Voz/palavra_queijo",
+      "audioSoletrar": "Voz/soletrar_queijo",
+      "audioSilabas": [
+        "Voz/sil_queijo_1",
+        "Voz/sil_queijo_2"
+      ],
+      "falar": [
+        "quêi",
+        "jo"
+      ]
+    },
+    {
+      "id": "quadro",
+      "texto": "quadro",
+      "silabas": [
+        "qua",
+        "dro"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/quadro",
+      "audio": "Voz/palavra_quadro",
+      "audioSoletrar": "Voz/soletrar_quadro",
+      "audioSilabas": [
+        "Voz/sil_quadro_1",
+        "Voz/sil_quadro_2"
+      ],
+      "falar": [
+        "quá",
+        "dro"
+      ]
+    },
+    {
+      "id": "karate",
+      "texto": "karatê",
+      "silabas": [
+        "ka",
+        "ra",
+        "tê"
+      ],
+      "nivel": 0,
+      "categoria": "esporte",
+      "imagem": "Palavras/karate",
+      "audio": "Voz/palavra_karate",
+      "audioSoletrar": "Voz/soletrar_karate",
+      "audioSilabas": [
+        "Voz/sil_karate_1",
+        "Voz/sil_karate_2",
+        "Voz/sil_karate_3"
+      ],
+      "falar": [
+        "ca",
+        "ra",
+        "tê"
+      ]
+    },
+    {
+      "id": "suco",
+      "texto": "suco",
+      "silabas": [
+        "su",
+        "co"
+      ],
+      "nivel": 0,
+      "categoria": "comida",
+      "imagem": "Palavras/suco",
+      "audio": "Voz/palavra_suco",
+      "audioSoletrar": "Voz/soletrar_suco",
+      "audioSilabas": [
+        "Voz/sil_suco_1",
+        "Voz/sil_suco_2"
+      ],
+      "falar": [
+        "sú",
+        "co"
+      ]
+    },
+    {
+      "id": "mapa",
+      "texto": "mapa",
+      "silabas": [
+        "ma",
+        "pa"
+      ],
+      "nivel": 0,
+      "categoria": "objeto",
+      "imagem": "Palavras/mapa",
+      "audio": "Voz/palavra_mapa",
+      "audioSoletrar": "Voz/soletrar_mapa",
+      "audioSilabas": [
+        "Voz/sil_mapa_1",
+        "Voz/sil_mapa_2"
+      ],
+      "falar": [
+        "má",
+        "pa"
+      ]
+    },
+    {
+      "id": "pena",
+      "texto": "pena",
+      "silabas": [
+        "pe",
+        "na"
+      ],
+      "nivel": 0,
+      "categoria": "natureza",
+      "imagem": "Palavras/pena",
+      "audio": "Voz/palavra_pena",
+      "audioSoletrar": "Voz/soletrar_pena",
+      "audioSilabas": [
+        "Voz/sil_pena_1",
+        "Voz/sil_pena_2"
+      ],
+      "falar": [
+        "pê",
+        "na"
+      ]
+    },
+    {
+      "id": "bota",
+      "texto": "bota",
+      "silabas": [
+        "bo",
+        "ta"
+      ],
+      "nivel": 0,
+      "categoria": "roupa",
+      "imagem": "Palavras/bota",
+      "audio": "Voz/palavra_bota",
+      "audioSoletrar": "Voz/soletrar_bota",
+      "audioSilabas": [
+        "Voz/sil_bota_1",
+        "Voz/sil_bota_2"
+      ],
+      "falar": [
+        "bó",
+        "ta"
+      ]
+    },
+    {
+      "id": "fogo",
+      "texto": "fogo",
+      "silabas": [
+        "fo",
+        "go"
+      ],
+      "nivel": 0,
+      "categoria": "natureza",
+      "imagem": "Palavras/fogo",
+      "audio": "Voz/palavra_fogo",
+      "audioSoletrar": "Voz/soletrar_fogo",
+      "audioSilabas": [
+        "Voz/sil_fogo_1",
+        "Voz/sil_fogo_2"
+      ],
+      "falar": [
+        "fô",
+        "go"
+      ]
+    },
+    {
+      "id": "cubo",
+      "texto": "cubo",
+      "silabas": [
+        "cu",
+        "bo"
+      ],
+      "nivel": 0,
+      "categoria": "brinquedo",
+      "imagem": "Palavras/cubo",
+      "audio": "Voz/palavra_cubo",
+      "audioSoletrar": "Voz/soletrar_cubo",
+      "audioSilabas": [
+        "Voz/sil_cubo_1",
+        "Voz/sil_cubo_2"
+      ],
+      "falar": [
+        "cú",
+        "bo"
+      ]
+    },
+    {
       "id": "bola",
       "texto": "bola",
       "silabas": [
@@ -1286,9 +2693,12 @@
   "silabas": [
     "a",
     "ba",
+    "bat",
     "be",
     "bi",
     "bo",
+    "bra",
+    "bus",
     "ca",
     "cha",
     "chi",
@@ -1296,60 +2706,120 @@
     "ci",
     "cle",
     "co",
+    "cu",
+    "cóp",
     "da",
     "de",
+    "di",
     "do",
     "dra",
+    "dro",
     "e",
     "es",
     "fa",
+    "fan",
     "flor",
     "fo",
     "ga",
     "gi",
+    "glu",
+    "go",
+    "gor",
+    "gua",
     "gão",
+    "he",
+    "hi",
+    "i",
+    "iô",
     "ja",
+    "jar",
+    "ji",
     "jo",
+    "ka",
+    "ki",
     "la",
+    "le",
+    "lei",
     "lha",
     "lho",
     "li",
     "lo",
     "lu",
+    "lá",
+    "lão",
     "ma",
     "me",
     "mi",
+    "mo",
+    "mã",
     "na",
+    "nar",
     "ne",
+    "nel",
     "nha",
     "nho",
     "ni",
+    "nos",
+    "nu",
     "o",
     "pa",
     "pe",
+    "per",
     "pi",
+    "pis",
     "po",
     "por",
     "pra",
+    "pu",
     "pão",
+    "pó",
+    "qua",
+    "quei",
     "ra",
+    "rei",
+    "riz",
     "ro",
     "ru",
     "ré",
     "sa",
+    "sai",
+    "sau",
+    "so",
+    "sol",
     "sor",
+    "sou",
+    "su",
     "ta",
     "te",
+    "ti",
     "to",
     "tre",
     "trem",
+    "tu",
+    "tê",
     "u",
+    "um",
+    "ur",
     "va",
+    "val",
     "ve",
+    "vem",
     "vi",
+    "vo",
     "vro",
+    "wi",
+    "wom",
+    "xam",
+    "xe",
+    "xéu",
+    "xí",
+    "yak",
+    "ze",
+    "zí",
     "ão",
-    "ço"
+    "ço",
+    "í",
+    "ô"
   ],
   "falas": [
     {
@@ -1451,6 +2921,126 @@
       "id": "tchau",
       "texto": "Até a próxima! Tchau!",
       "audio": "Voz/fala_tchau"
+    },
+    {
+      "id": "ola_vila",
+      "texto": "Oi! Eu sou a Pipoca! Bem-vindo à Vila das Letras! Vamos fazer amizade com as letras?",
+      "audio": "Voz/fala_ola_vila"
+    },
+    {
+      "id": "quem_joga",
+      "texto": "Quem vai brincar hoje?",
+      "audio": "Voz/fala_quem_joga"
+    },
+    {
+      "id": "novo_perfil",
+      "texto": "Escolha um bichinho para ser você!",
+      "audio": "Voz/fala_novo_perfil"
+    },
+    {
+      "id": "vila_escolha",
+      "texto": "Escolha um lugar da vila!",
+      "audio": "Voz/fala_vila_escolha"
+    },
+    {
+      "id": "regiao_escolha",
+      "texto": "Com qual letra você quer brincar?",
+      "audio": "Voz/fala_regiao_escolha"
+    },
+    {
+      "id": "casa_letra",
+      "texto": "Escolha uma brincadeira!",
+      "audio": "Voz/fala_casa_letra"
+    },
+    {
+      "id": "instr_conhecer",
+      "texto": "Toque nas letras e nas figuras para ouvir!",
+      "audio": "Voz/fala_instr_conhecer"
+    },
+    {
+      "id": "instr_tracar",
+      "texto": "Passe o dedo por cima da letra, seguindo os pontinhos!",
+      "audio": "Voz/fala_instr_tracar"
+    },
+    {
+      "id": "instr_caca_som",
+      "texto": "Qual figura começa com este som?",
+      "audio": "Voz/fala_instr_caca_som"
+    },
+    {
+      "id": "instr_estoura",
+      "texto": "Estoure só os balões com esta letra!",
+      "audio": "Voz/fala_instr_estoura"
+    },
+    {
+      "id": "instr_junta",
+      "texto": "Junte as letras para formar a sílaba!",
+      "audio": "Voz/fala_instr_junta"
+    },
+    {
+      "id": "instr_leitura",
+      "texto": "Leia a palavra e toque na figura certa!",
+      "audio": "Voz/fala_instr_leitura"
+    },
+    {
+      "id": "instr_ditado",
+      "texto": "Escute a palavra e monte com as letras!",
+      "audio": "Voz/fala_instr_ditado"
+    },
+    {
+      "id": "amizade",
+      "texto": "Oba! Vocês agora são amigos! Ganhou uma figurinha nova!",
+      "audio": "Voz/fala_amizade"
+    },
+    {
+      "id": "medalha",
+      "texto": "Uau! Você ganhou uma medalha!",
+      "audio": "Voz/fala_medalha"
+    },
+    {
+      "id": "missao",
+      "texto": "Esta é a missão de hoje! Vamos lá?",
+      "audio": "Voz/fala_missao"
+    },
+    {
+      "id": "missao_fim",
+      "texto": "Missão cumprida! Você é incrível!",
+      "audio": "Voz/fala_missao_fim"
+    },
+    {
+      "id": "regiao_completa",
+      "texto": "Você fez amizade com todos daqui! Vamos fazer uma festa!",
+      "audio": "Voz/fala_regiao_completa"
+    },
+    {
+      "id": "volte_amanha",
+      "texto": "Que bom te ver de novo!",
+      "audio": "Voz/fala_volte_amanha"
+    },
+    {
+      "id": "dormindo",
+      "texto": "Esse bichinho ainda está dormindo. Faça amizade com os outros primeiro!",
+      "audio": "Voz/fala_dormindo"
+    },
+    {
+      "id": "album",
+      "texto": "Este é o seu álbum de figurinhas!",
+      "audio": "Voz/fala_album"
+    },
+    {
+      "id": "sondagem",
+      "texto": "Vamos ver o que você já sabe? É só uma brincadeira!",
+      "audio": "Voz/fala_sondagem"
+    },
+    {
+      "id": "sondagem_fim",
+      "texto": "Pronto! Agora eu sei por onde começar!",
+      "audio": "Voz/fala_sondagem_fim"
+    },
+    {
+      "id": "ilha",
+      "texto": "Bem-vindo à Ilha das Sílabas!",
+      "audio": "Voz/fala_ilha"
     }
   ]
 }

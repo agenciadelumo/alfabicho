@@ -28,6 +28,43 @@ namespace JogoDasSilabas.EditorTools
             ti.textureCompression = TextureImporterCompression.Compressed;
             ti.crunchedCompression = true;
             ti.compressionQuality = 60;
+
+            // kit de interface: bordas 9-slice vindas de Resources/UI/ui_kit.json
+            if (assetPath.Contains("/Resources/UI/"))
+            {
+                ti.spriteImportMode = SpriteImportMode.Single;
+                ti.textureCompression = TextureImporterCompression.CompressedHQ;
+                ti.crunchedCompression = false;
+                var b = BordaDoKit(assetPath);
+                if (b != Vector4.zero)
+                {
+                    var cfg = new TextureImporterSettings();
+                    ti.ReadTextureSettings(cfg);
+                    cfg.spriteMeshType = SpriteMeshType.FullRect;
+                    cfg.spriteBorder = b;
+                    ti.SetTextureSettings(cfg);
+                }
+            }
+        }
+
+        /// <summary>Lê a borda [esq, baixo, dir, cima] do sprite no manifesto do kit.</summary>
+        static Vector4 BordaDoKit(string caminho)
+        {
+            const string raiz = "Assets/_Project/Resources/UI/";
+            var json = System.IO.Path.Combine(raiz, "ui_kit.json");
+            if (!System.IO.File.Exists(json)) return Vector4.zero;
+            string nome = caminho.Substring(raiz.Length);
+            nome = nome.Substring(0, nome.Length - System.IO.Path.GetExtension(nome).Length);
+            string s = System.IO.File.ReadAllText(json);
+            int i = s.IndexOf("\"" + nome + "\": {", System.StringComparison.Ordinal);
+            if (i < 0) return Vector4.zero;
+            int a = s.IndexOf("\"borda\"", i, System.StringComparison.Ordinal);
+            a = s.IndexOf('[', a);
+            int b = s.IndexOf(']', a);
+            var p = s.Substring(a + 1, b - a - 1).Split(',');
+            if (p.Length != 4) return Vector4.zero;
+            float F(string t) => float.Parse(t.Trim(), System.Globalization.CultureInfo.InvariantCulture);
+            return new Vector4(F(p[0]), F(p[1]), F(p[2]), F(p[3]));
         }
 
         void OnPreprocessAudio()

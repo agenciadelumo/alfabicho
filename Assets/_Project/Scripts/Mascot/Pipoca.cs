@@ -17,7 +17,7 @@ namespace JogoDasSilabas
         public const string Acenando = "acenando", Pulando = "pulando", Pensando = "pensando", Apontando = "apontando",
             Comemorando = "comemorando", Joinha = "joinha", Surpresa = "surpresa", FalandoPose = "falando";
 
-        Image corpo;
+        Image corpo, fundoBalao;
         RectTransform corpoRT, balao;
         TextMeshProUGUI textoBalao;
         CanvasGroup balaoGrupo;
@@ -67,12 +67,23 @@ namespace JogoDasSilabas
             balao.pivot = new Vector2(0f, 0.5f);
             balao.sizeDelta = new Vector2(560, 170);
             balao.anchoredPosition = new Vector2(-30, 0);
-            var fundo = UIKit.Imagem(balao, "Fundo", Formas.Arredondado, Color.white, true);
-            fundo.rectTransform.Esticar();
-            fundo.raycastTarget = false;
-            var outline = fundo.gameObject.AddComponent<Outline>();
-            outline.effectColor = Cores.Contorno;
-            outline.effectDistance = new Vector2(3, -3);
+            var spr = Pele.Get("balao");
+            fundoBalao = UIKit.Imagem(balao, "Fundo", spr ?? Formas.Arredondado, Color.white, true);
+            fundoBalao.preserveAspect = false;
+            fundoBalao.rectTransform.Esticar();
+            fundoBalao.raycastTarget = false;
+            if (spr != null)
+            {
+                // o balão ilustrado tem a "pontinha" embaixo à esquerda: estica um pouco para caber o texto
+                fundoBalao.rectTransform.offsetMin = new Vector2(-10, -40);
+                fundoBalao.rectTransform.offsetMax = new Vector2(10, 10);
+            }
+            else
+            {
+                var outline = fundoBalao.gameObject.AddComponent<Outline>();
+                outline.effectColor = Cores.Contorno;
+                outline.effectDistance = new Vector2(3, -3);
+            }
             textoBalao = UIKit.Texto(balao, "", 40, Cores.Contorno);
             textoBalao.rectTransform.Esticar(22);
             textoBalao.enableAutoSizing = true;
@@ -96,6 +107,8 @@ namespace JogoDasSilabas
             balao.anchorMin = balao.anchorMax = new Vector2(direita ? 1f : 0f, 0.85f);
             balao.pivot = new Vector2(direita ? 0f : 1f, 0.5f);
             balao.anchoredPosition = new Vector2(direita ? -30 : 30, 0);
+            // a pontinha do balão aponta sempre para a Pipoca
+            if (fundoBalao != null) fundoBalao.rectTransform.localScale = new Vector3(direita ? 1f : -1f, 1f, 1f);
         }
 
         public void Pose(string nome, bool definirBase = true)

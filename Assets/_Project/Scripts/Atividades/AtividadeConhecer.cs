@@ -1,0 +1,142 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using TMPro;
+using UnityEngine;
+
+namespace JogoDasSilabas
+{
+    /// <summary>
+    /// 1. Conhecer: o bichinho se apresenta, mostra a letra maiúscula e a minúscula e faz o som.
+    /// A criança toca nas letras e em 3 figuras que começam com ela. Não tem erro: é descoberta.
+    /// </summary>
+    public class AtividadeConhecer : AtividadeBase
+    {
+        public override Atividade Tipo => Atividade.Conhecer;
+        protected override string FalaInstrucao => "instr_conhecer";
+        protected override int Rodadas => 3;
+        int etapa;
+        List<Palavra> figuras;
+
+        protected override IEnumerator Instrucao()
+        {
+            yield break; // quem fala primeiro é o bichinho
+        }
+
+        protected override void Preparar()
+        {
+            var ps = letra.Palavras();
+            var semBicho = ps.Where(p => p.id != letra.animal).ToList();
+            figuras = Sorteio.Alguns(semBicho.Count >= 3 ? semBicho : ps, 3);
+        }
+
+        protected override int CalcularEstrelas() => 3;
+
+        protected override IEnumerator Rodada(int indice)
+        {
+            etapa = indice;
+            if (indice == 0) yield return Apresentar();
+            else if (indice == 1) yield return TocarLetras();
+            else yield return TocarFiguras();
+        }
+
+        IEnumerator Apresentar()
+        {
+            var bicho = Bicho(area, letra, new Vector2(0.5f, 0.55f), 560);
+            Anim.Pop(bicho.transform, 0.5f);
+            var fala = UIKit.Texto(area, letra.apresentacao, 52, Color.white, TextAlignmentOptions.Center, 0.2f);
+            fala.rectTransform.Posicionar(new Vector2(0.5f, 0.08f), new Vector2(1300, 140));
+            yield return new WaitForSecondsRealtime(0.5f);
+            bicho.falando = true;
+            yield return Som.I.FalarEEsperar(letra.audioApresentacao, letra.apresentacao);
+            bicho.falando = false;
+            yield return Pipoca.Dizer(FalaInstrucao, Pipoca.Apontando);
+        }
+
+        IEnumerator TocarLetras()
+        {
+            var bicho = Bicho(area, letra, new Vector2(0.5f, 0.5f), 300);
+            bicho.falando = false;
+            var tocadas = new HashSet<int>();
+            var tiles = new List<RectTransform>();
+            string[] textos = { letra.letra, letra.minuscula };
+            for (int i = 0; i < 2; i++)
+            {
+                int idx = i;
+                var t = Tile(area, textos[i], letra.ordem, 320);
+                t.Posicionar(new Vector2(0.5f, 0.5f), t.sizeDelta, new Vector2(i == 0 ? -420 : 420, 20));
+                Anim.Pop(t, 0.4f, 0.15f * i);
+                var toque = t.gameObject.AddComponent<Toque>();
+                toque.acao = () =>
+                {
+                    tocadas.Add(idx);
+                    Anim.PararPulsar(t);
+                    Anim.Pulo(t, 0.8f);
+                    Efeitos.Brilho(t, 6);
+                    bicho.falando = true;
+                    Som.I.Falar(letra.audioSom, letra.som);
+                };
+                tiles.Add(t);
+            }
+            float espera = 0f;
+            while (tocadas.Count < 2)
+            {
+                espera += Time.unscaledDeltaTime;
+                if (espera > 6f)
+                {
+                    espera = 0f;
+                    for (int i = 0; i < 2; i++) if (!tocadas.Contains(i)) Anim.Pulsar(tiles[i]);
+                    Pipoca.Apontar();
+                }
+                yield return null;
+            }
+            while (Som.I.Falando) yield return null;
+            bicho.falando = false;
+            Som.I.Efeito("acerto", 0f);
+            yield return new WaitForSecondsRealtime(0.4f);
+        }
+
+        IEnumerator TocarFiguras()
+        {
+            var tocadas = new HashSet<Palavra>();
+            var pos = PosicoesEmLinha(new float[] { 360, 360, 360 }, 70);
+            var cartas = new List<RectTransform>();
+            for (int i = 0; i < figuras.Count; i++)
+            {
+                var p = figuras[i];
+                var carta = FiguraTocavel(p, area, new Vector2(pos[i], 60), 360, rt =>
+                {
+                    tocadas.Add(p);
+                    Anim.PararPulsar(rt);
+                    Anim.Pulo(rt, 0.6f);
+                    Som.I.Falar(p.audio, p.texto);
+                });
+                var rt0 = (RectTransform)carta.transform;
+                Anim.Pop(rt0, 0.4f, i * 0.12f);
+                var rotulo = UIKit.Texto(rt0, Destacar(p.texto, letra), 60, Cores.Contorno);
+                rotulo.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(420, 90), new Vector2(0, -60));
+                cartas.Add(rt0);
+            }
+            float espera = 0f;
+            while (tocadas.Count < figuras.Count)
+            {
+                espera += Time.unscaledDeltaTime;
+                if (espera > 7f)
+                {
+                    espera = 0f;
+                    for (int i = 0; i < figuras.Count; i++) if (!tocadas.Contains(figuras[i])) { Anim.Pulsar(cartas[i]); break; }
+                }
+                yield return null;
+            }
+            while (Som.I.Falando) yield return null;
+            yield return Acertou();
+        }
+
+        public override void RepetirAudio()
+        {
+            if (etapa == 0) Som.I.Falar(letra.audioApresentacao, letra.apresentacao);
+            else if (etapa == 1) Som.I.Falar(letra.audioSom, letra.som);
+            else StartCoroutine(Pipoca.Dizer(FalaInstrucao));
+        }
+    }
+}

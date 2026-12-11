@@ -1,0 +1,525 @@
+{
+ "_info": "Bordas 9-slice (px) lidas pelo ImportadorDeAssets: [esquerda, baixo, direita, cima]. Gerado por Tools/extrair_ui.py + ajuste manual.",
+ "sprites": {
+  "balao": {
+   "tamanho": [
+    278,
+    184
+   ],
+   "borda": [
+    100,
+    72,
+    52,
+    52
+   ],
+   "tipo": "9slice"
+  },
+  "barra_contador": {
+   "tamanho": [
+    426,
+    94
+   ],
+   "borda": [
+    47,
+    42,
+    47,
+    42
+   ],
+   "tipo": "9slice"
+  },
+  "botao_amarelo": {
+   "tamanho": [
+    176,
+    126
+   ],
+   "borda": [
+    40,
+    58,
+    40,
+    50
+   ],
+   "tipo": "9slice"
+  },
+  "botao_azul": {
+   "tamanho": [
+    174,
+    126
+   ],
+   "borda": [
+    40,
+    58,
+    40,
+    50
+   ],
+   "tipo": "9slice"
+  },
+  "botao_cinza": {
+   "tamanho": [
+    247,
+    124
+   ],
+   "borda": [
+    40,
+    57,
+    40,
+    50
+   ],
+   "tipo": "9slice"
+  },
+  "botao_coral": {
+   "tamanho": [
+    174,
+    126
+   ],
+   "borda": [
+    40,
+    58,
+    40,
+    50
+   ],
+   "tipo": "9slice"
+  },
+  "botao_creme": {
+   "tamanho": [
+    248,
+    125
+   ],
+   "borda": [
+    40,
+    58,
+    40,
+    50
+   ],
+   "tipo": "9slice"
+  },
+  "botao_roxo": {
+   "tamanho": [
+    174,
+    126
+   ],
+   "borda": [
+    40,
+    58,
+    40,
+    50
+   ],
+   "tipo": "9slice"
+  },
+  "botao_verde": {
+   "tamanho": [
+    174,
+    126
+   ],
+   "borda": [
+    40,
+    58,
+    40,
+    50
+   ],
+   "tipo": "9slice"
+  },
+  "faixa": {
+   "tamanho": [
+    410,
+    108
+   ],
+   "borda": [
+    125,
+    0,
+    125,
+    0
+   ],
+   "tipo": "9slice"
+  },
+  "painel_moldura": {
+   "tamanho": [
+    930,
+    438
+   ],
+   "borda": [
+    225,
+    172,
+    225,
+    176
+   ],
+   "tipo": "9slice"
+  },
+  "painel_simples": {
+   "tamanho": [
+    543,
+    172
+   ],
+   "borda": [
+    48,
+    48,
+    48,
+    48
+   ],
+   "tipo": "9slice"
+  },
+  "redondo_amarelo": {
+   "tamanho": [
+    162,
+    172
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "fixo"
+  },
+  "redondo_azul": {
+   "tamanho": [
+    161,
+    171
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "fixo"
+  },
+  "redondo_cinza": {
+   "tamanho": [
+    160,
+    170
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "fixo"
+  },
+  "redondo_coral": {
+   "tamanho": [
+    161,
+    171
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "fixo"
+  },
+  "redondo_roxo": {
+   "tamanho": [
+    161,
+    171
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "fixo"
+  },
+  "redondo_verde": {
+   "tamanho": [
+    161,
+    171
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "fixo"
+  },
+  "tile_amarelo": {
+   "tamanho": [
+    134,
+    139
+   ],
+   "borda": [
+    40,
+    46,
+    40,
+    42
+   ],
+   "tipo": "9slice"
+  },
+  "tile_azul": {
+   "tamanho": [
+    132,
+    138
+   ],
+   "borda": [
+    40,
+    46,
+    40,
+    41
+   ],
+   "tipo": "9slice"
+  },
+  "tile_laranja": {
+   "tamanho": [
+    133,
+    138
+   ],
+   "borda": [
+    40,
+    46,
+    40,
+    41
+   ],
+   "tipo": "9slice"
+  },
+  "tile_rosa": {
+   "tamanho": [
+    132,
+    138
+   ],
+   "borda": [
+    40,
+    46,
+    40,
+    41
+   ],
+   "tipo": "9slice"
+  },
+  "tile_roxo": {
+   "tamanho": [
+    132,
+    138
+   ],
+   "borda": [
+    40,
+    46,
+    40,
+    41
+   ],
+   "tipo": "9slice"
+  },
+  "tile_verde": {
+   "tamanho": [
+    132,
+    138
+   ],
+   "borda": [
+    40,
+    46,
+    40,
+    41
+   ],
+   "tipo": "9slice"
+  },
+  "Icones/album": {
+   "tamanho": [
+    256,
+    198
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "icone"
+  },
+  "Icones/cadeado": {
+   "tamanho": [
+    195,
+    256
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "icone"
+  },
+  "Icones/casa": {
+   "tamanho": [
+    256,
+    246
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "icone"
+  },
+  "Icones/certo": {
+   "tamanho": [
+    256,
+    214
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "icone"
+  },
+  "Icones/coracao": {
+   "tamanho": [
+    256,
+    223
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "icone"
+  },
+  "Icones/engrenagem": {
+   "tamanho": [
+    256,
+    255
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "icone"
+  },
+  "Icones/estrela": {
+   "tamanho": [
+    256,
+    248
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "icone"
+  },
+  "Icones/estrela_vazia": {
+   "tamanho": [
+    256,
+    248
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "icone"
+  },
+  "Icones/mao": {
+   "tamanho": [
+    196,
+    256
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "icone"
+  },
+  "Icones/mapa": {
+   "tamanho": [
+    256,
+    215
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "icone"
+  },
+  "Icones/medalha": {
+   "tamanho": [
+    200,
+    256
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "icone"
+  },
+  "Icones/play": {
+   "tamanho": [
+    256,
+    256
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "icone"
+  },
+  "Icones/semente": {
+   "tamanho": [
+    254,
+    256
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "icone"
+  },
+  "Icones/som": {
+   "tamanho": [
+    256,
+    196
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "icone"
+  },
+  "Icones/trofeu": {
+   "tamanho": [
+    256,
+    255
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "icone"
+  },
+  "Icones/voltar": {
+   "tamanho": [
+    256,
+    222
+   ],
+   "borda": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tipo": "icone"
+  }
+ }
+}

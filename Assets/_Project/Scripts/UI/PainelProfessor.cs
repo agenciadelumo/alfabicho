@@ -1,0 +1,132 @@
+using System.Linq;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace JogoDasSilabas
+{
+    /// <summary>
+    /// Painel do Professor (só para adultos: Opções → segurar 3 s → Painel).
+    /// Mapa de calor do domínio por letra e por criança, nível de escrita estimado
+    /// (Ferreiro &amp; Teberosky), pares de confusão, tempo de uso e palavras lidas.
+    /// Tudo calculado no aparelho; nada é enviado para fora (LGPD).
+    /// </summary>
+    public partial class Jogo
+    {
+        public void MostrarPainelProfessor() => MostrarPainelProfessor(null);
+
+        void MostrarPainelProfessor(Crianca selecionada)
+        {
+            Perfis.AcumularTempo();
+            Perfis.Salvar();
+            Cenario.I?.Definir(null, 0.5f);
+            var criancas = Perfis.Lista();
+            selecionada ??= criancas.FirstOrDefault();
+            TrocarTela(tela =>
+            {
+                PosicionarPipoca(new Vector2(0.05f, 0f), 0.4f, true, false);
+                BotaoVoltar(tela, MostrarOpcoes);
+
+                var painel = Pele.Painel(tela, "Painel", new Vector2(1780, 960), false).rectTransform;
+                painel.Posicionar(new Vector2(0.52f, 0.46f), painel.sizeDelta);
+                var titulo = UIKit.Texto(tela, "Painel do professor", 64, Color.white, TextAlignmentOptions.Center, 0.2f);
+                titulo.rectTransform.Posicionar(new Vector2(0.52f, 1f), new Vector2(1000, 100), new Vector2(0, -80));
+
+                var letras = Alfabeto.Letras;
+                const float cel = 50f, nomeLarg = 250f;
+                float x0 = -painel.sizeDelta.x / 2f + 50f;
+                float y = painel.sizeDelta.y / 2f - 70f;
+
+                // cabeçalho: as letras na ordem de ensino
+                for (int j = 0; j < letras.Count; j++)
+                {
+                    var t = UIKit.Texto(painel, letras[j].letra, 38, Cores.Contorno);
+                    t.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(cel, cel), new Vector2(x0 + nomeLarg + j * (cel + 4) + cel / 2f, y));
+                }
+
+                if (criancas.Count == 0)
+                {
+                    var vazio = UIKit.Texto(painel, "Nenhuma criança cadastrada ainda.", 44, Cores.Contorno);
+                    vazio.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(1200, 100));
+                }
+
+                for (int i = 0; i < criancas.Count; i++)
+                {
+                    var c = criancas[i];
+                    float yy = y - 70f - i * (cel + 10f);
+                    bool sel = c == selecionada;
+                    var nome = UIKit.Botao(painel, "Linha_" + c.id, new Vector2(nomeLarg - 20, cel), sel ? Cores.Amarelo : Cores.Creme,
+                        () => MostrarPainelProfessor(c), c.apelido);
+                    ((RectTransform)nome.transform).Posicionar(new Vector2(0.5f, 0.5f), new Vector2(nomeLarg - 20, cel), new Vector2(x0 + (nomeLarg - 20) / 2f, yy));
+                    for (int j = 0; j < letras.Count; j++)
+                    {
+                        var l = letras[j];
+                        bool comecou = Dominio.Comecou(c, l);
+                        float v = Dominio.DominioLetra(c, l);
+                        var cor = !comecou ? new Color(0.6f, 0.6f, 0.6f, 0.25f) : CorDominio(v);
+                        var q = UIKit.Imagem(painel, "C", Formas.Arredondado, cor, true);
+                        q.preserveAspect = false;
+                        q.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(cel, cel), new Vector2(x0 + nomeLarg + j * (cel + 4) + cel / 2f, yy));
+                        q.raycastTarget = false;
+                        if (c.letras.Any(e => e.letra == l.letra && e.amiga))
+                        {
+                            var ok = UIKit.Imagem(q.transform, "Amiga", Pele.IcCoracao, Color.white);
+                            ok.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(26, 24));
+                            ok.raycastTarget = false;
+                        }
+                    }
+                }
+
+                // legenda
+                float yl = y - 70f - Mathf.Max(1, criancas.Count) * (cel + 10f) - 20f;
+                string[] rot = { "não começou", "começando", "aprendendo", "dominou" };
+                Color[] cores = { new Color(0.6f, 0.6f, 0.6f, 0.25f), CorDominio(0.1f), CorDominio(0.5f), CorDominio(0.95f) };
+                for (int k = 0; k < 4; k++)
+                {
+                    var q = UIKit.Imagem(painel, "Leg", Formas.Arredondado, cores[k], true);
+                    q.preserveAspect = false;
+                    q.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(40, 40), new Vector2(x0 + 20 + k * 300, yl));
+                    var t = UIKit.Texto(painel, rot[k], 30, Cores.Contorno, TextAlignmentOptions.Left);
+                    t.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(240, 50), new Vector2(x0 + 170 + k * 300, yl));
+                }
+
+                if (selecionada != null) Detalhes(painel, selecionada, yl - 60f);
+            });
+        }
+
+        static Color CorDominio(float v) =>
+            v < 0.5f ? Color.Lerp(Cores.Coral, Cores.Amarelo, v * 2f) : Color.Lerp(Cores.Amarelo, Cores.Acerto, (v - 0.5f) * 2f);
+
+        void Detalhes(RectTransform painel, Crianca c, float yTopo)
+        {
+            float x0 = -painel.sizeDelta.x / 2f + 60f;
+            int amigas = c.letras.Count(e => e.amiga);
+            var conf = Dominio.PrincipaisConfusoes(c);
+            string confTxt = conf.Count == 0 ? "nenhuma ainda" : string.Join(", ", conf.Select(x => $"{x.alvo.ToUpperInvariant()} × {x.escolhido.ToUpperInvariant()} ({x.vezes}x)"));
+            int minutos = Mathf.RoundToInt(c.segundosUso / 60f);
+            string texto =
+                $"<b>{c.apelido}</b>   ·   Nível de escrita estimado: <b>{Dominio.NivelEscrita(c)}</b>" +
+                (string.IsNullOrEmpty(c.sondagem) ? "" : $"  (sondagem: {c.sondagem})") + "\n" +
+                $"Letras amigas: <b>{amigas}/26</b>   ·   Palavras lidas: <b>{c.palavrasLidas}</b>   ·   Letras traçadas: <b>{c.tracados}</b>\n" +
+                $"Tempo de uso: <b>{minutos} min</b>   ·   Dias seguidos: <b>{c.diasSeguidos}</b>   ·   Missões: <b>{c.missoes}</b>   ·   Medalhas: <b>{c.medalhas.Count}</b>\n" +
+                $"Trocas mais frequentes: <b>{confTxt}</b>\n" +
+                $"Alternativas por pergunta agora: <b>{c.opcoes}</b> (o jogo ajusta para ~80% de acerto)";
+            var t = UIKit.Texto(painel, texto, 34, Cores.Contorno, TextAlignmentOptions.TopLeft);
+            t.rectTransform.anchorMin = t.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+            t.rectTransform.pivot = new Vector2(0f, 1f);
+            t.rectTransform.sizeDelta = new Vector2(1250, 300);
+            t.rectTransform.anchoredPosition = new Vector2(x0, yTopo);
+            t.lineSpacing = 8;
+
+            var apagar = UIKit.Botao(painel, "ApagarPerfil", new Vector2(360, 100), Cores.Coral, null, "Apagar perfil (segure)");
+            ((RectTransform)apagar.transform).Posicionar(new Vector2(0.5f, 0.5f), new Vector2(360, 100), new Vector2(painel.sizeDelta.x / 2f - 240f, yTopo - 90f));
+            var seg = apagar.gameObject.AddComponent<Segurar>();
+            seg.aoCompletar = () =>
+            {
+                Perfis.Apagar(c);
+                Som.I.Efeito("erro");
+                MostrarPainelProfessor(null);
+            };
+        }
+    }
+}

@@ -1,64 +1,81 @@
-# Jogo das Sílabas com a Pipoca: documento de design
+# Vila das Letras: plataforma de alfabetização (GDD v2)
 
-## Resumo
-Jogo de alfabetização para crianças de 5 a 8 anos que estão aprendendo a ler. A criança
-ouve, vê e manipula sílabas em 5 brincadeiras curtas, guiada pela **Pipoca, uma capivara**
-que fala, reage e comemora. Feito em Unity 6 (2D, URP) para navegador (WebGL), Android, PC e iOS.
+> O "Jogo das Sílabas" virou uma plataforma: **cada letra é um bichinho** que mora na Vila das Letras.
+> A criança faz amizade com a bicharada aprendendo o som, o traçado e as sílabas de cada letra.
+> No fim, ela chega à **Ilha das Sílabas**, que é o jogo de sílabas original (5 modos; ver `GDD_v1_JogoDasSilabas.md`).
 
-Habilidades da BNCC: **EF01LP09** (segmentar palavras em sílabas) e **EF02LP08**
-(correspondência entre fonemas e grafemas), com apoio para EF01LP06/07.
+## 1. Pesquisa e referências
 
-## Princípios (da pesquisa)
-1. **Voz em primeiro lugar**: toda instrução é falada; a criança não precisa ler para jogar.
-   Tocar em qualquer sílaba ou figura faz ouvir o som dela.
-2. **Retorno imediato e gentil**: o acerto vem com som, partículas e a Pipoca comemorando;
-   o erro tem som suave, a peça treme e volta. Nunca há "você perdeu".
-3. **Dica depois de 2 erros**: a Pipoca fala a palavra sílaba por sílaba e destaca a resposta.
-4. **Rodadas curtas**: 6 a 8 desafios por fase, de 3 a 5 minutos.
-5. **Progressão**: nível 1 (CV, 2 sílabas) → 2 (CV, 3 sílabas) → 3 (NH, LH, CH) → 4 (CVC, CCV, ÃO).
-6. **Modo calmo**: sem cronômetro, ligado por padrão; o modo desafio tem tempo e pontos extras.
-7. **Toque grande**: alvos de pelo menos 120 px a 1080p, arrastar com tolerância e ímã.
+| Referência | O que aproveitamos |
+|---|---|
+| **GraphoGame Brasil** (MEC + Instituto do Cérebro/PUCRS) | Ensina a ligação letra-som e sílabas com sons do português brasileiro e repetição curta. Aproveitamos a voz clara e o retorno imediato. |
+| **Escribo Play** | Jogos curtos e muito sonoros. É o produto com mais evidência quantitativa entre os brasileiros (em estudos com o próprio fabricante): ganhos de leitura e escrita em escolas públicas. |
+| **Elefante Letrado** | Plataforma com painel do professor e acompanhamento por aluno. Aproveitamos o painel e o mapa de domínio. |
+| **PNA (Decreto 9.765/2019)** | Componentes: consciência fonêmica, instrução fônica sistemática, fluência, vocabulário, compreensão e produção escrita. Cada atividade se liga a um deles. Esse decreto foi revogado em 2023 pelo Decreto 11.556 (Compromisso Nacional Criança Alfabetizada); os componentes seguem como referência técnica. |
+| **BNCC** (EF01LP02, EF01LP05–EF01LP09, EF02LP08) | Escrever palavras, reconhecer o sistema de escrita, segmentar oralmente, identificar fonemas e sílabas. |
+| **Ferreiro & Teberosky** | Níveis pré-silábico, silábico, silábico-alfabético e alfabético. A sondagem inicial estima o nível. |
+| **Crítica da Revista Brasileira de Alfabetização** | Muitos jogos ensinam o código sem uso real da língua. Por isso cada letra tem palavras com figura, e cada região termina numa historinha lida com a Pipoca. |
 
-## A mascote: Pipoca, a capivara
-- O nome também ensina: **Pi-po-ca** tem 3 sílabas simples e aparece no jogo.
-- Personalidade: curiosa, animada e paciente; adora pipoca e coleciona sílabas.
-- Poses (sprites): acenando, feliz/pulando, pensando, apontando, comemorando, encorajando,
-  surpresa, falando (boca aberta/fechada para lip-flap) e dormindo (tela de pausa).
-- Animação no Unity: respiração (escala), piscar, pulo com squash e stretch, boca sincronizada
-  com o volume do áudio de voz e troca de pose por evento.
+Fontes:
+- GraphoGame Brasil: <https://apps.apple.com/BR/app/id1540637587>
+- Escribo Play: <https://escribo.com/evidencias/> e <https://seer.ufrgs.br/index.php/renote/article/download/134353/89308/579880>
+- Elefante Letrado: <https://editora.pucrs.br/anais/1559/assets/edicoes/2023/arquivos/26.pdf>
+- PNA: <https://legis.senado.leg.br/norma/30902116/publicacao/30905492>
+- Revista Brasileira de Alfabetização: <https://www.revistaabalf.com.br/index.html/index.php/rabalf/article/download/503/384/1421>
 
-## As 5 brincadeiras
-| Modo | O que a criança faz | Habilidade |
-|---|---|---|
-| **Complete a palavra** | Vê a figura e a palavra com uma lacuna (`CA __`); toca na sílaba certa entre 3 ou 4 opções. | Identificar sílaba |
-| **Monte a palavra** | Arrasta as sílabas embaralhadas para os espaços na ordem certa. | Segmentar e ordenar |
-| **Pega-sílaba** | Sílabas saem de buracos no jardim; toca nas que formam a palavra-alvo, na ordem. | Atenção e sílaba-som |
-| **Memória** | Vira cartas e junta figura com palavra (4 a 8 pares). | Leitura global |
-| **Roleta silábica** | Gira a roleta e cai numa sílaba; toca na figura que começa com ela. | Sílaba inicial |
+## 2. Fantasia e personagens
+A Pipoca (capivara) é a guia. As letras se espalharam pela vila na véspera da **Festa do Alfabeto**. A criança ajuda a Pipoca a fazer amizade com cada bichinho-letra; cada amizade vira uma figurinha no **Álbum**.
 
-Cada fase vale de 1 a 3 estrelas (por erros). As estrelas abrem níveis e enfeites para a Pipoca.
+| Região | Letras (bicho · nome) |
+|---|---|
+| Praça das Vogais | A Abelha Aninha · E Elefante Edu · I Iguana Iara · O Ovelha Olívia · U Urso Uli |
+| Bosque Cantante | M Macaco Miro · P Pato Pepeu · L Leão Léo · T Tatu Tito |
+| Rio das Bolhas | B Baleia Bia · D Dinossauro Dino · F Foca Fifi · V Vaca Vivi |
+| Montanha do Eco | N Narval Nino · S Sapo Sami · R Raposa Rita · C Coelho Cacá |
+| Praia do Vento | G Gato Gugu · J Jacaré Juca · Z Zebra Zazá · X Xexéu Xuxu |
+| Lago dos Visitantes | H Hipopótamo Hugo (o "mudinho") · Q Quati Quico (anda com o U) · K Kiwi Kiko · W Wombat Wil · Y Yak Yuki (as três "vieram de longe") |
+| Ilha das Sílabas | NH, LH, CH e sílabas complexas: os 5 modos do jogo original |
 
-## Telas
-Abertura (logo e Pipoca acenando) → Mapa de níveis (trilha com 4 ilhas) → Escolha da brincadeira
-→ Jogo → Resultado (estrelas e confete) → voltar. Também há Opções (música, efeitos, voz,
-modo calmo) e uma Área do professor (palavras por nível e progresso), protegida por uma conta simples.
+**Por que essa ordem:** as vogais vêm primeiro. Depois vêm as consoantes de som que dá para prolongar (mmm, lll), mais fáceis de ouvir. Os pares que se confundem (P×B, T×D, F×V) ficam em regiões diferentes. Por fim, as letras com mais de um som e as letras especiais.
 
-## Áudio
-- **Música** (ElevenLabs Music pela Higgsfield): tema do menu (60 s, em loop), trilha calma
-  das brincadeiras (90 s, em loop) e vinheta de vitória (8 s). A música abaixa durante as falas.
-- **Efeitos** (Mirelo SFX pela Higgsfield), 16 sons: toque de botão, pegar e soltar peça,
-  encaixe, acerto, erro suave, estrela, confete, carta virando, roleta girando e parando,
-  sílaba saindo do buraco, sílaba pega, nível liberado, whoosh, pulo da Pipoca e risadinha.
-- **Voz** (ElevenLabs): 142 áudios (66 sílabas, 56 palavras e 20 falas da Pipoca),
-  listados em `Docs/lista_audios.csv`.
+## 3. Ciclo de cada letra (a "casa" do bichinho)
+| # | Atividade | Componente PNA | Mecânica |
+|---|---|---|---|
+| 1 | **Conhecer** | instrução fônica | O bicho se apresenta, mostra a letra maiúscula e a minúscula, faz o som. A criança toca na letra para ouvir. |
+| 2 | **Traçar** | produção escrita | Segue com o dedo o traçado da letra bastão, com pontos-guia, número de cada traço e direção. |
+| 3 | **Caça-som** | consciência fonêmica | "Qual começa com o som do M?": escolher entre figuras. |
+| 4 | **Estoura-letra** | reconhecimento | Balões com letras sobem; estourar só os da letra do bicho (maiúsculas e minúsculas). |
+| 5 | **Junta-junta** | síntese | Consoante + vogal = sílaba (M + A = MA). Os bichos se dão as mãos e a sílaba é falada. |
+| 6 | **Leitura mágica** | fluência e decodificação | Lê uma palavra **só com letras já aprendidas** e escolhe a figura. |
+| 7 | **Ditado** | escrita (codificação) | Ouve a palavra e monta com as letras. |
 
-## Arte
-Veja `Docs/BibliaDeArte.md`. Imagens feitas com Nano Banana 3 (Higgsfield) e, quando a conta
-voltar, com ElevenLabs; animações por código no Unity e vídeo curto da abertura.
+Para ganhar a amizade do bicho, a criança precisa de: Conhecer + Traçar + 2 outras atividades com pelo menos 1 estrela cada. A amizade libera a figurinha e a próxima letra.
 
-## Técnica (Unity)
-- Unity 6, URP 2D, uGUI + TextMeshPro (fonte arredondada com acentos do português).
-- Dados em `Resources/Data/palavras.json`, gerados por `Tools/gerar_dados.py`: o professor
-  edita a lista e roda o script, sem mexer no código.
-- Progresso salvo no aparelho (`PlayerPrefs` em JSON).
-- Tudo funciona offline. Não coletamos dados de crianças (LGPD).
+## 4. Mecânica inteligente (motor adaptativo)
+- **Modelo de domínio (Bayesian Knowledge Tracing)** para cada habilidade: `som:M`, `forma:M`, `silaba:ma`, `palavra:mapa`. Cada resposta atualiza P(domina), levando em conta a chance de chutar e de errar sem querer. Uma resposta certa mas muito lenta conta menos.
+- **Revisão espaçada (caixas de Leitner):** um item dominado volta para revisão depois de 1, 2, 4, 8 e 16 dias. Um item errado volta para a caixa 1.
+- **Dificuldade dinâmica (zona de ~80% de acerto):** o número de opções (2 → 3 → 4) e a semelhança dos distratores sobem ou descem conforme os acertos recentes.
+- **Pares de confusão:** o motor registra trocas como b×d, p×b, f×v e m×n e gera atividades de contraste para elas.
+- **Palavras decodificáveis:** a Leitura e o Ditado só usam palavras cujas letras a criança já conhece. A lista cresce sozinha a cada amizade.
+- **Missão do Dia:** sessão de 5 a 8 atividades montada pelo motor. Cerca de 60% da letra atual, 30% de revisões vencidas e 10% de desafio misturado.
+- **Sondagem inicial (2 minutos, opcional):** estima o nível de Ferreiro e Teberosky e libera direto as letras que a criança já domina.
+
+## 5. Gamificação
+- **Estrelas** (1 a 3) por atividade. Nunca zero: toda tentativa é valorizada.
+- **Sementes** (moeda): servem para enfeitar a casa de cada bichinho (chapéus, flores, móveis). Não existe compra com dinheiro real.
+- **Álbum da Bicharada:** figurinhas das amizades, com som ao tocar.
+- **Medalhas:** primeira letra, primeira palavra lida, 10 palavras, região completa e outras.
+- **Festa da Região:** desfile e confete ao completar uma região.
+- **Volte amanhã:** a Pipoca comemora os dias seguidos, mas sem castigo por faltar.
+- **Perfis:** até 6 crianças por aparelho, cada uma com um bichinho como avatar e um apelido. Nada sai do aparelho (LGPD).
+
+## 6. Telas
+Perfis → Vila (mapa das regiões, com o anel de domínio de cada letra) → Casa da Letra (bicho + 7 atividades) → Atividade → Resultado. Também: Missão do Dia, Álbum, Ilha das Sílabas, Opções e Painel do Professor.
+
+O **Painel do Professor** (segurar 3 segundos para abrir) mostra o mapa de calor de domínio por letra e por criança, os pares de confusão, o tempo de uso e o nível estimado.
+
+## 7. Arte e áudio
+- Arte (Higgsfield, Nano Banana 3): 26 bichos, Pipoca, 104 figuras de palavras, cenários das regiões e um kit de interface (painéis, botões, molduras, ícones). O kit segue o método da skill SpriteCook: conceito da tela → folhas de componentes → recorte e 9-slice.
+- Animação: no Unity, respiração, pulo, piscar, achatar e esticar, boca no ritmo da voz, confete e desfile. Mais um vídeo de abertura gerado por IA.
+- Voz (ElevenLabs, pt-BR): apresentação e som de cada letra, famílias silábicas (ma-me-mi-mo-mu) e palavras soletradas ("pi · pó · ca... Pipoca!").
+- Música e efeitos: Higgsfield (ElevenLabs Music e Mirelo).

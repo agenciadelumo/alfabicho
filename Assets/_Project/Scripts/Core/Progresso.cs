@@ -19,7 +19,7 @@ namespace JogoDasSilabas
         public const int ModosPorNivel = 5;
         public const int EstrelasParaLiberar = 6; // de 15 possíveis no nível anterior
 
-        static string K(Modo m, int nivel) => $"estrelas_{(int)m}_{nivel}";
+        static string K(Modo m, int nivel) => $"{Perfis.AtualId}_estrelas_{(int)m}_{nivel}"; // por criança
 
         public static int Estrelas(Modo m, int nivel) => PlayerPrefs.GetInt(K(m, nivel), 0);
 
@@ -60,6 +60,7 @@ namespace JogoDasSilabas
         {
             PlayerPrefs.DeleteAll();
             PlayerPrefs.Save();
+            Perfis.EsquecerCache();
         }
     }
 }

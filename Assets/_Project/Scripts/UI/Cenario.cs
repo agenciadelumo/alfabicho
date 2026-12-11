@@ -11,12 +11,74 @@ namespace JogoDasSilabas
     /// </summary>
     public class Cenario : MonoBehaviour
     {
+        public static Cenario I { get; private set; }
+
         readonly List<(RectTransform rt, float vel)> nuvens = new List<(RectTransform, float)>();
         RectTransform sol;
         float t;
+        Image arte, veu;
+        CanvasGroup arteGrupo;
+        AspectRatioFitter arteAjuste;
+        string caminhoAtual;
+        Coroutine troca;
+
+        /// <summary>
+        /// Troca o fundo para uma arte de Resources (ex.: "Cenarios/bosque") com fade.
+        /// null = céu procedural. "escurecer" (0..1) põe um véu para destacar a interface.
+        /// </summary>
+        public void Definir(string caminho, float escurecer = 0f)
+        {
+            if (veu != null) Anim.Rodar(veu, "veu", Veu(escurecer));
+            if (caminho == caminhoAtual) return;
+            caminhoAtual = caminho;
+            var spr = string.IsNullOrEmpty(caminho) ? null : Resources.Load<Sprite>(caminho);
+            if (troca != null) StopCoroutine(troca);
+            troca = StartCoroutine(Trocar(spr));
+        }
+
+        IEnumerator Trocar(Sprite spr)
+        {
+            if (arteGrupo.alpha > 0f) yield return Anim.Fade(arteGrupo, 0f, 0.18f);
+            if (spr == null) yield break;
+            arte.sprite = spr;
+            arteAjuste.aspectRatio = spr.rect.width / spr.rect.height;
+            yield return Anim.Fade(arteGrupo, 1f, 0.3f);
+        }
+
+        IEnumerator Veu(float alvo)
+        {
+            var c0 = veu.color;
+            var c1 = new Color(0.1f, 0.06f, 0.02f, alvo * 0.6f);
+            for (float k = 0; k < 1f; k += Time.unscaledDeltaTime / 0.3f)
+            {
+                veu.color = Color.Lerp(c0, c1, k);
+                yield return null;
+            }
+            veu.color = c1;
+        }
+
+        void MontarCamadaArte(RectTransform rt)
+        {
+            var grupo = UIKit.Novo("Arte", rt).Esticar();
+            arteGrupo = grupo.gameObject.AddComponent<CanvasGroup>();
+            arteGrupo.alpha = 0f;
+            arteGrupo.blocksRaycasts = false;
+            arte = UIKit.Imagem(grupo, "Imagem", null);
+            arte.preserveAspect = false;
+            arte.rectTransform.Esticar();
+            arte.raycastTarget = false;
+            arteAjuste = arte.gameObject.AddComponent<AspectRatioFitter>();
+            arteAjuste.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            arteAjuste.aspectRatio = 16f / 9f;
+            veu = UIKit.Imagem(rt, "Veu", Formas.Arredondado, new Color(0, 0, 0, 0), true);
+            veu.preserveAspect = false;
+            veu.rectTransform.Esticar(-20);
+            veu.raycastTarget = false;
+        }
 
         public void Montar()
         {
+            I = this;
             var rt = (RectTransform)transform;
             var arte = Resources.Load<Sprite>("Cenarios/fundo");
             if (arte != null)
@@ -28,6 +90,7 @@ namespace JogoDasSilabas
                 img.GetComponent<AspectRatioFitter>().aspectRatio = arte.rect.width / arte.rect.height;
                 img.raycastTarget = false;
                 CriarNuvens(rt, 3);
+                MontarCamadaArte(rt);
                 return;
             }
 
@@ -54,6 +117,7 @@ namespace JogoDasSilabas
             grama.sizeDelta = new Vector2(200, 70);
             grama.anchoredPosition = new Vector2(0, -30);
             foreach (var g in rt.GetComponentsInChildren<Graphic>()) g.raycastTarget = false;
+            MontarCamadaArte(rt);
         }
 
         void Colina(RectTransform pai, Vector2 ancora, Vector2 tamanho, Color cor, float y)

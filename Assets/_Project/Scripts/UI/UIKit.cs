@@ -120,50 +120,84 @@ namespace JogoDasSilabas
             return t;
         }
 
-        /// <summary>Botão "de brinquedo": face colorida sobre uma sombra mais escura, afunda ao tocar.</summary>
+        /// <summary>
+        /// Botão "de brinquedo". Com o kit ilustrado (Pele), usa o botão desenhado da cor mais próxima
+        /// (redondo para formas circulares ou quadradinhas); sem o kit, face colorida sobre sombra.
+        /// </summary>
         public static Botao Botao(Transform pai, string nome, Vector2 tamanho, Color cor, Action aoTocar,
             string rotulo = null, Sprite icone = null, Sprite forma = null)
         {
-            forma = forma != null ? forma : Formas.Arredondado;
-            bool fatiada = forma == Formas.Arredondado;
             var raiz = Novo(nome, pai);
             raiz.sizeDelta = tamanho;
+            bool redondo = forma == Formas.Circulo || (forma == null && Mathf.Abs(tamanho.x - tamanho.y) < 1f && tamanho.x <= 200f);
+            Sprite pele = forma == null || forma == Formas.Arredondado || forma == Formas.Circulo
+                ? (redondo ? Pele.BotaoRedondo(cor) : Pele.BotaoRetangular(cor))
+                : null;
 
-            var sombra = Imagem(raiz, "Sombra", forma, Cores.Escurecer(cor, 0.7f), fatiada);
-            sombra.preserveAspect = false;
-            sombra.rectTransform.Esticar();
-            sombra.rectTransform.offsetMax = new Vector2(0, -10);
-            sombra.raycastTarget = true;
+            Image face;
+            var b = raiz.gameObject.AddComponent<Botao>();
+            if (pele != null)
+            {
+                var alvo = raiz.gameObject.AddComponent<Image>();
+                alvo.color = new Color(1, 1, 1, 0); // só recebe o toque
+                face = Imagem(raiz, "Face", pele, Color.white, !redondo);
+                face.preserveAspect = false;
+                face.rectTransform.Esticar();
+                face.raycastTarget = false;
+                b.pele = true;
+                b.redondo = redondo;
+            }
+            else
+            {
+                forma = forma != null ? forma : Formas.Arredondado;
+                bool fatiada = forma == Formas.Arredondado;
+                var sombra = Imagem(raiz, "Sombra", forma, Cores.Escurecer(cor, 0.7f), fatiada);
+                sombra.preserveAspect = false;
+                sombra.rectTransform.Esticar();
+                sombra.rectTransform.offsetMax = new Vector2(0, -10);
+                sombra.raycastTarget = true;
 
-            var face = Imagem(raiz, "Face", forma, cor, fatiada);
-            face.preserveAspect = false;
-            face.rectTransform.Esticar();
-            face.rectTransform.offsetMin = new Vector2(0, 10);
-            face.raycastTarget = false;
+                face = Imagem(raiz, "Face", forma, cor, fatiada);
+                face.preserveAspect = false;
+                face.rectTransform.Esticar();
+                face.rectTransform.offsetMin = new Vector2(0, 10);
+                face.raycastTarget = false;
+            }
 
+            // conteúdo fica um pouco acima da borda 3D de baixo do botão ilustrado
+            var conteudo = face.rectTransform;
+            if (pele != null)
+            {
+                conteudo = Novo("Conteudo", face.transform).Esticar();
+                conteudo.offsetMin = new Vector2(0, tamanho.y * 0.08f);
+            }
+
+            bool claro = Pele.NomeCor(cor) == "creme" || Pele.NomeCor(cor) == "amarelo";
             if (icone != null)
             {
-                var ic = Imagem(face.transform, "Icone", icone, Color.white);
-                ic.rectTransform.Esticar(Mathf.Min(tamanho.x, tamanho.y) * 0.2f);
+                var ic = Imagem(conteudo, "Icone", icone, Color.white);
+                ic.rectTransform.Esticar(Mathf.Min(tamanho.x, tamanho.y) * (pele != null ? 0.22f : 0.2f));
                 ic.raycastTarget = false;
-                if (!string.IsNullOrEmpty(rotulo))
-                {
-                    ic.rectTransform.anchorMin = new Vector2(0f, 0.35f);
-                }
+                if (!string.IsNullOrEmpty(rotulo)) ic.rectTransform.anchorMin = new Vector2(0f, 0.35f);
             }
             if (!string.IsNullOrEmpty(rotulo))
             {
-                var t = Texto(face.transform, rotulo, Mathf.Min(64f, tamanho.y * 0.42f), Color.white, TextAlignmentOptions.Center, 0.18f);
+                var t = Texto(conteudo, rotulo, Mathf.Min(64f, tamanho.y * 0.42f), claro ? Cores.Contorno : Color.white,
+                    TextAlignmentOptions.Center, claro ? 0f : 0.18f);
+                t.rectTransform.Esticar(8);
+                t.enableAutoSizing = true;
+                t.fontSizeMin = 20;
+                t.fontSizeMax = Mathf.Min(64f, tamanho.y * 0.42f);
                 if (icone != null)
                 {
                     t.rectTransform.anchorMax = new Vector2(1f, 0.4f);
-                    t.fontSize = tamanho.y * 0.16f;
+                    t.fontSizeMax = tamanho.y * 0.16f;
                 }
             }
 
-            var b = raiz.gameObject.AddComponent<Botao>();
             b.face = face.rectTransform;
             b.aoTocar = aoTocar;
+            b.Soltar();
             return b;
         }
 
@@ -196,24 +230,49 @@ namespace JogoDasSilabas
         public Action aoTocar;
         public bool somAoTocar = true;
         public bool interativo = true;
+        public bool pele, redondo;
         float ultimoToque;
 
         public void OnPointerDown(PointerEventData e)
         {
             if (!interativo || face == null) return;
-            face.offsetMin = new Vector2(0, 2);
-            face.offsetMax = new Vector2(0, -8);
+            if (pele)
+            {
+                face.offsetMin = new Vector2(3, -7);
+                face.offsetMax = new Vector2(-3, -7);
+            }
+            else
+            {
+                face.offsetMin = new Vector2(0, 2);
+                face.offsetMax = new Vector2(0, -8);
+            }
         }
 
         public void OnPointerUp(PointerEventData e) => Soltar();
         public void OnPointerExit(PointerEventData e) => Soltar();
 
-        void Soltar()
+        public void Soltar()
         {
             if (face == null) return;
-            face.offsetMin = new Vector2(0, 10);
+            face.offsetMin = pele ? Vector2.zero : new Vector2(0, 10);
             face.offsetMax = Vector2.zero;
         }
+
+        /// <summary>Troca a cor do botão (com o kit, troca o desenho; sem ele, tinge).</summary>
+        public void Pintar(Color cor)
+        {
+            var img = face != null ? face.GetComponent<Image>() : null;
+            if (img == null) return;
+            if (pele)
+            {
+                var s = redondo ? Pele.BotaoRedondo(cor) : Pele.BotaoRetangular(cor);
+                if (s != null) img.sprite = s;
+            }
+            else img.color = cor;
+        }
+
+        /// <summary>Área onde ícones/textos extras devem ser colocados.</summary>
+        public RectTransform Conteudo => face != null && face.Find("Conteudo") is RectTransform c ? c : face;
 
         public void OnPointerClick(PointerEventData e)
         {

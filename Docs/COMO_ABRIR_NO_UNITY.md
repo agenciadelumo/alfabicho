@@ -1,4 +1,4 @@
-# Como abrir o Jogo das Sílabas no Unity
+# Como abrir a Vila das Letras no Unity
 
 1. Instale o **Unity Hub** e o **Unity 6** (6000.x LTS) com os módulos **WebGL**, **Android**, **iOS** e **Windows Build Support**.
 2. No Unity Hub: **New project → Universal 2D**, com o nome `JogoDasSilabas`, criado numa pasta vazia.
@@ -11,13 +11,30 @@
 ## Estrutura
 | Pasta | O que tem |
 |---|---|
-| `Scripts/Core` | `Jogo` (entrada e troca de telas), `Progresso` (estrelas e opções, salvos no aparelho), `Anim` (animações) |
-| `Scripts/Data` | `Banco`: lê `Resources/Data/palavras.json` |
-| `Scripts/Audio` | `Som`: música com volume reduzido enquanto a Pipoca fala, efeitos e voz |
+| `Scripts/Core` | `Jogo` (entrada e telas), `Perfis` (até 6 crianças), `Dominio` (motor adaptativo: BKT, revisão espaçada, pares de confusão, Missão do Dia), `Conquistas` (medalhas), `Progresso`, `Anim` |
+| `Scripts/Data` | `Banco` (palavras) e `Alfabeto` (26 bichos e regiões, de `Resources/Data/letras.json`) |
+| `Scripts/Atividades` | As 7 atividades da Casa da Letra (Conhecer, Traçar, Caça-som, Estoura, Junta, Leitura, Ditado) e a Sondagem inicial |
+| `Scripts/Modes` | Os 5 modos da Ilha das Sílabas (Complete, Monte, Pega-sílaba, Memória e Roleta) |
+| `Scripts/UI` | `Pele` (kit de interface), `UIKit`, `Formas` (reserva desenhada por código), `Cenario`, `Telas`, `TelasVila`, `PainelProfessor` |
 | `Scripts/Mascot` | `Pipoca`: poses, respiração, boca no ritmo da voz e balão de fala |
-| `Scripts/UI` | `UIKit`, `Formas` (ícones gerados por código), `Cenario`, `Telas` |
-| `Scripts/Modes` | Os 5 modos: Complete, Monte, Pega-sílaba, Memória e Roleta |
-| `Resources/` | Palavras (56 figuras), Mascote (8 poses), Musica, SFX, Voz, Fontes (Baloo 2) |
+| `Resources/UI` | Kit de interface: botões, painéis, molduras, balão, cartas, faixa e `Icones/`. As bordas 9-slice ficam em `ui_kit.json` e o importador do Editor as aplica sozinho |
+| `Resources/` | Letras (26 bichos), Cenarios (praça, regiões, mapa, ilha), Palavras, Mascote, Musica, SFX, Voz, Fontes |
+
+## Kit de interface
+As folhas originais ficam em `Art/_Fontes/ui_kit/`. Para recortar de novo depois de gerar uma folha nova:
+
+```
+python3 Tools/extrair_ui.py Art/_Fontes/ui_kit/folha_botoes.png Assets/_Project/Resources/UI botao_verde botao_azul ...
+```
+
+Se uma peça do kit faltar, o jogo usa a forma desenhada por código no lugar dela.
+
+## Letras e regiões
+Os bichos, as regiões, a posição no mapa e os traçados ficam em `Tools/gerar_letras.py`. Depois de editar, rode:
+
+```
+python3 Tools/gerar_letras.py
+```
 
 ## Banco de palavras
 Para trocar ou adicionar palavras, edite `Tools/gerar_dados.py` (a lista `PALAVRAS` e a pronúncia em `PRONUNCIA`) e rode:

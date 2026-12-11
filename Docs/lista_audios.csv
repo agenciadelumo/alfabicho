@@ -1,4 +1,132 @@
 arquivo,tipo,texto_falado
+palavra_baleia,palavra,baleia
+soletrar_baleia,soletrar,ba · lêi · a ... baleia
+palavra_dinossauro,palavra,dinossauro
+soletrar_dinossauro,soletrar,di · nos · sáu · ro ... dinossauro
+palavra_elefante,palavra,elefante
+soletrar_elefante,soletrar,e · le · fân · te ... elefante
+palavra_hipopotamo,palavra,hipopótamo
+soletrar_hipopotamo,soletrar,i · po · pó · ta · mo ... hipopótamo
+palavra_iguana,palavra,iguana
+soletrar_iguana,soletrar,i · guâ · na ... iguana
+palavra_kiwi,palavra,kiwi
+soletrar_kiwi,soletrar,quí · ui ... kiwi
+palavra_leao,palavra,leão
+soletrar_leao,soletrar,le · ão ... leão
+palavra_narval,palavra,narval
+soletrar_narval,soletrar,nar · vál ... narval
+palavra_quati,palavra,quati
+soletrar_quati,soletrar,qua · tí ... quati
+palavra_raposa,palavra,raposa
+soletrar_raposa,soletrar,ra · pô · sa ... raposa
+palavra_tatu,palavra,tatu
+soletrar_tatu,soletrar,ta · tú ... tatu
+palavra_urso,palavra,urso
+soletrar_urso,soletrar,úr · so ... urso
+palavra_wombat,palavra,wombat
+soletrar_wombat,soletrar,uôm · bat ... wombat
+palavra_xexeu,palavra,xexéu
+soletrar_xexeu,soletrar,xe · xéu ... xexéu
+palavra_yak,palavra,yak
+soletrar_yak,soletrar,iák ... yak
+palavra_zebra,palavra,zebra
+soletrar_zebra,soletrar,zê · bra ... zebra
+palavra_anel,palavra,anel
+soletrar_anel,soletrar,a · nél ... anel
+palavra_escada,palavra,escada
+soletrar_escada,soletrar,es · cá · da ... escada
+palavra_escova,palavra,escova
+soletrar_escova,soletrar,es · cô · va ... escova
+palavra_ilha,palavra,ilha
+soletrar_ilha,soletrar,í · lha ... ilha
+palavra_ioio,palavra,ioiô
+soletrar_ioio,soletrar,i · o · iô ... ioiô
+palavra_iglu,palavra,iglu
+soletrar_iglu,soletrar,i · glú ... iglu
+palavra_ima,palavra,ímã
+soletrar_ima,soletrar,í · mã ... ímã
+palavra_ovo,palavra,ovo
+soletrar_ovo,soletrar,ô · vo ... ovo
+palavra_olho,palavra,olho
+soletrar_olho,soletrar,ô · lho ... olho
+palavra_onibus,palavra,ônibus
+soletrar_onibus,soletrar,ô · ni · bus ... ônibus
+palavra_unha,palavra,unha
+soletrar_unha,soletrar,ú · nha ... unha
+palavra_umbigo,palavra,umbigo
+soletrar_umbigo,soletrar,um · bí · go ... umbigo
+palavra_mesa,palavra,mesa
+soletrar_mesa,soletrar,mê · sa ... mesa
+palavra_moto,palavra,moto
+soletrar_moto,soletrar,mó · to ... moto
+palavra_lapis,palavra,lápis
+soletrar_lapis,soletrar,lá · pis ... lápis
+palavra_lata,palavra,lata
+soletrar_lata,soletrar,lá · ta ... lata
+palavra_tapete,palavra,tapete
+soletrar_tapete,soletrar,ta · pê · te ... tapete
+palavra_tesoura,palavra,tesoura
+soletrar_tesoura,soletrar,te · sôu · ra ... tesoura
+palavra_fada,palavra,fada
+soletrar_fada,soletrar,fá · da ... fada
+palavra_vela,palavra,vela
+soletrar_vela,soletrar,vé · la ... vela
+palavra_vaso,palavra,vaso
+soletrar_vaso,soletrar,vá · so ... vaso
+palavra_violao,palavra,violão
+soletrar_violao,soletrar,vi · o · lão ... violão
+palavra_navio,palavra,navio
+soletrar_navio,soletrar,na · ví · o ... navio
+palavra_nuvem,palavra,nuvem
+soletrar_nuvem,soletrar,nú · vem ... nuvem
+palavra_nariz,palavra,nariz
+soletrar_nariz,soletrar,na · ríz ... nariz
+palavra_sol,palavra,sol
+soletrar_sol,soletrar,sól ... sol
+palavra_saia,palavra,saia
+soletrar_saia,soletrar,sái · a ... saia
+palavra_rosa,palavra,rosa
+soletrar_rosa,soletrar,ró · sa ... rosa
+palavra_roda,palavra,roda
+soletrar_roda,soletrar,ró · da ... roda
+palavra_rei,palavra,rei
+soletrar_rei,soletrar,rêi ... rei
+palavra_cama,palavra,cama
+soletrar_cama,soletrar,câ · ma ... cama
+palavra_gota,palavra,gota
+soletrar_gota,soletrar,gô · ta ... gota
+palavra_gorro,palavra,gorro
+soletrar_gorro,soletrar,gôr · ro ... gorro
+palavra_jarra,palavra,jarra
+soletrar_jarra,soletrar,jár · ra ... jarra
+palavra_jipe,palavra,jipe
+soletrar_jipe,soletrar,jí · pe ... jipe
+palavra_ziper,palavra,zíper
+soletrar_ziper,soletrar,zí · per ... zíper
+palavra_xicara,palavra,xícara
+soletrar_xicara,soletrar,xí · ca · ra ... xícara
+palavra_xampu,palavra,xampu
+soletrar_xampu,soletrar,xam · pú ... xampu
+palavra_helicoptero,palavra,helicóptero
+soletrar_helicoptero,soletrar,e · li · cóp · te · ro ... helicóptero
+palavra_queijo,palavra,queijo
+soletrar_queijo,soletrar,quêi · jo ... queijo
+palavra_quadro,palavra,quadro
+soletrar_quadro,soletrar,quá · dro ... quadro
+palavra_karate,palavra,karatê
+soletrar_karate,soletrar,ca · ra · tê ... karatê
+palavra_suco,palavra,suco
+soletrar_suco,soletrar,sú · co ... suco
+palavra_mapa,palavra,mapa
+soletrar_mapa,soletrar,má · pa ... mapa
+palavra_pena,palavra,pena
+soletrar_pena,soletrar,pê · na ... pena
+palavra_bota,palavra,bota
+soletrar_bota,soletrar,bó · ta ... bota
+palavra_fogo,palavra,fogo
+soletrar_fogo,soletrar,fô · go ... fogo
+palavra_cubo,palavra,cubo
+soletrar_cubo,soletrar,cú · bo ... cubo
 palavra_bola,palavra,bola
 soletrar_bola,soletrar,bó · la ... bola
 palavra_casa,palavra,casa
@@ -131,3 +259,27 @@ fala_ouca,fala,Ouça:
 fala_fim_fase,fala,Você terminou a fase! Ganhou estrelas!
 fala_novo_nivel,fala,Um novo nível foi liberado!
 fala_tchau,fala,Até a próxima! Tchau!
+fala_ola_vila,fala,Oi! Eu sou a Pipoca! Bem-vindo à Vila das Letras! Vamos fazer amizade com as letras?
+fala_quem_joga,fala,Quem vai brincar hoje?
+fala_novo_perfil,fala,Escolha um bichinho para ser você!
+fala_vila_escolha,fala,Escolha um lugar da vila!
+fala_regiao_escolha,fala,Com qual letra você quer brincar?
+fala_casa_letra,fala,Escolha uma brincadeira!
+fala_instr_conhecer,fala,Toque nas letras e nas figuras para ouvir!
+fala_instr_tracar,fala,"Passe o dedo por cima da letra, seguindo os pontinhos!"
+fala_instr_caca_som,fala,Qual figura começa com este som?
+fala_instr_estoura,fala,Estoure só os balões com esta letra!
+fala_instr_junta,fala,Junte as letras para formar a sílaba!
+fala_instr_leitura,fala,Leia a palavra e toque na figura certa!
+fala_instr_ditado,fala,Escute a palavra e monte com as letras!
+fala_amizade,fala,Oba! Vocês agora são amigos! Ganhou uma figurinha nova!
+fala_medalha,fala,Uau! Você ganhou uma medalha!
+fala_missao,fala,Esta é a missão de hoje! Vamos lá?
+fala_missao_fim,fala,Missão cumprida! Você é incrível!
+fala_regiao_completa,fala,Você fez amizade com todos daqui! Vamos fazer uma festa!
+fala_volte_amanha,fala,Que bom te ver de novo!
+fala_dormindo,fala,Esse bichinho ainda está dormindo. Faça amizade com os outros primeiro!
+fala_album,fala,Este é o seu álbum de figurinhas!
+fala_sondagem,fala,Vamos ver o que você já sabe? É só uma brincadeira!
+fala_sondagem_fim,fala,Pronto! Agora eu sei por onde começar!
+fala_ilha,fala,Bem-vindo à Ilha das Sílabas!

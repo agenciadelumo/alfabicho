@@ -25,27 +25,43 @@ namespace JogoDasSilabas
 
         Action<int> aoTerminar;
         int ultimoAcerto = -1;
+        protected float inicioRodada;
+
+        /// <summary>Segundos desde o começo da rodada (o motor adaptativo pesa acertos lentos).</summary>
+        protected float SegundosRodada => Time.unscaledTime - inicioRodada;
 
         public void Iniciar(Jogo jogo, Modo modo, int nivel, RectTransform area, BarraProgresso barra, Action<int> aoTerminar)
         {
-            this.jogo = jogo;
             this.modo = modo;
             this.nivel = nivel;
+            Comecar(jogo, area, barra, aoTerminar);
+        }
+
+        protected void Comecar(Jogo jogo, RectTransform area, BarraProgresso barra, Action<int> aoTerminar)
+        {
+            this.jogo = jogo;
             this.area = area;
             this.barra = barra;
             this.aoTerminar = aoTerminar;
-            barra.Configurar(Rodadas);
             StartCoroutine(Fluxo());
+        }
+
+        /// <summary>Fala de instrução no começo (as atividades da letra acrescentam o som da letra).</summary>
+        protected virtual IEnumerator Instrucao()
+        {
+            yield return Pipoca.Dizer(FalaInstrucao, Pipoca.Apontando);
         }
 
         IEnumerator Fluxo()
         {
             yield return new WaitForSecondsRealtime(0.4f);
             Preparar();
-            yield return Pipoca.Dizer(FalaInstrucao, Pipoca.Apontando);
+            barra.Configurar(Rodadas);
+            yield return Instrucao();
             for (int i = 0; i < Rodadas; i++)
             {
                 errosNaRodada = 0;
+                inicioRodada = Time.unscaledTime;
                 yield return Rodada(i);
                 MarcarProgresso(i + 1);
                 yield return new WaitForSecondsRealtime(0.5f);

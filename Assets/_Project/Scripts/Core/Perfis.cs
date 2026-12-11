@@ -1,0 +1,192 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace JogoDasSilabas
+{
+    /// <summary>As 7 brincadeiras da casa de cada letra (GDD v2, seção 3).</summary>
+    public enum Atividade
+    {
+        Conhecer = 0,
+        Tracar = 1,
+        CacaSom = 2,
+        Estoura = 3,
+        Junta = 4,
+        Leitura = 5,
+        Ditado = 6,
+    }
+
+    [Serializable]
+    public class Habilidade
+    {
+        public string id;      // "som:M", "forma:M", "silaba:ma", "palavra:mapa"
+        public float p;        // P(domina) — Bayesian Knowledge Tracing
+        public int caixa;      // caixa de Leitner (0 = nunca vista, 1..5)
+        public int proxima;    // dia da próxima revisão
+        public int acertos;
+        public int erros;
+    }
+
+    [Serializable]
+    public class Confusao
+    {
+        public string alvo;
+        public string escolhido;
+        public int vezes;
+    }
+
+    [Serializable]
+    public class EstadoLetra
+    {
+        public string letra;
+        public int[] estrelas = new int[7];
+        public bool amiga;
+        public bool liberada;
+    }
+
+    /// <summary>Tudo de uma criança. Fica só no aparelho (PlayerPrefs), nunca sai dele (LGPD).</summary>
+    [Serializable]
+    public class Crianca
+    {
+        public string id;
+        public string apelido;
+        public string avatar = "A";
+        public int criadoDia;
+        public int ultimoDia;
+        public int diasSeguidos;
+        public int segundosUso;
+        public int sementes;
+        public int palavrasLidas;
+        public int tracados;
+        public int missoes;
+        public int missaoDia = -1;
+        public int opcoes = 2;            // nº de alternativas (2..4), ajustado pelo motor
+        public string sondagem = "";      // nível de escrita estimado na sondagem inicial
+        public List<int> recentes = new List<int>(); // últimos acertos (1) e erros (0)
+        public List<string> medalhas = new List<string>();
+        public List<Habilidade> habilidades = new List<Habilidade>();
+        public List<Confusao> confusoes = new List<Confusao>();
+        public List<EstadoLetra> letras = new List<EstadoLetra>();
+
+        public Letra Avatar => Alfabeto.Get(string.IsNullOrEmpty(avatar) ? 'A' : avatar[0]) ?? Alfabeto.Letras[0];
+    }
+
+    /// <summary>Até 6 crianças por aparelho, cada uma com um bichinho de avatar e um apelido.</summary>
+    public static class Perfis
+    {
+        public const int Maximo = 6;
+        static readonly Dictionary<string, Crianca> cache = new Dictionary<string, Crianca>();
+        static Crianca atual;
+        static float inicioSessao;
+
+        public static int Hoje => (int)(DateTime.Now.Date - new DateTime(2024, 1, 1)).TotalDays;
+
+        static List<string> Ids =>
+            PlayerPrefs.GetString("perfis", "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+
+        public static List<Crianca> Lista() => Ids.Select(Carregar).Where(c => c != null).ToList();
+
+        public static Crianca Atual
+        {
+            get
+            {
+                if (atual != null) return atual;
+                var id = PlayerPrefs.GetString("perfil_atual", "");
+                atual = string.IsNullOrEmpty(id) ? null : Carregar(id);
+                if (atual == null)
+                {
+                    // sem perfil escolhido: usa (ou cria) um perfil "Convidado", para nada quebrar
+                    var l = Lista();
+                    atual = l.Count > 0 ? l[0] : Criar("Amigo", "A");
+                }
+                return atual;
+            }
+        }
+
+        public static string AtualId => Atual.id;
+
+        static Crianca Carregar(string id)
+        {
+            if (cache.TryGetValue(id, out var c)) return c;
+            var json = PlayerPrefs.GetString("crianca_" + id, "");
+            if (string.IsNullOrEmpty(json)) return null;
+            c = JsonUtility.FromJson<Crianca>(json);
+            foreach (var e in c.letras)
+                if (e.estrelas == null || e.estrelas.Length < 7) Array.Resize(ref e.estrelas, 7);
+            cache[id] = c;
+            return c;
+        }
+
+        public static Crianca Criar(string apelido, string avatar)
+        {
+            var ids = Ids;
+            var c = new Crianca
+            {
+                id = Guid.NewGuid().ToString("N").Substring(0, 8),
+                apelido = string.IsNullOrWhiteSpace(apelido) ? (Alfabeto.Get(avatar[0])?.nome ?? "Amigo") : apelido.Trim(),
+                avatar = avatar,
+                criadoDia = Hoje,
+                ultimoDia = -1,
+            };
+            ids.Add(c.id);
+            PlayerPrefs.SetString("perfis", string.Join(",", ids));
+            cache[c.id] = c;
+            Salvar(c);
+            return c;
+        }
+
+        /// <summary>Escolhe a criança. Devolve true se ela voltou num dia novo (a Pipoca comemora).</summary>
+        public static bool Selecionar(Crianca c)
+        {
+            AcumularTempo();
+            atual = c;
+            PlayerPrefs.SetString("perfil_atual", c.id);
+            int hoje = Hoje;
+            bool diaNovo = c.ultimoDia >= 0 && c.ultimoDia != hoje;
+            if (c.ultimoDia == hoje - 1) c.diasSeguidos++;
+            else if (c.ultimoDia != hoje) c.diasSeguidos = 1; // sem castigo: só recomeça a contar
+            c.ultimoDia = hoje;
+            inicioSessao = Time.unscaledTime;
+            Salvar(c);
+            return diaNovo;
+        }
+
+        /// <summary>Soma o tempo de uso da sessão (para o painel do professor).</summary>
+        public static void AcumularTempo()
+        {
+            if (atual == null) return;
+            if (inicioSessao > 0f) atual.segundosUso += Mathf.RoundToInt(Time.unscaledTime - inicioSessao);
+            inicioSessao = Time.unscaledTime;
+        }
+
+        public static void Salvar(Crianca c = null)
+        {
+            c ??= atual;
+            if (c == null) return;
+            PlayerPrefs.SetString("crianca_" + c.id, JsonUtility.ToJson(c));
+            PlayerPrefs.Save();
+        }
+
+        public static void Apagar(Crianca c)
+        {
+            var ids = Ids;
+            ids.Remove(c.id);
+            PlayerPrefs.SetString("perfis", string.Join(",", ids));
+            PlayerPrefs.DeleteKey("crianca_" + c.id);
+            cache.Remove(c.id);
+            if (atual == c)
+            {
+                atual = null;
+                PlayerPrefs.DeleteKey("perfil_atual");
+            }
+            PlayerPrefs.Save();
+        }
+
+        public static void EsquecerCache()
+        {
+            cache.Clear();
+            atual = null;
+        }
+    }
+}
