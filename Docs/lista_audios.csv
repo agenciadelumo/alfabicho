@@ -1,0 +1,143 @@
+arquivo,tipo,texto_falado
+silaba_a,silaba,a
+silaba_ba,silaba,ba
+silaba_be,silaba,be
+silaba_bi,silaba,bi
+silaba_bo,silaba,bo
+silaba_ca,silaba,ca
+silaba_cha,silaba,cha
+silaba_chi,silaba,chi
+silaba_chor,silaba,chor
+silaba_ci,silaba,ci
+silaba_cle,silaba,cle
+silaba_co,silaba,co
+silaba_da,silaba,da
+silaba_de,silaba,de
+silaba_do,silaba,do
+silaba_dra,silaba,dra
+silaba_e,silaba,e
+silaba_es,silaba,es
+silaba_fa,silaba,fa
+silaba_flor,silaba,flor
+silaba_fo,silaba,fo
+silaba_ga,silaba,ga
+silaba_gi,silaba,gi
+silaba_gao,silaba,gão
+silaba_ja,silaba,ja
+silaba_jo,silaba,jo
+silaba_la,silaba,la
+silaba_lha,silaba,lha
+silaba_lho,silaba,lho
+silaba_li,silaba,li
+silaba_lo,silaba,lo
+silaba_lu,silaba,lu
+silaba_ma,silaba,ma
+silaba_me,silaba,me
+silaba_mi,silaba,mi
+silaba_na,silaba,na
+silaba_ne,silaba,ne
+silaba_nha,silaba,nha
+silaba_nho,silaba,nho
+silaba_ni,silaba,ni
+silaba_o,silaba,o
+silaba_pa,silaba,pa
+silaba_pe,silaba,pe
+silaba_pi,silaba,pi
+silaba_po,silaba,po
+silaba_por,silaba,por
+silaba_pra,silaba,pra
+silaba_pao,silaba,pão
+silaba_ra,silaba,ra
+silaba_ro,silaba,ro
+silaba_ru,silaba,ru
+silaba_re,silaba,ré
+silaba_sa,silaba,sa
+silaba_sor,silaba,sor
+silaba_ta,silaba,ta
+silaba_te,silaba,te
+silaba_to,silaba,to
+silaba_tre,silaba,tre
+silaba_trem,silaba,trem
+silaba_u,silaba,u
+silaba_va,silaba,va
+silaba_ve,silaba,ve
+silaba_vi,silaba,vi
+silaba_vro,silaba,vro
+silaba_ao,silaba,ão
+silaba_co,silaba,ço
+palavra_bola,palavra,bola
+palavra_casa,palavra,casa
+palavra_dado,palavra,dado
+palavra_gato,palavra,gato
+palavra_pato,palavra,pato
+palavra_sapo,palavra,sapo
+palavra_vaca,palavra,vaca
+palavra_faca,palavra,faca
+palavra_bolo,palavra,bolo
+palavra_mala,palavra,mala
+palavra_uva,palavra,uva
+palavra_dedo,palavra,dedo
+palavra_foca,palavra,foca
+palavra_rato,palavra,rato
+palavra_pipa,palavra,pipa
+palavra_lua,palavra,lua
+palavra_boneca,palavra,boneca
+palavra_macaco,palavra,macaco
+palavra_sapato,palavra,sapato
+palavra_janela,palavra,janela
+palavra_tomate,palavra,tomate
+palavra_cavalo,palavra,cavalo
+palavra_girafa,palavra,girafa
+palavra_banana,palavra,banana
+palavra_panela,palavra,panela
+palavra_peteca,palavra,peteca
+palavra_caneca,palavra,caneca
+palavra_coruja,palavra,coruja
+palavra_camelo,palavra,camelo
+palavra_jacare,palavra,jacaré
+palavra_pipoca,palavra,pipoca
+palavra_menina,palavra,menina
+palavra_galinha,palavra,galinha
+palavra_minhoca,palavra,minhoca
+palavra_abelha,palavra,abelha
+palavra_ovelha,palavra,ovelha
+palavra_coelho,palavra,coelho
+palavra_chave,palavra,chave
+palavra_chinelo,palavra,chinelo
+palavra_joaninha,palavra,joaninha
+palavra_aranha,palavra,aranha
+palavra_palhaco,palavra,palhaço
+palavra_folha,palavra,folha
+palavra_ninho,palavra,ninho
+palavra_sorvete,palavra,sorvete
+palavra_porco,palavra,porco
+palavra_prato,palavra,prato
+palavra_livro,palavra,livro
+palavra_estrela,palavra,estrela
+palavra_flor,palavra,flor
+palavra_cachorro,palavra,cachorro
+palavra_aviao,palavra,avião
+palavra_dragao,palavra,dragão
+palavra_trem,palavra,trem
+palavra_pao,palavra,pão
+palavra_bicicleta,palavra,bicicleta
+fala_ola,fala,Oi! Eu sou a Pipoca! Vamos brincar com as sílabas?
+fala_escolha_jogo,fala,Escolha uma brincadeira!
+fala_instr_completar,fala,Qual sílaba está faltando? Toque na sílaba certa!
+fala_instr_montar,fala,Arraste as sílabas na ordem certa para formar a palavra!
+fala_instr_toupeira,fala,Pegue as sílabas que aparecem na palavra!
+fala_instr_memoria,fala,Encontre os pares: a figura e a palavra!
+fala_instr_roleta,fala,Gire a roleta! Depois toque na figura que começa com essa sílaba!
+fala_acerto_1,fala,Muito bem!
+fala_acerto_2,fala,Isso mesmo!
+fala_acerto_3,fala,Você é demais!
+fala_acerto_4,fala,Parabéns!
+fala_acerto_5,fala,"Uau, que rápido!"
+fala_erro_1,fala,Quase! Tente de novo.
+fala_erro_2,fala,"Hmm, escute outra vez."
+fala_erro_3,fala,Vamos tentar juntos?
+fala_dica,fala,"Escute bem a palavra, sílaba por sílaba."
+fala_ouca,fala,Ouça:
+fala_fim_fase,fala,Você terminou a fase! Ganhou estrelas!
+fala_novo_nivel,fala,Um novo nível foi liberado!
+fala_tchau,fala,Até a próxima! Tchau!

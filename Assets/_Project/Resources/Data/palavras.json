@@ -1,0 +1,1092 @@
+{
+  "versao": 1,
+  "niveis": [
+    {
+      "nivel": 1,
+      "nome": "Sílabas simples"
+    },
+    {
+      "nivel": 2,
+      "nome": "Palavras maiores"
+    },
+    {
+      "nivel": 3,
+      "nome": "NH, LH e CH"
+    },
+    {
+      "nivel": 4,
+      "nome": "Sílabas desafio"
+    }
+  ],
+  "palavras": [
+    {
+      "id": "bola",
+      "texto": "bola",
+      "silabas": [
+        "bo",
+        "la"
+      ],
+      "nivel": 1,
+      "categoria": "brinquedo",
+      "imagem": "Palavras/bola",
+      "audio": "Voz/palavra_bola"
+    },
+    {
+      "id": "casa",
+      "texto": "casa",
+      "silabas": [
+        "ca",
+        "sa"
+      ],
+      "nivel": 1,
+      "categoria": "lugar",
+      "imagem": "Palavras/casa",
+      "audio": "Voz/palavra_casa"
+    },
+    {
+      "id": "dado",
+      "texto": "dado",
+      "silabas": [
+        "da",
+        "do"
+      ],
+      "nivel": 1,
+      "categoria": "brinquedo",
+      "imagem": "Palavras/dado",
+      "audio": "Voz/palavra_dado"
+    },
+    {
+      "id": "gato",
+      "texto": "gato",
+      "silabas": [
+        "ga",
+        "to"
+      ],
+      "nivel": 1,
+      "categoria": "animal",
+      "imagem": "Palavras/gato",
+      "audio": "Voz/palavra_gato"
+    },
+    {
+      "id": "pato",
+      "texto": "pato",
+      "silabas": [
+        "pa",
+        "to"
+      ],
+      "nivel": 1,
+      "categoria": "animal",
+      "imagem": "Palavras/pato",
+      "audio": "Voz/palavra_pato"
+    },
+    {
+      "id": "sapo",
+      "texto": "sapo",
+      "silabas": [
+        "sa",
+        "po"
+      ],
+      "nivel": 1,
+      "categoria": "animal",
+      "imagem": "Palavras/sapo",
+      "audio": "Voz/palavra_sapo"
+    },
+    {
+      "id": "vaca",
+      "texto": "vaca",
+      "silabas": [
+        "va",
+        "ca"
+      ],
+      "nivel": 1,
+      "categoria": "animal",
+      "imagem": "Palavras/vaca",
+      "audio": "Voz/palavra_vaca"
+    },
+    {
+      "id": "faca",
+      "texto": "faca",
+      "silabas": [
+        "fa",
+        "ca"
+      ],
+      "nivel": 1,
+      "categoria": "objeto",
+      "imagem": "Palavras/faca",
+      "audio": "Voz/palavra_faca"
+    },
+    {
+      "id": "bolo",
+      "texto": "bolo",
+      "silabas": [
+        "bo",
+        "lo"
+      ],
+      "nivel": 1,
+      "categoria": "comida",
+      "imagem": "Palavras/bolo",
+      "audio": "Voz/palavra_bolo"
+    },
+    {
+      "id": "mala",
+      "texto": "mala",
+      "silabas": [
+        "ma",
+        "la"
+      ],
+      "nivel": 1,
+      "categoria": "objeto",
+      "imagem": "Palavras/mala",
+      "audio": "Voz/palavra_mala"
+    },
+    {
+      "id": "uva",
+      "texto": "uva",
+      "silabas": [
+        "u",
+        "va"
+      ],
+      "nivel": 1,
+      "categoria": "comida",
+      "imagem": "Palavras/uva",
+      "audio": "Voz/palavra_uva"
+    },
+    {
+      "id": "dedo",
+      "texto": "dedo",
+      "silabas": [
+        "de",
+        "do"
+      ],
+      "nivel": 1,
+      "categoria": "corpo",
+      "imagem": "Palavras/dedo",
+      "audio": "Voz/palavra_dedo"
+    },
+    {
+      "id": "foca",
+      "texto": "foca",
+      "silabas": [
+        "fo",
+        "ca"
+      ],
+      "nivel": 1,
+      "categoria": "animal",
+      "imagem": "Palavras/foca",
+      "audio": "Voz/palavra_foca"
+    },
+    {
+      "id": "rato",
+      "texto": "rato",
+      "silabas": [
+        "ra",
+        "to"
+      ],
+      "nivel": 1,
+      "categoria": "animal",
+      "imagem": "Palavras/rato",
+      "audio": "Voz/palavra_rato"
+    },
+    {
+      "id": "pipa",
+      "texto": "pipa",
+      "silabas": [
+        "pi",
+        "pa"
+      ],
+      "nivel": 1,
+      "categoria": "brinquedo",
+      "imagem": "Palavras/pipa",
+      "audio": "Voz/palavra_pipa"
+    },
+    {
+      "id": "lua",
+      "texto": "lua",
+      "silabas": [
+        "lu",
+        "a"
+      ],
+      "nivel": 1,
+      "categoria": "natureza",
+      "imagem": "Palavras/lua",
+      "audio": "Voz/palavra_lua"
+    },
+    {
+      "id": "boneca",
+      "texto": "boneca",
+      "silabas": [
+        "bo",
+        "ne",
+        "ca"
+      ],
+      "nivel": 2,
+      "categoria": "brinquedo",
+      "imagem": "Palavras/boneca",
+      "audio": "Voz/palavra_boneca"
+    },
+    {
+      "id": "macaco",
+      "texto": "macaco",
+      "silabas": [
+        "ma",
+        "ca",
+        "co"
+      ],
+      "nivel": 2,
+      "categoria": "animal",
+      "imagem": "Palavras/macaco",
+      "audio": "Voz/palavra_macaco"
+    },
+    {
+      "id": "sapato",
+      "texto": "sapato",
+      "silabas": [
+        "sa",
+        "pa",
+        "to"
+      ],
+      "nivel": 2,
+      "categoria": "roupa",
+      "imagem": "Palavras/sapato",
+      "audio": "Voz/palavra_sapato"
+    },
+    {
+      "id": "janela",
+      "texto": "janela",
+      "silabas": [
+        "ja",
+        "ne",
+        "la"
+      ],
+      "nivel": 2,
+      "categoria": "lugar",
+      "imagem": "Palavras/janela",
+      "audio": "Voz/palavra_janela"
+    },
+    {
+      "id": "tomate",
+      "texto": "tomate",
+      "silabas": [
+        "to",
+        "ma",
+        "te"
+      ],
+      "nivel": 2,
+      "categoria": "comida",
+      "imagem": "Palavras/tomate",
+      "audio": "Voz/palavra_tomate"
+    },
+    {
+      "id": "cavalo",
+      "texto": "cavalo",
+      "silabas": [
+        "ca",
+        "va",
+        "lo"
+      ],
+      "nivel": 2,
+      "categoria": "animal",
+      "imagem": "Palavras/cavalo",
+      "audio": "Voz/palavra_cavalo"
+    },
+    {
+      "id": "girafa",
+      "texto": "girafa",
+      "silabas": [
+        "gi",
+        "ra",
+        "fa"
+      ],
+      "nivel": 2,
+      "categoria": "animal",
+      "imagem": "Palavras/girafa",
+      "audio": "Voz/palavra_girafa"
+    },
+    {
+      "id": "banana",
+      "texto": "banana",
+      "silabas": [
+        "ba",
+        "na",
+        "na"
+      ],
+      "nivel": 2,
+      "categoria": "comida",
+      "imagem": "Palavras/banana",
+      "audio": "Voz/palavra_banana"
+    },
+    {
+      "id": "panela",
+      "texto": "panela",
+      "silabas": [
+        "pa",
+        "ne",
+        "la"
+      ],
+      "nivel": 2,
+      "categoria": "objeto",
+      "imagem": "Palavras/panela",
+      "audio": "Voz/palavra_panela"
+    },
+    {
+      "id": "peteca",
+      "texto": "peteca",
+      "silabas": [
+        "pe",
+        "te",
+        "ca"
+      ],
+      "nivel": 2,
+      "categoria": "brinquedo",
+      "imagem": "Palavras/peteca",
+      "audio": "Voz/palavra_peteca"
+    },
+    {
+      "id": "caneca",
+      "texto": "caneca",
+      "silabas": [
+        "ca",
+        "ne",
+        "ca"
+      ],
+      "nivel": 2,
+      "categoria": "objeto",
+      "imagem": "Palavras/caneca",
+      "audio": "Voz/palavra_caneca"
+    },
+    {
+      "id": "coruja",
+      "texto": "coruja",
+      "silabas": [
+        "co",
+        "ru",
+        "ja"
+      ],
+      "nivel": 2,
+      "categoria": "animal",
+      "imagem": "Palavras/coruja",
+      "audio": "Voz/palavra_coruja"
+    },
+    {
+      "id": "camelo",
+      "texto": "camelo",
+      "silabas": [
+        "ca",
+        "me",
+        "lo"
+      ],
+      "nivel": 2,
+      "categoria": "animal",
+      "imagem": "Palavras/camelo",
+      "audio": "Voz/palavra_camelo"
+    },
+    {
+      "id": "jacare",
+      "texto": "jacaré",
+      "silabas": [
+        "ja",
+        "ca",
+        "ré"
+      ],
+      "nivel": 2,
+      "categoria": "animal",
+      "imagem": "Palavras/jacare",
+      "audio": "Voz/palavra_jacare"
+    },
+    {
+      "id": "pipoca",
+      "texto": "pipoca",
+      "silabas": [
+        "pi",
+        "po",
+        "ca"
+      ],
+      "nivel": 2,
+      "categoria": "comida",
+      "imagem": "Palavras/pipoca",
+      "audio": "Voz/palavra_pipoca"
+    },
+    {
+      "id": "menina",
+      "texto": "menina",
+      "silabas": [
+        "me",
+        "ni",
+        "na"
+      ],
+      "nivel": 2,
+      "categoria": "pessoa",
+      "imagem": "Palavras/menina",
+      "audio": "Voz/palavra_menina"
+    },
+    {
+      "id": "galinha",
+      "texto": "galinha",
+      "silabas": [
+        "ga",
+        "li",
+        "nha"
+      ],
+      "nivel": 3,
+      "categoria": "animal",
+      "imagem": "Palavras/galinha",
+      "audio": "Voz/palavra_galinha"
+    },
+    {
+      "id": "minhoca",
+      "texto": "minhoca",
+      "silabas": [
+        "mi",
+        "nho",
+        "ca"
+      ],
+      "nivel": 3,
+      "categoria": "animal",
+      "imagem": "Palavras/minhoca",
+      "audio": "Voz/palavra_minhoca"
+    },
+    {
+      "id": "abelha",
+      "texto": "abelha",
+      "silabas": [
+        "a",
+        "be",
+        "lha"
+      ],
+      "nivel": 3,
+      "categoria": "animal",
+      "imagem": "Palavras/abelha",
+      "audio": "Voz/palavra_abelha"
+    },
+    {
+      "id": "ovelha",
+      "texto": "ovelha",
+      "silabas": [
+        "o",
+        "ve",
+        "lha"
+      ],
+      "nivel": 3,
+      "categoria": "animal",
+      "imagem": "Palavras/ovelha",
+      "audio": "Voz/palavra_ovelha"
+    },
+    {
+      "id": "coelho",
+      "texto": "coelho",
+      "silabas": [
+        "co",
+        "e",
+        "lho"
+      ],
+      "nivel": 3,
+      "categoria": "animal",
+      "imagem": "Palavras/coelho",
+      "audio": "Voz/palavra_coelho"
+    },
+    {
+      "id": "chave",
+      "texto": "chave",
+      "silabas": [
+        "cha",
+        "ve"
+      ],
+      "nivel": 3,
+      "categoria": "objeto",
+      "imagem": "Palavras/chave",
+      "audio": "Voz/palavra_chave"
+    },
+    {
+      "id": "chinelo",
+      "texto": "chinelo",
+      "silabas": [
+        "chi",
+        "ne",
+        "lo"
+      ],
+      "nivel": 3,
+      "categoria": "roupa",
+      "imagem": "Palavras/chinelo",
+      "audio": "Voz/palavra_chinelo"
+    },
+    {
+      "id": "joaninha",
+      "texto": "joaninha",
+      "silabas": [
+        "jo",
+        "a",
+        "ni",
+        "nha"
+      ],
+      "nivel": 3,
+      "categoria": "animal",
+      "imagem": "Palavras/joaninha",
+      "audio": "Voz/palavra_joaninha"
+    },
+    {
+      "id": "aranha",
+      "texto": "aranha",
+      "silabas": [
+        "a",
+        "ra",
+        "nha"
+      ],
+      "nivel": 3,
+      "categoria": "animal",
+      "imagem": "Palavras/aranha",
+      "audio": "Voz/palavra_aranha"
+    },
+    {
+      "id": "palhaco",
+      "texto": "palhaço",
+      "silabas": [
+        "pa",
+        "lha",
+        "ço"
+      ],
+      "nivel": 3,
+      "categoria": "pessoa",
+      "imagem": "Palavras/palhaco",
+      "audio": "Voz/palavra_palhaco"
+    },
+    {
+      "id": "folha",
+      "texto": "folha",
+      "silabas": [
+        "fo",
+        "lha"
+      ],
+      "nivel": 3,
+      "categoria": "natureza",
+      "imagem": "Palavras/folha",
+      "audio": "Voz/palavra_folha"
+    },
+    {
+      "id": "ninho",
+      "texto": "ninho",
+      "silabas": [
+        "ni",
+        "nho"
+      ],
+      "nivel": 3,
+      "categoria": "natureza",
+      "imagem": "Palavras/ninho",
+      "audio": "Voz/palavra_ninho"
+    },
+    {
+      "id": "sorvete",
+      "texto": "sorvete",
+      "silabas": [
+        "sor",
+        "ve",
+        "te"
+      ],
+      "nivel": 4,
+      "categoria": "comida",
+      "imagem": "Palavras/sorvete",
+      "audio": "Voz/palavra_sorvete"
+    },
+    {
+      "id": "porco",
+      "texto": "porco",
+      "silabas": [
+        "por",
+        "co"
+      ],
+      "nivel": 4,
+      "categoria": "animal",
+      "imagem": "Palavras/porco",
+      "audio": "Voz/palavra_porco"
+    },
+    {
+      "id": "prato",
+      "texto": "prato",
+      "silabas": [
+        "pra",
+        "to"
+      ],
+      "nivel": 4,
+      "categoria": "objeto",
+      "imagem": "Palavras/prato",
+      "audio": "Voz/palavra_prato"
+    },
+    {
+      "id": "livro",
+      "texto": "livro",
+      "silabas": [
+        "li",
+        "vro"
+      ],
+      "nivel": 4,
+      "categoria": "objeto",
+      "imagem": "Palavras/livro",
+      "audio": "Voz/palavra_livro"
+    },
+    {
+      "id": "estrela",
+      "texto": "estrela",
+      "silabas": [
+        "es",
+        "tre",
+        "la"
+      ],
+      "nivel": 4,
+      "categoria": "natureza",
+      "imagem": "Palavras/estrela",
+      "audio": "Voz/palavra_estrela"
+    },
+    {
+      "id": "flor",
+      "texto": "flor",
+      "silabas": [
+        "flor"
+      ],
+      "nivel": 4,
+      "categoria": "natureza",
+      "imagem": "Palavras/flor",
+      "audio": "Voz/palavra_flor"
+    },
+    {
+      "id": "cachorro",
+      "texto": "cachorro",
+      "silabas": [
+        "ca",
+        "chor",
+        "ro"
+      ],
+      "nivel": 4,
+      "categoria": "animal",
+      "imagem": "Palavras/cachorro",
+      "audio": "Voz/palavra_cachorro"
+    },
+    {
+      "id": "aviao",
+      "texto": "avião",
+      "silabas": [
+        "a",
+        "vi",
+        "ão"
+      ],
+      "nivel": 4,
+      "categoria": "transporte",
+      "imagem": "Palavras/aviao",
+      "audio": "Voz/palavra_aviao"
+    },
+    {
+      "id": "dragao",
+      "texto": "dragão",
+      "silabas": [
+        "dra",
+        "gão"
+      ],
+      "nivel": 4,
+      "categoria": "fantasia",
+      "imagem": "Palavras/dragao",
+      "audio": "Voz/palavra_dragao"
+    },
+    {
+      "id": "trem",
+      "texto": "trem",
+      "silabas": [
+        "trem"
+      ],
+      "nivel": 4,
+      "categoria": "transporte",
+      "imagem": "Palavras/trem",
+      "audio": "Voz/palavra_trem"
+    },
+    {
+      "id": "pao",
+      "texto": "pão",
+      "silabas": [
+        "pão"
+      ],
+      "nivel": 4,
+      "categoria": "comida",
+      "imagem": "Palavras/pao",
+      "audio": "Voz/palavra_pao"
+    },
+    {
+      "id": "bicicleta",
+      "texto": "bicicleta",
+      "silabas": [
+        "bi",
+        "ci",
+        "cle",
+        "ta"
+      ],
+      "nivel": 4,
+      "categoria": "transporte",
+      "imagem": "Palavras/bicicleta",
+      "audio": "Voz/palavra_bicicleta"
+    }
+  ],
+  "silabas": [
+    {
+      "texto": "a",
+      "audio": "Voz/silaba_a"
+    },
+    {
+      "texto": "ba",
+      "audio": "Voz/silaba_ba"
+    },
+    {
+      "texto": "be",
+      "audio": "Voz/silaba_be"
+    },
+    {
+      "texto": "bi",
+      "audio": "Voz/silaba_bi"
+    },
+    {
+      "texto": "bo",
+      "audio": "Voz/silaba_bo"
+    },
+    {
+      "texto": "ca",
+      "audio": "Voz/silaba_ca"
+    },
+    {
+      "texto": "cha",
+      "audio": "Voz/silaba_cha"
+    },
+    {
+      "texto": "chi",
+      "audio": "Voz/silaba_chi"
+    },
+    {
+      "texto": "chor",
+      "audio": "Voz/silaba_chor"
+    },
+    {
+      "texto": "ci",
+      "audio": "Voz/silaba_ci"
+    },
+    {
+      "texto": "cle",
+      "audio": "Voz/silaba_cle"
+    },
+    {
+      "texto": "co",
+      "audio": "Voz/silaba_co"
+    },
+    {
+      "texto": "da",
+      "audio": "Voz/silaba_da"
+    },
+    {
+      "texto": "de",
+      "audio": "Voz/silaba_de"
+    },
+    {
+      "texto": "do",
+      "audio": "Voz/silaba_do"
+    },
+    {
+      "texto": "dra",
+      "audio": "Voz/silaba_dra"
+    },
+    {
+      "texto": "e",
+      "audio": "Voz/silaba_e"
+    },
+    {
+      "texto": "es",
+      "audio": "Voz/silaba_es"
+    },
+    {
+      "texto": "fa",
+      "audio": "Voz/silaba_fa"
+    },
+    {
+      "texto": "flor",
+      "audio": "Voz/silaba_flor"
+    },
+    {
+      "texto": "fo",
+      "audio": "Voz/silaba_fo"
+    },
+    {
+      "texto": "ga",
+      "audio": "Voz/silaba_ga"
+    },
+    {
+      "texto": "gi",
+      "audio": "Voz/silaba_gi"
+    },
+    {
+      "texto": "gão",
+      "audio": "Voz/silaba_gao"
+    },
+    {
+      "texto": "ja",
+      "audio": "Voz/silaba_ja"
+    },
+    {
+      "texto": "jo",
+      "audio": "Voz/silaba_jo"
+    },
+    {
+      "texto": "la",
+      "audio": "Voz/silaba_la"
+    },
+    {
+      "texto": "lha",
+      "audio": "Voz/silaba_lha"
+    },
+    {
+      "texto": "lho",
+      "audio": "Voz/silaba_lho"
+    },
+    {
+      "texto": "li",
+      "audio": "Voz/silaba_li"
+    },
+    {
+      "texto": "lo",
+      "audio": "Voz/silaba_lo"
+    },
+    {
+      "texto": "lu",
+      "audio": "Voz/silaba_lu"
+    },
+    {
+      "texto": "ma",
+      "audio": "Voz/silaba_ma"
+    },
+    {
+      "texto": "me",
+      "audio": "Voz/silaba_me"
+    },
+    {
+      "texto": "mi",
+      "audio": "Voz/silaba_mi"
+    },
+    {
+      "texto": "na",
+      "audio": "Voz/silaba_na"
+    },
+    {
+      "texto": "ne",
+      "audio": "Voz/silaba_ne"
+    },
+    {
+      "texto": "nha",
+      "audio": "Voz/silaba_nha"
+    },
+    {
+      "texto": "nho",
+      "audio": "Voz/silaba_nho"
+    },
+    {
+      "texto": "ni",
+      "audio": "Voz/silaba_ni"
+    },
+    {
+      "texto": "o",
+      "audio": "Voz/silaba_o"
+    },
+    {
+      "texto": "pa",
+      "audio": "Voz/silaba_pa"
+    },
+    {
+      "texto": "pe",
+      "audio": "Voz/silaba_pe"
+    },
+    {
+      "texto": "pi",
+      "audio": "Voz/silaba_pi"
+    },
+    {
+      "texto": "po",
+      "audio": "Voz/silaba_po"
+    },
+    {
+      "texto": "por",
+      "audio": "Voz/silaba_por"
+    },
+    {
+      "texto": "pra",
+      "audio": "Voz/silaba_pra"
+    },
+    {
+      "texto": "pão",
+      "audio": "Voz/silaba_pao"
+    },
+    {
+      "texto": "ra",
+      "audio": "Voz/silaba_ra"
+    },
+    {
+      "texto": "ro",
+      "audio": "Voz/silaba_ro"
+    },
+    {
+      "texto": "ru",
+      "audio": "Voz/silaba_ru"
+    },
+    {
+      "texto": "ré",
+      "audio": "Voz/silaba_re"
+    },
+    {
+      "texto": "sa",
+      "audio": "Voz/silaba_sa"
+    },
+    {
+      "texto": "sor",
+      "audio": "Voz/silaba_sor"
+    },
+    {
+      "texto": "ta",
+      "audio": "Voz/silaba_ta"
+    },
+    {
+      "texto": "te",
+      "audio": "Voz/silaba_te"
+    },
+    {
+      "texto": "to",
+      "audio": "Voz/silaba_to"
+    },
+    {
+      "texto": "tre",
+      "audio": "Voz/silaba_tre"
+    },
+    {
+      "texto": "trem",
+      "audio": "Voz/silaba_trem"
+    },
+    {
+      "texto": "u",
+      "audio": "Voz/silaba_u"
+    },
+    {
+      "texto": "va",
+      "audio": "Voz/silaba_va"
+    },
+    {
+      "texto": "ve",
+      "audio": "Voz/silaba_ve"
+    },
+    {
+      "texto": "vi",
+      "audio": "Voz/silaba_vi"
+    },
+    {
+      "texto": "vro",
+      "audio": "Voz/silaba_vro"
+    },
+    {
+      "texto": "ão",
+      "audio": "Voz/silaba_ao"
+    },
+    {
+      "texto": "ço",
+      "audio": "Voz/silaba_co"
+    }
+  ],
+  "falas": [
+    {
+      "id": "ola",
+      "texto": "Oi! Eu sou a Pipoca! Vamos brincar com as sílabas?",
+      "audio": "Voz/fala_ola"
+    },
+    {
+      "id": "escolha_jogo",
+      "texto": "Escolha uma brincadeira!",
+      "audio": "Voz/fala_escolha_jogo"
+    },
+    {
+      "id": "instr_completar",
+      "texto": "Qual sílaba está faltando? Toque na sílaba certa!",
+      "audio": "Voz/fala_instr_completar"
+    },
+    {
+      "id": "instr_montar",
+      "texto": "Arraste as sílabas na ordem certa para formar a palavra!",
+      "audio": "Voz/fala_instr_montar"
+    },
+    {
+      "id": "instr_toupeira",
+      "texto": "Pegue as sílabas que aparecem na palavra!",
+      "audio": "Voz/fala_instr_toupeira"
+    },
+    {
+      "id": "instr_memoria",
+      "texto": "Encontre os pares: a figura e a palavra!",
+      "audio": "Voz/fala_instr_memoria"
+    },
+    {
+      "id": "instr_roleta",
+      "texto": "Gire a roleta! Depois toque na figura que começa com essa sílaba!",
+      "audio": "Voz/fala_instr_roleta"
+    },
+    {
+      "id": "acerto_1",
+      "texto": "Muito bem!",
+      "audio": "Voz/fala_acerto_1"
+    },
+    {
+      "id": "acerto_2",
+      "texto": "Isso mesmo!",
+      "audio": "Voz/fala_acerto_2"
+    },
+    {
+      "id": "acerto_3",
+      "texto": "Você é demais!",
+      "audio": "Voz/fala_acerto_3"
+    },
+    {
+      "id": "acerto_4",
+      "texto": "Parabéns!",
+      "audio": "Voz/fala_acerto_4"
+    },
+    {
+      "id": "acerto_5",
+      "texto": "Uau, que rápido!",
+      "audio": "Voz/fala_acerto_5"
+    },
+    {
+      "id": "erro_1",
+      "texto": "Quase! Tente de novo.",
+      "audio": "Voz/fala_erro_1"
+    },
+    {
+      "id": "erro_2",
+      "texto": "Hmm, escute outra vez.",
+      "audio": "Voz/fala_erro_2"
+    },
+    {
+      "id": "erro_3",
+      "texto": "Vamos tentar juntos?",
+      "audio": "Voz/fala_erro_3"
+    },
+    {
+      "id": "dica",
+      "texto": "Escute bem a palavra, sílaba por sílaba.",
+      "audio": "Voz/fala_dica"
+    },
+    {
+      "id": "ouca",
+      "texto": "Ouça:",
+      "audio": "Voz/fala_ouca"
+    },
+    {
+      "id": "fim_fase",
+      "texto": "Você terminou a fase! Ganhou estrelas!",
+      "audio": "Voz/fala_fim_fase"
+    },
+    {
+      "id": "novo_nivel",
+      "texto": "Um novo nível foi liberado!",
+      "audio": "Voz/fala_novo_nivel"
+    },
+    {
+      "id": "tchau",
+      "texto": "Até a próxima! Tchau!",
+      "audio": "Voz/fala_tchau"
+    }
+  ]
+}
