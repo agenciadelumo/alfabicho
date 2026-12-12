@@ -1,0 +1,1211 @@
+******************************************************************************
+                                  ALFABICHO
+                            Cada letra é um amigo!
+
+                  GAMEBOOK - DESCRITIVO COMPLETO DO PROJETO
+                         Delumo  ·  dezembro de 2026
+******************************************************************************
+
+Este documento reúne, em texto puro, tudo o que define o Alfabicho: a ideia, a
+pedagogia, o mundo e os personagens, cada brincadeira, o motor adaptativo, as
+versões em Libras, a arte, o áudio, a marca, a técnica, a publicação na
+internet e o estado atual do projeto. Os anexos trazem as listas completas de
+letras, palavras e falas, geradas direto dos arquivos de dados do jogo.
+
+SUMÁRIO
+   1. Ficha técnica
+   2. Visão geral
+   3. Fundamentação pedagógica
+   4. O mundo: a Vila das Letras
+   5. Personagens
+   6. Fluxo do jogo e telas
+   7. A Casa da Letra: as atividades
+   8. A Ilha das Sílabas
+   9. Motor adaptativo
+  10. Gamificação e recompensas
+  11. Inclusão: as versões em Libras
+  12. Perfis, Painel do Professor e privacidade
+  13. Direção de arte
+  14. Áudio: voz, música e efeitos
+  15. Vídeos
+  16. Marca e identidade
+  17. Técnica: Unity e arquitetura
+  18. Ferramentas e pipelines de conteúdo
+  19. Publicação na internet
+  20. Estado do projeto e próximos passos
+      Anexo A - As 26 letras-bicho em detalhe
+      Anexo B - Banco de palavras
+      Anexo C - Falas da Pipoca
+      Anexo D - Glossário
+
+==============================================================================
+CAPÍTULO 1 - FICHA TÉCNICA
+==============================================================================
+
+  Item            Descrição
+  --------------  -----------------------------------------------------------------
+  Nome            Alfabicho (alfabeto + bicho)
+  Slogan          Cada letra é um amigo!
+  Assinatura      Alfabicho: aprender a ler brincando com a bicharada.
+  Desenvolvedora  Delumo
+  Gênero          Jogo educativo de alfabetização (letras, sons, sílabas, palavras)
+  Público         Crianças de 4 a 8 anos; educação infantil e 1º/2º ano
+  Idioma          Português do Brasil; Libras (versões Libras e Aprender Libras)
+  Plataformas     Navegador (WebGL), Android, iOS e Windows
+  Motor           Unity 6 (6000.6.4f1), 2D, uGUI + TextMeshPro
+  Mascote         Pipoca, a capivara
+  Conteúdo        26 letras-bicho, 6 regiões + Ilha das Sílabas, 120 palavras
+  Atividades      7 na Casa da Letra + 2 de Libras + 5 modos na Ilha + Sondagem
+  Voz             ElevenLabs, voz Nandinha (924 áudios)
+  Arte            Higgsfield (Nano Banana); 104 figuras de palavras, 8 cenários
+  Libras          VLibras (avatar Guga), 225 vídeos de sinais
+  Código          9101 linhas de C#
+  Site            alfabicho.com.br (Vercel); jogo em alfabicho.com.br/jogar
+  Repositório     github.com/agenciadelumo/alfabicho (branch main)
+  Privacidade     Sem conta, sem anúncios, sem compras; dados só no aparelho (LGPD)
+
+==============================================================================
+CAPÍTULO 2 - VISÃO GERAL
+==============================================================================
+
+
+A ideia em uma frase
+--------------------
+No Alfabicho, cada letra do alfabeto é um bichinho que mora na Vila das
+Letras; a criança aprende a ler fazendo amizade com cada um deles, guiada pela
+Pipoca, uma capivara animada e paciente.
+
+A promessa para cada público
+----------------------------
+  - Criança: um mundo de bichinhos para conhecer, figurinhas para colecionar e
+    festa a cada conquista. Ninguém perde, toda tentativa vale.
+  - Família: alfabetização de verdade (som, traçado, sílaba, palavra), sem
+    anúncios, sem compras e sem coleta de dados.
+  - Professor: um painel com o domínio de cada letra por criança, as trocas
+    mais comuns (b/d, p/b, f/v) e o nível de escrita estimado.
+  - Criança surda: Libras como primeira língua, com intérprete na tela, e o
+    português escrito como segunda língua.
+
+Origem
+------
+O projeto nasceu como "Jogo das Sílabas com a Pipoca": cinco brincadeiras de
+sílabas para crianças de 5 a 8 anos. Ele cresceu para uma plataforma completa
+de alfabetização: as letras ganharam corpo de bicho, o jogo ganhou um mapa, um
+motor que se adapta a cada criança, versões em Libras, e o jogo de sílabas
+original virou a Ilha das Sílabas, a última região da vila.
+
+Pilares de design
+-----------------
+  - Voz em primeiro lugar: toda instrução é falada; a criança não precisa
+    saber ler para jogar.
+  - Retorno imediato e gentil: acerto com som, confete e a Pipoca comemorando;
+    erro com som suave e "Quase! Tenta de novo!", nunca "Errado".
+  - Dica depois de 2 erros: a Pipoca fala a palavra sílaba por sílaba e
+    destaca a resposta.
+  - Rodadas curtas: 3 a 5 minutos por atividade.
+  - Modo calmo por padrão: sem cronômetro. O modo desafio tem tempo e pontos
+    extras.
+  - Toque grande: alvos de no mínimo 120 px em 1080p, arrastar com tolerância
+    e ímã.
+  - Nada pisca rápido (acessibilidade): animações de quicar, flutuar e
+    respirar.
+  - Uso real da língua: cada letra tem palavras com figura, e cada região
+    termina numa historinha.
+
+==============================================================================
+CAPÍTULO 3 - FUNDAMENTAÇÃO PEDAGÓGICA
+==============================================================================
+
+
+Referências estudadas
+---------------------
+  * GraphoGame Brasil (MEC + Instituto do Cérebro/PUCRS)
+    Ligação letra-som e sílabas com sons do português brasileiro e
+    repetição curta. Aproveitamos a voz clara e o retorno imediato.
+  * Escribo Play
+    Jogos curtos e muito sonoros; o produto brasileiro com mais evidência
+    de ganho de leitura e escrita em escolas públicas.
+  * Elefante Letrado
+    Plataforma com painel do professor e acompanhamento por aluno.
+    Aproveitamos o painel e o mapa de domínio.
+  * PNA (Decreto 9.765/2019)
+    Componentes: consciência fonêmica, instrução fônica sistemática,
+    fluência, vocabulário, compreensão e produção escrita. Revogado em
+    2023 pelo Decreto 11.556 (Compromisso Nacional Criança Alfabetizada);
+    os componentes seguem como referência técnica. Cada atividade se liga
+    a um deles.
+  * BNCC
+    EF01LP02, EF01LP05 a EF01LP09 e EF02LP08: escrever palavras,
+    reconhecer o sistema de escrita, segmentar oralmente, identificar
+    fonemas e sílabas, corresponder fonemas e grafemas.
+  * Ferreiro & Teberosky
+    Níveis pré-silábico, silábico, silábico-alfabético e alfabético. A
+    Sondagem inicial estima o nível.
+  * Revista Brasileira de Alfabetização
+    Crítica a jogos que ensinam só o código. Por isso há palavras com
+    figura e historinhas em cada região.
+
+Por que as letras vêm nesta ordem
+---------------------------------
+Primeiro as vogais. Depois as consoantes de som contínuo, que dá para
+prolongar (mmm, lll), mais fáceis de ouvir. Os pares que se confundem (P×B,
+T×D, F×V) ficam em regiões diferentes para não competirem. Por fim, as letras
+com mais de um som e as letras especiais (H mudo, Q que anda com o U, e K, W,
+Y, que vieram de longe).
+
+==============================================================================
+CAPÍTULO 4 - O MUNDO: A VILA DAS LETRAS
+==============================================================================
+
+Na véspera da Festa do Alfabeto, as letras se espalharam pela vila. A Pipoca
+convida a criança a encontrar cada bichinho-letra e fazer amizade com ele.
+Cada amizade vira uma figurinha no Álbum da Bicharada. Quando todas as letras
+de uma região viram amigas, há a Festa da Região, com desfile e confete.
+Depois das seis regiões, a criança chega à Ilha das Sílabas, onde as letras se
+juntam para formar palavras.
+
+Regiões
+-------
+  PRAÇA DAS VOGAIS
+    A (Abelha Aninha), E (Elefante Edu), I (Iguana Iara), O (Ovelha
+    Olívia), U (Urso Uli).
+
+  BOSQUE CANTANTE
+    M (Macaco Miro), P (Pato Pepeu), L (Leao Léo), T (Tatu Tito).
+
+  RIO DAS BOLHAS
+    B (Baleia Bia), D (Dinossauro Dino), F (Foca Fifi), V (Vaca Vivi).
+
+  MONTANHA DO ECO
+    N (Narval Nino), S (Sapo Sami), R (Raposa Rita), C (Coelho Cacá).
+
+  PRAIA DO VENTO
+    G (Gato Gugu), J (Jacare Juca), Z (Zebra Zazá), X (Xexeu Xuxu).
+
+  LAGO DOS VISITANTES
+    H (Hipopotamo Hugo), Q (Quati Quico), K (Kiwi Kiko), W (Wombat Wil), Y
+    (Yak Yuki).
+
+  ILHA DAS SÍLABAS
+    NH, LH, CH e sílabas complexas: os 5 modos do jogo de sílabas
+    original, em 4 níveis.
+
+O mapa
+------
+O mapa ilustrado da vila mostra a praça com chafariz, o bosque, o rio com a
+ponte, a montanha nevada, a praia, o lago e a ilha com a casa na árvore. Cada
+região tem uma clareira com um marcador; cada letra tem um anel que mostra o
+quanto a criança já domina aquela letra. Ao entrar numa região pela primeira
+vez, toca um vídeo curto de chegada.
+
+==============================================================================
+CAPÍTULO 5 - PERSONAGENS
+==============================================================================
+
+
+Pipoca, a capivara (mascote e guia)
+-----------------------------------
+Capivara caramelo (#C98A4B), com lenço amarelo estampado de pipoca e uma flor
+na cabeça. Curiosa, animada e paciente; adora pipoca e coleciona sílabas. O
+nome também ensina: Pi-po-ca tem 3 sílabas simples.
+  - Poses: acenando, apontando, comemorando, falando, festa, joinha, pensando,
+    pulando e surpresa.
+  - Animação no Unity: respiração, piscar, pulo com achatar e esticar, boca no
+    ritmo do volume da voz e troca de pose por evento.
+  - Fala sempre com frases curtas, no presente, encorajando.
+
+A bicharada (26 letras)
+-----------------------
+  Letra  Bicho            Região               Tipo
+  -----  ---------------  -------------------  ------------
+  A      Abelha Aninha    Praça das Vogais     vogal
+  E      Elefante Edu     Praça das Vogais     vogal
+  I      Iguana Iara      Praça das Vogais     vogal
+  O      Ovelha Olívia    Praça das Vogais     vogal
+  U      Urso Uli         Praça das Vogais     vogal
+  M      Macaco Miro      Bosque Cantante      consoante
+  P      Pato Pepeu       Bosque Cantante      consoante
+  L      Leao Léo         Bosque Cantante      consoante
+  T      Tatu Tito        Bosque Cantante      consoante
+  B      Baleia Bia       Rio das Bolhas       consoante
+  D      Dinossauro Dino  Rio das Bolhas       consoante
+  F      Foca Fifi        Rio das Bolhas       consoante
+  V      Vaca Vivi        Rio das Bolhas       consoante
+  N      Narval Nino      Montanha do Eco      consoante
+  S      Sapo Sami        Montanha do Eco      consoante
+  R      Raposa Rita      Montanha do Eco      consoante
+  C      Coelho Cacá      Montanha do Eco      consoante
+  G      Gato Gugu        Praia do Vento       consoante
+  J      Jacare Juca      Praia do Vento       consoante
+  Z      Zebra Zazá       Praia do Vento       consoante
+  X      Xexeu Xuxu       Praia do Vento       consoante
+  H      Hipopotamo Hugo  Lago dos Visitantes  consoante
+  Q      Quati Quico      Lago dos Visitantes  consoante
+  K      Kiwi Kiko        Lago dos Visitantes  vem de longe
+  W      Wombat Wil       Lago dos Visitantes  vem de longe
+  Y      Yak Yuki         Lago dos Visitantes  vem de longe
+
+Personagens especiais: Hugo, o hipopótamo, é o "mudinho" (o H não tem som);
+Quico, o quati, sempre anda com o U; Kiko (kiwi), Wil (wombat) e Yuki (yak)
+"vieram de longe". O perfil completo de cada bicho está no Anexo A.
+
+==============================================================================
+CAPÍTULO 6 - FLUXO DO JOGO E TELAS
+==============================================================================
+
+Abertura (vídeo, com botão Pular) -> Título -> Quem vai brincar? (perfis) ->
+Vila (mapa) -> Região -> Casa da Letra (bicho + atividades) -> Atividade ->
+Resultado (estrelas e confete) -> de volta à Casa.
+
+Telas
+-----
+  - Perfis: até 6 crianças por aparelho, cada uma com um bichinho de avatar,
+    um apelido e a versão do jogo (Português, Libras ou Aprender Libras).
+  - Vila: mapa das regiões; anel de domínio em cada letra; acesso à Missão do
+    Dia, Álbum, Ilha e Opções.
+  - Casa da Letra: o bicho em destaque e as atividades com suas estrelas.
+  - Missão do Dia: sessão de 5 a 8 atividades montada pelo motor adaptativo.
+  - Álbum da Bicharada: figurinhas das amizades (som ao tocar), medalhas e a
+    aba Meus sinais.
+  - Ilha das Sílabas: os 5 modos do jogo de sílabas, em 4 níveis.
+  - Opções: música, efeitos, voz, modo calmo, versão do jogo e Créditos.
+  - Painel do Professor: abre segurando o botão por 3 segundos.
+  - Créditos: no fim do jogo e nas Opções, terminando com "Desenvolvido por" e
+    o logo da Delumo.
+
+==============================================================================
+CAPÍTULO 7 - A CASA DA LETRA: AS ATIVIDADES
+==============================================================================
+
+  #  Atividade       Componente            O que a criança faz
+  -  --------------  --------------------  -----------------------------------------------
+  1  Conhecer        instrução fônica      o bicho se apresenta, mostra A/a e faz o som
+  2  Traçar          produção escrita      segue o traçado da letra bastão com o dedo
+  3  Caça-som        consciência fonêmica  "Qual começa com o som do M?": escolhe a figura
+  4  Estoura-letra   reconhecimento        estoura só os balões com a letra do bicho
+  5  Junta-junta     síntese               consoante + vogal = sílaba (M + A = MA)
+  6  Leitura mágica  fluência              lê uma palavra e escolhe a figura
+  7  Ditado          codificação           ouve a palavra e monta com as letras
+
+  CONHECER
+    O bichinho diz "Oi! Eu sou a Aninha, a abelha! Eu sou a letra A!",
+    mostra a maiúscula e a minúscula e faz o som ("A! Aaaa, de abelha!").
+    Tocar na letra repete o som. Nas versões em Libras, a mão da letra
+    aparece embaixo do bicho.
+
+  TRAÇAR
+    Letra bastão com pontos-guia, número de cada traço e seta de direção.
+    O traçado de cada letra está em letras.json como sequências de pontos
+    normalizados.
+
+  CAÇA-SOM
+    Escolher entre figuras a que começa com o som da letra. Na versão
+    Libras vira Caça-letra: a pista é a letra escrita e a mão, sempre à
+    vista; ao errar, aparece o nome escrito da figura tocada.
+
+  ESTOURA-LETRA
+    Balões sobem com letras maiúsculas e minúsculas; estourar só os da
+    letra do bicho. Os distratores vêm dos pares de confusão.
+
+  JUNTA-JUNTA
+    Os bichos se dão as mãos: M + A = MA, e a sílaba é falada. Para
+    vogais, as famílias de encontros (ai, au...).
+
+  LEITURA MÁGICA
+    Só usa palavras decodificáveis: todas as letras já são amigas da
+    criança.
+
+  DITADO
+    Ouve (ou vê sinalizada) a palavra e monta com as letras. Na versão
+    Libras, depois de dois erros o intérprete mostra a mão da letra que
+    falta.
+
+
+Regra de amizade
+----------------
+Para fazer amizade com o bicho: Conhecer + Traçar + 2 outras atividades com
+pelo menos 1 estrela cada. A amizade libera a figurinha no Álbum e a próxima
+letra no mapa.
+
+Brincadeiras extras das versões em Libras (contam para a amizade)
+-----------------------------------------------------------------
+  - Qual é o sinal? O avatar faz o sinal de uma palavra da letra. A criança
+    surda escolhe a palavra escrita (distratores com a mesma inicial, para ler
+    a palavra toda); a ouvinte escolhe a figura.
+  - Mãos que falam: alfabeto manual. Mão -> letra, letra -> mão (distratores
+    com mãos parecidas: A/E/S, M/N, R/U/V) e palavra soletrada -> palavra ou
+    figura. As letras com movimento (H, J, K, X, Z, Ç) aparecem em vídeo em
+    loop.
+
+Sondagem inicial (opcional, cerca de 2 minutos)
+-----------------------------------------------
+Estima o nível de escrita de Ferreiro e Teberosky e libera direto as letras
+que a criança já domina.
+
+==============================================================================
+CAPÍTULO 8 - A ILHA DAS SÍLABAS
+==============================================================================
+
+É o jogo de sílabas original, agora a região final da vila. Cada fase tem de 6
+a 8 desafios e vale de 1 a 3 estrelas (por erros).
+
+Os 5 modos
+----------
+  Modo                O que a criança faz                                     Habilidade
+  ------------------  ------------------------------------------------------  -------------------
+  Complete a palavra  vê figura e palavra com lacuna (CA __) e toca a sílaba  identificar sílaba
+  Monte a palavra     arrasta as sílabas embaralhadas na ordem certa          segmentar e ordenar
+  Pega-sílaba         sílabas saem de buracos; pega as da palavra, em ordem   atenção, sílaba-som
+  Memória             vira cartas e junta figura com palavra (4 a 8 pares)    leitura global
+  Roleta silábica     gira a roleta e toca a figura que começa com a sílaba   sílaba inicial
+
+Níveis
+------
+  Nível 1 - Sílabas simples (16 palavras)
+    bola, casa, dado, gato, pato, sapo, vaca, faca, bolo, mala, uva, dedo,
+    foca, rato, pipa, lua.
+  Nível 2 - Palavras maiores (16 palavras)
+    boneca, macaco, sapato, janela, tomate, cavalo, girafa, banana,
+    panela, peteca, caneca, coruja, camelo, jacaré, pipoca, menina.
+  Nível 3 - NH, LH e CH (12 palavras)
+    galinha, minhoca, abelha, ovelha, coelho, chave, chinelo, joaninha,
+    aranha, palhaço, folha, ninho.
+  Nível 4 - Sílabas desafio (12 palavras)
+    sorvete, porco, prato, livro, estrela, flor, cachorro, avião, dragão,
+    trem, pão, bicicleta.
+Progressão: nível 1 (CV, 2 sílabas) -> 2 (CV, 3 sílabas) -> 3 (NH, LH, CH) ->
+4 (CVC, CCV, ÃO).
+
+==============================================================================
+CAPÍTULO 9 - MOTOR ADAPTATIVO
+==============================================================================
+
+  MODELO DE DOMÍNIO (BAYESIAN KNOWLEDGE TRACING)
+    Cada habilidade tem uma probabilidade de domínio: som:M, forma:M,
+    silaba:ma, palavra:mapa. Cada resposta atualiza a probabilidade
+    levando em conta a chance de chutar e de errar sem querer. Parâmetros:
+    P inicial 0,15; P de aprender 0,15; P de descuido 0,10; dominada a
+    partir de 0,85. Uma resposta certa mas muito lenta conta menos.
+
+  REVISÃO ESPAÇADA (CAIXAS DE LEITNER)
+    Um item dominado volta para revisão depois de 1, 2, 4, 8 e 16 dias. Um
+    erro devolve o item para a caixa 1.
+
+  DIFICULDADE DINÂMICA
+    Mantém a criança perto de 80% de acerto: o número de opções (2 -> 3 ->
+    4) e a semelhança dos distratores sobem ou descem conforme os acertos
+    recentes.
+
+  PARES DE CONFUSÃO
+    O motor registra as trocas e gera atividades de contraste. Pares
+    clássicos já previstos: B/D, P/B, P/Q, D/T, F/V, M/N, S/Z, C/G, J/G,
+    X/C, U/V, E/A, O/U, L/R.
+
+  PALAVRAS DECODIFICÁVEIS
+    Leitura e Ditado só usam palavras cujas letras a criança já conhece; a
+    lista cresce a cada amizade.
+
+  MISSÃO DO DIA
+    5 a 8 atividades: cerca de 60% da letra atual, 30% de revisões
+    vencidas e 10% de desafio misturado.
+
+
+==============================================================================
+CAPÍTULO 10 - GAMIFICAÇÃO E RECOMPENSAS
+==============================================================================
+
+  - Estrelas (1 a 3) por atividade. Nunca zero: toda tentativa é valorizada.
+  - Sementes (moeda do jogo): enfeitam a casa de cada bichinho (chapéus,
+    flores, móveis). Não existe compra com dinheiro real.
+  - Álbum da Bicharada: uma figurinha por amizade, com som ao tocar.
+  - Festa da Região: desfile e confete ao completar uma região.
+  - Volte amanhã: a Pipoca comemora os dias seguidos, sem castigo por faltar.
+
+Medalhas
+--------
+  Medalha              Como ganhar
+  -------------------  -----------------------------------------
+  Primeira amizade     Fez amizade com a primeira letra
+  Primeira palavra     Leu a primeira palavra sozinho
+  Leitor               Leu 10 palavras
+  Super leitor         Leu 50 palavras
+  Mão de artista       Traçou 10 letras
+  Missão cumprida      Completou uma Missão do Dia
+  Volta sempre         Brincou 3 dias seguidos
+  Jardineiro           Juntou 100 sementes
+  Praça das Vogais     Fez amizade com todas as letras da região
+  Bosque Cantante      Fez amizade com todas as letras da região
+  Rio das Bolhas       Fez amizade com todas as letras da região
+  Montanha do Eco      Fez amizade com todas as letras da região
+  Praia do Vento       Fez amizade com todas as letras da região
+  Lago dos Visitantes  Fez amizade com todas as letras da região
+  Amigo do alfabeto    Fez amizade com as 26 letras
+
+==============================================================================
+CAPÍTULO 11 - INCLUSÃO: AS VERSÕES EM LIBRAS
+==============================================================================
+
+Cada criança escolhe a versão do jogo ao criar o perfil (dá para trocar nas
+Opções; o Painel do Professor mostra qual é).
+  Versão           Para quem        Como funciona
+  ---------------  ---------------  --------------------------------------------------
+  Português        criança ouvinte  alfabetização com a voz da Pipoca
+  Libras           criança surda    Libras L1 + português escrito L2, retornos visuais
+  Aprender Libras  criança ouvinte  aprende a ler e aprende Libras junto
+
+O intérprete (canto inferior direito)
+-------------------------------------
+  - Tudo o que a Pipoca e os bichos falam passa por ele: se o sinal está
+    gravado, ele sinaliza; letras e sílabas são soletradas com as mãos
+    (datilologia), destacando na legenda a letra da vez.
+  - Legenda em português escrito embaixo: a ponte da Libras para o português.
+  - Botões: repetir, devagar (0,6x) e esconder (vira uma bolinha com a mão).
+    Tocar no avatar também repete.
+  - Na versão Libras, quem espera a fala espera também o sinal terminar.
+    Quando a tela já mostra um sinal grande, o canto não repete (nunca dois
+    avatares ao mesmo tempo).
+  - Na versão Libras, os retornos são visuais (borda da tela acende, "certo"
+    grande) e as falas que pedem para "escutar" viram "olhe/veja o sinal".
+
+Meus sinais (aba do Álbum)
+--------------------------
+Dicionário com as palavras das letras já abertas: figura, sinal grande,
+palavra escrita com a letra destacada, voz, e botões Sinal e Soletrar.
+
+De onde vêm os sinais
+---------------------
+Suíte VLibras (UFPB / Governo Federal, licença LGPL-3.0): dicionário oficial
+com cerca de 24 mil sinais e avatar 3D. O avatar Guga foi gravado sinalizando
+cada item, e cada gravação virou um vídeo, que funciona sem internet. Os
+sinais NÃO são gerados por IA de vídeo, porque ela inventa mãos e erra a
+configuração de mão. Bases de pesquisa (V-LIBRASIL, MINDS-Libras) não podem ir
+num produto; Hand Talk é proprietário.
+
+Conteúdo gravado
+----------------
+225 vídeos de sinais (26 letras, 26 apresentações, 120 palavras e 53 falas),
+360x360 H.264, cerca de 20 MB, em StreamingAssets/Libras, mais a foto da mão
+de cada letra.
+
+Auditoria das glosas
+--------------------
+O tradutor automático português -> glosa errava muito para alfabetização
+(letras lidas como algarismo romano, nomes trocados, substantivos virando
+verbo, sentidos errados). Por isso nenhuma glosa passa mais por ele: todas são
+fixas e conferidas no dicionário oficial. Resultado da auditoria: 225 de 225
+itens gravados, nenhum a regravar, nenhuma duração estranha.
+  - Soletradas por falta de sinal (o que se faz em Libras): iguana, narval,
+    quati, wombat, xexéu, yak, ioiô, umbigo, jipe, karatê, joaninha, os nomes
+    dos bichos e ALFABICHO.
+  - Sinal genérico aceito: escada, bota, bola, macaco, janela, avião. PIPOCA é
+    o sinal-nome da mascote.
+  - Pendente: validação humana da execução e da naturalidade por um surdo
+    fluente ou intérprete (TILS) da região do público.
+
+==============================================================================
+CAPÍTULO 12 - PERFIS, PAINEL DO PROFESSOR E PRIVACIDADE
+==============================================================================
+
+  - Até 6 perfis por aparelho, com bichinho-avatar, apelido e versão do jogo.
+  - Painel do Professor (segurar 3 segundos): mapa de calor de domínio por
+    letra e por criança, pares de confusão, tempo de uso, nível de escrita
+    estimado e versão de cada criança.
+  - Tudo fica salvo no aparelho (PlayerPrefs em JSON). Nada é enviado para a
+    internet; não há conta, anúncios nem compras (LGPD).
+  - Funciona offline em todas as plataformas.
+
+==============================================================================
+CAPÍTULO 13 - DIREÇÃO DE ARTE
+==============================================================================
+
+Ilustração infantil 2D de formas arredondadas, cores chapadas com sombreado
+suave em gradiente e contorno marrom-escuro fino (nunca preto). Visual de
+livro ilustrado brasileiro, caloroso e limpo. Sem texto dentro das imagens.
+
+Paleta
+------
+  Nome       Hex      Uso
+  ---------  -------  ---------------------------------------
+  Coral      #FF7A45  cor principal, títulos, botão principal
+  Céu        #BFE6FF  fundo padrão
+  Céu forte  #8FD0FF  degradê do céu
+  Creme      #FFF6E5  painéis, cartas de sílaba
+  Contorno   #3B2A20  contornos e texto
+  Amarelo    #FFC93C  estrelas, lenço da Pipoca
+  Verde      #5DBB63  natureza
+  Acerto     #3BB273  botão Jogar, acertos
+  Azul       #4AA8FF  botões secundários
+  Roxo       #A77BFF  professor, álbum
+  Rosa       #FF8FB8  detalhes
+  Pipoca     #C98A4B  pelo da capivara
+  Marinho    #1F3354  fundo escuro do logo
+
+As sílabas de uma palavra são coloridas na ordem coral, azul, verde, roxo,
+rosa, para a criança enxergar a divisão.
+
+Regras
+------
+  - Figuras das palavras: um objeto por imagem, centralizado, de frente, fundo
+    transparente, mesma espessura de contorno e luz vinda de cima à esquerda.
+  - Cenários: praça, bosque, rio, montanha, praia, lago, ilha e o mapa da
+    vila, com clareiras para os marcadores.
+  - Movimento: tudo respira e quica (OutBounce, OutBack); nada pisca rápido.
+
+Kit de interface (9-slice)
+--------------------------
+  - Botões em pílula com base mais escura (afundam ao tocar), em 7 cores:
+    verde, azul, coral, amarelo, roxo, cinza e creme.
+  - Botões redondos de ícone, cartas de letra em 6 cores, painel de madeira
+    com moldura, painel simples, balão de fala, contador e faixa de título.
+  - Ícones em traço marrom: estrela, semente, cadeado, casa, coração, álbum,
+    troféu, medalha, mapa, mão, play, certo, som, engrenagem e voltar.
+
+Inventário de arte
+------------------
+  - 26 bichos-letra, 9 poses da Pipoca, 104 figuras de palavras, 8 cenários,
+    kit de interface, logo e ícone do app.
+  - Ferramenta: Higgsfield (Nano Banana 3). Animações feitas por código no
+    Unity.
+
+==============================================================================
+CAPÍTULO 14 - ÁUDIO: VOZ, MÚSICA E EFEITOS
+==============================================================================
+
+
+Voz
+---
+ElevenLabs, voz Nandinha (doce, jovem, brasileira), escolhida num teste com
+Iris e Juliana. 924 arquivos: apresentação, nome e som de cada letra, famílias
+silábicas (ma-me-mi-mo-mu), cada palavra inteira, soletrada ("pi · pó · ca...
+Pipoca!") e sílaba por sílaba, e as falas da Pipoca. A música abaixa durante
+as falas.
+
+Música (ElevenLabs Music, via Higgsfield)
+-----------------------------------------
+  - tema_menu: tema do menu, em loop.
+  - trilha_jogo: trilha calma das brincadeiras, em loop.
+  - vinheta_vitoria: vinheta curta de vitória.
+
+Efeitos sonoros (Mirelo, via Higgsfield)
+----------------------------------------
+  acerto, botao, carta_virar, confete, encaixe, erro, estrela,
+  nivel_liberado, pegar_peca, pipoca_pulo, pipoca_risada, roleta_girando,
+  roleta_para, silaba_pega, silaba_sai_buraco, transicao.
+
+Opções de áudio
+---------------
+Música, efeitos e voz com controles separados. Voz e efeitos importados em
+mono, carregados descomprimidos; música em streaming.
+
+==============================================================================
+CAPÍTULO 15 - VÍDEOS
+==============================================================================
+
+Vídeos 1080p 16:9 sem áudio próprio, no estilo de livro ilustrado, comprimidos
+para o jogo em StreamingAssets/Videos.
+  Arquivo                   Quando toca
+  ------------------------  ----------------------------------------------------
+  abertura                  ao abrir o jogo, antes do título (botão Pular)
+  fase_praca ... fase_lago  na primeira visita de cada criança a cada região
+  fase_ilha                 na primeira visita à Ilha das Sílabas
+  encerramento              quando as 26 letras viram amigas, antes dos créditos
+
+Se um vídeo faltar ou der erro, o jogo segue sem ele.
+
+==============================================================================
+CAPÍTULO 16 - MARCA E IDENTIDADE
+==============================================================================
+
+  - Nome: Alfabicho = alfabeto + bicho. Slogan: Cada letra é um amigo!
+  - Logotipo: letras "bolha" arredondadas, cada uma de uma cor do arco-íris do
+    jogo, com contorno marrom-escuro. A Pipoca se apoia no A e no B, o macaco
+    senta no C, e abelha, gato e coelho completam. Orelhinhas de urso no A,
+    maçã no pingo do i e rabo enrolado no O.
+  - Uso: área de respiro mínima da altura do L; largura mínima de 240 px na
+    tela ou 35 mm impresso; sobre céu, creme ou marinho. Não distorcer nem
+    trocar cores.
+  - Tipografia: Baloo 2 (licença OFL). Títulos em ExtraBold com contorno;
+    textos em SemiBold, nunca menores que 28 px em 1080p. Letras para
+    aprender: maiúscula primeiro, depois minúscula, nunca cursiva no início.
+  - Tom de voz: frases curtas, no presente, encorajando ("Quase! Tenta de
+    novo!"). Os nomes dos bichos levam artigo ("a Aninha, a abelha").
+  - Créditos: Alfabicho, slogan, arte (Higgsfield · Nano Banana), vozes
+    (ElevenLabs · Nandinha), vídeos (HappyWan), Pipoca e os 26 amigos, Unity,
+    "Obrigado por brincar!", e por fim "Desenvolvido por" com o logo da
+    Delumo.
+
+==============================================================================
+CAPÍTULO 17 - TÉCNICA: UNITY E ARQUITETURA
+==============================================================================
+
+  - Unity 6000.6.4f1, 2D. Interface uGUI montada por código em tempo de
+    execução; TextMeshPro com a fonte Baloo 2 criada na hora.
+  - O jogo se monta sozinho: ao dar Play em qualquer cena, o objeto Jogo cria
+    câmera, EventSystem, Canvas e telas.
+  - Dados em Resources/Data: letras.json (regiões, letras, traçados),
+    palavras.json (palavras, sílabas, níveis, falas) e libras.json (manifesto
+    dos sinais).
+  - Progresso salvo por perfil no aparelho (PlayerPrefs em JSON).
+  - Importação automática (ImportadorDeAssets): imagens viram Sprite sem
+    mipmaps e comprimidas; o kit de interface recebe bordas 9-slice do
+    ui_kit.json; voz e efeitos em mono, música em streaming.
+
+Organização do código (Assets/_Project/Scripts)
+-----------------------------------------------
+  Core
+    Jogo (entrada e telas), Perfis (até 6 crianças), Dominio (BKT,
+    Leitner, pares de confusão, Missão do Dia), Conquistas (medalhas),
+    Progresso, Libras (versões e sinais), Cinema (vídeos), Anim
+    (animações)
+  Data
+    Banco (palavras) e Alfabeto (letras e regiões)
+  Atividades
+    Conhecer, Traçar, Caça-som, Estoura, Junta, Leitura, Ditado, Sinal,
+    Mãos e a Sondagem
+  Modes
+    os 5 modos da Ilha: Completar, Montar, Pega-sílaba, Memória e Roleta
+  UI
+    UIKit, Pele (kit 9-slice), Formas, Cenario, Telas, TelasVila,
+    TelasSinais, TelasCreditos, Interprete, PainelProfessor
+  Mascot
+    Pipoca (poses e animação)
+  Audio
+    Som (voz, música, efeitos e ponte com o intérprete)
+  Editor
+    MenuJogo (preparar projeto, criar cena), ImportadorDeAssets, BuildWeb
+    (compilação WebGL automática)
+
+Estrutura do repositório
+------------------------
+  Pasta                      Conteúdo
+  -------------------------  -------------------------------------------------------------------------
+  Assets/_Project            código, Resources (arte, voz, música, dados), cenas
+  Assets/StreamingAssets     vídeos (Videos/) e sinais de Libras (Libras/)
+  Assets/WebGLTemplates      página do jogo no navegador (tela cheia, carregamento com a Pipoca)
+  Packages, ProjectSettings  configuração mínima do projeto Unity
+  Art                        arquivos-fonte de arte
+  Docs                       GDD, bíblia de arte, marca, auditoria de Libras, listas de áudio e imagem
+  Tools                      scripts de geração de dados, voz, sprites, vídeos e Libras
+  site                       site alfabicho.com.br
+  .github/workflows          publicação automática (web.yml)
+
+Como abrir no Unity
+-------------------
+Pelo script Tools/instalar_no_unity.ps1 (Unity CLI): cria o projeto, copia os
+arquivos, importa o TMP, define nome, empresa, ícone e orientação e cria a
+cena. Ou manualmente: novo projeto 2D, copiar Assets/_Project e
+Assets/StreamingAssets, e usar o menu Alfabicho -> Preparar projeto (tudo). O
+repositório também abre direto como projeto.
+
+==============================================================================
+CAPÍTULO 18 - FERRAMENTAS E PIPELINES DE CONTEÚDO
+==============================================================================
+
+  Ferramenta                            Função
+  ------------------------------------  -------------------------------------------------
+  Tools/gerar_dados.py                  gera palavras.json a partir da lista editável
+  Tools/gerar_letras.py                 gera letras.json (bichos, falas, traçados)
+  Tools/gerar_lista_voz.py              lista de todos os áudios a gravar
+  Tools/montar_voz.py, recortar_voz.py  monta e recorta os áudios da ElevenLabs
+  Tools/recortar_sprites.py             recorta as folhas de arte em sprites
+  Tools/extrair_ui.py                   extrai o kit de interface e as bordas 9-slice
+  Tools/comprimir_videos.sh             recomprime os vídeos para o jogo
+  Tools/libras/lista_libras.py          lista os 225 itens e as glosas fixas
+  Tools/libras/gravar_libras.js         grava o avatar do VLibras no Chromium
+  Tools/libras/auditar_libras.py        confere as glosas no dicionário oficial
+  Tools/libras/montar_libras.py         gera os vídeos, a mão de cada letra e o manifesto
+
+Pipeline de Libras: lista -> gravação (player oficial no Chromium, câmera
+lenta 0,25 e aceleração 2,5x) -> auditoria -> montagem (recorte do tronco do
+avatar, 360x360). Um item cuja glosa manual muda é regravado sozinho.
+
+==============================================================================
+CAPÍTULO 19 - PUBLICAÇÃO NA INTERNET
+==============================================================================
+
+  Peça               Situação
+  -----------------  --------------------------------------------------------------
+  Repositório        github.com/agenciadelumo/alfabicho, branch main
+  Site               página de apresentação em site/ (Vercel, projeto "alfabicho")
+  Jogo no navegador  alfabicho.com.br/jogar (página "em breve" até a 1ª compilação)
+  Compilação         GitHub Actions (GameCI) compila o WebGL a cada push
+  Publicação         o Actions publica site + jogo em produção na Vercel
+  Domínios           alfabicho.com.br (principal) e www (redireciona)
+  Banco de dados     Neon: adiado (não usado nesta fase)
+
+Como funciona a publicação
+--------------------------
+A cada push na main que mexa em Assets, Packages, ProjectSettings ou site, o
+workflow "Publicar site e jogo" (1) compila o Unity para WebGL com
+BuildWeb.Build, (2) copia o resultado para site/jogar e (3) publica site/ em
+produção na Vercel. As publicações automáticas da Vercel pelo Git estão
+desligadas para um push não trocar o jogo pela página "em breve". O jogo sai
+em gzip com descompressão no navegador, então abre sem cabeçalhos especiais.
+
+Segredos necessários no GitHub (Settings -> Secrets and variables -> Actions)
+-----------------------------------------------------------------------------
+  - UNITY_LICENSE: conteúdo de C:\ProgramData\Unity\Unity_lic.ulf
+  - UNITY_EMAIL e UNITY_PASSWORD: conta Unity
+  - VERCEL_TOKEN: criado em vercel.com/account/tokens, escopo Delumo
+
+DNS no Registro.br (zona DNS em modo avançado)
+----------------------------------------------
+  Tipo   Nome         Dados
+  -----  -----------  -----------------------------------
+  A      (em branco)  216.150.1.1
+  A      (em branco)  216.150.16.1
+  CNAME  www          243e5a76315cc3ff.vercel-dns-016.com
+
+==============================================================================
+CAPÍTULO 20 - ESTADO DO PROJETO E PRÓXIMOS PASSOS
+==============================================================================
+
+
+Pronto
+------
+  - Jogo completo: 26 letras, 6 regiões, Ilha das Sílabas, 7+2 atividades,
+    motor adaptativo, medalhas, álbum, perfis e painel do professor.
+  - Arte, voz, música, efeitos e vídeos produzidos e integrados.
+  - Três versões de língua, intérprete de Libras e 225 sinais gravados e
+    auditados.
+  - Site no ar na Vercel; repositório no GitHub; compilação e publicação
+    automáticas configuradas.
+
+Pendente
+--------
+  - Cadastrar os 4 segredos no GitHub e rodar a primeira compilação WebGL.
+  - Concluir a zona DNS no Registro.br (registros A e CNAME acima) e confirmar
+    o domínio na Vercel.
+  - Validação dos sinais por surdo fluente ou intérprete de Libras (TILS).
+  - Colocar o logo da Delumo em Resources/Marca/delumo.png (sem ele aparece o
+    nome numa placa).
+  - Criar o e-mail contato@alfabicho.com.br citado no site.
+  - Testes com crianças e professores; publicação nas lojas Android e iOS.
+  - Neon (banco de dados): avaliar depois, se houver recursos online.
+
+==============================================================================
+ANEXO A - AS 26 LETRAS-BICHO EM DETALHE
+==============================================================================
+
+A a  ·  ABELHA ANINHA  ·  Praça das Vogais
+  - Apresentação: "Oi! Eu sou a Aninha, a abelha! Eu sou a letra A!"
+  - Som: "A! Aaaa, de abelha!"
+  - Família: ai - au
+  - Palavras: abelha (a-be-lha), aranha (a-ra-nha), avião (a-vi-ão), anel
+    (a-nel)
+  - Traçado: 3 traço(s)  ·  cor #FF7A45
+
+E e  ·  ELEFANTE EDU  ·  Praça das Vogais
+  - Apresentação: "Oi! Eu sou o Edu, o elefante! Eu sou a letra E!"
+  - Som: "É! Ééé, de elefante!"
+  - Família: ei - eu
+  - Palavras: elefante (e-le-fan-te), escada (es-ca-da), escova (es-co-va),
+    estrela (es-tre-la)
+  - Traçado: 2 traço(s)  ·  cor #4AA8FF
+
+I i  ·  IGUANA IARA  ·  Praça das Vogais
+  - Apresentação: "Oi! Eu sou a Iara, a iguana! Eu sou a letra I!"
+  - Som: "I! Iiii, de iguana!"
+  - Família: ia - io
+  - Palavras: iguana (i-gua-na), ilha (i-lha), ioiô (i-o-iô), iglu (i-glu),
+    ímã (í-mã)
+  - Traçado: 1 traço(s)  ·  cor #5DBB63
+
+O o  ·  OVELHA OLÍVIA  ·  Praça das Vogais
+  - Apresentação: "Oi! Eu sou a Olívia, a ovelha! Eu sou a letra O!"
+  - Som: "Ô! Ôôô, de ovelha!"
+  - Família: oi - ou
+  - Palavras: ovelha (o-ve-lha), ovo (o-vo), olho (o-lho), ônibus (ô-ni-bus)
+  - Traçado: 1 traço(s)  ·  cor #A77BFF
+
+U u  ·  URSO ULI  ·  Praça das Vogais
+  - Apresentação: "Oi! Eu sou o Uli, o urso! Eu sou a letra U!"
+  - Som: "U! Uuuu, de urso!"
+  - Família: ui - ua
+  - Palavras: urso (ur-so), uva (u-va), unha (u-nha), umbigo (um-bi-go)
+  - Traçado: 1 traço(s)  ·  cor #FF8FB8
+
+M m  ·  MACACO MIRO  ·  Bosque Cantante
+  - Apresentação: "Oi! Eu sou o Miro, o macaco! Eu sou a letra M!"
+  - Som: "O M faz mmmm, de macaco!"
+  - Família: ma - me - mi - mo - mu
+  - Palavras: macaco (ma-ca-co), mala (ma-la), menina (me-ni-na), minhoca (mi-
+    nho-ca), mesa (me-sa), moto (mo-to), mapa (ma-pa)
+  - Traçado: 1 traço(s)  ·  cor #FFC93C
+
+P p  ·  PATO PEPEU  ·  Bosque Cantante
+  - Apresentação: "Oi! Eu sou o Pepeu, o pato! Eu sou a letra P!"
+  - Som: "O P faz pa, pe, pi, po, pu, de pato!"
+  - Família: pa - pe - pi - po - pu
+  - Palavras: pato (pa-to), pipa (pi-pa), pipoca (pi-po-ca), panela (pa-ne-
+    la), peteca (pe-te-ca), porco (por-co), pena (pe-na), pão (pão)
+  - Traçado: 2 traço(s)  ·  cor #2EC4B6
+
+L l  ·  LEAO LÉO  ·  Bosque Cantante
+  - Apresentação: "Oi! Eu sou o Léo, o leão! Eu sou a letra L!"
+  - Som: "O L faz llll, de leão!"
+  - Família: la - le - li - lo - lu
+  - Palavras: leão (le-ão), lua (lu-a), livro (li-vro), lápis (lá-pis), lata
+    (la-ta)
+  - Traçado: 1 traço(s)  ·  cor #F25F5C
+
+T t  ·  TATU TITO  ·  Bosque Cantante
+  - Apresentação: "Oi! Eu sou o Tito, o tatu! Eu sou a letra T!"
+  - Som: "O T faz ta, te, ti, to, tu, de tatu!"
+  - Família: ta - te - ti - to - tu
+  - Palavras: tatu (ta-tu), tomate (to-ma-te), tapete (ta-pe-te), tesoura (te-
+    sou-ra), trem (trem)
+  - Traçado: 2 traço(s)  ·  cor #FF7A45
+
+B b  ·  BALEIA BIA  ·  Rio das Bolhas
+  - Apresentação: "Oi! Eu sou a Bia, a baleia! Eu sou a letra B!"
+  - Som: "O B faz ba, be, bi, bo, bu, de baleia!"
+  - Família: ba - be - bi - bo - bu
+  - Palavras: baleia (ba-lei-a), bola (bo-la), bolo (bo-lo), boneca (bo-ne-
+    ca), banana (ba-na-na), bota (bo-ta), bicicleta (bi-ci-cle-ta)
+  - Traçado: 3 traço(s)  ·  cor #4AA8FF
+
+D d  ·  DINOSSAURO DINO  ·  Rio das Bolhas
+  - Apresentação: "Oi! Eu sou o Dino, o dinossauro! Eu sou a letra D!"
+  - Som: "O D faz da, de, di, do, du, de dinossauro!"
+  - Família: da - de - di - do - du
+  - Palavras: dinossauro (di-nos-sau-ro), dado (da-do), dedo (de-do), dragão
+    (dra-gão)
+  - Traçado: 2 traço(s)  ·  cor #5DBB63
+
+F f  ·  FOCA FIFI  ·  Rio das Bolhas
+  - Apresentação: "Oi! Eu sou a Fifi, a foca! Eu sou a letra F!"
+  - Som: "O F faz ffff, de foca!"
+  - Família: fa - fe - fi - fo - fu
+  - Palavras: foca (fo-ca), faca (fa-ca), folha (fo-lha), fada (fa-da), fogo
+    (fo-go), flor (flor)
+  - Traçado: 2 traço(s)  ·  cor #A77BFF
+
+V v  ·  VACA VIVI  ·  Rio das Bolhas
+  - Apresentação: "Oi! Eu sou a Vivi, a vaca! Eu sou a letra V!"
+  - Som: "O V faz vvvv, de vaca!"
+  - Família: va - ve - vi - vo - vu
+  - Palavras: vaca (va-ca), vela (ve-la), vaso (va-so), violão (vi-o-lão)
+  - Traçado: 1 traço(s)  ·  cor #FF8FB8
+
+N n  ·  NARVAL NINO  ·  Montanha do Eco
+  - Apresentação: "Oi! Eu sou o Nino, o narval! Eu sou a letra N!"
+  - Som: "O N faz nnnn, de narval!"
+  - Família: na - ne - ni - no - nu
+  - Palavras: narval (nar-val), ninho (ni-nho), navio (na-vi-o), nuvem (nu-
+    vem), nariz (na-riz)
+  - Traçado: 1 traço(s)  ·  cor #FFC93C
+
+S s  ·  SAPO SAMI  ·  Montanha do Eco
+  - Apresentação: "Oi! Eu sou o Sami, o sapo! Eu sou a letra S!"
+  - Som: "O S faz ssss, de sapo!"
+  - Família: sa - se - si - so - su
+  - Palavras: sapo (sa-po), sapato (sa-pa-to), sorvete (sor-ve-te), sol (sol),
+    saia (sai-a), suco (su-co)
+  - Traçado: 1 traço(s)  ·  cor #2EC4B6
+
+R r  ·  RAPOSA RITA  ·  Montanha do Eco
+  - Apresentação: "Oi! Eu sou a Rita, a raposa! Eu sou a letra R!"
+  - Som: "O R faz ra, re, ri, ro, ru, de raposa!"
+  - Família: ra - re - ri - ro - ru
+  - Palavras: raposa (ra-po-sa), rato (ra-to), rosa (ro-sa), roda (ro-da), rei
+    (rei)
+  - Traçado: 3 traço(s)  ·  cor #F25F5C
+
+C c  ·  COELHO CACÁ  ·  Montanha do Eco
+  - Apresentação: "Oi! Eu sou o Cacá, o coelho! Eu sou a letra C!"
+  - Som: "O C faz ca, co, cu, de coelho!"
+  - Família: ca - co - cu
+  - Palavras: coelho (co-e-lho), casa (ca-sa), cavalo (ca-va-lo), caneca (ca-
+    ne-ca), camelo (ca-me-lo), coruja (co-ru-ja), cama (ca-ma), cubo (cu-bo)
+  - Traçado: 1 traço(s)  ·  cor #FF7A45
+
+G g  ·  GATO GUGU  ·  Praia do Vento
+  - Apresentação: "Oi! Eu sou o Gugu, o gato! Eu sou a letra G!"
+  - Som: "O G faz ga, go, gu, de gato!"
+  - Família: ga - go - gu
+  - Palavras: gato (ga-to), galinha (ga-li-nha), gota (go-ta), gorro (gor-ro)
+  - Traçado: 1 traço(s)  ·  cor #4AA8FF
+
+J j  ·  JACARE JUCA  ·  Praia do Vento
+  - Apresentação: "Oi! Eu sou o Juca, o jacaré! Eu sou a letra J!"
+  - Som: "O J faz jjjj, de jacaré!"
+  - Família: ja - je - ji - jo - ju
+  - Palavras: jacaré (ja-ca-ré), janela (ja-ne-la), joaninha (jo-a-ni-nha),
+    jarra (jar-ra), jipe (ji-pe)
+  - Traçado: 1 traço(s)  ·  cor #5DBB63
+
+Z z  ·  ZEBRA ZAZÁ  ·  Praia do Vento
+  - Apresentação: "Oi! Eu sou a Zazá, a zebra! Eu sou a letra Z!"
+  - Som: "O Z faz zzzz, de zebra!"
+  - Família: za - ze - zi - zo - zu
+  - Palavras: zebra (ze-bra), zíper (zí-per)
+  - Traçado: 1 traço(s)  ·  cor #A77BFF
+
+X x  ·  XEXEU XUXU  ·  Praia do Vento
+  - Apresentação: "Oi! Eu sou o Xuxu, o xexéu! Eu sou a letra X!"
+  - Som: "O X faz xxxx, de xexéu!"
+  - Família: xa - xe - xi - xo - xu
+  - Palavras: xexéu (xe-xéu), xícara (xí-ca-ra), xampu (xam-pu)
+  - Traçado: 2 traço(s)  ·  cor #FF8FB8
+
+H h  ·  HIPOPOTAMO HUGO  ·  Lago dos Visitantes
+  - Apresentação: "Oi! Eu sou o Hugo, o hipopótamo! Eu sou a letra H!"
+  - Som: "O H é mudinho! Não faz som. Hipopótamo!"
+  - Família: ha - he - hi - ho - hu
+  - Palavras: hipopótamo (hi-po-pó-ta-mo), helicóptero (he-li-cóp-te-ro)
+  - Traçado: 3 traço(s)  ·  cor #FFC93C
+
+Q q  ·  QUATI QUICO  ·  Lago dos Visitantes
+  - Apresentação: "Oi! Eu sou o Quico, o quati! Eu sou a letra Q!"
+  - Som: "O Q anda sempre com o U: qua, que, qui, de quati!"
+  - Família: qua - que - qui
+  - Palavras: quati (qua-ti), queijo (quei-jo), quadro (qua-dro)
+  - Traçado: 2 traço(s)  ·  cor #2EC4B6
+
+K k  ·  KIWI KIKO  ·  Lago dos Visitantes
+  - Apresentação: "Oi! Eu sou o Kiko, o kiwi! Eu sou a letra K!"
+  - Som: "O K veio de longe! Faz cá, de kiwi!"
+  - Palavras: kiwi (ki-wi), karatê (ka-ra-tê)
+  - Traçado: 3 traço(s)  ·  cor #F25F5C
+
+W w  ·  WOMBAT WIL  ·  Lago dos Visitantes
+  - Apresentação: "Oi! Eu sou o Wil, o wombat! Eu sou a letra W!"
+  - Som: "O W veio de longe! Faz u, de wombat!"
+  - Palavras: wombat (wom-bat)
+  - Traçado: 1 traço(s)  ·  cor #FF7A45
+
+Y y  ·  YAK YUKI  ·  Lago dos Visitantes
+  - Apresentação: "Oi! Eu sou a Yuki, a yak! Eu sou a letra Y!"
+  - Som: "O Y veio de longe! Faz i, de yak!"
+  - Palavras: yak (yak)
+  - Traçado: 2 traço(s)  ·  cor #4AA8FF
+
+==============================================================================
+ANEXO B - BANCO DE PALAVRAS
+==============================================================================
+
+120 palavras. Nível 0 = palavras das letras; níveis 1 a 4 = Ilha das Sílabas.
+
+Por categoria: animal 37, objeto 27, natureza 11, comida 10, transporte 8,
+brinquedo 7, corpo 5, roupa 5, lugar 4, personagem 2, pessoa 2, esporte 1,
+fantasia 1.
+
+  Palavra      Sílabas          Nível  Categoria
+  -----------  ---------------  -----  ----------
+  anel         a-nel            0      objeto
+  baleia       ba-lei-a         0      animal
+  bota         bo-ta            0      roupa
+  cama         ca-ma            0      objeto
+  cubo         cu-bo            0      brinquedo
+  dinossauro   di-nos-sau-ro    0      animal
+  elefante     e-le-fan-te      0      animal
+  escada       es-ca-da         0      objeto
+  escova       es-co-va         0      objeto
+  fada         fa-da            0      personagem
+  fogo         fo-go            0      natureza
+  gorro        gor-ro           0      roupa
+  gota         go-ta            0      natureza
+  helicóptero  he-li-cóp-te-ro  0      transporte
+  hipopótamo   hi-po-pó-ta-mo   0      animal
+  iglu         i-glu            0      lugar
+  iguana       i-gua-na         0      animal
+  ilha         i-lha            0      lugar
+  ioiô         i-o-iô           0      brinquedo
+  jarra        jar-ra           0      objeto
+  jipe         ji-pe            0      transporte
+  karatê       ka-ra-tê         0      esporte
+  kiwi         ki-wi            0      animal
+  lata         la-ta            0      objeto
+  leão         le-ão            0      animal
+  lápis        lá-pis           0      objeto
+  mapa         ma-pa            0      objeto
+  mesa         me-sa            0      objeto
+  moto         mo-to            0      transporte
+  nariz        na-riz           0      corpo
+  narval       nar-val          0      animal
+  navio        na-vi-o          0      transporte
+  nuvem        nu-vem           0      natureza
+  olho         o-lho            0      corpo
+  ovo          o-vo             0      comida
+  pena         pe-na            0      natureza
+  quadro       qua-dro          0      objeto
+  quati        qua-ti           0      animal
+  queijo       quei-jo          0      comida
+  raposa       ra-po-sa         0      animal
+  rei          rei              0      personagem
+  roda         ro-da            0      objeto
+  rosa         ro-sa            0      natureza
+  saia         sai-a            0      roupa
+  sol          sol              0      natureza
+  suco         su-co            0      comida
+  tapete       ta-pe-te         0      objeto
+  tatu         ta-tu            0      animal
+  tesoura      te-sou-ra        0      objeto
+  umbigo       um-bi-go         0      corpo
+  unha         u-nha            0      corpo
+  urso         ur-so            0      animal
+  vaso         va-so            0      objeto
+  vela         ve-la            0      objeto
+  violão       vi-o-lão         0      objeto
+  wombat       wom-bat          0      animal
+  xampu        xam-pu           0      objeto
+  xexéu        xe-xéu           0      animal
+  xícara       xí-ca-ra         0      objeto
+  yak          yak              0      animal
+  zebra        ze-bra           0      animal
+  zíper        zí-per           0      objeto
+  ímã          í-mã             0      objeto
+  ônibus       ô-ni-bus         0      transporte
+  bola         bo-la            1      brinquedo
+  bolo         bo-lo            1      comida
+  casa         ca-sa            1      lugar
+  dado         da-do            1      brinquedo
+  dedo         de-do            1      corpo
+  faca         fa-ca            1      objeto
+  foca         fo-ca            1      animal
+  gato         ga-to            1      animal
+  lua          lu-a             1      natureza
+  mala         ma-la            1      objeto
+  pato         pa-to            1      animal
+  pipa         pi-pa            1      brinquedo
+  rato         ra-to            1      animal
+  sapo         sa-po            1      animal
+  uva          u-va             1      comida
+  vaca         va-ca            1      animal
+  banana       ba-na-na         2      comida
+  boneca       bo-ne-ca         2      brinquedo
+  camelo       ca-me-lo         2      animal
+  caneca       ca-ne-ca         2      objeto
+  cavalo       ca-va-lo         2      animal
+  coruja       co-ru-ja         2      animal
+  girafa       gi-ra-fa         2      animal
+  jacaré       ja-ca-ré         2      animal
+  janela       ja-ne-la         2      lugar
+  macaco       ma-ca-co         2      animal
+  menina       me-ni-na         2      pessoa
+  panela       pa-ne-la         2      objeto
+  peteca       pe-te-ca         2      brinquedo
+  pipoca       pi-po-ca         2      comida
+  sapato       sa-pa-to         2      roupa
+  tomate       to-ma-te         2      comida
+  abelha       a-be-lha         3      animal
+  aranha       a-ra-nha         3      animal
+  chave        cha-ve           3      objeto
+  chinelo      chi-ne-lo        3      roupa
+  coelho       co-e-lho         3      animal
+  folha        fo-lha           3      natureza
+  galinha      ga-li-nha        3      animal
+  joaninha     jo-a-ni-nha      3      animal
+  minhoca      mi-nho-ca        3      animal
+  ninho        ni-nho           3      natureza
+  ovelha       o-ve-lha         3      animal
+  palhaço      pa-lha-ço        3      pessoa
+  avião        a-vi-ão          4      transporte
+  bicicleta    bi-ci-cle-ta     4      transporte
+  cachorro     ca-chor-ro       4      animal
+  dragão       dra-gão          4      fantasia
+  estrela      es-tre-la        4      natureza
+  flor         flor             4      natureza
+  livro        li-vro           4      objeto
+  porco        por-co           4      animal
+  prato        pra-to           4      objeto
+  pão          pão              4      comida
+  sorvete      sor-ve-te        4      comida
+  trem         trem             4      transporte
+
+Sílabas faladas isoladamente (129): a, ba, bat, be, bi, bo, bra, bus, ca, cha,
+chi, chor, ci, cle, co, cu, cóp, da, de, di, do, dra, dro, e, es, fa, fan,
+flor, fo, ga, gi, glu, go, gor, gua, gão, he, hi, i, iô, ja, jar, ji, jo, ka,
+ki, la, le, lei, lha, lho, li, lo, lu, lá, lão, ma, me, mi, mo, mã, na, nar,
+ne, nel, nha, nho, ni, nos, nu, o, pa, pe, per, pi, pis, po, por, pra, pu,
+pão, pó, qua, quei, ra, rei, riz, ro, ru, ré, sa, sai, sau, so, sol, sor, sou,
+su, ta, te, ti, to, tre, trem, tu, tê, u, um, ur, va, val, ve, vem, vi, vo,
+vro, wi, wom, xam, xe, xéu, xí, yak, ze, zí, ão, ço, í, ô.
+
+==============================================================================
+ANEXO C - FALAS DA PIPOCA
+==============================================================================
+
+  [ola] Oi! Eu sou a Pipoca! Vamos brincar com as sílabas?
+  [escolha_jogo] Escolha uma brincadeira!
+  [instr_completar] Qual sílaba está faltando? Toque na sílaba certa!
+  [instr_montar] Arraste as sílabas na ordem certa para formar a palavra!
+  [instr_toupeira] Pegue as sílabas que aparecem na palavra!
+  [instr_memoria] Encontre os pares: a figura e a palavra!
+  [instr_roleta] Gire a roleta! Depois toque na figura que começa com essa
+      sílaba!
+  [acerto_1] Muito bem!
+  [acerto_2] Isso mesmo!
+  [acerto_3] Você é demais!
+  [acerto_4] Parabéns!
+  [acerto_5] Uau, que rápido!
+  [erro_1] Quase! Tente de novo.
+  [erro_2] Hmm, escute outra vez.
+  [erro_3] Vamos tentar juntos?
+  [dica] Escute bem a palavra, sílaba por sílaba.
+  [ouca] Ouça:
+  [fim_fase] Você terminou a fase! Ganhou estrelas!
+  [novo_nivel] Um novo nível foi liberado!
+  [tchau] Até a próxima! Tchau!
+  [ola_vila] Oi! Eu sou a Pipoca! Bem-vindo ao Alfabicho, a Vila das Letras!
+      Vamos fazer amizade com as letras?
+  [quem_joga] Quem vai brincar hoje?
+  [novo_perfil] Escolha um bichinho para ser você!
+  [vila_escolha] Escolha um lugar da vila!
+  [regiao_escolha] Com qual letra você quer brincar?
+  [casa_letra] Escolha uma brincadeira!
+  [instr_conhecer] Toque nas letras e nas figuras para ouvir!
+  [instr_tracar] Passe o dedo por cima da letra, seguindo os pontinhos!
+  [instr_caca_som] Qual figura começa com este som?
+  [instr_estoura] Estoure só os balões com esta letra!
+  [instr_junta] Junte as letras para formar a sílaba!
+  [instr_leitura] Leia a palavra e toque na figura certa!
+  [instr_ditado] Escute a palavra e monte com as letras!
+  [amizade] Oba! Vocês agora são amigos! Ganhou uma figurinha nova!
+  [medalha] Uau! Você ganhou uma medalha!
+  [missao] Esta é a missão de hoje! Vamos lá?
+  [missao_fim] Missão cumprida! Você é incrível!
+  [regiao_completa] Você fez amizade com todos daqui! Vamos fazer uma festa!
+  [volte_amanha] Que bom te ver de novo!
+  [dormindo] Esse bichinho ainda está dormindo. Faça amizade com os outros
+      primeiro!
+  [album] Este é o seu álbum de figurinhas!
+  [sondagem] Vamos ver o que você já sabe? É só uma brincadeira!
+  [sondagem_fim] Pronto! Agora eu sei por onde começar!
+  [ilha] Bem-vindo à Ilha das Sílabas!
+  [erro_2_surdo] Hmm, olhe outra vez.
+  [dica_surdo] Olhe bem a palavra, letra por letra.
+  [ouca_surdo] Veja:
+  [instr_conhecer_surdo] Toque nas letras e nas figuras para ver o sinal!
+  [instr_caca_som_surdo] Qual figura começa com esta letra?
+  [instr_ditado_surdo] Veja o sinal e monte a palavra com as letras!
+  [instr_sinal] Veja o sinal e toque na figura certa!
+  [instr_sinal_surdo] Veja o sinal e toque na palavra certa!
+  [instr_maos] Olhe as mãos e encontre a letra!
+
+==============================================================================
+ANEXO D - GLOSSÁRIO
+==============================================================================
+
+  BKT: Bayesian Knowledge Tracing: modelo que estima a probabilidade de a
+      criança dominar uma habilidade.
+  Caixas de Leitner: sistema de revisão espaçada: o que a criança sabe volta
+      em intervalos cada vez maiores.
+  Datilologia: soletrar palavras com o alfabeto manual da Libras.
+  Glosa: escrita de uma frase em Libras com palavras do português em
+      maiúsculas, na ordem da Libras.
+  L1 / L2: primeira e segunda língua. Para a criança surda: Libras (L1) e
+      português escrito (L2).
+  Palavra decodificável: palavra formada só por letras que a criança já
+      aprendeu.
+  TILS: tradutor e intérprete de Libras e português.
+  VLibras: suíte pública brasileira de tradução para Libras, com dicionário e
+      avatar 3D.
+  WebGL: tecnologia que roda o jogo dentro do navegador, sem instalar nada.
+  9-slice: técnica que estica o miolo de uma imagem de painel ou botão sem
+      deformar os cantos.
+
+******************************************************************************
+                 Alfabicho · Delumo · Cada letra é um amigo!
+******************************************************************************
