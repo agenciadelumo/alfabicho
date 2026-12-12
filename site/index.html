@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alfabicho: aprender a ler brincando com a bicharada</title>
+<meta name="description" content="Jogo de alfabetização em português com 26 bichinhos, um para cada letra. Versões em Libras para crianças surdas e para quem quer aprender Libras.">
+<meta name="theme-color" content="#BFE6FF">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://alfabicho.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alfabicho: cada letra é um amigo!">
+<meta property="og:description" content="Aprender a ler brincando com a bicharada. Em português e em Libras.">
+<meta property="og:image" content="https://alfabicho.com.br/img/og.jpg">
+<meta property="og:url" content="https://alfabicho.com.br/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #FF7A45; --ceu: #BFE6FF; --ceu-forte: #8FD0FF; --creme: #FFF6E5;
+    --contorno: #3B2A20; --amarelo: #FFC93C; --verde: #5CC56B; --roxo: #9B6BE0; --marinho: #1F3354;
+    --texto: #3B2A20; --texto-suave: #6B5646; --fundo: #BFE6FF; --cartao: #FFF6E5;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: 'Nunito', system-ui, sans-serif; color: var(--texto); font-size: 18px; line-height: 1.55;
+    background: linear-gradient(180deg, var(--ceu) 0%, var(--ceu-forte) 55%, var(--ceu) 100%);
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  h1, h2, h3 { font-family: 'Baloo 2', 'Nunito', sans-serif; line-height: 1.1; margin: 0 0 .4em; }
+  h2 { font-size: clamp(2rem, 5vw, 2.9rem); color: var(--contorno); }
+  h3 { font-size: 1.5rem; }
+  a { color: inherit; }
+  .faixa { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+  /* topo */
+  header { padding: 18px 0; }
+  header .faixa { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  header .marca img { width: 170px; }
+  nav { display: flex; gap: 20px; font-weight: 700; }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--coral); }
+
+  /* herói */
+  .heroi { padding: 24px 0 56px; }
+  .heroi .faixa { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; }
+  .heroi .logo { width: min(560px, 100%); margin-bottom: 8px; }
+  .slogan { font-family: 'Baloo 2'; font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.3rem); color: var(--coral); margin: 0 0 12px;
+    text-shadow: 0 2px 0 #fff; }
+  .heroi p.lead { font-size: 1.2rem; max-width: 34em; margin: 0 0 24px; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 14px; }
+  .botao { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-family: 'Baloo 2'; font-weight: 800;
+    font-size: 1.25rem; text-decoration: none; border: 4px solid var(--contorno); box-shadow: 0 6px 0 var(--contorno); transition: transform .12s, box-shadow .12s; }
+  .botao:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--contorno); }
+  .botao.principal { background: var(--coral); color: #fff; }
+  .botao.secundario { background: var(--creme); color: var(--contorno); }
+  .pipoca { justify-self: center; width: min(400px, 90%); animation: balanca 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+  @keyframes balanca { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @media (prefers-reduced-motion: reduce) { .pipoca { animation: none; } html { scroll-behavior: auto; } }
+
+  /* seções */
+  section { padding: 56px 0; }
+  .cartao { background: var(--cartao); border: 4px solid var(--contorno); border-radius: 28px; padding: 28px; box-shadow: 0 8px 0 rgba(59,42,32,.18); }
+  .centro { text-align: center; }
+  .sub { max-width: 40em; margin: 0 auto 28px; color: var(--texto-suave); font-size: 1.1rem; }
+
+  .bichos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .bicho { background: #fff; border: 3px solid var(--contorno); border-radius: 22px; padding: 10px 8px 6px; text-align: center; }
+  .bicho img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+  .bicho b { font-family: 'Baloo 2'; font-size: 1.6rem; color: var(--coral); display: block; line-height: 1; }
+  .bicho span { font-size: .95rem; color: var(--texto-suave); }
+
+  .versoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .versao { border-top-width: 14px; }
+  .versao.pt { border-top-color: var(--coral); }
+  .versao.surdo { border-top-color: var(--roxo); }
+  .versao.aprende { border-top-color: var(--verde); }
+  .versao h3 { margin-top: 4px; }
+  .versao ul { padding-left: 1.1em; margin: 12px 0 0; }
+  .versao li { margin: 6px 0; }
+  .maos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+  .maos img { width: 100%; border-radius: 14px; border: 2px solid var(--contorno); background: var(--creme); }
+
+  .recursos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .recurso { background: #fff; border-radius: 22px; padding: 22px; border: 3px solid var(--contorno); }
+  .recurso .icone { font-size: 2rem; line-height: 1; margin-bottom: 8px; }
+  .recurso p { margin: 0; color: var(--texto-suave); }
+
+  .chamada { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; }
+  .chamada img { width: 200px; }
+
+  footer { background: var(--marinho); color: #fff; padding: 40px 0 32px; margin-top: 40px; }
+  footer .faixa { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+  footer small { color: #cfd9ea; display: block; margin-top: 8px; font-size: .9rem; }
+  footer .delumo { width: 170px; }
+
+  @media (max-width: 860px) {
+    .heroi .faixa { grid-template-columns: 1fr; text-align: center; }
+    .heroi p.lead { margin-left: auto; margin-right: auto; }
+    .botoes { justify-content: center; }
+    .pipoca { width: min(280px, 75%); }
+    .bichos { grid-template-columns: repeat(3, 1fr); }
+    .versoes, .recursos { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .chamada { grid-template-columns: 1fr; text-align: center; }
+    .chamada img { margin: 0 auto; width: 150px; }
+    footer .faixa { grid-template-columns: 1fr; text-align: center; }
+    footer .delumo { margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="faixa">
+    <a class="marca" href="/" aria-label="Alfabicho, início"><img src="/img/logo.webp" alt="Alfabicho" width="900" height="374"></a>
+    <nav aria-label="Seções">
+      <a href="#bichos">Os bichinhos</a>
+      <a href="#libras">Libras</a>
+      <a href="#escolas">Escolas</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="heroi">
+    <div class="faixa">
+      <div>
+        <h1 class="slogan">Cada letra é um amigo!</h1>
+        <p class="lead">O <strong>Alfabicho</strong> ensina a ler brincando: cada letra do alfabeto é um bichinho da Vila das Letras.
+          A criança faz amizade com a Aninha (a abelha), a Bia (a baleia), o Gugu (o gato)... e, de brincadeira em brincadeira,
+          aprende letras, sílabas e palavras. Em português e em Libras.</p>
+        <div class="botoes">
+          <a class="botao principal" href="/jogar/">▶ Jogar no navegador</a>
+          <a class="botao secundario" href="#libras">Versões em Libras</a>
+        </div>
+      </div>
+      <img class="pipoca" src="/img/pipoca.webp" alt="Pipoca, a capivara guia do Alfabicho, acenando" width="520" height="520">
+    </div>
+  </section>
+
+  <section id="bichos">
+    <div class="faixa centro">
+      <h2>26 letras, 26 bichinhos</h2>
+      <p class="sub">A Pipoca, uma capivara muito animada, guia a criança pela vila. Cada bichinho se apresenta,
+        mostra o som da sua letra e vira amigo depois das brincadeiras.</p>
+      <div class="bichos">
+        <div class="bicho"><img src="/img/bicho_A.webp" alt="Abelha" loading="lazy" width="240" height="240"><b>A</b><span>Aninha, a abelha</span></div>
+        <div class="bicho"><img src="/img/bicho_B.webp" alt="Baleia" loading="lazy" width="240" height="240"><b>B</b><span>Bia, a baleia</span></div>
+        <div class="bicho"><img src="/img/bicho_C.webp" alt="Coelho" loading="lazy" width="240" height="240"><b>C</b><span>Cacá, o coelho</span></div>
+        <div class="bicho"><img src="/img/bicho_D.webp" alt="Dinossauro" loading="lazy" width="240" height="240"><b>D</b><span>Dino, o dinossauro</span></div>
+        <div class="bicho"><img src="/img/bicho_G.webp" alt="Gato" loading="lazy" width="240" height="240"><b>G</b><span>Gugu, o gato</span></div>
+        <div class="bicho"><img src="/img/bicho_L.webp" alt="Leão" loading="lazy" width="240" height="240"><b>L</b><span>Léo, o leão</span></div>
+        <div class="bicho"><img src="/img/bicho_M.webp" alt="Macaco" loading="lazy" width="240" height="240"><b>M</b><span>Miro, o macaco</span></div>
+        <div class="bicho"><img src="/img/bicho_P.webp" alt="Pato" loading="lazy" width="240" height="240"><b>P</b><span>Pepeu, o pato</span></div>
+        <div class="bicho"><img src="/img/bicho_S.webp" alt="Sapo" loading="lazy" width="240" height="240"><b>S</b><span>Sami, o sapo</span></div>
+        <div class="bicho"><img src="/img/bicho_U.webp" alt="Urso" loading="lazy" width="240" height="240"><b>U</b><span>Uli, o urso</span></div>
+        <div class="bicho"><img src="/img/bicho_V.webp" alt="Vaca" loading="lazy" width="240" height="240"><b>V</b><span>Vivi, a vaca</span></div>
+        <div class="bicho"><img src="/img/bicho_Z.webp" alt="Zebra" loading="lazy" width="240" height="240"><b>Z</b><span>Zazá, a zebra</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="libras">
+    <div class="faixa">
+      <div class="centro">
+        <h2>Três jeitos de jogar</h2>
+        <p class="sub">Além da versão em português, o Alfabicho tem duas versões em Libras, com um intérprete em todas as telas.
+          Os sinais são do avatar da Suíte VLibras, software livre do Governo Federal.</p>
+      </div>
+      <div class="versoes">
+        <article class="cartao versao pt">
+          <h3>Português</h3>
+          <p>Para a criança que está aprendendo a ler.</p>
+          <ul>
+            <li>Narração em português para tudo</li>
+            <li>Consciência fonológica: sons, sílabas e rimas</li>
+            <li>Traçado das letras, leitura e ditado</li>
+          </ul>
+        </article>
+        <article class="cartao versao surdo">
+          <h3>Libras para crianças surdas</h3>
+          <p>Libras como primeira língua e o português escrito como segunda.</p>
+          <ul>
+            <li>Toda palavra vem com figura, sinal e escrita</li>
+            <li>Alfabeto manual como ponte para as letras</li>
+            <li>Respostas com retorno visual, sem depender do som</li>
+          </ul>
+          <div class="maos" aria-hidden="true">
+            <img src="/img/mao_A.webp" alt="" loading="lazy" width="200" height="200"><img src="/img/mao_L.webp" alt="" loading="lazy" width="200" height="200">
+            <img src="/img/mao_F.webp" alt="" loading="lazy" width="200" height="200"><img src="/img/mao_B.webp" alt="" loading="lazy" width="200" height="200">
+          </div>
+        </article>
+        <article class="cartao versao aprende">
+          <h3>Aprender Libras</h3>
+          <p>Para a criança ouvinte que quer conversar com os colegas surdos.</p>
+          <ul>
+            <li>Ouve a palavra e vê o sinal ao mesmo tempo</li>
+            <li>"Qual é o sinal?" e "Mãos que falam"</li>
+            <li>Álbum "Meus sinais" com tudo que já aprendeu</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="escolas">
+    <div class="faixa">
+      <div class="centro">
+        <h2>Feito para casa e para a escola</h2>
+        <p class="sub">Brincadeiras curtas, progresso no ritmo de cada criança e um painel para quem acompanha.</p>
+      </div>
+      <div class="recursos">
+        <div class="recurso"><div class="icone" aria-hidden="true">🐾</div><h3>9 brincadeiras</h3><p>Conhecer, traçar, caça-som, estoura-balão, junta-letras, leitura, ditado e as brincadeiras de sinais.</p></div>
+        <div class="recurso"><div class="icone" aria-hidden="true">📶</div><h3>Funciona sem internet</h3><p>Depois de instalado, tudo roda no aparelho: voz, figuras e sinais.</p></div>
+        <div class="recurso"><div class="icone" aria-hidden="true">👧</div><h3>Vários perfis</h3><p>Cada criança tem o seu bichinho, as suas figurinhas e o seu caminho na vila.</p></div>
+        <div class="recurso"><div class="icone" aria-hidden="true">📋</div><h3>Painel do professor</h3><p>Mostra o que cada criança já domina e onde precisa de ajuda.</p></div>
+        <div class="recurso"><div class="icone" aria-hidden="true">🌙</div><h3>Modo calmo</h3><p>Menos movimento e som para crianças que preferem um ritmo tranquilo.</p></div>
+        <div class="recurso"><div class="icone" aria-hidden="true">📱</div><h3>Em todo lugar</h3><p>Navegador, Android, iOS e Windows.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="faixa">
+      <div class="cartao chamada">
+        <img src="/img/pipoca_festa.webp" alt="Pipoca comemorando" loading="lazy" width="360" height="360">
+        <div>
+          <h2>Leve o Alfabicho para a sua escola</h2>
+          <p>Quer usar com a sua turma, sala de recursos ou projeto de educação bilíngue? Fale com a gente.</p>
+          <div class="botoes"><a class="botao principal" href="mailto:contato@alfabicho.com.br">Fale com a gente</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="faixa">
+    <div>
+      <strong>Alfabicho</strong>: aprender a ler brincando com a bicharada.
+      <small>Sinais em Libras: avatar da Suíte VLibras (UFPB / Governo Federal), software livre sob a licença LGPL-3.0.</small>
+      <small>© 2026 Delumo. Todos os direitos reservados.</small>
+    </div>
+    <img class="delumo" src="/img/delumo.webp" alt="Delumo" loading="lazy" width="360" height="99">
+  </div>
+</footer>
+</body>
+</html>
