@@ -1,24 +1,31 @@
 # Site do Alfabicho (alfabicho.com.br)
 
-Site estático publicado na Vercel. Na Vercel, o projeto aponta para este repositório com
-**Root Directory = `site`** e **Framework Preset = Other** (sem comando de build).
+Site estático publicado na Vercel. Na Vercel, o projeto `alfabicho` usa **Root Directory = `site`** e **Framework Preset = Other** (sem comando de build).
 
 | Caminho | O que é |
 |---|---|
 | `index.html` | Página de apresentação |
-| `jogar/` | O jogo no navegador (por enquanto, uma página "em breve") |
+| `jogar/` | Página "em breve"; na publicação o Actions põe o jogo compilado aqui |
 | `img/` | Imagens otimizadas (WebP), geradas a partir de `Assets/_Project/Resources` |
-| `vercel.json` | Cabeçalhos para os arquivos comprimidos do Unity WebGL e cache |
+| `vercel.json` | Cache dos arquivos e publicação só pelo GitHub Actions |
 
-## Publicar o jogo no navegador
-1. No Unity: *File → Build Profiles → Web*, compressão **Brotli** (ou Gzip), *Build* para uma pasta.
-2. Apague o conteúdo de `site/jogar/` e copie para lá tudo o que o Unity gerou
-   (`index.html`, `Build/`, `StreamingAssets/`, `TemplateData/`).
-3. `git add site/jogar && git commit && git push`: a Vercel publica sozinha.
+## Como o site e o jogo são publicados
+A publicação é automática pelo GitHub Actions (`.github/workflows/web.yml`). A cada `git push` na `main`
+que mexa em `Assets/`, `Packages/`, `ProjectSettings/` ou `site/`, o Actions:
+1. compila o jogo no Unity 6000.6.4f1 para WebGL (método `JogoDasSilabas.EditorTools.BuildWeb.Build`, molde de página
+   `Assets/WebGLTemplates/Alfabicho`);
+2. copia a compilação para `site/jogar/` (no lugar da página "em breve");
+3. publica `site/` em produção na Vercel (`alfabicho.com.br`).
 
-Os vídeos (abertura e sinais de Libras) vão em `StreamingAssets/`, cerca de 60 MB. Se a compilação
-passar do limite de tamanho do plano da Vercel, hospede `jogar/` num armazenamento de arquivos
-(ex.: Cloudflare R2) e deixe aqui só um redirecionamento.
+As publicações automáticas da Vercel pelo Git estão desligadas (`"git": {"deploymentEnabled": false}` no `vercel.json`),
+para um push não trocar o jogo pela página "em breve". Para publicar de novo sem mudar nada:
+GitHub → **Actions → Publicar site e jogo → Run workflow**.
+
+Segredos que o Actions usa (GitHub → Settings → Secrets and variables → Actions):
+`UNITY_LICENSE` (conteúdo de `C:\ProgramData\Unity\Unity_lic.ulf`), `UNITY_EMAIL`, `UNITY_PASSWORD` e `VERCEL_TOKEN`.
+
+Para compilar no próprio computador: no Unity, menu **Alfabicho → Compilar para navegador (WebGL)** (sai em `Builds/WebGL`).
+O jogo sai comprimido em gzip com descompressão no navegador, então abre em qualquer servidor, sem cabeçalhos especiais.
 
 ## Domínio
 Domínios no projeto da Vercel: `alfabicho.com.br` (principal) e `www.alfabicho.com.br`

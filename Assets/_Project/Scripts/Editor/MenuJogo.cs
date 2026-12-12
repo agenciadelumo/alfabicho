@@ -17,6 +17,13 @@ namespace JogoDasSilabas.EditorTools
         {
             // NewScene(Single) descartaria sem aviso o que estiver aberto e não salvo
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            MontarCena();
+            Debug.Log("Cena criada em " + CaminhoCena + " — aperte Play!");
+        }
+
+        /// <summary>Cria e salva a cena principal sem perguntar nada (usado também pela compilação automática).</summary>
+        public static void MontarCena()
+        {
             var cena = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var cam = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
             cam.tag = "MainCamera";
@@ -28,7 +35,6 @@ namespace JogoDasSilabas.EditorTools
             System.IO.Directory.CreateDirectory("Assets/_Project/Scenes");
             EditorSceneManager.SaveScene(cena, CaminhoCena);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(CaminhoCena, true) };
-            Debug.Log("Cena criada em " + CaminhoCena + " — aperte Play!");
         }
 
         /// <summary>
@@ -40,7 +46,15 @@ namespace JogoDasSilabas.EditorTools
         public static void PrepararProjeto()
         {
             ImportarEssenciaisTMP();
+            ConfigurarProduto();
+            CriarCena();
+            AssetDatabase.SaveAssets();
+            Debug.Log("Alfabicho: projeto preparado. Aperte Play!");
+        }
 
+        /// <summary>Nome, empresa, identificador, orientação e ícone do Alfabicho.</summary>
+        public static void ConfigurarProduto()
+        {
             PlayerSettings.productName = "Alfabicho";
             PlayerSettings.companyName = "Delumo";
             foreach (var alvo in new[] { NamedBuildTarget.Android, NamedBuildTarget.iOS, NamedBuildTarget.Standalone })
@@ -56,10 +70,6 @@ namespace JogoDasSilabas.EditorTools
 
             var icone = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Project/Resources/Marca/icone_alfabicho.png");
             if (icone != null) PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { icone }, IconKind.Any);
-
-            CriarCena();
-            AssetDatabase.SaveAssets();
-            Debug.Log("Alfabicho: projeto preparado. Aperte Play!");
         }
 
         /// <summary>Importa o pacote "TMP Essential Resources" se ainda não estiver no projeto.</summary>

@@ -1,0 +1,118 @@
+# Compila o Alfabicho para navegador (Unity WebGL) e publica alfabicho.com.br na Vercel.
+# O jogo fica em alfabicho.com.br/jogar/ e o site (pasta site/) na raiz.
+#
+# Segredos necessários (GitHub → Settings → Secrets and variables → Actions):
+#   UNITY_LICENSE   conteúdo do arquivo C:\ProgramData\Unity\Unity_lic.ulf
+#   UNITY_EMAIL     e-mail da conta Unity
+#   UNITY_PASSWORD  senha da conta Unity
+#   VERCEL_TOKEN    token criado em vercel.com/account/tokens
+name: Publicar site e jogo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Assets/**'
+      - 'Packages/**'
+      - 'ProjectSettings/**'
+      - 'site/**'
+      - '.github/workflows/web.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-web
+  cancel-in-progress: true
+
+env:
+  VERCEL_ORG_ID: team_9FEf1GozaXhm7cbtWYvtNzgP
+  VERCEL_PROJECT_ID: prj_HTuRoBHcpUa41caqwde8ZiSQXrti
+
+jobs:
+  web:
+    name: Compilar WebGL e publicar
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Conferir segredos
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          falta=0
+          for s in UNITY_LICENSE UNITY_EMAIL UNITY_PASSWORD VERCEL_TOKEN; do
+            if [ -z "${!s}" ]; then echo "::error::Falta o segredo $s (Settings → Secrets and variables → Actions)"; falta=1; fi
+          done
+          exit $falta
+
+      - name: Liberar espaço em disco
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: false
+          swap-storage: false
+
+      - uses: actions/checkout@v4
+
+      - name: Cache da pasta Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-WebGL-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt') }}-${{ github.sha }}
+          restore-keys: |
+            Library-WebGL-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt') }}-
+            Library-WebGL-
+
+      - name: Compilar com Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 6000.6.4f1
+          targetPlatform: WebGL
+          buildMethod: JogoDasSilabas.EditorTools.BuildWeb.Build
+          versioning: None
+          allowDirtyBuild: true
+
+      - name: Colocar o jogo em site/jogar
+        run: |
+          indice=$(find build -name index.html -path '*WebGL*' | head -1)
+          if [ -z "$indice" ]; then echo "::error::A compilação não gerou index.html"; find build | head -50; exit 1; fi
+          pasta=$(dirname "$indice")
+          sudo chown -R "$(id -u):$(id -g)" build
+          rm -rf site/jogar
+          mkdir -p site/jogar
+          cp -R "$pasta"/. site/jogar/
+          echo "### Jogo compilado" >> "$GITHUB_STEP_SUMMARY"
+          du -sh site/jogar site/jogar/* | tee -a "$GITHUB_STEP_SUMMARY"
+          ls -la site/jogar/Build | tee -a "$GITHUB_STEP_SUMMARY"
+          grande=$(find site -type f -size +95M)
+          if [ -n "$grande" ]; then echo "::warning::Arquivos acima de 95 MB: $grande"; fi
+
+      - name: Publicar na Vercel (produção)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          npm install --global vercel@latest
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          vercel build --prod --token="$VERCEL_TOKEN"
+          url=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN")
+          echo "Publicado: $url"
+          echo "### Publicado em produção: https://alfabicho.com.br" >> "$GITHUB_STEP_SUMMARY"
+          echo "Versão: $url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar a compilação
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Alfabicho-WebGL
+          path: site/jogar
+          retention-days: 7
+          if-no-files-found: ignore
