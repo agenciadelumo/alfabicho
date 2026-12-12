@@ -16,7 +16,8 @@ parou o workflow de propósito, antes de baixar o Unity.
 | Licença Unity Personal no Hub | **feita** (ativa desde 26/01/2025) |
 | `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD` | **falta** |
 | Primeira compilação até abrir em alfabicho.com.br/jogar | depois dos 3 segredos |
-| Logo `Resources/Marca/delumo.png` e e-mail contato@alfabicho.com.br | **falta** (depende de você) |
+| Logo da Delumo em `Resources/Marca/delumo.png` | **feito** (já estava no projeto) |
+| E-mail contato@alfabicho.com.br citado no site | **falta** (criar a caixa ou um redirecionamento) |
 
 **Ordem recomendada: segredos antes de mexer no jogo.** A primeira compilação valida o caminho de publicação
 com o jogo atual, que já funciona. Se der erro, sabemos que é da publicação, não do código novo. A partir daí,

@@ -768,17 +768,15 @@ Pronto
   - Arte, voz, música, efeitos e vídeos produzidos e integrados.
   - Três versões de língua, intérprete de Libras e 225 sinais gravados e
     auditados.
-  - Site no ar na Vercel; repositório no GitHub; compilação e publicação
-    automáticas configuradas.
+  - Site no ar em alfabicho.com.br (DNS verificado na Vercel); repositório no
+    GitHub; compilação e publicação automáticas configuradas.
 
 Pendente
 --------
-  - Cadastrar os 4 segredos no GitHub e rodar a primeira compilação WebGL.
-  - Concluir a zona DNS no Registro.br (registros A e CNAME acima) e confirmar
-    o domínio na Vercel.
+  - Cadastrar no GitHub os segredos UNITY_LICENSE, UNITY_EMAIL e
+    UNITY_PASSWORD (DNS e VERCEL_TOKEN já feitos) e rodar a primeira
+    compilação WebGL.
   - Validação dos sinais por surdo fluente ou intérprete de Libras (TILS).
-  - Colocar o logo da Delumo em Resources/Marca/delumo.png (sem ele aparece o
-    nome numa placa).
   - Criar o e-mail contato@alfabicho.com.br citado no site.
   - Testes com crianças e professores; publicação nas lojas Android e iOS.
   - Neon (banco de dados): avaliar depois, se houver recursos online.
