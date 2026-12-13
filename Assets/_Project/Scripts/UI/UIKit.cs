@@ -325,8 +325,9 @@ namespace JogoDasSilabas
             indiceOriginal = rt.GetSiblingIndex();
             rt.SetParent(canvas.transform, true);
             rt.SetAsLastSibling();
-            Anim.Escala(rt, Vector3.one * 1.12f, 0.12f);
-            Som.I?.Efeito("pegar_peca");
+            // Modo Calmo: a peça cresce só um pouquinho ao ser pega e sem som
+            Anim.Escala(rt, Vector3.one * (Calmo.MenosMovimento ? 1.05f : 1.12f), 0.12f);
+            if (!Calmo.SonsSuaves) Som.I?.Efeito("pegar_peca");
         }
 
         public void OnDrag(PointerEventData e)
@@ -374,11 +375,12 @@ namespace JogoDasSilabas
         System.Collections.IEnumerator VoltarRotina(Vector3 destinoMundo)
         {
             var ini = rt.position;
+            var ease = Calmo.Suave(Ease.OutBack); // calmo: volta sem passar do ponto
             float t = 0f;
             while (t < 0.3f && rt != null)
             {
                 t += Time.unscaledDeltaTime;
-                rt.position = Vector3.LerpUnclamped(ini, destinoMundo, Ease.OutBack(t / 0.3f));
+                rt.position = Vector3.LerpUnclamped(ini, destinoMundo, ease(t / 0.3f));
                 yield return null;
             }
             if (rt != null) rt.anchoredPosition = posOriginal;

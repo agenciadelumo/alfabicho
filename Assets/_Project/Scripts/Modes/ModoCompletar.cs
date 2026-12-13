@@ -46,7 +46,8 @@ namespace JogoDasSilabas
                 if (i == falta)
                 {
                     vaga = Vaga(linha, new Vector2(larguras[i], Tam), new Vector2(xs[i], 0));
-                    Anim.Pulsar(vaga, 0.04f, 3f);
+                    // calmo: a vaga fica parada (o contorno tracejado e o "?" já mostram onde falta)
+                    if (!global::JogoDasSilabas.Calmo.MenosMovimento) Anim.Pulsar(vaga, 0.04f, 3f);
                 }
                 else
                 {

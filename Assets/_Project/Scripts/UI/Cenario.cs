@@ -21,6 +21,8 @@ namespace JogoDasSilabas
         AspectRatioFitter arteAjuste;
         string caminhoAtual;
         Coroutine troca;
+        float escurecerAtual;
+        bool veuCalmo; // o véu atual foi feito com o Modo Calmo (menos movimento) ligado?
 
         /// <summary>
         /// Troca o fundo para uma arte de Resources (ex.: "Cenarios/bosque") com fade.
@@ -28,6 +30,7 @@ namespace JogoDasSilabas
         /// </summary>
         public void Definir(string caminho, float escurecer = 0f)
         {
+            escurecerAtual = escurecer;
             if (veu != null) Anim.Rodar(veu, "veu", Veu(escurecer));
             if (caminho == caminhoAtual) return;
             caminhoAtual = caminho;
@@ -48,7 +51,11 @@ namespace JogoDasSilabas
         IEnumerator Veu(float alvo)
         {
             var c0 = veu.color;
-            var c1 = new Color(0.1f, 0.06f, 0.02f, alvo * 0.6f);
+            // Modo Calmo: véu um pouco mais forte, para o fundo chamar menos atenção atrás da interface
+            float a = alvo * 0.6f;
+            veuCalmo = Calmo.MenosMovimento;
+            if (veuCalmo) a = Mathf.Min(1f, a + 0.15f);
+            var c1 = new Color(0.1f, 0.06f, 0.02f, a);
             for (float k = 0; k < 1f; k += Time.unscaledDeltaTime / 0.3f)
             {
                 veu.color = Color.Lerp(c0, c1, k);
@@ -56,6 +63,15 @@ namespace JogoDasSilabas
             }
             veu.color = c1;
         }
+
+        // Modo Calmo ligado ou desligado na hora (tela inicial, Opções): o véu se ajusta sem esperar a próxima tela.
+        // Só refaz quando o calmo de fato mudou: o aviso também vem ao escolher a criança, e fora do calmo nada muda.
+        void AoMudarCalmo()
+        {
+            if (veu != null && Calmo.MenosMovimento != veuCalmo) Anim.Rodar(veu, "veu", Veu(escurecerAtual));
+        }
+
+        void OnDestroy() => Calmo.AoMudar -= AoMudarCalmo;
 
         void MontarCamadaArte(RectTransform rt)
         {
@@ -79,6 +95,7 @@ namespace JogoDasSilabas
         public void Montar()
         {
             I = this;
+            Calmo.AoMudar += AoMudarCalmo;
             var rt = (RectTransform)transform;
             var arte = Resources.Load<Sprite>("Cenarios/fundo");
             if (arte != null)
@@ -156,6 +173,12 @@ namespace JogoDasSilabas
         void Update()
         {
             t += Time.unscaledDeltaTime;
+            // Modo Calmo: fundo parado (as nuvens não andam e o sol não pulsa)
+            if (Calmo.MenosMovimento)
+            {
+                if (sol != null) sol.localScale = Vector3.one;
+                return;
+            }
             foreach (var (rt, vel) in nuvens)
             {
                 if (rt == null) continue;
@@ -173,27 +196,41 @@ namespace JogoDasSilabas
         /// <summary>Chuva de confete sobre a tela.</summary>
         public static void Confete(int quantidade = 70)
         {
+            // Modo Calmo: comemoração simples não tem confete; só com menos movimento, poucas peças
+            // em tons pastel, caindo devagar e sem girar
+            if (Calmo.ComemoracaoSimples) return;
+            bool calmo = Calmo.MenosMovimento;
+            quantidade = Calmo.Qtd(quantidade, 10);
             var pai = Jogo.I.CamadaEfeitos;
             Som.I.Efeito("confete", 0f);
             for (int i = 0; i < quantidade; i++)
             {
-                var img = UIKit.Imagem(pai, "Confete", i % 3 == 0 ? Formas.Circulo : Formas.Arredondado, Cores.DaSilaba(i), i % 3 != 0);
+                var cor = calmo ? Color.Lerp(Cores.DaSilaba(i), Color.white, 0.5f) : Cores.DaSilaba(i);
+                var img = UIKit.Imagem(pai, "Confete", i % 3 == 0 ? Formas.Circulo : Formas.Arredondado, cor, i % 3 != 0);
                 img.raycastTarget = false;
                 img.preserveAspect = false;
                 var rt = img.rectTransform;
                 rt.anchorMin = rt.anchorMax = new Vector2(Random.value, 1f);
                 rt.sizeDelta = i % 3 == 0 ? new Vector2(22, 22) : new Vector2(16, 30);
                 rt.anchoredPosition = new Vector2(0, Random.Range(20f, 300f));
-                Anim.Rodar(rt, "cair", Cair(rt));
+                Anim.Rodar(rt, "cair", Cair(rt, calmo));
             }
         }
 
-        static IEnumerator Cair(RectTransform rt)
+        static IEnumerator Cair(RectTransform rt, bool calmo)
         {
             float vel = Random.Range(380f, 650f);
             float giro = Random.Range(-360f, 360f);
             float balanco = Random.Range(1.5f, 3f);
             float fase = Random.value * 6f;
+            float amplitude = 40f;
+            if (calmo)
+            {
+                // calmo: cai bem devagar, balança pouco e não gira
+                vel *= 0.35f;
+                balanco *= 0.5f;
+                amplitude = 20f;
+            }
             float t = 0f;
             float x0 = rt.anchoredPosition.x;
             // a altura real da camada (em 4:3 o Canvas tem ~1250 de altura): sumia antes de chegar ao chão
@@ -203,9 +240,9 @@ namespace JogoDasSilabas
                 t += Time.unscaledDeltaTime;
                 var p = rt.anchoredPosition;
                 p.y -= vel * Time.unscaledDeltaTime;
-                p.x = x0 + Mathf.Sin(t * balanco + fase) * 40f;
+                p.x = x0 + Mathf.Sin(t * balanco + fase) * amplitude;
                 rt.anchoredPosition = p;
-                rt.localEulerAngles = new Vector3(0, Mathf.Sin(t * 4f + fase) * 70f, t * giro);
+                if (!calmo) rt.localEulerAngles = new Vector3(0, Mathf.Sin(t * 4f + fase) * 70f, t * giro);
                 yield return null;
             }
             if (rt != null) Object.Destroy(rt.gameObject);
@@ -214,6 +251,9 @@ namespace JogoDasSilabas
         /// <summary>Estrelinhas saindo de um ponto (acerto).</summary>
         public static void Brilho(RectTransform origem, int quantidade = 10)
         {
+            // Modo Calmo: no máximo 3 estrelinhas, um pouco mais lentas e sem girar
+            bool calmo = Calmo.MenosMovimento;
+            quantidade = Calmo.Qtd(quantidade, 3);
             var pai = Jogo.I.CamadaEfeitos;
             for (int i = 0; i < quantidade; i++)
             {
@@ -223,22 +263,23 @@ namespace JogoDasSilabas
                 rt.sizeDelta = new Vector2(46, 46);
                 rt.position = origem.position;
                 float ang = i * Mathf.PI * 2f / quantidade + Random.Range(-0.2f, 0.2f);
-                Anim.Rodar(rt, "brilho", Espalhar(rt, new Vector2(Mathf.Cos(ang), Mathf.Sin(ang))));
+                Anim.Rodar(rt, "brilho", Espalhar(rt, new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)), calmo));
             }
         }
 
-        static IEnumerator Espalhar(RectTransform rt, Vector2 dir)
+        static IEnumerator Espalhar(RectTransform rt, Vector2 dir, bool calmo)
         {
             var ini = rt.anchoredPosition;
             float dist = Random.Range(140f, 240f);
+            float dur = Calmo.Dur(0.6f);
             float t = 0f;
-            while (t < 0.6f && rt != null)
+            while (t < dur && rt != null)
             {
                 t += Time.unscaledDeltaTime;
-                float k = Ease.OutCubic(t / 0.6f);
+                float k = Ease.OutCubic(t / dur);
                 rt.anchoredPosition = ini + dir * dist * k;
                 rt.localScale = Vector3.one * (1f - k * 0.8f);
-                rt.localEulerAngles = new Vector3(0, 0, k * 180f);
+                if (!calmo) rt.localEulerAngles = new Vector3(0, 0, k * 180f);
                 yield return null;
             }
             if (rt != null) Object.Destroy(rt.gameObject);

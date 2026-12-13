@@ -136,13 +136,20 @@ namespace JogoDasSilabas
             int alvo = fatias.IndexOf(atual.silabas[0]);
             float centro = (alvo + 0.5f) * 360f / Fatias;
             float atualZ = roda.localEulerAngles.z;
-            float final = atualZ - Mathf.Repeat(atualZ, 360f) + 360f * 4f + centro + Random.Range(-18f, 18f);
+            // calmo: gira pouco e devagar, sem tranco no começo nem no fim (1 volta + o caminho até a fatia:
+            // cerca de 1,5 volta em 2 s); a fatia sorteada é a mesma
+            bool calmo = global::JogoDasSilabas.Calmo.MenosMovimento;
+            float final = atualZ - Mathf.Repeat(atualZ, 360f) + 360f * (calmo ? 1f : 4f) + centro + Random.Range(-18f, 18f);
             Som.I.Efeito("roleta_girando", 0f);
-            yield return Anim.Girar(roda, final, 3.2f, Ease.OutCubic);
+            if (calmo) yield return Anim.Girar(roda, final, 2f, Ease.InOutSine);
+            else yield return Anim.Girar(roda, final, 3.2f, Ease.OutCubic);
             Som.I.Efeito("roleta_para", 0f);
-            var rotulo = roda.Find("Rotulo" + alvo);
-            if (rotulo != null) Anim.Pulo(rotulo, 1.2f);
-            Anim.Pulo(ponteiro, 0.8f);
+            if (!calmo) // calmo: o ponteiro já mostra a fatia, sem pulinho ao parar
+            {
+                var rotulo = roda.Find("Rotulo" + alvo);
+                if (rotulo != null) Anim.Pulo(rotulo, 1.2f);
+                Anim.Pulo(ponteiro, 0.8f);
+            }
             yield return new WaitForSecondsRealtime(0.3f);
             yield return Som.I.FalarEEsperar(atual.audioSilabas[0], atual.silabas[0]);
             ocupado = false;

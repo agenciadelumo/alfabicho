@@ -72,7 +72,7 @@ namespace JogoDasSilabas
                     tocadas.Add(idx);
                     Anim.PararPulsar(t);
                     Anim.Pulo(t, 0.8f);
-                    Efeitos.Brilho(t, 6);
+                    if (!global::JogoDasSilabas.Calmo.ComemoracaoSimples) Efeitos.Brilho(t, 6); // calmo: sem estrelinhas voando
                     bicho.falando = true;
                     Som.I.Falar(letra.audioSom, letra.som);
                 };
@@ -94,11 +94,11 @@ namespace JogoDasSilabas
                     Som.I.Falar(letra.audioNome, letra.letra); // o intérprete faz a letra com a mão
                 };
             }
-            float espera = 0f;
+            float espera = 0f, limite = EsperaDica(6f);
             while (tocadas.Count < 2)
             {
                 espera += Time.unscaledDeltaTime;
-                if (espera > 6f)
+                if (espera > limite)
                 {
                     espera = 0f;
                     for (int i = 0; i < 2; i++) if (!tocadas.Contains(i)) Anim.Pulsar(tiles[i]);
@@ -133,11 +133,11 @@ namespace JogoDasSilabas
                 rotulo.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(420, 90), new Vector2(0, -60));
                 cartas.Add(rt0);
             }
-            float espera = 0f;
+            float espera = 0f, limite = EsperaDica(7f);
             while (tocadas.Count < figuras.Count)
             {
                 espera += Time.unscaledDeltaTime;
-                if (espera > 7f)
+                if (espera > limite)
                 {
                     espera = 0f;
                     for (int i = 0; i < figuras.Count; i++) if (!tocadas.Contains(figuras[i])) { Anim.Pulsar(cartas[i]); break; }
@@ -147,6 +147,10 @@ namespace JogoDasSilabas
             while (Som.I.Falando) yield return null;
             yield return Acertou();
         }
+
+        /// <summary>Calmo (sem pressa): a dica visual (pulsar e a Pipoca apontar) só vem depois de 10 s sem toque.</summary>
+        static float EsperaDica(float normal) =>
+            global::JogoDasSilabas.Calmo.Ativo && global::JogoDasSilabas.Calmo.Cfg.semPressa ? 10f : normal;
 
         public override void RepetirAudio()
         {

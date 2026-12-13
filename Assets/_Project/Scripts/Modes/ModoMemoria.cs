@@ -131,10 +131,11 @@ namespace JogoDasSilabas
         {
             c.aberta = abrir;
             Som.I.Efeito("carta_virar");
-            yield return Anim.Escala(c.rt, new Vector3(0f, 1.05f, 1f), 0.12f, Ease.InCubic);
+            // calmo: a carta vira um pouco mais devagar (o OutBack já vira OutCubic sozinho no Anim)
+            yield return Anim.Escala(c.rt, new Vector3(0f, 1.05f, 1f), global::JogoDasSilabas.Calmo.Dur(0.12f), Ease.InCubic);
             c.frente.SetActive(abrir);
             c.verso.SetActive(!abrir);
-            yield return Anim.Escala(c.rt, Vector3.one, 0.16f, Ease.OutBack);
+            yield return Anim.Escala(c.rt, Vector3.one, global::JogoDasSilabas.Calmo.Dur(0.16f), Ease.OutBack);
             if (abrir) Som.I.Falar(c.palavra.audio, c.palavra.texto);
         }
 
@@ -142,7 +143,9 @@ namespace JogoDasSilabas
         {
             travado = true;
             comparando++;
-            yield return new WaitForSecondsRealtime(0.9f);
+            // calmo (sem pressa): mais tempo para olhar as duas cartas viradas (o número de pares é o mesmo)
+            bool semPressa = global::JogoDasSilabas.Calmo.Ativo && global::JogoDasSilabas.Calmo.Cfg.semPressa;
+            yield return new WaitForSecondsRealtime(semPressa ? 1.5f : 0.9f);
             if (a.palavra == b.palavra)
             {
                 a.feita = b.feita = true;
@@ -162,7 +165,7 @@ namespace JogoDasSilabas
                 erros++;
                 Som.I.Efeito("erro", 0f);
                 Pipoca.Pensar();
-                yield return new WaitForSecondsRealtime(0.5f);
+                yield return new WaitForSecondsRealtime(semPressa ? 1.0f : 0.5f); // calmo: as cartas não somem de repente
                 StartCoroutine(Virar(a, false));
                 yield return Virar(b, false);
                 travado = false;

@@ -165,7 +165,8 @@ namespace JogoDasSilabas
 
         IEnumerator Rolar(RectTransform rolo, float alvo)
         {
-            const float vel = 95f;
+            // Modo Calmo: rola mais devagar (dá tempo de ler e não cansa a vista)
+            float vel = Calmo.MenosMovimento ? 60f : 95f;
             while (rolo != null && rolo.anchoredPosition.y < alvo)
             {
                 var p = rolo.anchoredPosition;
@@ -175,13 +176,25 @@ namespace JogoDasSilabas
             }
         }
 
+        // Modo Calmo: criança que disse "Agora não" ao vídeo final (não perguntamos de novo nesta sessão)
+        static string recusouFinal;
+
         /// <summary>Fim do jogo: todas as 26 letras viraram amigas → vídeo de encerramento + créditos.</summary>
         IEnumerator TalvezFinal()
         {
             if (Dominio.TotalAmigas < Alfabeto.Letras.Count || Cinema.Visto(Cinema.Encerramento)) yield break;
-            Cinema.MarcarVisto(Cinema.Encerramento);
+            // Modo Calmo: pergunta antes ("Vamos ver um filminho?") e só conta como visto se a criança quis assistir
+            bool perguntar = Calmo.AvisarVideos;
+            string quem = Perfis.AtualSeHouver?.id ?? "geral";
+            if (perguntar && recusouFinal == quem) yield break;
+            if (!perguntar) Cinema.MarcarVisto(Cinema.Encerramento);
             yield return new WaitForSecondsRealtime(0.8f);
-            yield return Cinema.Tocar(Cinema.Encerramento);
+            yield return Cinema.TocarSePermitido(Cinema.Encerramento, assistiu =>
+            {
+                if (!perguntar) return;
+                if (assistiu) Cinema.MarcarVisto(Cinema.Encerramento);
+                else recusouFinal = quem;
+            });
             MostrarCreditos(true);
         }
     }

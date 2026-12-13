@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
@@ -54,6 +55,9 @@ namespace JogoDasSilabas
         {
             if (Tocando || Jogo.I == null || !TalvezExista(nome)) yield break;
             Tocando = true;
+            // Modo Calmo: entra e sai devagar, e o "Pular" fica à mão desde o começo (a criança decide)
+            float fade = Calmo.MenosMovimento ? 0.8f : 0.35f;
+            if (Calmo.AvisarVideos) pularApos = 0f;
 
             var raiz = UIKit.Novo("Cinema_" + nome, Jogo.I.Raiz).Esticar();
             raiz.SetAsLastSibling();
@@ -104,7 +108,7 @@ namespace JogoDasSilabas
             if (pronto && !erro)
             {
                 vp.Play();
-                Anim.Fade(cg, 1f, 0.35f);
+                Anim.Fade(cg, 1f, fade);
                 float t = 0f;
                 double duracao = vp.length > 0 ? vp.length : 60.0;
                 while (!fim && !erro && t < duracao + 2f)
@@ -117,7 +121,7 @@ namespace JogoDasSilabas
                     }
                     yield return null;
                 }
-                yield return Anim.Fade(cg, 0f, 0.35f);
+                yield return Anim.Fade(cg, 0f, fade);
             }
 
             if (vp != null) vp.Stop();
@@ -126,6 +130,75 @@ namespace JogoDasSilabas
             UnityEngine.Object.Destroy(rt);
             Tocando = false;
         }
+
+        /// <summary>
+        /// Como <see cref="Tocar"/>, mas no Modo Calmo (aviso de vídeos) o vídeo não começa sozinho: antes
+        /// aparece um cartão calmo "Vamos ver um filminho?" com "Assistir" e "Agora não".
+        /// <paramref name="assistiu"/> recebe true se o vídeo foi tocado (ou tentado) e false se a criança
+        /// preferiu não ver ou se não havia vídeo para tocar.
+        /// </summary>
+        public static IEnumerator TocarSePermitido(string nome, Action<bool> assistiu = null)
+        {
+            bool pode = !Tocando && Jogo.I != null && TalvezExista(nome);
+            if (!Calmo.AvisarVideos || !pode)
+            {
+                yield return Tocar(nome);
+                assistiu?.Invoke(pode);
+                yield break;
+            }
+
+            // enquanto pergunta, o cinema já conta como ocupado (não abre um segundo cartão por cima)
+            Tocando = true;
+            bool? escolha = null;
+            var camada = UIKit.Novo("PerguntaVideo_" + nome, Jogo.I.Raiz).Esticar();
+            camada.SetAsLastSibling();
+            var cg = camada.gameObject.AddComponent<CanvasGroup>();
+            cg.alpha = 0f;
+            var veu = camada.gameObject.AddComponent<Image>();
+            veu.color = new Color(0f, 0f, 0f, 0.45f); // também bloqueia toques nas telas de baixo
+
+            var cartao = Pele.Painel(camada, "Cartao", new Vector2(1040, 640)).rectTransform;
+            cartao.Posicionar(new Vector2(0.5f, 0.5f), cartao.sizeDelta);
+            var titulo = UIKit.Texto(cartao, "Vamos ver um filminho?", 72, Cores.Contorno);
+            titulo.rectTransform.Posicionar(new Vector2(0.5f, 0.7f), new Vector2(860, 150));
+            BotaoGrande(cartao, "Assistir", "Assistir", Cores.Acerto, Pele.IcPlay, new Vector2(0.28f, 0.3f), () => escolha ??= true);
+            BotaoGrande(cartao, "AgoraNao", "Agora não", Cores.Cinza, null, new Vector2(0.72f, 0.3f), () => escolha ??= false);
+
+            // aparece devagar, sem "estourar"
+            yield return Anim.Fade(cg, 1f, 0.4f);
+            while (escolha == null && camada != null) yield return null;
+            if (camada != null)
+            {
+                cg.blocksRaycasts = false;
+                yield return Anim.Fade(cg, 0f, 0.3f);
+                UnityEngine.Object.Destroy(camada.gameObject);
+            }
+            Tocando = false;
+
+            if (escolha == true)
+            {
+                yield return Tocar(nome);
+                assistiu?.Invoke(true);
+            }
+            else assistiu?.Invoke(false);
+        }
+
+        /// <summary>Botão grande do cartão de pergunta (ícone à esquerda e texto, como os da tela inicial).</summary>
+        static void BotaoGrande(RectTransform pai, string nome, string rotulo, Color cor, Sprite icone, Vector2 ancora, Action acao)
+        {
+            var tam = new Vector2(400, 180);
+            var b = UIKit.Botao(pai, nome, tam, cor, acao, rotulo);
+            ((RectTransform)b.transform).Posicionar(ancora, tam);
+            var texto = b.Conteudo.GetComponentInChildren<TextMeshProUGUI>();
+            if (texto != null) texto.fontSizeMax = 54;
+            if (icone == null) return;
+            if (texto != null) texto.rectTransform.offsetMin = new Vector2(tam.y + 10f, texto.rectTransform.offsetMin.y);
+            var ic = UIKit.Imagem(b.Conteudo, "Icone", icone, Color.white);
+            ic.raycastTarget = false;
+            ic.rectTransform.anchorMin = ic.rectTransform.anchorMax = new Vector2(0f, 0.5f);
+            ic.rectTransform.sizeDelta = new Vector2(tam.y * 0.62f, tam.y * 0.62f);
+            ic.rectTransform.anchoredPosition = new Vector2(tam.y * 0.62f, 0f);
+        }
     }
 
     public partial class Jogo
@@ -133,6 +206,7 @@ namespace JogoDasSilabas
         /// <summary>
         /// Se a criança ainda não viu o vídeo <paramref name="nome"/>, toca e depois chama
         /// <paramref name="depois"/>, devolvendo true (quem chamou deve parar ali).
+        /// No Modo Calmo (aviso de vídeos) pergunta antes se a criança quer assistir.
         /// </summary>
         bool VideoAntes(string nome, Action depois)
         {
@@ -143,8 +217,13 @@ namespace JogoDasSilabas
 
         IEnumerator TocarEntao(string nome, Action depois)
         {
-            Cinema.MarcarVisto(nome); // marca antes: se o vídeo falhar, não tenta de novo em laço
-            yield return Cinema.Tocar(nome);
+            if (!Calmo.AvisarVideos)
+            {
+                Cinema.MarcarVisto(nome); // marca antes: se o vídeo falhar, não tenta de novo em laço
+                yield return Cinema.Tocar(nome);
+            }
+            // Modo Calmo: a criança escolhe; só conta como visto se ela quis assistir (senão, perguntamos de novo na próxima vez)
+            else yield return Cinema.TocarSePermitido(nome, assistiu => { if (assistiu) Cinema.MarcarVisto(nome); });
             depois?.Invoke();
         }
     }
