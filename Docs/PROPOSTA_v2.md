@@ -102,6 +102,24 @@ Fontes do orçamento:
   - https://stratara.ai/agent-notes/what-a-seedance-2-5-take-cost-in-elevenlabs-image-video-oct-nov-2026-720p-moved-in-an-evening-480p-held-at-0-21-a-second/ — não conferida;
   - https://ai.plainenglish.io/elevenlabs-in-2026-the-shared-credit-pool-that-turns-121-000-credits-into-one-afternoon-0511c5c35081 — não conferida.
 
+### Onde comprar os créditos (pesquisa de 13/12/2026)
+
+Procuramos promoções de 500 mil a 1 milhão de créditos no site oficial, em parceiros e em sites de revenda. As páginas não puderam ser abertas desta sessão (rede bloqueada), então tudo vem de resultados de busca: conferir o preço na tela antes de pagar.
+
+- **Não existe hoje promoção oficial grande.** A Black Friday (até 55% no plano anual do Creator e do Pro) acabou em 01/12/2026. Antes houve créditos em triplo no lançamento do Eleven v4 (30/09 a 12/10/2026). A próxima oferta forte provável é a Black Friday de 2027.
+- **Melhor caminho oficial agora:** assinar o Creator com o 1º mês a US$ 11 (vale até 15/12/2026, uma vez por conta, só em conta no plano grátis). Quando o conteúdo estiver fechado, fazer upgrade para o Pro: o upgrade cobra o Pro cheio, começa um ciclo novo e soma os créditos que sobraram. Fica cerca de US$ 110 por cerca de 721 mil créditos, ou US$ 209 por cerca de 1,32 milhão com um 2º mês de Pro. Mais 3,5% de IOF.
+- **Plano anual:** só compensa se for usar 12 meses (Pro anual US$ 990).
+- **Créditos extras (Pay As You Go):** não são mais baratos que o plano. Sem 2FA, o teto é de US$ 200 por mês no Pro.
+- **Programas gratuitos:** a Startup Grant (33 milhões de créditos) exclui agências e produtos para menores de 18 anos. O Impact Program é só para ONG registrada. Nenhum dos dois serve à Delumo. Os "perks" de bancos e plataformas (Mercury, Brex, HubSpot, JoinSecret) levam à mesma Startup Grant.
+- **Parceiros com desconto pequeno:** NachoNacho, 15% de cashback em conta nova (não conferido).
+- **Revenda não oficial (G2A, Driffle, GamsGo, Plati, GGSel, FunPay e outros):** os itens baratos são contas ou cupons do Creator, de 121 mil créditos por mês cada, e seriam precisas de 5 a 9 contas. No volume do Pro, a revenda custa igual ou mais que o oficial. Os Termos do ElevenLabs proíbem vender ou transferir créditos e compartilhar login, com perda dos créditos e da conta. A licença comercial fica com o titular da conta. **Não recomendado.**
+- **Licença das músicas em jogo:** nos planos self-serve, os Termos do Eleven Music excluem "Studio Games". Jogo "indie" é permitido: menos de US$ 500 mil de receita desde o lançamento, e o desenvolvedor com menos de US$ 1 milhão de receita de jogos no último ano fiscal. O Alfabicho se encaixa hoje. Se passar desses limites, há 60 dias para mudar para um plano Enterprise.
+
+Fontes:
+- https://elevenlabs.io/music-terms — não conferida (trechos de busca).
+- https://help.elevenlabs.io/hc/en-us/articles/13416127759121-What-happens-to-my-credits-when-I-upgrade-or-downgrade-my-subscription — não conferida (trechos de busca).
+- https://aliteq.com/elevenlabs-pricing — não conferida.
+
 ---
 
 ## 1. Modo Calmo (TEA)
