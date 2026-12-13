@@ -158,12 +158,15 @@ namespace JogoDasSilabas
             };
 
             Som.I.Efeito("silaba_sai_buraco");
-            yield return Anim.Mover(bicho, new Vector2(0, 8), 0.25f, Ease.OutBack);
-            float fim = Time.unscaledTime + Calmo(dica ? 2.6f : 1.9f);
+            yield return Anim.Mover(bicho, new Vector2(0, 8), Devagar(0.25f), Ease.OutBack);
+            float visivel = Calmo(dica ? 2.6f : 1.9f);
+            // calmo (sem pressa): a sílaba fica pelo menos 6 s fora do buraco, dá tempo de ler e decidir
+            if (SemPressaCalmo) visivel = Mathf.Max(visivel, 6f);
+            float fim = Time.unscaledTime + visivel;
             while (Time.unscaledTime < fim && !pego) yield return null;
             if (!pego)
             {
-                yield return Anim.Mover(bicho, new Vector2(0, -200), 0.2f, Ease.InCubic);
+                yield return Anim.Mover(bicho, new Vector2(0, -200), Devagar(0.2f), Ease.InCubic);
                 if (pego) yield break; // tocada enquanto descia: o Pegar já cuida (e pode já ter destruído)
                 Destroy(bicho.gameObject);
                 b.ocupado = false;
@@ -180,8 +183,9 @@ namespace JogoDasSilabas
             if (pos < 0)
             {
                 if (Errou(bicho)) { dica = true; StartCoroutine(DicaFala()); }
-                yield return new WaitForSecondsRealtime(0.35f);
-                yield return Anim.Mover(bicho, new Vector2(0, -200), 0.2f, Ease.InCubic);
+                // calmo: espera o "não" lento terminar (0,6 s) antes de descer, para os dois não brigarem pela posição
+                yield return new WaitForSecondsRealtime(global::JogoDasSilabas.Calmo.MenosMovimento ? 0.65f : 0.35f);
+                yield return Anim.Mover(bicho, new Vector2(0, -200), Devagar(0.2f), Ease.InCubic);
                 Destroy(bicho.gameObject);
                 b.ocupado = false;
                 yield break;
@@ -189,7 +193,7 @@ namespace JogoDasSilabas
 
             preenchida[pos] = true;
             Som.I.Efeito("silaba_pega");
-            Efeitos.Brilho(bicho, 6);
+            if (!global::JogoDasSilabas.Calmo.ComemoracaoSimples) Efeitos.Brilho(bicho, 6); // calmo: sem estrelinhas voando
             // vira um cartão de sílaba e voa para a vaga
             var cartao = UIKit.CartaoSilaba(Jogo.I.CamadaEfeitos, silaba, Cores.DaSilaba(pos), TamVaga);
             cartao.position = bicho.position + new Vector3(0, 95 * bicho.lossyScale.y, 0);
@@ -210,6 +214,12 @@ namespace JogoDasSilabas
                     break;
                 }
         }
+
+        /// <summary>Calmo: a sílaba sobe e desce devagar (sem saltar do buraco nem sumir de repente).</summary>
+        static float Devagar(float d) => global::JogoDasSilabas.Calmo.MenosMovimento ? d * 2.5f : d;
+
+        /// <summary>"Sem pressa" do Modo Calmo (a antiga chave do aparelho continua só com o tempo 1,6×).</summary>
+        static bool SemPressaCalmo => global::JogoDasSilabas.Calmo.Ativo && global::JogoDasSilabas.Calmo.Cfg.semPressa;
 
         public override void RepetirAudio()
         {

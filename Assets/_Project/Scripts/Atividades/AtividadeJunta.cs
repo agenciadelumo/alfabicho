@@ -136,7 +136,7 @@ namespace JogoDasSilabas
             txt.text = Silaba.ToUpperInvariant();
             txt.color = Cores.Contorno;
             Anim.Pop(resultado, 0.4f);
-            Efeitos.Brilho(resultado, 10);
+            if (!global::JogoDasSilabas.Calmo.ComemoracaoSimples) Efeitos.Brilho(resultado, 10); // calmo: sem estrelinhas voando
             yield return Som.I.FalarEEsperar(Audio, Silaba);
             yield return Acertou(resultado);
             resolvido = true;

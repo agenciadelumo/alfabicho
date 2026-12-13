@@ -216,7 +216,13 @@ namespace JogoDasSilabas
             if (img.color == cor) return;
             img.color = cor;
             img.rectTransform.sizeDelta *= 1.45f;
-            Anim.Pop(img.transform, 0.18f);
+            if (Calmo.MenosMovimento)
+            {
+                // calmo: a bolinha cresce devagar do tamanho que já tinha (sem sumir e "estourar" a cada ponto do dedo)
+                img.transform.localScale = Vector3.one / 1.45f;
+                Anim.Escala(img.transform, Vector3.one, 0.25f);
+            }
+            else Anim.Pop(img.transform, 0.18f);
         }
     }
 }

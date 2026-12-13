@@ -127,8 +127,13 @@ namespace JogoDasSilabas
             if (proxima >= atual.Quantas)
             {
                 ocupado = true;
-                // some a intrusa
-                foreach (var p in pecas) Anim.Escala(p.transform, Vector3.zero, 0.25f, Ease.InCubic);
+                // some a intrusa (calmo: encolhe devagar e sem sumir de repente no fim)
+                bool suave = global::JogoDasSilabas.Calmo.MenosMovimento;
+                foreach (var p in pecas)
+                {
+                    if (suave) Anim.Escala(p.transform, Vector3.zero, 0.6f, Ease.InOutSine);
+                    else Anim.Escala(p.transform, Vector3.zero, 0.25f, Ease.InCubic);
+                }
                 yield return Acertou(rt);
                 yield return Soletrar(atual);
                 resolvido = true;

@@ -169,13 +169,13 @@ namespace JogoDasSilabas
                 for (int i = 0; i < lista.Count; i++) Anim.Pop(lista[i].transform, 0.35f, i * 0.08f);
         }
 
-        /// <summary>Depois da escolha: vídeo de abertura (1x por sessão; no Modo Calmo não toca sozinho) e os perfis.</summary>
+        /// <summary>Depois da escolha: vídeo de abertura (1x por sessão; no Modo Calmo pergunta antes) e os perfis.</summary>
         IEnumerator Comecar(RectTransform tela)
         {
-            if (!viuAbertura && !Calmo.AvisarVideos)
+            if (!viuAbertura)
             {
                 viuAbertura = true;
-                yield return Cinema.Tocar(Cinema.Abertura);
+                yield return Cinema.TocarSePermitido(Cinema.Abertura);
             }
             if (tela == null || tela != telaAtual) yield break;
             yield return AberturaParaPerfis(tela);
@@ -186,19 +186,33 @@ namespace JogoDasSilabas
             const float tam = 150f, esp = 14f;
             var larg = texto.Select(c => c == ' ' ? tam * 0.4f : tam).ToList();
             var xs = ModoBaseUtil.Posicoes(larg, esp);
+            // Modo Calmo: a letra só desliza um pouquinho de cima (sem cair do alto da tela nem ficar torta)
+            bool calmo = Calmo.MenosMovimento;
             for (int i = 0; i < texto.Length; i++)
             {
                 if (texto[i] == ' ') continue;
                 var t = AtividadeBase.Tile(tela, texto[i].ToString(), i + texto.Length, tam);
                 var alvo = new Vector2(xs[i], 0);
-                t.Posicionar(ancora, t.sizeDelta, alvo + new Vector2(0, 900));
-                t.localEulerAngles = new Vector3(0, 0, UnityEngine.Random.Range(-8f, 8f));
+                t.Posicionar(ancora, t.sizeDelta, alvo + new Vector2(0, calmo ? 40 : 900));
+                if (!calmo) t.localEulerAngles = new Vector3(0, 0, UnityEngine.Random.Range(-8f, 8f));
                 Anim.Rodar(t, "entrada", EntradaTile(t, alvo, atraso + i * 0.08f));
             }
         }
 
         static IEnumerator EntradaTile(RectTransform t, Vector2 alvo, float atraso)
         {
+            if (Calmo.MenosMovimento)
+            {
+                // Modo Calmo: aparece devagar (fade) enquanto desliza até o lugar, sem quicar
+                if (!t.TryGetComponent(out CanvasGroup cg)) cg = t.gameObject.AddComponent<CanvasGroup>();
+                cg.alpha = 0f;
+                yield return new WaitForSecondsRealtime(atraso);
+                if (t == null) yield break;
+                Anim.Fade(cg, 1f, 0.6f);
+                yield return Anim.Mover(t, alvo, 0.6f, Ease.OutCubic);
+                if (t != null) yield return Flutuar(t, 7f, 1.6f);
+                yield break;
+            }
             yield return new WaitForSecondsRealtime(atraso);
             if (t == null) yield break;
             Som.I.Efeito("pipoca_pulo", 0.25f);
@@ -602,7 +616,12 @@ namespace JogoDasSilabas
         IEnumerator FalasDaVila(RectTransform tela, string falaInicial, List<Medalha> medalhas)
         {
             yield return new WaitForSecondsRealtime(0.6f);
-            if (medalhas != null) foreach (var m in medalhas) yield return MostrarMedalha(m);
+            if (medalhas != null)
+            {
+                // Modo Calmo: as medalhas novas aparecem juntas num cartão parado
+                if (CelebracaoCalma) yield return GanhosCalmo(null, null, medalhas);
+                else foreach (var m in medalhas) yield return MostrarMedalha(m);
+            }
             // a criança pode já ter saído da Vila: as falas daqui não podem tocar por cima de outra tela
             if (tela == null || tela != telaAtual) yield break;
             if (!string.IsNullOrEmpty(falaInicial))
@@ -828,7 +847,8 @@ namespace JogoDasSilabas
             {
                 var zz = UIKit.Texto(raiz, "Zzz", 54, Color.white, TextAlignmentOptions.Center, 0.2f);
                 zz.rectTransform.Posicionar(new Vector2(0.8f, 0.92f), new Vector2(160, 80));
-                Anim.Rodar(zz.rectTransform, "flutuar", Flutuar(zz.rectTransform, 10f, 2f));
+                // Modo Calmo: o "Zzz" fica parado (são vários bichos dormindo ao mesmo tempo)
+                if (!Calmo.MenosMovimento) Anim.Rodar(zz.rectTransform, "flutuar", Flutuar(zz.rectTransform, 10f, 2f));
             }
             if (amiga)
             {
@@ -1037,9 +1057,14 @@ namespace JogoDasSilabas
         IEnumerator Celebrar(RectTransform linha, int estrelas, Dominio.Retorno r, Letra l)
         {
             yield return AnimarEstrelas(linha, estrelas, false);
-            if (r.novaAmizade) yield return Amizade(l);
-            if (r.regiaoCompleta) yield return Festa(Alfabeto.Regiao(l.regiao));
-            foreach (var m in r.medalhas) yield return MostrarMedalha(m);
+            // Modo Calmo: amizade, festa e medalhas viram um cartão só, parado; o que vem depois é o mesmo
+            if (CelebracaoCalma) yield return GanhosCalmo(r.novaAmizade ? l : null, r.regiaoCompleta ? Alfabeto.Regiao(l.regiao) : null, r.medalhas);
+            else
+            {
+                if (r.novaAmizade) yield return Amizade(l);
+                if (r.regiaoCompleta) yield return Festa(Alfabeto.Regiao(l.regiao));
+                foreach (var m in r.medalhas) yield return MostrarMedalha(m);
+            }
             yield return TalvezFinal();
         }
 
@@ -1124,6 +1149,109 @@ namespace JogoDasSilabas
             if (toast != null) Destroy(toast.gameObject);
         }
 
+        // ------------------------------------------------------------------ Modo Calmo: cartão do que ganhou
+        /// <summary>No Modo Calmo as comemorações (amizade, festa, medalhas, missão) viram um cartão parado.</summary>
+        static bool CelebracaoCalma => Calmo.ComemoracaoSimples || Calmo.MenosMovimento;
+
+        /// <summary>
+        /// Modo Calmo: amizade nova, festa da região e medalhas num cartão só (no lugar da figurinha girando,
+        /// do desfile com confete e dos avisos que descem). Nada se mexe; a Pipoca fala o mesmo que no modo normal.
+        /// </summary>
+        IEnumerator GanhosCalmo(Letra amiga, Regiao festa, List<Medalha> medalhas)
+        {
+            string titulo = null;
+            var figuras = new List<Sprite>();
+            var linhas = new List<string>();
+            if (amiga != null)
+            {
+                titulo = "Amigo novo!";
+                figuras.Add(amiga.Sprite);
+                linhas.Add($"{amiga.letra} · {amiga.nome}");
+            }
+            if (festa != null)
+            {
+                titulo ??= "Região completa!";
+                // a "foto" da turma da região, parada
+                foreach (var x in Alfabeto.DaRegiao(festa)) if (x != amiga) figuras.Add(x.Sprite);
+                linhas.Add($"Região completa: {festa.nome}");
+            }
+            if (medalhas != null && medalhas.Count > 0)
+            {
+                titulo ??= medalhas.Count > 1 ? "Medalhas novas!" : "Medalha nova!";
+                foreach (var m in medalhas)
+                {
+                    figuras.Add(Pele.Icone(m.icone, Formas.Estrela));
+                    linhas.Add($"Medalha: {m.nome}");
+                }
+            }
+            if (titulo == null) yield break;
+            yield return CartaoCalmo(CamadaEfeitos, titulo, figuras, linhas, FalasDosGanhos(amiga, festa, medalhas));
+        }
+
+        IEnumerator FalasDosGanhos(Letra amiga, Regiao festa, List<Medalha> medalhas)
+        {
+            if (amiga != null)
+            {
+                yield return Pipoca.Dizer("amizade", Pipoca.Joinha);
+                yield return Som.I.FalarEEsperar(amiga.audioNome, amiga.letra);
+            }
+            if (festa != null) yield return Pipoca.Dizer("regiao_completa", Pipoca.Joinha);
+            if (medalhas != null && medalhas.Count > 0) yield return Pipoca.Dizer("medalha", Pipoca.Joinha);
+        }
+
+        /// <summary>
+        /// Cartão calmo: fundo suave, figuras paradas lado a lado, o texto e, depois das falas,
+        /// "Toque para continuar". Espera o toque (sem tempo) e some devagar.
+        /// </summary>
+        IEnumerator CartaoCalmo(Transform pai, string titulo, List<Sprite> figuras, List<string> linhas, IEnumerator falas)
+        {
+            var camada = UIKit.Novo("CartaoCalmo", pai).Esticar();
+            var cg = camada.gameObject.AddComponent<CanvasGroup>();
+            cg.alpha = 0f;
+            var veu = UIKit.Imagem(camada, "Veu", Formas.Arredondado, new Color(0, 0, 0, 0.35f), true);
+            veu.preserveAspect = false;
+            veu.rectTransform.Esticar(-20); // também segura os toques nas telas de baixo
+            var cartao = Pele.Painel(camada, "Cartao", new Vector2(1040, 700)).rectTransform;
+            // com o intérprete de Libras no canto direito, o cartão chega para a esquerda (os sinais ficam à vista)
+            cartao.Posicionar(new Vector2(0.6f, 0.5f), cartao.sizeDelta, new Vector2(-Interprete.Reserva * 0.5f, 0));
+
+            var t = UIKit.Texto(cartao, titulo, 72, Cores.Coral, TextAlignmentOptions.Center, 0.12f);
+            t.rectTransform.Posicionar(new Vector2(0.5f, 0.86f), new Vector2(900, 110));
+            int n = figuras.Count;
+            float lado = n > 0 ? Mathf.Min(240f, 880f / n - 16f) : 0f;
+            for (int i = 0; i < n; i++)
+            {
+                var img = UIKit.Imagem(cartao, "Figura" + i, figuras[i]);
+                img.raycastTarget = false;
+                img.rectTransform.Posicionar(new Vector2(0.5f, 0.58f), new Vector2(lado, lado), new Vector2((i - (n - 1) / 2f) * (lado + 16f), 0));
+            }
+            if (linhas.Count > 0)
+            {
+                var txt = UIKit.Texto(cartao, string.Join("\n", linhas), 44, Cores.Contorno);
+                txt.rectTransform.Posicionar(new Vector2(0.5f, 0.28f), new Vector2(900, 150));
+                txt.enableAutoSizing = true;
+                txt.fontSizeMin = 24;
+                txt.fontSizeMax = 44;
+            }
+            var dica = UIKit.Texto(cartao, "Toque para continuar", 38, Cores.Contorno);
+            dica.rectTransform.Posicionar(new Vector2(0.5f, 0.09f), new Vector2(900, 60));
+            var cgDica = dica.gameObject.AddComponent<CanvasGroup>();
+            cgDica.alpha = 0f;
+
+            yield return Anim.Fade(cg, 1f, 0.5f);
+            if (camada == null) yield break; // a tela se foi no meio da entrada: as falas não tocam por cima da outra
+            if (falas != null) yield return falas;
+            if (camada == null) yield break;
+            bool fechar = false;
+            camada.gameObject.AddComponent<Toque>().acao = () => fechar = true;
+            yield return Anim.Fade(cgDica, 1f, 0.4f);
+            while (!fechar && camada != null) yield return null;
+            if (camada == null) yield break;
+            cg.blocksRaycasts = false;
+            yield return Anim.Fade(cg, 0f, 0.4f);
+            if (camada != null) Destroy(camada.gameObject);
+        }
+
         // ================================================================== Missão do Dia
         void IniciarMissao()
         {
@@ -1192,6 +1320,15 @@ namespace JogoDasSilabas
             missaoIndice = -1;
             TrocarTela(tela =>
             {
+                if (CelebracaoCalma)
+                {
+                    // Modo Calmo: cartão parado (sem título "estourando" nem confete); o toque leva à Vila, como o Ok.
+                    // A Pipoca fica no canto, como nas outras telas, para o balão não cobrir o cartão.
+                    PosicionarPipoca(new Vector2(0.1f, 0.04f), 0.85f);
+                    Pipoca.Pose(Pipoca.Joinha);
+                    StartCoroutine(MissaoCumpridaCalma(tela, ganhou, novas));
+                    return;
+                }
                 PosicionarPipoca(new Vector2(0.25f, 0.06f), 1.1f);
                 Pipoca.Pose(Pipoca.Comemorando);
                 var t = UIKit.Texto(tela, "Missão cumprida!", 120, Cores.Amarelo, TextAlignmentOptions.Center, 0.22f);
@@ -1204,6 +1341,19 @@ namespace JogoDasSilabas
                 Som.I.TocarMusica("vinheta_vitoria");
                 StartCoroutine(Pipoca.Dizer("missao_fim", Pipoca.Comemorando));
             });
+        }
+
+        IEnumerator MissaoCumpridaCalma(RectTransform tela, bool ganhou, List<Medalha> novas)
+        {
+            var figuras = new List<Sprite>();
+            var linhas = new List<string>();
+            if (ganhou)
+            {
+                figuras.Add(Pele.Icone("semente", Formas.Estrela));
+                linhas.Add("+20 sementes");
+            }
+            yield return CartaoCalmo(tela, "Missão cumprida!", figuras, linhas, Pipoca.Dizer("missao_fim", Pipoca.Joinha));
+            if (tela != null && tela == telaAtual) MostrarVila(null, novas);
         }
 
         // ================================================================== Álbum

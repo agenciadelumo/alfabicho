@@ -39,8 +39,42 @@ namespace JogoDasSilabas
             erros++;
             errosNaRodada++;
             Som.I.Efeito("erro", 0f);
-            if (onde != null) Anim.Tremer(onde);
+            if (onde != null)
+            {
+                // calmo: a peça errada não treme (o balão pararia de subir e daria um tranco); só fica apagadinha
+                if (global::JogoDasSilabas.Calmo.MenosMovimento) Apagar(onde);
+                else Anim.Tremer(onde);
+            }
             if (errosNaRodada % 3 == 0) Pipoca.DizerSemEsperar("erro_2", Pipoca.Pensando);
+        }
+
+        /// <summary>
+        /// Calmo: a peça fica meio transparente por um instante e volta (o "não é esta" sem movimento).
+        /// Passageiro como o Tremer: a peça não fica marcada, senão viraria uma dica que o modo normal não dá.
+        /// </summary>
+        static void Apagar(RectTransform rt)
+        {
+            if (!rt.TryGetComponent<CanvasGroup>(out var cg)) cg = rt.gameObject.AddComponent<CanvasGroup>();
+            Anim.Rodar(cg, "fade", ApagarEVoltar(cg));
+        }
+
+        static IEnumerator ApagarEVoltar(CanvasGroup cg)
+        {
+            float a0 = cg.alpha;
+            for (float k = 0f; k < 1f; k += Time.unscaledDeltaTime / 0.3f)
+            {
+                if (cg == null) yield break;
+                cg.alpha = Mathf.Lerp(a0, 0.55f, k);
+                yield return null;
+            }
+            yield return new WaitForSecondsRealtime(0.3f);
+            for (float k = 0f; k < 1f; k += Time.unscaledDeltaTime / 0.3f)
+            {
+                if (cg == null) yield break;
+                cg.alpha = Mathf.Lerp(0.55f, 1f, k);
+                yield return null;
+            }
+            if (cg != null) cg.alpha = 1f;
         }
 
         // ---------------- peças visuais ----------------
@@ -136,14 +170,16 @@ namespace JogoDasSilabas
         void Update()
         {
             if (parado) return;
+            // calmo: balança bem menos (x0,4) e não dá pulinhos de surpresa (movimento imprevisível)
+            bool calmo = Calmo.MenosMovimento;
             t += Time.unscaledDeltaTime;
             float v = falando && Som.I != null ? Som.I.NivelVoz : 0f;
             float resp = Mathf.Sin(t * 2.4f) * 0.018f;
             if (!Anim.Ocupado(rt, "escala"))
                 rt.localScale = new Vector3(1f + resp * 0.5f + v * 0.03f, 1f + resp - v * 0.03f + Mathf.Abs(Mathf.Sin(t * 17f)) * v * 0.06f, 1f);
             if (!Anim.Ocupado(rt, "girar"))
-                rt.localEulerAngles = new Vector3(0, 0, Mathf.Sin(t * 0.9f) * 2.5f);
-            if (Time.unscaledTime > proximoPulo && !falando)
+                rt.localEulerAngles = new Vector3(0, 0, Mathf.Sin(t * 0.9f) * (calmo ? 1f : 2.5f));
+            if (!calmo && Time.unscaledTime > proximoPulo && !falando)
             {
                 proximoPulo = Time.unscaledTime + UnityEngine.Random.Range(4f, 9f);
                 Anim.Pulo(rt, 0.5f);

@@ -184,6 +184,13 @@ namespace JogoDasSilabas
 
         public void Comemorar()
         {
+            // Modo Calmo: comemoração simples e sempre igual (joinha), sem pulo nem som de pulo
+            if (Calmo.ComemoracaoSimples || Calmo.MenosMovimento)
+            {
+                Pose(Joinha, false);
+                VoltarPoseDepois(1.2f);
+                return;
+            }
             Pose(Comemorando, false);
             Som.I?.Efeito("pipoca_pulo");
             Anim.Pulo(corpoRT, 1.2f);
@@ -219,6 +226,14 @@ namespace JogoDasSilabas
         {
             if (string.IsNullOrEmpty(texto)) return;
             textoBalao.text = texto;
+            if (Calmo.MenosMovimento)
+            {
+                // Modo Calmo: o balão só aparece devagar (fade), sem "estourar"
+                Anim.Parar(balao, "escala");
+                balao.localScale = Vector3.one;
+                Anim.Fade(balaoGrupo, 1f, 0.3f);
+                return;
+            }
             Anim.Fade(balaoGrupo, 1f, 0.15f);
             Anim.Pop(balao, 0.3f);
         }

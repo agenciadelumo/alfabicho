@@ -34,6 +34,12 @@ namespace JogoDasSilabas
         {
             var b = rt.anchoredPosition;
             float t = 0;
+            // Modo Calmo: sobe e desce bem pouco e devagar (nada balança forte sem parar)
+            if (Calmo.MenosMovimento)
+            {
+                amp *= 0.3f;
+                vel *= 0.5f;
+            }
             while (rt != null)
             {
                 t += Time.unscaledDeltaTime;
@@ -243,6 +249,8 @@ namespace JogoDasSilabas
         IEnumerator AnimarEstrelas(RectTransform linha, int estrelas, bool liberou)
         {
             Som.I.TocarMusica("vinheta_vitoria");
+            // Modo Calmo: as estrelas acendem uma a uma, devagar (fade), sem crescer nem espalhar brilhos
+            bool calmo = Calmo.MenosMovimento;
             yield return new WaitForSecondsRealtime(0.5f);
             for (int i = 0; i < estrelas; i++)
             {
@@ -250,10 +258,15 @@ namespace JogoDasSilabas
                 if (linha == null || i >= linha.childCount) yield break;
                 var e = linha.GetChild(i).GetComponent<Image>();
                 Pele.PintarEstrela(e, true);
-                Anim.Pop(e.transform, 0.4f);
+                if (calmo)
+                {
+                    e.canvasRenderer.SetAlpha(0f);
+                    e.CrossFadeAlpha(1f, 0.6f, true);
+                }
+                else Anim.Pop(e.transform, 0.4f);
                 Som.I.Efeito("estrela", 0f);
-                Efeitos.Brilho(e.rectTransform, 8);
-                yield return new WaitForSecondsRealtime(0.45f);
+                if (!calmo && !Calmo.ComemoracaoSimples) Efeitos.Brilho(e.rectTransform, 8);
+                yield return new WaitForSecondsRealtime(Calmo.Dur(0.45f));
             }
             if (linha == null) yield break;
             Efeitos.Confete();
