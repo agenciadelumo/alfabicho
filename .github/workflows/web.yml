@@ -61,14 +61,9 @@ jobs:
 
       - uses: actions/checkout@v4
 
-      - name: Cache da pasta Library
-        uses: actions/cache@v4
-        with:
-          path: Library
-          key: Library-WebGL-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt') }}-${{ github.sha }}
-          restore-keys: |
-            Library-WebGL-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt') }}-
-            Library-WebGL-
+      # Sem cache da pasta Library: com o Library restaurado de uma compilação
+      # anterior, o Unity 6.6 era morto (Killed, código 137) ao abrir o projeto,
+      # 2 s depois de começar. Sem cache a compilação leva uns 13 min e funciona.
 
       - name: Compilar com Unity
         uses: game-ci/unity-builder@v4
