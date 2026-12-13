@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -46,6 +47,12 @@ namespace JogoDasSilabas
             PlayerPrefs.SetInt(Chave(nome), 1);
             PlayerPrefs.Save();
         }
+
+        // Modo Calmo: vídeos que a criança recusou ("Agora não") nesta sessão. Não pergunta de novo até
+        // reabrir o jogo (e o vídeo não conta como visto). Fora do Modo Calmo fica sempre vazio.
+        static readonly HashSet<string> recusados = new HashSet<string>();
+        public static bool Recusado(string nome) => recusados.Contains(Chave(nome));
+        public static void MarcarRecusado(string nome) => recusados.Add(Chave(nome));
 
         /// <summary>
         /// Toca um vídeo em tela cheia por cima de tudo. Dá para pular (botão ou toque) depois de
@@ -169,7 +176,7 @@ namespace JogoDasSilabas
             while (escolha == null && camada != null) yield return null;
             if (camada != null)
             {
-                cg.blocksRaycasts = false;
+                // o véu continua bloqueando toques durante o fade (a escolha já está feita; tocar de novo não muda nada)
                 yield return Anim.Fade(cg, 0f, 0.3f);
                 UnityEngine.Object.Destroy(camada.gameObject);
             }
@@ -210,7 +217,7 @@ namespace JogoDasSilabas
         /// </summary>
         bool VideoAntes(string nome, Action depois)
         {
-            if (Cinema.Tocando || Cinema.Visto(nome) || !Cinema.TalvezExista(nome)) return false;
+            if (Cinema.Tocando || Cinema.Visto(nome) || Cinema.Recusado(nome) || !Cinema.TalvezExista(nome)) return false;
             StartCoroutine(TocarEntao(nome, depois));
             return true;
         }
@@ -222,8 +229,13 @@ namespace JogoDasSilabas
                 Cinema.MarcarVisto(nome); // marca antes: se o vídeo falhar, não tenta de novo em laço
                 yield return Cinema.Tocar(nome);
             }
-            // Modo Calmo: a criança escolhe; só conta como visto se ela quis assistir (senão, perguntamos de novo na próxima vez)
-            else yield return Cinema.TocarSePermitido(nome, assistiu => { if (assistiu) Cinema.MarcarVisto(nome); });
+            // Modo Calmo: a criança escolhe. Só conta como visto se ela quis assistir; se recusou, não pergunta
+            // de novo nesta sessão (senão o depois(), que volta à mesma tela, abriria o cartão em laço)
+            else yield return Cinema.TocarSePermitido(nome, assistiu =>
+            {
+                if (assistiu) Cinema.MarcarVisto(nome);
+                else Cinema.MarcarRecusado(nome);
+            });
             depois?.Invoke();
         }
     }

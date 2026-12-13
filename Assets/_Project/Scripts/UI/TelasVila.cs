@@ -48,6 +48,7 @@ namespace JogoDasSilabas
         Lingua? inicioLingua;
         bool inicioCalmo;
         static bool viuAbertura; // o vídeo de abertura toca no máximo uma vez por sessão
+        static bool recusouAbertura; // Modo Calmo: a criança disse "Agora não" à abertura nesta sessão
 
         public void MostrarAbertura()
         {
@@ -174,8 +175,18 @@ namespace JogoDasSilabas
         {
             if (!viuAbertura)
             {
-                viuAbertura = true;
-                yield return Cinema.TocarSePermitido(Cinema.Abertura);
+                if (!Calmo.AvisarVideos)
+                {
+                    viuAbertura = true;
+                    yield return Cinema.Tocar(Cinema.Abertura);
+                }
+                // Modo Calmo: pergunta uma vez por sessão; recusar não gasta a abertura de um início normal depois
+                else if (!recusouAbertura)
+                    yield return Cinema.TocarSePermitido(Cinema.Abertura, assistiu =>
+                    {
+                        if (assistiu) viuAbertura = true;
+                        else recusouAbertura = true;
+                    });
             }
             if (tela == null || tela != telaAtual) yield break;
             yield return AberturaParaPerfis(tela);
@@ -1247,7 +1258,7 @@ namespace JogoDasSilabas
             yield return Anim.Fade(cgDica, 1f, 0.4f);
             while (!fechar && camada != null) yield return null;
             if (camada == null) yield break;
-            cg.blocksRaycasts = false;
+            // o véu continua bloqueando toques durante o fade, para o toque não cair nos botões de baixo
             yield return Anim.Fade(cg, 0f, 0.4f);
             if (camada != null) Destroy(camada.gameObject);
         }
