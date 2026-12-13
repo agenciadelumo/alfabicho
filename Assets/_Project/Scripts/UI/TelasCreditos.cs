@@ -133,7 +133,7 @@ namespace JogoDasSilabas
             float alt = tam * (1.3f * linhas + 0.15f);
             var t = UIKit.Texto(rolo, texto, tam, cor, TextAlignmentOptions.Center, contorno);
             t.rectTransform.Posicionar(new Vector2(0.5f, 1f), new Vector2(1150, alt), new Vector2(0, y - alt / 2f));
-            t.enableWordWrapping = true;
+            t.textWrappingMode = TextWrappingModes.Normal;
             return y - alt;
         }
 

@@ -43,7 +43,7 @@ namespace JogoDasSilabas
     public class Anim : MonoBehaviour
     {
         static Anim instancia;
-        readonly Dictionary<(int, string), Coroutine> ativos = new Dictionary<(int, string), Coroutine>();
+        readonly Dictionary<(UnityEngine.Object, string), Coroutine> ativos = new Dictionary<(UnityEngine.Object, string), Coroutine>();
 
         static Anim I
         {
@@ -61,7 +61,7 @@ namespace JogoDasSilabas
 
         public static Coroutine Rodar(UnityEngine.Object dono, string canal, IEnumerator rotina)
         {
-            var chave = (dono.GetInstanceID(), canal);
+            var chave = (dono, canal);
             Parar(dono, canal);
             // marca antes de começar: se a rotina terminar já no primeiro passo (ex.: alvo destruído),
             // o Envolver remove a marca e não fica uma entrada "ocupada" para sempre
@@ -74,17 +74,17 @@ namespace JogoDasSilabas
         public static void Parar(UnityEngine.Object dono, string canal)
         {
             if (instancia == null || dono == null) return;
-            var chave = (dono.GetInstanceID(), canal);
+            var chave = (dono, canal);
             if (instancia.ativos.TryGetValue(chave, out var c) && c != null) instancia.StopCoroutine(c);
             instancia.ativos.Remove(chave);
         }
 
         public static bool Ocupado(UnityEngine.Object dono, string canal) =>
-            instancia != null && dono != null && instancia.ativos.ContainsKey((dono.GetInstanceID(), canal));
+            instancia != null && dono != null && instancia.ativos.ContainsKey((dono, canal));
 
         public static Coroutine Esperar(IEnumerator rotina) => I.StartCoroutine(rotina);
 
-        static IEnumerator Envolver((int, string) chave, IEnumerator rotina)
+        static IEnumerator Envolver((UnityEngine.Object, string) chave, IEnumerator rotina)
         {
             yield return rotina;
             I.ativos.Remove(chave);
