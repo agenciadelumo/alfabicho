@@ -41,37 +41,144 @@ namespace JogoDasSilabas
         int missaoIndice = -1;
         bool EmMissao => missao != null && missaoIndice >= 0;
 
-        // ================================================================== Abertura
+        // ================================================================== Abertura (tela inicial)
+        // Escolha feita na tela inicial. O botão só LIGA (Libras ou Modo Calmo) para a criança que
+        // entrar; desligar é coisa de adulto (Opções ou Painel do professor). Assim, num tablet da
+        // escola, uma criança não desliga sem querer o modo do colega.
+        Lingua? inicioLingua;
+        bool inicioCalmo;
+        static bool viuAbertura; // o vídeo de abertura toca no máximo uma vez por sessão
+
         public void MostrarAbertura()
         {
             missaoIndice = -1;
+            inicioLingua = null;
+            inicioCalmo = false;
+            Libras.Experimentar(null); // volta ao que está salvo (a última criança do aparelho)
+            Calmo.Experimentar(null);
             Som.I.TocarMusica("tema_menu");
             Cenario.I?.Definir("Cenarios/praca", 0.1f);
             TrocarTela(tela =>
             {
-                PosicionarPipoca(new Vector2(0.17f, 0.1f), 1.15f);
+                PosicionarPipoca(new Vector2(0.15f, 0.1f), 1.1f);
                 Pipoca.Pose(Pipoca.Acenando);
 
                 // logotipo do Alfabicho (sem a imagem, o nome cai em peças de letra)
-                LogoAlfabicho(tela, new Vector2(0.6f, 0.71f), 1080f);
-
-                Botao jogar = null;
-                jogar = UIKit.Botao(tela, "Jogar", new Vector2(440, 190), Cores.Acerto, () =>
-                {
-                    // um 2º toque durante a fala da Pipoca chamaria a tela de perfis outra vez
-                    jogar.interativo = false;
-                    StartCoroutine(AberturaParaPerfis(tela));
-                }, "Jogar");
-                ((RectTransform)jogar.transform).Posicionar(new Vector2(0.6f, 0.36f), new Vector2(440, 190));
-                Anim.Pop(jogar.transform, 0.5f, 1.2f);
-                StartCoroutine(PulsarDepois(jogar.transform, 1.9f));
+                LogoAlfabicho(tela, new Vector2(0.6f, 0.8f), 860f);
+                BotoesInicio(tela);
 
                 var opcoes = UIKit.Botao(tela, "Opcoes", new Vector2(130, 130), Cores.Cinza, MostrarOpcoes, null, Pele.IcEngrenagem, Formas.Circulo);
                 ((RectTransform)opcoes.transform).Posicionar(new Vector2(1f, 1f), new Vector2(130, 130), new Vector2(-95, -95));
 
-                // desfile da bicharada lá embaixo
-                StartCoroutine(Desfile(tela));
+                // desfile da bicharada lá embaixo (no Modo Calmo, nada passa correndo pela tela)
+                if (!Calmo.MenosMovimento) StartCoroutine(Desfile(tela));
             });
+        }
+
+        /// <summary>Os três jeitos de começar: Iniciar, Iniciar Libras e Iniciar Modo Calmo (TEA).</summary>
+        void BotoesInicio(RectTransform tela)
+        {
+            var caixa = UIKit.Novo("Inicio", tela);
+            caixa.Posicionar(new Vector2(0.6f, 0.37f), new Vector2(760, 600));
+            var tam = new Vector2(700, 140);
+            var botoes = new List<Botao>();
+            void Travar() { foreach (var b in botoes) b.interativo = false; }
+
+            botoes.Add(BotaoInicio(caixa, "Iniciar", "Iniciar", Pele.IcPlay, Cores.Acerto, tam, new Vector2(0, 185), () =>
+            {
+                Travar();
+                StartCoroutine(Comecar(tela));
+            }));
+            botoes.Add(BotaoInicio(caixa, "IniciarLibras", "Iniciar Libras", Pele.IcMao, Cores.Roxo, tam, new Vector2(0, 25), () =>
+                EscolhaInicioLibras(tela, caixa)));
+            botoes.Add(BotaoInicio(caixa, "IniciarCalmo", "Iniciar Modo Calmo (TEA)", Pele.Icone("calmo", Formas.Circulo), Cores.Azul, tam, new Vector2(0, -135), () =>
+            {
+                Travar();
+                inicioCalmo = true;
+                Calmo.Experimentar(true); // a tela já fica calma: sem desfile, música baixa, sem pulsar
+                StartCoroutine(Comecar(tela));
+            }));
+
+            var sub = UIKit.Texto(caixa, "Modo Calmo: pensado para crianças com Transtorno do Espectro Autista (TEA). Menos sons, menos movimento e mais tempo.", 28, Color.white, TextAlignmentOptions.Center, 0.2f);
+            sub.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(900, 56), new Vector2(0, -235));
+            sub.enableAutoSizing = true;
+            sub.fontSizeMin = 20;
+            sub.fontSizeMax = 28;
+
+            for (int i = 0; i < botoes.Count; i++)
+            {
+                if (Calmo.MenosMovimento) continue; // no calmo os botões já estão lá, sem estourar na tela
+                Anim.Pop(botoes[i].transform, 0.45f, 0.9f + i * 0.15f);
+            }
+            if (!Calmo.MenosMovimento) StartCoroutine(PulsarDepois(botoes[0].transform, 1.9f));
+        }
+
+        /// <summary>Botão largo com ícone à esquerda e texto grande (alvo bem maior que 120 px).</summary>
+        Botao BotaoInicio(RectTransform pai, string nome, string rotulo, Sprite icone, Color cor, Vector2 tam, Vector2 pos, Action acao)
+        {
+            var b = UIKit.Botao(pai, nome, tam, cor, acao, rotulo);
+            ((RectTransform)b.transform).Posicionar(new Vector2(0.5f, 0.5f), tam, pos);
+            var conteudo = b.Conteudo;
+            var texto = conteudo.GetComponentInChildren<TextMeshProUGUI>();
+            if (texto != null)
+            {
+                texto.rectTransform.offsetMin = new Vector2(tam.y + 10f, texto.rectTransform.offsetMin.y);
+                texto.fontSizeMax = 54;
+            }
+            if (icone != null)
+            {
+                var ic = UIKit.Imagem(conteudo, "Icone", icone, Color.white);
+                ic.raycastTarget = false;
+                ic.preserveAspect = true;
+                var rt = ic.rectTransform;
+                rt.anchorMin = rt.anchorMax = new Vector2(0f, 0.5f);
+                rt.sizeDelta = new Vector2(tam.y * 0.62f, tam.y * 0.62f);
+                rt.anchoredPosition = new Vector2(tam.y * 0.62f, 0f);
+            }
+            return b;
+        }
+
+        /// <summary>"Iniciar Libras": a versão em Libras muda atividades e falas, então a escolha é explícita.</summary>
+        void EscolhaInicioLibras(RectTransform tela, RectTransform botoes)
+        {
+            botoes.gameObject.SetActive(false);
+            var caixa = UIKit.Novo("InicioLibras", tela);
+            caixa.Posicionar(new Vector2(0.6f, 0.37f), new Vector2(760, 600));
+            var titulo = UIKit.Texto(caixa, "Quem vai brincar com Libras?", 56, Color.white, TextAlignmentOptions.Center, 0.2f);
+            titulo.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(900, 80), new Vector2(0, 235));
+            var tam = new Vector2(700, 140);
+            var lista = new List<Botao>();
+            void Escolher(Lingua lg)
+            {
+                foreach (var b in lista) b.interativo = false;
+                inicioLingua = lg;
+                Libras.Experimentar(lg); // o intérprete aparece na hora
+                StartCoroutine(Comecar(tela));
+            }
+            lista.Add(BotaoInicio(caixa, "Surdo", "Criança surda: Libras primeiro", Pele.IcMao, Cores.Roxo, tam, new Vector2(0, 105), () => Escolher(Lingua.Surdo)));
+            lista.Add(BotaoInicio(caixa, "Aprender", "Criança ouvinte: aprender Libras", Pele.IcMao, Cores.Verde, tam, new Vector2(0, -55), () => Escolher(Lingua.AprendeLibras)));
+            var voltar = UIKit.Botao(caixa, "Voltar", new Vector2(300, 100), Cores.Cinza, () =>
+            {
+                Libras.Experimentar(null);
+                Destroy(caixa.gameObject);
+                botoes.gameObject.SetActive(true);
+            }, "Voltar");
+            ((RectTransform)voltar.transform).Posicionar(new Vector2(0.5f, 0.5f), new Vector2(300, 100), new Vector2(0, -205));
+            lista.Add(voltar);
+            if (!Calmo.MenosMovimento)
+                for (int i = 0; i < lista.Count; i++) Anim.Pop(lista[i].transform, 0.35f, i * 0.08f);
+        }
+
+        /// <summary>Depois da escolha: vídeo de abertura (1x por sessão; no Modo Calmo não toca sozinho) e os perfis.</summary>
+        IEnumerator Comecar(RectTransform tela)
+        {
+            if (!viuAbertura && !Calmo.AvisarVideos)
+            {
+                viuAbertura = true;
+                yield return Cinema.Tocar(Cinema.Abertura);
+            }
+            if (tela == null || tela != telaAtual) yield break;
+            yield return AberturaParaPerfis(tela);
         }
 
         void TituloDeTiles(RectTransform tela, string texto, Vector2 ancora, float atraso)
@@ -112,6 +219,7 @@ namespace JogoDasSilabas
                 var l = letras[i++ % letras.Count];
                 var img = UIKit.Imagem(tela, "Desfile_" + l.letra, l.Sprite);
                 img.raycastTarget = false;
+                img.transform.SetAsFirstSibling(); // passa por trás dos botões
                 var rt = img.rectTransform;
                 rt.anchorMin = rt.anchorMax = new Vector2(1f, 0f);
                 rt.pivot = new Vector2(0.5f, 0f);
@@ -212,11 +320,34 @@ namespace JogoDasSilabas
             nome.enableAutoSizing = true;
             nome.fontSizeMin = 24;
             nome.fontSizeMax = 46;
+            // selos para o adulto ver a configuração de cada criança (sem "TEA" no cartão: não expõe ninguém)
+            if (c.lingua != (int)Lingua.Portugues) Selo(conteudo, "Libras", Cores.Roxo, new Vector2(0.75f, 0.94f));
+            if (c.calmo) Selo(conteudo, "Calmo", Cores.Azul, new Vector2(0.25f, 0.94f));
             return (RectTransform)b.transform;
+        }
+
+        static void Selo(Transform pai, string texto, Color cor, Vector2 ancora)
+        {
+            var fundo = UIKit.Imagem(pai, "Selo_" + texto, Formas.Arredondado, cor, true);
+            fundo.preserveAspect = false;
+            fundo.raycastTarget = false;
+            fundo.rectTransform.Posicionar(ancora, new Vector2(120, 44));
+            var t = UIKit.Texto(fundo.transform, texto, 26, Color.white);
+            t.rectTransform.Esticar(4);
+            t.enableAutoSizing = true;
+            t.fontSizeMin = 16;
+            t.fontSizeMax = 26;
         }
 
         void EntrarComo(Crianca c)
         {
+            // o botão da tela inicial só LIGA: Modo Calmo, ou Libras para quem ainda está em Português
+            if (inicioCalmo && !c.calmo)
+            {
+                c.calmo = true;
+                c.cfgCalmo ??= new ConfigCalmo();
+            }
+            if (inicioLingua.HasValue && c.lingua == (int)Lingua.Portugues) c.lingua = (int)inicioLingua.Value;
             bool diaNovo = Perfis.Selecionar(c);
             var novas = Conquistas.Verificar();
             Perfis.Salvar();
@@ -226,6 +357,8 @@ namespace JogoDasSilabas
         // ------------------------------------------------------------------ criar perfil
         void MostrarCriarPerfil()
         {
+            // criança nova: começa calma só se a tela inicial pediu (ou se o adulto ligar aqui)
+            Calmo.Experimentar(inicioCalmo);
             Cenario.I?.Definir("Cenarios/praca", 0.35f);
             TrocarTela(tela =>
             {
@@ -233,7 +366,8 @@ namespace JogoDasSilabas
                 Pipoca.Pose(Pipoca.Apontando);
                 BotaoVoltar(tela, () =>
                 {
-                    Libras.Experimentar(null);
+                    Libras.Experimentar(inicioLingua); // volta ao que a tela inicial escolheu
+                    Calmo.Experimentar(inicioCalmo ? true : (bool?)null);
                     if (Perfis.Lista().Count > 0) MostrarPerfis(); else MostrarAbertura();
                 });
 
@@ -242,7 +376,8 @@ namespace JogoDasSilabas
 
                 var painel = Pele.Painel(tela, "Painel", new Vector2(1560, 690));
                 painel.rectTransform.Posicionar(new Vector2(0.55f, 0.535f), painel.rectTransform.sizeDelta);
-                EscolhaLingua(painel.transform, new Vector2(0, -268), true);
+                EscolhaLingua(painel.transform, new Vector2(-190, -268), true, 360f);
+                ChaveCalmoPrevia(painel.transform, new Vector2(585, -268));
                 string escolhido = Alfabeto.Letras.Count > 0 ? Alfabeto.Letras[UnityEngine.Random.Range(0, Alfabeto.Letras.Count)].letra : "A";
                 var marcas = new Dictionary<string, RectTransform>();
                 var letras = Alfabeto.Letras.OrderBy(l => l.letra).ToList();
@@ -298,7 +433,7 @@ namespace JogoDasSilabas
         {
             var linha = UIKit.Novo("Lingua", pai);
             linha.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(largura * 3 + 60, 96), pos);
-            var atual = experimentar ? Libras.Padrao : Libras.Atual;
+            var atual = experimentar ? (Libras.Previa ?? Libras.Padrao) : Libras.Atual;
             var botoes = new Dictionary<Lingua, Botao>();
             TextMeshProUGUI desc = null;
             if (descricao)
@@ -337,6 +472,21 @@ namespace JogoDasSilabas
                 botoes[lg] = b;
             }
             Pintar();
+        }
+
+        /// <summary>Liga/desliga o Modo Calmo da criança que está sendo criada (prévia na hora).</summary>
+        void ChaveCalmoPrevia(Transform pai, Vector2 pos)
+        {
+            Botao b = null;
+            string Rotulo() => Calmo.Ativo ? "Modo calmo: Sim" : "Modo calmo: Não";
+            b = UIKit.Botao(pai, "Calmo", new Vector2(330, 84), Calmo.Ativo ? Cores.Azul : Cores.Cinza, () =>
+            {
+                Calmo.Experimentar(!Calmo.Ativo);
+                b.Pintar(Calmo.Ativo ? Cores.Azul : Cores.Cinza);
+                var t = b.Conteudo.GetComponentInChildren<TextMeshProUGUI>();
+                if (t != null) t.text = Rotulo();
+            }, Rotulo());
+            ((RectTransform)b.transform).Posicionar(new Vector2(0.5f, 0.5f), new Vector2(330, 84), pos);
         }
 
         static TMP_InputField CampoTexto(Transform pai, string dica, Vector2 ancora, Vector2 tamanho)

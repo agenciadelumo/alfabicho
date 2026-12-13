@@ -17,6 +17,7 @@ namespace JogoDasSilabas
         readonly HashSet<string> faltando = new HashSet<string>();
         readonly float[] amostras = new float[256];
         float duck = 1f;
+        float fatorMusica = 1f; // Modo Calmo: a música de fundo some (ou fica baixa) devagar, sem corte brusco
         float fimVozSimulada; // quando o áudio da voz ainda não existe, simulamos a duração pelo texto
 
         /// <summary>0..1 — intensidade atual da voz (para a boca da Pipoca).</summary>
@@ -46,17 +47,21 @@ namespace JogoDasSilabas
         void Update()
         {
             bool falando = Falando;
-            duck = Mathf.MoveTowards(duck, falando ? 0.3f : 1f, Time.unscaledDeltaTime * (falando ? 4f : 1.5f));
-            musica.volume = Progresso.VolumeMusica * 0.5f * duck;
-            efeitos.volume = Progresso.VolumeEfeitos;
+            bool calmo = Calmo.Ativo;
+            // calmo: a música abaixa mais quando a Pipoca fala e volta mais devagar
+            duck = Mathf.MoveTowards(duck, falando ? (calmo ? 0.15f : 0.3f) : 1f, Time.unscaledDeltaTime * (falando ? 4f : (calmo ? 0.8f : 1.5f)));
+            float alvoMusica = !Calmo.MusicaDeFundo ? 0f : (calmo ? 0.5f : 1f);
+            fatorMusica = Mathf.MoveTowards(fatorMusica, alvoMusica, Time.unscaledDeltaTime * 0.6f);
+            musica.volume = Progresso.VolumeMusica * 0.5f * duck * fatorMusica;
+            efeitos.volume = Progresso.VolumeEfeitos * (Calmo.SonsSuaves ? 0.6f : 1f);
             voz.volume = Progresso.VolumeVoz;
 
             float alvo = 0f;
             if (voz.isPlaying)
             {
 #if UNITY_WEBGL && !UNITY_EDITOR
-                // WebGL não suporta GetOutputData: boca abre e fecha em ritmo de fala.
-                alvo = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 22f);
+                // WebGL não suporta GetOutputData: boca abre e fecha em ritmo de fala (mais devagar no calmo).
+                alvo = BocaSimulada();
 #else
                 voz.GetOutputData(amostras, 0);
                 float soma = 0f;
@@ -66,17 +71,21 @@ namespace JogoDasSilabas
             }
             else if (Time.unscaledTime < fimVozSimulada)
             {
-                alvo = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 22f);
+                alvo = BocaSimulada();
             }
             NivelVoz = Mathf.Lerp(NivelVoz, alvo, Time.unscaledDeltaTime * 25f);
         }
 
-        AudioClip Clip(string caminho)
+        static float BocaSimulada() => Calmo.MenosMovimento
+            ? 0.35f + 0.35f * Mathf.Sin(Time.unscaledTime * 14f)
+            : 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 22f);
+
+        AudioClip Clip(string caminho, bool avisar = true)
         {
             if (string.IsNullOrEmpty(caminho)) return null;
             if (cache.TryGetValue(caminho, out var c)) return c;
             c = Resources.Load<AudioClip>(caminho);
-            if (c == null && faltando.Add(caminho)) Debug.LogWarning($"Som: áudio não encontrado em Resources/{caminho}");
+            if (c == null && avisar && faltando.Add(caminho)) Debug.LogWarning($"Som: áudio não encontrado em Resources/{caminho}");
             cache[caminho] = c;
             return c;
         }
@@ -85,7 +94,14 @@ namespace JogoDasSilabas
 
         public void TocarMusica(string nome)
         {
-            var c = Clip("Musica/" + nome);
+            AudioClip c = null;
+            if (Calmo.Ativo)
+            {
+                // calmo: sem vinheta de vitória (é um estímulo súbito); se existir, a versão calma da trilha
+                if (nome.StartsWith("vinheta")) return;
+                c = Clip("Musica/" + nome + "_calmo", false);
+            }
+            c ??= Clip("Musica/" + nome);
             if (c == null || musica.clip == c && musica.isPlaying) return;
             musica.loop = !nome.StartsWith("vinheta"); // vinheta toca uma vez só (não fica repetindo a cada 8 s)
             musica.clip = c;
@@ -98,9 +114,13 @@ namespace JogoDasSilabas
 
         public void Efeito(string nome, float variarTom = 0.05f)
         {
-            var c = Clip("SFX/" + nome);
+            // calmo: sons de susto não tocam; os outros são sempre iguais (previsíveis) e, se houver, a versão suave
+            if (!Calmo.PodeSom(nome)) return;
+            bool suave = Calmo.SonsSuaves;
+            var c = suave ? Clip("SFX/" + nome + "_suave", false) : null;
+            c ??= Clip("SFX/" + nome);
             if (c == null) return;
-            efeitos.pitch = 1f + Random.Range(-variarTom, variarTom);
+            efeitos.pitch = suave ? 1f : 1f + Random.Range(-variarTom, variarTom);
             efeitos.PlayOneShot(c);
         }
 

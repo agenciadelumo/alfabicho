@@ -67,11 +67,13 @@ namespace JogoDasSilabas
             }
         }
 
-        /// <summary>Experimenta uma língua na tela de criar perfil (null = volta à da criança atual).</summary>
+        /// <summary>
+        /// Experimenta uma língua na tela inicial ou de criar perfil (null = volta à da criança atual).
+        /// Não grava nada: quem desiste e volta não muda a língua do aparelho.
+        /// </summary>
         public static void Experimentar(Lingua? l)
         {
             Previa = l;
-            if (l.HasValue) Padrao = l.Value;
             Interprete.I?.Atualizar();
         }
 

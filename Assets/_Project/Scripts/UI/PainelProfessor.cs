@@ -98,6 +98,45 @@ namespace JogoDasSilabas
             });
         }
 
+        /// <summary>Ajustes do Modo Calmo de uma criança (só adultos chegam aqui).</summary>
+        void MostrarAjustesCalmo(Crianca c)
+        {
+            c.cfgCalmo ??= new ConfigCalmo();
+            var cfg = c.cfgCalmo;
+            Cenario.I?.Definir(null, 0.5f);
+            TrocarTela(tela =>
+            {
+                PosicionarPipoca(new Vector2(0.05f, 0f), 0.4f, true, false);
+                BotaoVoltar(tela, () => MostrarPainelProfessor(c));
+                var painel = Pele.Painel(tela, "Painel", new Vector2(1300, 980), false).rectTransform;
+                painel.Posicionar(new Vector2(0.54f, 0.47f), painel.sizeDelta);
+                var area = tela.rect.size;
+                if (area.x > 0f && area.y > 0f)
+                    painel.localScale = Vector3.one * Mathf.Min(1f, (area.x - 60f) / painel.sizeDelta.x, (area.y - 60f) / painel.sizeDelta.y);
+                var titulo = UIKit.Texto(painel, $"Modo calmo de {c.apelido}", 60, Cores.Contorno);
+                titulo.rectTransform.Posicionar(new Vector2(0.5f, 0.94f), new Vector2(1100, 90));
+
+                void Mudou() { Perfis.Salvar(c); Calmo.Avisar(); }
+                Chave(painel, "Modo calmo ligado", 0.84f, () => c.calmo, v => Calmo.Definir(c, v));
+                Chave(painel, "Menos movimento", 0.75f, () => cfg.menosMovimento, v => { cfg.menosMovimento = v; Mudou(); });
+                Chave(painel, "Sons suaves (sem som de erro)", 0.66f, () => cfg.sonsSuaves, v => { cfg.sonsSuaves = v; Mudou(); });
+                Chave(painel, "Música de fundo", 0.57f, () => cfg.musicaDeFundo, v => { cfg.musicaDeFundo = v; Mudou(); });
+                Chave(painel, "Comemoração simples", 0.48f, () => cfg.comemoracaoSimples, v => { cfg.comemoracaoSimples = v; Mudou(); });
+                Chave(painel, "Perguntar antes dos vídeos", 0.39f, () => cfg.avisarVideos, v => { cfg.avisarVideos = v; Mudou(); });
+                Chave(painel, "Sem pressa (mais tempo)", 0.30f, () => cfg.semPressa, v => { cfg.semPressa = v; Mudou(); });
+                Chave(painel, "Dica já no 1º erro", 0.21f, () => cfg.dicaNoPrimeiroErro, v => { cfg.dicaNoPrimeiroErro = v; Mudou(); });
+
+                var nota = UIKit.Texto(painel,
+                    "Ajustes de conforto e acessibilidade, não são tratamento. Combine com a família e a equipe que acompanha a criança. " +
+                    "As letras, as atividades e o jeito de o jogo medir o aprendizado não mudam.",
+                    28, Cores.Contorno, TextAlignmentOptions.Center);
+                nota.rectTransform.Posicionar(new Vector2(0.5f, 0.08f), new Vector2(1150, 110));
+                nota.enableAutoSizing = true;
+                nota.fontSizeMin = 20;
+                nota.fontSizeMax = 28;
+            });
+        }
+
         static Color CorDominio(float v) =>
             v < 0.5f ? Color.Lerp(Cores.Coral, Cores.Amarelo, v * 2f) : Color.Lerp(Cores.Amarelo, Cores.Acerto, (v - 0.5f) * 2f);
 
@@ -111,7 +150,7 @@ namespace JogoDasSilabas
             string texto =
                 $"<b>{c.apelido}</b>   ·   Nível de escrita estimado: <b>{Dominio.NivelEscrita(c)}</b>" +
                 (string.IsNullOrEmpty(c.sondagem) ? "" : $"  (sondagem: {c.sondagem})") +
-                $"   ·   Versão: <b>{Libras.Nome((Lingua)c.lingua)}</b>\n" +
+                $"   ·   Versão: <b>{Libras.Nome((Lingua)c.lingua)}</b>   ·   Modo calmo: <b>{(c.calmo ? "Sim" : "Não")}</b>\n" +
                 $"Letras amigas: <b>{amigas}/26</b>   ·   Palavras lidas: <b>{c.palavrasLidas}</b>   ·   Letras traçadas: <b>{c.tracados}</b>\n" +
                 $"Tempo de uso: <b>{minutos} min</b>   ·   Dias seguidos: <b>{c.diasSeguidos}</b>   ·   Missões: <b>{c.missoes}</b>   ·   Medalhas: <b>{c.medalhas.Count}</b>\n" +
                 $"Trocas mais frequentes: <b>{confTxt}</b>\n" +
@@ -122,6 +161,10 @@ namespace JogoDasSilabas
             t.rectTransform.sizeDelta = new Vector2(1250, 300);
             t.rectTransform.anchoredPosition = new Vector2(x0, yTopo);
             t.lineSpacing = 8;
+
+            // Modo Calmo da criança: ligar/desligar e ajustar cada item (o autismo é diverso)
+            var calmo = UIKit.Botao(painel, "AjustesCalmo", new Vector2(360, 100), Cores.Azul, () => MostrarAjustesCalmo(c), "Modo calmo…");
+            ((RectTransform)calmo.transform).Posicionar(new Vector2(0.5f, 0.5f), new Vector2(360, 100), new Vector2(painel.sizeDelta.x / 2f - 240f, yTopo - 205f));
 
             var apagar = UIKit.Botao(painel, "ApagarPerfil", new Vector2(360, 100), Cores.Coral, null, "Apagar perfil (segure)");
             ((RectTransform)apagar.transform).Posicionar(new Vector2(0.5f, 0.5f), new Vector2(360, 100), new Vector2(painel.sizeDelta.x / 2f - 240f, yTopo - 90f));

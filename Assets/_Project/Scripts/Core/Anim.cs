@@ -39,6 +39,8 @@ namespace JogoDasSilabas
     /// <summary>
     /// Tweens simples por corrotina (sem dependências externas).
     /// Cada (objeto, canal) só tem uma animação ativa: começar outra interrompe a anterior.
+    /// No Modo Calmo os atalhos ficam suaves sozinhos: nada passa do ponto nem quica, pulos e
+    /// tremidas são bem menores e nada pulsa sem parar (WCAG 2.2.2 e 2.3.3).
     /// </summary>
     public class Anim : MonoBehaviour
     {
@@ -108,20 +110,20 @@ namespace JogoDasSilabas
         public static Coroutine Escala(Transform tr, Vector3 alvo, float dur, Func<float, float> ease = null)
         {
             var ini = tr.localScale;
-            return Rodar(tr, "escala", Interpolar(tr, dur, ease ?? Ease.OutCubic, k => tr.localScale = Vector3.LerpUnclamped(ini, alvo, k)));
+            return Rodar(tr, "escala", Interpolar(tr, dur, Calmo.Suave(ease ?? Ease.OutCubic), k => tr.localScale = Vector3.LerpUnclamped(ini, alvo, k)));
         }
 
         public static Coroutine Mover(RectTransform rt, Vector2 alvo, float dur, Func<float, float> ease = null)
         {
             var ini = rt.anchoredPosition;
-            return Rodar(rt, "mover", Interpolar(rt, dur, ease ?? Ease.OutCubic, k => rt.anchoredPosition = Vector2.LerpUnclamped(ini, alvo, k)));
+            return Rodar(rt, "mover", Interpolar(rt, dur, Calmo.Suave(ease ?? Ease.OutCubic), k => rt.anchoredPosition = Vector2.LerpUnclamped(ini, alvo, k)));
         }
 
         /// <summary>Move até a posição de outro RectTransform (em coordenadas do mundo).</summary>
         public static Coroutine MoverPara(RectTransform rt, RectTransform destino, float dur, Func<float, float> ease = null)
         {
             var ini = rt.position;
-            return Rodar(rt, "mover", Interpolar(rt, dur, ease ?? Ease.OutCubic, k =>
+            return Rodar(rt, "mover", Interpolar(rt, dur, Calmo.Suave(ease ?? Ease.OutCubic), k =>
             {
                 if (destino != null) rt.position = Vector3.LerpUnclamped(ini, destino.position, k);
             }));
@@ -130,7 +132,7 @@ namespace JogoDasSilabas
         public static Coroutine Girar(RectTransform rt, float anguloFinal, float dur, Func<float, float> ease = null)
         {
             float ini = rt.localEulerAngles.z;
-            return Rodar(rt, "girar", Interpolar(rt, dur, ease ?? Ease.OutCubic, k => rt.localEulerAngles = new Vector3(0, 0, Mathf.LerpUnclamped(ini, anguloFinal, k))));
+            return Rodar(rt, "girar", Interpolar(rt, dur, Calmo.Suave(ease ?? Ease.OutCubic), k => rt.localEulerAngles = new Vector3(0, 0, Mathf.LerpUnclamped(ini, anguloFinal, k))));
         }
 
         public static Coroutine Fade(CanvasGroup cg, float alvo, float dur)
@@ -149,30 +151,38 @@ namespace JogoDasSilabas
         static IEnumerator PopRotina(Transform tr, float dur, float atraso)
         {
             if (atraso > 0f) yield return new WaitForSecondsRealtime(atraso);
-            yield return Interpolar(tr, dur, Ease.OutBack, k => tr.localScale = Vector3.one * k);
+            // calmo: cresce devagar até o tamanho certo, sem "estourar" além dele
+            if (Calmo.MenosMovimento) yield return Interpolar(tr, dur * 1.3f, Ease.OutCubic, k => tr.localScale = Vector3.one * k);
+            else yield return Interpolar(tr, dur, Ease.OutBack, k => tr.localScale = Vector3.one * k);
         }
 
-        /// <summary>Pulinho de alegria (squash &amp; stretch).</summary>
-        public static Coroutine Pulo(Transform tr, float forca = 1f)
+        /// <summary>
+        /// Pulinho de alegria (squash &amp; stretch). No Modo Calmo fica bem menor e sem balançar no fim,
+        /// a não ser quando o pulo é informação (sempre = true: o pulinho da datilologia em Libras).
+        /// </summary>
+        public static Coroutine Pulo(Transform tr, float forca = 1f, bool sempre = false)
         {
-            return Rodar(tr, "escala", PuloRotina(tr, forca));
+            bool suave = Calmo.MenosMovimento && !sempre;
+            return Rodar(tr, "escala", PuloRotina(tr, suave ? forca * 0.35f : forca, suave));
         }
 
-        static IEnumerator PuloRotina(Transform tr, float forca)
+        static IEnumerator PuloRotina(Transform tr, float forca, bool suave)
         {
             Vector3 b = Vector3.one;
             yield return Interpolar(tr, 0.08f, Ease.OutCubic, k => tr.localScale = Vector3.Lerp(b, new Vector3(1f + 0.15f * forca, 1f - 0.15f * forca, 1f), k));
             yield return Interpolar(tr, 0.12f, Ease.OutCubic, k => tr.localScale = Vector3.Lerp(new Vector3(1f + 0.15f * forca, 1f - 0.15f * forca, 1f), new Vector3(1f - 0.1f * forca, 1f + 0.18f * forca, 1f), k));
-            yield return Interpolar(tr, 0.35f, Ease.OutElastic, k => tr.localScale = Vector3.LerpUnclamped(new Vector3(1f - 0.1f * forca, 1f + 0.18f * forca, 1f), b, k));
+            yield return Interpolar(tr, 0.35f, suave ? Ease.OutCubic : Ease.OutElastic, k => tr.localScale = Vector3.LerpUnclamped(new Vector3(1f - 0.1f * forca, 1f + 0.18f * forca, 1f), b, k));
         }
 
         /// <summary>Balançar de "não" (erro gentil).</summary>
         public static Coroutine Tremer(RectTransform rt, float amplitude = 18f, float dur = 0.4f)
         {
-            return Rodar(rt, "tremer", TremerRotina(rt, amplitude, dur));
+            // calmo: um "não" lento e pequeno (cerca de 3 vaivéns por segundo), sem sacudir
+            bool suave = Calmo.MenosMovimento;
+            return Rodar(rt, "tremer", TremerRotina(rt, suave ? Mathf.Min(amplitude, 6f) : amplitude, suave ? dur * 1.5f : dur, suave ? 18f : 50f));
         }
 
-        static IEnumerator TremerRotina(RectTransform rt, float amp, float dur)
+        static IEnumerator TremerRotina(RectTransform rt, float amp, float dur, float freq)
         {
             var ini = rt.anchoredPosition;
             float t = 0f;
@@ -180,7 +190,7 @@ namespace JogoDasSilabas
             {
                 t += Time.unscaledDeltaTime;
                 float k = 1f - t / dur;
-                rt.anchoredPosition = ini + new Vector2(Mathf.Sin(t * 50f) * amp * k, 0f);
+                rt.anchoredPosition = ini + new Vector2(Mathf.Sin(t * freq) * amp * k, 0f);
                 yield return null;
             }
             if (rt != null) rt.anchoredPosition = ini;
@@ -189,18 +199,21 @@ namespace JogoDasSilabas
         /// <summary>Pulsa para chamar atenção (dica). Pare com Anim.Parar(tr, "pulsar").</summary>
         public static Coroutine Pulsar(Transform tr, float intensidade = 0.08f, float velocidade = 5f)
         {
-            return Rodar(tr, "pulsar", PulsarRotina(tr, intensidade, velocidade));
+            // calmo: metade da força e da velocidade, e para depois de 2 ciclos (nada se mexe sem fim)
+            if (Calmo.MenosMovimento) return Rodar(tr, "pulsar", PulsarRotina(tr, intensidade * 0.5f, velocidade * 0.5f, 2));
+            return Rodar(tr, "pulsar", PulsarRotina(tr, intensidade, velocidade, 0));
         }
 
-        static IEnumerator PulsarRotina(Transform tr, float intensidade, float velocidade)
+        static IEnumerator PulsarRotina(Transform tr, float intensidade, float velocidade, int ciclos)
         {
-            float t = 0f;
-            while (tr != null)
+            float t = 0f, fim = ciclos > 0 ? ciclos * 2f * Mathf.PI / velocidade : float.MaxValue;
+            while (tr != null && t < fim)
             {
                 t += Time.unscaledDeltaTime;
                 tr.localScale = Vector3.one * (1f + Mathf.Sin(t * velocidade) * intensidade);
                 yield return null;
             }
+            if (tr != null) tr.localScale = Vector3.one;
         }
 
         public static void PararPulsar(Transform tr)

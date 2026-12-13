@@ -68,6 +68,8 @@ namespace JogoDasSilabas
         public int opcoes = 2;            // nº de alternativas (2..4), ajustado pelo motor
         public string sondagem = "";      // nível de escrita estimado na sondagem inicial
         public int lingua;                // Lingua: 0 português, 1 criança surda (Libras + português escrito), 2 aprender Libras
+        public bool calmo;                // Modo Calmo (só "sim/não": nunca guardamos diagnóstico)
+        public ConfigCalmo cfgCalmo = new ConfigCalmo(); // ajustes finos do Modo Calmo (Painel do professor)
         public List<int> recentes = new List<int>(); // últimos acertos (1) e erros (0)
         public List<string> medalhas = new List<string>();
         public List<Habilidade> habilidades = new List<Habilidade>();
@@ -149,7 +151,8 @@ namespace JogoDasSilabas
                 id = Guid.NewGuid().ToString("N").Substring(0, 8),
                 apelido = string.IsNullOrWhiteSpace(apelido) ? (Alfabeto.Get(avatar[0])?.nome ?? "Amigo") : apelido.Trim(),
                 avatar = avatar,
-                lingua = (int)Libras.Padrao, // escolhida na tela de criar perfil
+                lingua = (int)(Libras.Previa ?? Libras.Padrao), // escolhida na tela de criar perfil
+                calmo = Calmo.Previa ?? Calmo.Padrao,
                 criadoDia = Hoje,
                 ultimoDia = -1,
             };
@@ -177,7 +180,10 @@ namespace JogoDasSilabas
             Salvar(c);
             Libras.Previa = null;
             Libras.Padrao = (Lingua)c.lingua;
+            Calmo.Previa = null;
+            Calmo.Padrao = c.calmo;
             Interprete.I?.Atualizar(); // o intérprete de Libras aparece ou some conforme a criança
+            Calmo.Avisar();            // música, cenário e animações se ajustam ao Modo Calmo da criança
             return diaNovo;
         }
 

@@ -67,12 +67,15 @@ namespace JogoDasSilabas
             Perfis.Salvar();
         }
 
-        /// <summary>Vídeo de abertura (dá para pular) e depois a tela de título.</summary>
+        /// <summary>
+        /// Primeiro a tela inicial (Iniciar / Iniciar Libras / Iniciar Modo Calmo). O vídeo de abertura
+        /// só toca depois da escolha, e no Modo Calmo não toca sozinho (nada de estímulo forte logo de cara).
+        /// </summary>
         IEnumerator Inicio()
         {
             Som.I.TocarMusica("tema_menu");
-            yield return Cinema.Tocar(Cinema.Abertura);
             MostrarAbertura();
+            yield break;
         }
 
         void GarantirCamera()

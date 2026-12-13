@@ -285,7 +285,10 @@ namespace JogoDasSilabas
                 Nivelador(painel, "Música", 0.79f, () => Progresso.VolumeMusica, v => Progresso.VolumeMusica = v);
                 Nivelador(painel, "Efeitos", 0.68f, () => Progresso.VolumeEfeitos, v => Progresso.VolumeEfeitos = v);
                 Nivelador(painel, "Voz", 0.57f, () => Progresso.VolumeVoz, v => Progresso.VolumeVoz = v);
-                Chave(painel, "Modo calmo (sem pressa)", 0.46f, () => Progresso.ModoCalmo, v => Progresso.ModoCalmo = v);
+                // Modo Calmo (TEA) da criança atual e a antiga chave "sem pressa" (vale para o aparelho todo)
+                ChaveMeia(painel, "Modo calmo (TEA)", 0.27f, 0.46f, () => Perfis.AtualSeHouver?.calmo ?? Calmo.Padrao,
+                    v => Calmo.Definir(Perfis.AtualSeHouver, v));
+                ChaveMeia(painel, "Sem pressa", 0.73f, 0.46f, () => Progresso.ModoCalmo, v => Progresso.ModoCalmo = v);
                 // versão do jogo da criança atual: Português, Libras (surdo) ou Aprender Libras
                 var nome = Perfis.AtualSeHouver?.apelido;
                 var rotLingua = UIKit.Texto(painel, nome != null ? $"Língua de {nome}:" : "Língua:", 40, Cores.Contorno);
@@ -350,6 +353,25 @@ namespace JogoDasSilabas
                 for (int i = 0; i <= passos; i++) blocos[i].Pintar(i <= atual && atual > 0 && i > 0 ? Cores.Azul : (i == 0 && atual == 0 ? Cores.Coral : Cores.Cinza));
             }
             Pintar();
+        }
+
+        /// <summary>Chave Sim/Não ocupando meia linha (duas chaves lado a lado).</summary>
+        void ChaveMeia(RectTransform pai, string rotulo, float x, float y, Func<bool> ler, Action<bool> gravar)
+        {
+            var t = UIKit.Texto(pai, rotulo, 44, Cores.Contorno, TextAlignmentOptions.Right);
+            t.rectTransform.Posicionar(new Vector2(x - 0.07f, y), new Vector2(380, 80));
+            t.enableAutoSizing = true;
+            t.fontSizeMin = 26;
+            t.fontSizeMax = 44;
+            Botao b = null;
+            b = UIKit.Botao(pai, rotulo, new Vector2(170, 90), ler() ? Cores.Acerto : Cores.Cinza, () =>
+            {
+                gravar(!ler());
+                PlayerPrefs.Save();
+                b.Pintar(ler() ? Cores.Acerto : Cores.Cinza);
+                b.face.GetComponentInChildren<TextMeshProUGUI>().text = ler() ? "Sim" : "Não";
+            }, ler() ? "Sim" : "Não");
+            ((RectTransform)b.transform).Posicionar(new Vector2(x + 0.15f, y), new Vector2(170, 90));
         }
 
         void Chave(RectTransform pai, string rotulo, float y, Func<bool> ler, Action<bool> gravar)

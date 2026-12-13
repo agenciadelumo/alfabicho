@@ -141,7 +141,7 @@ namespace JogoDasSilabas
                 letraMao.text = letras[i].ToString();
                 letraMao.enabled = true;
                 // letra repetida (ex.: "ARARA" não, mas "OSSO" sim): um pulinho mostra que é outra mão
-                Anim.Pulo(mao.rectTransform, 0.35f);
+                Anim.Pulo(mao.rectTransform, 0.35f, true); // é informação (letra repetida): vale também no Modo Calmo
                 yield return new WaitForSecondsRealtime(por);
             }
             yield return new WaitForSecondsRealtime(0.25f);

@@ -65,7 +65,9 @@ namespace JogoDasSilabas
                 inicioRodada = Time.unscaledTime;
                 yield return Rodada(i);
                 MarcarProgresso(i + 1);
-                yield return new WaitForSecondsRealtime(0.5f);
+                // calmo: mais tempo entre as rodadas e a área some devagar (sem sumiço brusco)
+                if (global::JogoDasSilabas.Calmo.MenosMovimento) yield return SumirArea(1.0f);
+                else yield return new WaitForSecondsRealtime(0.5f);
                 UIKit.Limpar(area);
                 LimparSoltas();
             }
@@ -157,6 +159,16 @@ namespace JogoDasSilabas
         /// <summary>Chamado uma vez antes da primeira rodada (sortear palavras etc.).</summary>
         protected virtual void Preparar() { }
 
+        IEnumerator SumirArea(float dur)
+        {
+            if (area == null) yield break;
+            if (!area.TryGetComponent<CanvasGroup>(out var cg)) cg = area.gameObject.AddComponent<CanvasGroup>();
+            yield return new WaitForSecondsRealtime(dur * 0.4f);
+            if (cg == null) yield break;
+            yield return Anim.Fade(cg, 0f, dur * 0.6f);
+            if (cg != null) cg.alpha = 1f; // a área volta visível (vazia) para a próxima rodada
+        }
+
         protected abstract IEnumerator Rodada(int indice);
 
         /// <summary>Botão "ouvir" (alto-falante): repete o áudio da rodada.</summary>
@@ -174,9 +186,16 @@ namespace JogoDasSilabas
         protected IEnumerator Acertou(RectTransform onde = null)
         {
             Som.I.Efeito("acerto", 0f);
-            if (onde != null) Efeitos.Brilho(onde);
+            bool simples = global::JogoDasSilabas.Calmo.ComemoracaoSimples;
+            if (onde != null && !simples) Efeitos.Brilho(onde);
             if (Libras.Surdo) Clarao.Mostrar(jogo.CamadaEfeitos, Cores.Acerto, onde); // retorno que se vê (o "plim" não é ouvido)
             Pipoca.Comemorar();
+            if (simples)
+            {
+                // calmo: o elogio é sempre o mesmo (previsível) e não fala de velocidade
+                yield return Pipoca.Dizer("acerto_2", Pipoca.Joinha);
+                yield break;
+            }
             int i;
             do i = UnityEngine.Random.Range(1, 6); while (i == ultimoAcerto);
             ultimoAcerto = i;
@@ -193,7 +212,8 @@ namespace JogoDasSilabas
             if (Libras.Surdo) Clarao.Mostrar(jogo.CamadaEfeitos, Cores.Coral, null, 0.16f);
             Pipoca.Pensar();
             Pipoca.DizerSemEsperar(errosNaRodada >= 3 ? "erro_3" : "erro_" + Mathf.Clamp(errosNaRodada, 1, 2), Pipoca.Pensando);
-            return errosNaRodada >= 2;
+            // a dica pode vir já no 1º erro (ajuste do adulto no Modo Calmo); o registro no motor é o mesmo
+            return errosNaRodada >= (global::JogoDasSilabas.Calmo.DicaNoPrimeiroErro ? 1 : 2);
         }
 
         // ---------- utilidades comuns ----------
@@ -268,7 +288,8 @@ namespace JogoDasSilabas
             yield return Som.I.FalarEEsperar(p.audio, p.texto);
         }
 
-        protected float Calmo(float normal) => Progresso.ModoCalmo ? normal * 1.6f : normal;
+        /// <summary>Tempo para agir: maior no Modo Calmo (2,5×) e na chave "sem pressa" (1,6×).</summary>
+        protected float Calmo(float normal) => global::JogoDasSilabas.Calmo.Tempo(normal);
     }
 
     /// <summary>
