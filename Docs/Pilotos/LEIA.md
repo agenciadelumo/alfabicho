@@ -71,3 +71,7 @@ B de Bia, de baleia, B!
 Eu sou a Bia, a baleia!
 Eu sou a letra B!
 ```
+
+## Decisão depois dos pilotos (13/12/2026)
+
+A produção passa a ser toda no ElevenLabs: Nano Banana 3 para imagens e animações, HappyWan para vídeos, Music v2.5, Nandinha e Sound Effects. Os pilotos de arte foram feitos no Higgsfield e servem de referência de estilo. Orçamento em `Docs/PROPOSTA_v2.md` ("Orçamento de créditos do ElevenLabs").

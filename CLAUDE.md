@@ -1,0 +1,43 @@
+# Alfabicho: regras do projeto
+
+Jogo de alfabetização em pt-BR da Delumo. Unity 6.6 (6000.6.4f1), Built-in, uGUI por código.
+Publicado em alfabicho.com.br/jogar. Um push na `main` que mexa em `Assets/`, `Packages/`,
+`ProjectSettings/` ou `site/` compila no GitHub Actions e publica na Vercel na hora.
+
+## Ferramentas de geração (definido pela Delumo em 13/12/2026)
+
+**Tudo é gerado no ElevenLabs** (conector "ElevenLabs Completo"): imagens, animações, vídeos, trilha, locução e efeitos. O Higgsfield não é mais usado para produzir. Os créditos saem de uma conta só, que precisa de plano pago para uso comercial.
+
+| O quê | Modelo no ElevenLabs | Observações |
+|---|---|---|
+| Imagens e animações | Nano Banana 3, `gemini-nano-banana-3` | Fichas, poses, folhas de bocas e quadros de animação (animados no Unity). Também cenários, figuras de palavras, ícones e kit de interface. Padrão 2K, cenários em 4K. Sprites com `background: transparent`. Sempre ligar a ficha aprovada na porta `images`. |
+| Vídeos | HappyWan, `happy-wan` | 1080p, 16:9, o mesmo modelo dos vídeos que já estão no jogo. `generate_audio: false`, porque música, efeitos e voz vêm do jogo. O primeiro quadro (`start_frame`) não combina com `reference_images`. Por isso o Nano Banana 3 faz o primeiro quadro (o bicho na cena, a partir da ficha), e o HappyWan anima a partir dele. No prompt, só movimento e câmera, com "no voice lines, no background music, one continuous take". |
+| Músicas | ElevenLabs Music v2.5, `eleven_music_v2_5` | Letra escrita por pessoa (`lyrics_type: custom`). |
+| Locução | Nandinha (`2X9Z76WMMBAwEqPIZQjd`), `eleven_multilingual_v2` | Áudio processado como em `montar_voz` (loudnorm −16 LUFS, MP3 mono 96k). |
+| Efeitos | ElevenLabs Sound Effects v3, `eleven_text_to_sound_v3` | No Modo Calmo, sons suaves. |
+
+- Outro modelo só com autorização da Delumo.
+- Antes de gerar em lote, confira o custo no primeiro item. O app mostra o preço antes de gerar.
+- **Libras nunca por IA.** Nenhum gerador (HappyWan, Nano Banana 3 ou qualquer outro) cria, anima ou corrige sinais, mãos ou rosto de intérprete. Libras só com VLibras (glosas fixas revisadas) ou sinalizante surdo humano.
+- **Não usar HeyGen**, nem os avatares da HeyGen que aparecem dentro do ElevenLabs.
+
+## O que não muda sem autorização da Delumo
+
+Não mexer, sem autorização, em:
+- pedagogia e ordem das letras;
+- motor adaptativo (`Dominio`, `Progresso`, BKT, `Banco`);
+- atividades;
+- regras de Libras;
+- voz Nandinha;
+- privacidade e funcionamento offline.
+
+O Modo Calmo (TEA) muda só a apresentação.
+
+## Como trabalhar
+
+- Commits pequenos, com mensagem em português.
+- Plano antes de mudanças grandes.
+- Gamebook regenerado no fim de cada fase.
+- Unity 6.6: API obsoleta é erro de compilação.
+  - Usar `TryGetComponent`, nunca `GetComponent<T>() ?? AddComponent<T>()` (fake-null da Unity).
+  - Dentro das subclasses de `ModoBase`, escrever `global::JogoDasSilabas.Calmo`, porque o nome colide com `ModoBase.Calmo(float)`.

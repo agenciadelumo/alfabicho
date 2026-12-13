@@ -2,6 +2,8 @@
 
 Este documento junta três coisas: a pesquisa feita por área, com as fontes de cada afirmação; as decisões já tomadas; e os pilotos de produção feitos hoje (em `Docs/Pilotos/`). Ele substitui as propostas separadas de cada área. A regra do projeto é esta: toda música, todo jogo e todo ensinamento do Alfabicho deve se apoiar em fontes confiáveis listadas aqui. Uma fonte marcada como "não conferida" só pode ser citada no site, no app ou na divulgação depois que uma pessoa abrir a fonte e confirmar o conteúdo (ver "Nota sobre as fontes", no fim).
 
+> **Atualização de 13/12/2026: tudo é gerado no ElevenLabs.** Imagens e animações saem do Nano Banana 3, os vídeos do HappyWan (o mesmo modelo dos vídeos que já estão no jogo), e as músicas, a locução da Nandinha e os efeitos também. O Higgsfield não é mais usado para produzir. Onde este documento ainda fala em Higgsfield, Kling, Seedance ou 3D Jutsu, vale esta decisão. Os créditos do projeto estão em "Orçamento de créditos do ElevenLabs", logo depois da tabela de compras. As regras para quem gera estão em `CLAUDE.md`.
+
 **Como ler as marcas:** **[Feito]** já está no jogo ou nos pilotos · **[Decidido]** não volta à discussão · **[A fazer]** decidido, falta executar · **[Recomendado]** proposta da pesquisa, aguarda sua aprovação · **[A decidir]** depende de uma das "Perguntas em aberto".
 
 ## Resumo em 10 linhas
@@ -11,10 +13,10 @@ Este documento junta três coisas: a pesquisa feita por área, com as fontes de 
 3. A vaca se chama Valu, com voz e sinal regravados. O bordão "Valeu, Valu" fica de fora, porque o VLibras o traduz como VALER.
 4. Mantemos 25 dos 26 bichos e o yak no Y. Sugerimos "o iaque/yak" e um novo nome para o quati Quico. Nenhuma troca acontece antes do teste de nomeação de figuras com crianças.
 5. A Libras nunca usa sinais gerados por IA. Fase 0 já (revisão surda e VLibras regravado), Fase 1 com tradutor-ator surdo (R$ 35–90 mil, ainda sem orçamento) e Fase 2 opcional com captura de movimento (R$ 100–300 mil).
-6. As fichas de personagem saem do Nano Banana 3 no Higgsfield (0,75 crédito por imagem 2K), que venceu o Nano Banana Pro e o Seedream 5 Pro.
+6. Imagens e animações saem do Nano Banana 3, que venceu o Nano Banana Pro e o Seedream 5 Pro no piloto. Os vídeos saem do HappyWan. Os dois rodam no ElevenLabs.
 7. O bicho fala no mapa com uma folha de 8 bocas e sincronia labial no próprio jogo, usando o tempo das palavras que o ElevenLabs devolve. É barato, funciona offline, é leve e pode ficar parado no Modo Calmo.
 8. As 26 músicas saem do ElevenLabs Music v2.5 com plano pago: o saldo acabou no piloto, e o plano pago é exigido para uso comercial. O Suno serve só para teste A/B, e as letras têm autor humano.
-9. No Higgsfield, o piloto de cenários e vídeos usa os ~154 créditos atuais mais uma recarga (US$ 40 por 500 créditos). Plano só depois do piloto.
+9. Tudo é gerado numa conta só, a do ElevenLabs. O projeto todo pede cerca de 600 mil créditos, ou seja, 1 mês do plano Pro (US$ 99). O Higgsfield não precisa de recarga.
 10. O jogo fica no Unity 6.6 com Built-in, na versão travada, sem plugin pago, offline e sem chamadas externas. O Blender entra só se for necessário. A voz da tutora é a Nandinha, e a HeyGen fica de fora.
 
 ## O que já foi feito
@@ -42,10 +44,7 @@ Esta tabela junta as tabelas das sete áreas. Os valores são estimativas da pes
 
 | Item | Para quê | Custo | Quando | Obrigatório? |
 |---|---|---|---|---|
-| **ElevenLabs, plano pago.** Recomendado: Creator. Mínimo: Starter, que pela pesquisa não permite publicar em streaming. Pro só se houver muitas refações. | As 26 músicas (~30 mil créditos para uma versão de cada, mais as refações; no projeto todo, perto de 300 mil créditos), as versões calmas, os efeitos sonoros suaves e o tema calmo do menu, as falas com o tempo das palavras (bocas), as falas novas (o yak, o novo nome do quati) e o **uso comercial** | Creator: US$ 22/mês (121 mil créditos). Starter: US$ 6/mês (30 mil). Pro: US$ 99/mês (600 mil). | Já: o saldo acabou no piloto, e a 2ª versão da Bia falhou | **Sim** |
-| **Higgsfield, recarga.** Saldo atual: ~154 créditos, plano "standby". | Piloto do Rio das Bolhas e do 1º vídeo de chegada; fichas e bocas dos bichos (~39 créditos sem refações; ~245 para os 27 personagens com refações); ícones da agenda visual do Modo Calmo | US$ 40 por 500 créditos, válidos por 90 dias | Agora, para o piloto | **Sim**, para o piloto |
-| Higgsfield PLUS anual | Produzir as 26 fichas, os cenários e os vídeos de chegada (~1.100 créditos só nos vídeos em 720p) | US$ 29/mês, com 1.000 créditos/mês | Só depois do piloto. Não assinar só por causa da promoção que vence em 14/12/2026. | A decidir |
-| Higgsfield ULTRA | Fase de vídeo, se o volume pedir | US$ 59/mês (anual) a US$ 129/mês (mensal), com 3.000 créditos/mês | Só se a fase de vídeo pedir | Não |
+| **ElevenLabs, plano pago.** Recomendado: 1 mês de Pro para a produção pesada, depois Creator (ou cancelar). | Tudo o que é gerado: as 26 músicas e as versões calmas, as imagens e animações (Nano Banana 3), os vídeos (HappyWan), as falas novas da Nandinha, os efeitos suaves e o **uso comercial**. A conta está em "Orçamento de créditos do ElevenLabs". | Pro: US$ 99/mês (600 mil créditos). Creator: US$ 22/mês (121 mil). | Primeiro 1 mês de Creator para medir o custo real de 1 imagem, 1 vídeo e 1 música; o Pro quando letras e roteiro estiverem congelados | **Sim** |
 | **Libras humana, Fase 0** | Revisão surda dos 225 vídeos atuais; regravar o VLibras na taxa de quadros nativa | Sem valor confirmado. Referência: ~R$ 144/h por profissional (Febrapils, abr/2025). O VLibras é gratuito. | Já | **Sim** |
 | **Libras humana, Fase 1** | Tradutor-ator surdo filmado em chroma para todas as falas, com equipe surda (inclui os sinais-nome dos 26 personagens), cessão de imagem, estúdio, edição, revisor e teste com crianças surdas | R$ 35–90 mil (estimativa; pedir 3 cotações) | Depois de congelar nomes e roteiro | **Sim** (decidido; falta orçamento) |
 | Libras humana, músicas | Tradução artística das 26 músicas por artista surdo, gravada junto com a Fase 1 | R$ 8–26 mil, à parte da Fase 1 | Junto com a Fase 1 | A decidir. Sem ela, as músicas ficam com o VLibras como reserva. |
@@ -75,6 +74,33 @@ Esta tabela junta as tabelas das sete áreas. Os valores são estimativas da pes
 - HeyGen, inclusive os avatares dela que aparecem dentro do ElevenLabs.
 - Suno Premier (US$ 30/mês): a produção fica no ElevenLabs, e o Suno serve só para o teste A/B.
 - Certificação IBCCES: é para organizações, não para jogos.
+- Higgsfield (recarga, PLUS e ULTRA), Kling, Seedance e MAGI-2: tudo agora é gerado no ElevenLabs. Os ~154 créditos que sobraram no Higgsfield não precisam ser usados.
+
+### Orçamento de créditos do ElevenLabs (projeto todo)
+
+O ElevenLabs não publica tabela de preço para imagem e vídeo: o app mostra o custo antes de cada geração. Por isso, música e locução usam o que medimos no piloto, e imagem e vídeo usam faixas tiradas de fontes externas que discordam entre si. Antes de gerar em lote, confira o custo do primeiro item.
+
+| Item | Quantidade | Custo unitário | Créditos |
+|---|---|---|---|
+| Músicas por letra | 26 × 75 s, versão normal + calma, cerca de 3 tentativas cada | 15 créditos/s (**medido**: 75 s = 1.125) | ~175 mil |
+| Falas novas da Nandinha | ~100 falas (filminho, yak, novo nome do quati, Modo Calmo, refações) | ~1 crédito por caractere (**medido**: uma fala = 44) | ~15 mil |
+| Efeitos suaves | ~30 efeitos, cerca de 3 tentativas cada | estimado | ~20 mil |
+| Imagens e animações (Nano Banana 3) | 27 fichas, 27 folhas de bocas, 9 primeiros quadros de vídeo, ~10 ícones da agenda visual e 8 cenários: ~80 imagens, cerca de 3 tentativas cada | ~300 a 1.000 créditos por imagem (estimado) | ~75 a 240 mil |
+| Vídeos novos (HappyWan, 1080p) | refazer os 9 vídeos atuais (60 s no total) com a arte nova, cerca de 3 tentativas cada | ~500 a 2.500 créditos/s (estimado; as fontes discordam muito) | ~90 a 450 mil |
+| **Total** | | | **~375 a 900 mil; conta central: ~600 mil** |
+
+- **O que comprar:** 1 mês de Pro (US$ 99, 600 mil créditos) cobre a conta central. Se os vídeos saírem no custo mais alto, são 2 meses de Pro (US$ 198).
+- **Sem refazer os vídeos:** os 9 vídeos atuais já são do HappyWan. Se a arte nova não mudar o visual, o total cai para ~285 a 450 mil, e 1 mês de Pro sobra.
+- **Para não perder créditos:** pela pesquisa, créditos não usados se perdem ao cancelar ou baixar de plano. Assine o Pro só quando letras, falas e roteiro estiverem prontos para gerar de uma vez.
+- **Não entra nesta conta:** a Libras, que é feita por pessoas (Fases 0 e 1), e as revisões humanas (fonoaudióloga, pedagoga, validação do Modo Calmo).
+
+Fontes do orçamento:
+- Piloto do Alfabicho (13/12/2026): música e fala medidas no ElevenLabs. Conferida.
+- Planos (Creator 121 mil créditos, Pro 600 mil, Scale 1,8 milhão) — https://elevenlabs.io/sv/pricing — não conferida (veio de resultado de busca).
+- Faixas de custo de imagem e vídeo, de fontes externas que discordam entre si:
+  - https://www.therundown.ai/tools/elevenlabs-image-video — não conferida;
+  - https://stratara.ai/agent-notes/what-a-seedance-2-5-take-cost-in-elevenlabs-image-video-oct-nov-2026-720p-moved-in-an-evening-480p-held-at-0-21-a-second/ — não conferida;
+  - https://ai.plainenglish.io/elevenlabs-in-2026-the-shared-credit-pool-that-turns-121-000-credits-into-one-afternoon-0511c5c35081 — não conferida.
 
 ---
 
@@ -171,7 +197,7 @@ Hoje nenhum avatar faz Libras com movimentos perfeitos. O padrão de qualidade �
 ### O que decidimos / recomendamos
 
 1. **[Decidido] Nunca usar sinais gerados por IA. Hand Talk e Rybená estão descartados.**
-   - Fica proibido usar tradução automática de português para Libras, geradores de sinais a partir de texto e ferramentas de vídeo ou imagem por IA para criar ou "corrigir" mãos e rosto (HeyGen, Higgsfield, Veo, Kling, Nano Banana).
+   - Fica proibido usar tradução automática de português para Libras, geradores de sinais a partir de texto e ferramentas de vídeo ou imagem por IA para criar ou "corrigir" mãos e rosto (HeyGen, Higgsfield, Veo, Kling, Nano Banana, HappyWan e qualquer gerador do ElevenLabs).
    - Pode: cortar, corrigir cor e recortar o fundo verde do jeito tradicional.
 
    *Por quê:* a IA inventa ou deforma as configurações de mão e as expressões do rosto, que fazem parte da gramática da Libras. Hand Talk e Rybená traduzem por IA e precisam de internet, o que fere as regras de funcionamento offline e de privacidade.
@@ -433,8 +459,8 @@ Os planos estão na tabela de compras (ElevenLabs Creator recomendado; Starter c
    A pesquisa apostava só na IA, mas a checagem mostrou que o Nano Banana 3 não separa camadas nas ferramentas que temos.
 
 4. **[A fazer] Vídeos de chegada: a imagem aprovada do bairro é o primeiro quadro, e as fichas servem de referência.**
-   - Só o Seedance 2.5 e o Kling 4.0 aceitam as duas coisas juntas.
-   - O rascunho sai no Kling (18,75 créditos por 5 s) e a versão final no Seedance (42 créditos por 6 s em 720p).
+   - **[Decidido]** O vídeo sai do HappyWan, no ElevenLabs, o mesmo modelo dos 9 vídeos atuais.
+   - No HappyWan, o primeiro quadro não combina com imagens de referência. Por isso o Nano Banana 3 faz o primeiro quadro (o bicho no bairro, a partir da ficha aprovada), e o HappyWan anima a partir dele.
    - O som do gerador fica desligado, porque a música e os efeitos são do jogo.
    - No Modo Calmo, o vídeo só toca depois da pergunta, como já foi decidido.
 
@@ -445,11 +471,7 @@ Os planos estão na tabela de compras (ElevenLabs Creator recomendado; Starter c
 
    A pesquisa partia de personagens 3D, mas com a boca resolvida em 2D o Blender só entra se for necessário.
 
-6. **[A fazer] Créditos: fazer o piloto com o saldo atual mais uma recarga e assinar plano só depois.**
-   - O Higgsfield tem cerca de 154 créditos no plano "standby". Isso cobre as imagens, mas não os vídeos (cerca de 1.100 créditos em 720p).
-   - Uma recarga de 500 créditos (US$ 40) deve bastar para o piloto.
-   - Não vale assinar plano anual por causa da promoção que vence em 14/12/2026.
-   - Também é preciso o plano pago do ElevenLabs, que é exigido para uso comercial e cujo saldo acabou no piloto da música.
+6. **[Decidido] Créditos: uma conta só, a do ElevenLabs.** Ver "Orçamento de créditos do ElevenLabs" no começo do documento. O Higgsfield não precisa de recarga nem de plano.
 
 7. **[Decidido] Jogo leve e sem internet durante a partida.** O jogo continua no Unity 6.6 com o modo gráfico Built-in, sempre na mesma versão, e sem nenhum plugin pago. Se houver personagem 3D, ele tem até 2 MB e nenhum pelo de verdade. Os vídeos ficam fora do pacote inicial e só carregam quando tocam, como os atuais. Isso protege o PC da escola, o projetor e o tablet, e cumpre a regra de privacidade e de funcionar sem internet.
 
@@ -462,7 +484,9 @@ Os planos estão na tabela de compras (ElevenLabs Creator recomendado; Starter c
 
 ### Custos
 
-Os planos e a recarga estão na tabela de compras. O custo por peça no Higgsfield é este:
+> Esta tabela é da pesquisa, com preços do Higgsfield. Com a decisão de gerar tudo no ElevenLabs, vale o "Orçamento de créditos do ElevenLabs". A tabela fica só para comparação.
+
+O custo por peça no Higgsfield era este:
 
 | Peça | Custo | Situação |
 |---|---|---|
@@ -655,8 +679,8 @@ Tudo o que esta área usa é grátis: Unity Personal, Animator, Timeline, Cinema
    - Testar os recursos de seções, de refazer só um trecho e de separar a voz.
    - Depois, escrever as outras 25 letras, com autor humano e contrato de cessão, e gerar as versões finais no plano pago.
 6. **Rodar o piloto visual.**
-   - Recarregar o Higgsfield (US$ 40).
-   - Fazer o piloto do Rio das Bolhas (Nano Banana 3 × 3D Jutsu) e de um vídeo de chegada (rascunho no Kling, final no Seedance).
+   - Assinar 1 mês de Creator no ElevenLabs e medir o custo real de 1 imagem (Nano Banana 3), 1 vídeo (HappyWan) e 1 música.
+   - Fazer o piloto do Rio das Bolhas e de um vídeo de chegada no ElevenLabs.
    - Medir o desempenho no PC mais fraco, no projetor e no tablet.
    - Só então escolher um plano.
 7. **Completar no jogo os ajustes decididos do Modo Calmo.** O cartão antes dos vídeos, a comemoração simples e o movimento reduzido já estão no jogo.
@@ -697,7 +721,7 @@ Tudo o que esta área usa é grátis: Unity Personal, Animator, Timeline, Cinema
    - Qual é o PC de escola mais fraco em que o jogo precisa rodar (processador, placa de vídeo e memória)?
 6. **Contas e teto de gasto.**
    - Qual é o plano da Delumo hoje no ElevenLabs? As músicas serão publicadas fora do jogo (YouTube, Spotify, apresentações em escolas)? Isso decide entre Starter e Creator e o cuidado com a exceção "Studio Games".
-   - No Higgsfield, qual área de trabalho usar (~154 créditos, "standby", ou 1,75 crédito, "ultra") e qual é o teto de gasto por mês (só recargas ou plano)?
+   - Qual é o teto de gasto por mês no ElevenLabs (Creator, US$ 22, ou Pro, US$ 99)?
 7. **Bichos e vozes.**
    - Aprova trocar o nome do quati Quico? Se sim, preparo 3 opções com Q, com som diferente de "Kiko" e já testadas no VLibras.
    - Na correção do yak, a Yuki continua menina ("Eu sou a Yuki, o yak!") ou vira menino ("Eu sou o Yuki, o yak!")?

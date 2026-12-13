@@ -606,8 +606,11 @@ Inventário de arte
 ------------------
   - 26 bichos-letra, 9 poses da Pipoca, 104 figuras de palavras, 8 cenários,
     kit de interface, logo e ícone do app.
-  - Ferramenta: Higgsfield (Nano Banana 3). Animações feitas por código no
-    Unity.
+  - Ferramenta: Nano Banana 3 (as primeiras artes no Higgsfield; as novas no
+    ElevenLabs). Animações feitas por código no Unity, com quadros e folhas de
+    bocas do Nano Banana 3.
+  - Vídeos: HappyWan, no ElevenLabs. Tudo o que é gerado daqui em diante sai
+    do ElevenLabs.
 
 ==============================================================================
 CAPÍTULO 14 - ÁUDIO: VOZ, MÚSICA E EFEITOS
@@ -622,14 +625,14 @@ silábicas (ma-me-mi-mo-mu), cada palavra inteira, soletrada ("pi · pó · ca..
 Pipoca!") e sílaba por sílaba, e as falas da Pipoca. A música abaixa durante
 as falas.
 
-Música (ElevenLabs Music, via Higgsfield)
------------------------------------------
+Música (ElevenLabs Music)
+-------------------------
   - tema_menu: tema do menu, em loop.
   - trilha_jogo: trilha calma das brincadeiras, em loop.
   - vinheta_vitoria: vinheta curta de vitória.
 
-Efeitos sonoros (Mirelo, via Higgsfield)
-----------------------------------------
+Efeitos sonoros (os atuais do Mirelo, via Higgsfield; os novos do ElevenLabs Sound Effects)
+-------------------------------------------------------------------------------------------
   acerto, botao, carta_virar, confete, encaixe, erro, estrela,
   nivel_liberado, pegar_peca, pipoca_pulo, pipoca_risada, roleta_girando,
   roleta_para, silaba_pega, silaba_sai_buraco, transicao.

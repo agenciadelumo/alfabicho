@@ -75,10 +75,11 @@ Perfis → Vila (mapa das regiões, com o anel de domínio de cada letra) → Ca
 O **Painel do Professor** (segurar 3 segundos para abrir) mostra o mapa de calor de domínio por letra e por criança, os pares de confusão, o tempo de uso e o nível estimado.
 
 ## 7. Arte e áudio
-- Arte (Higgsfield, Nano Banana 3): 26 bichos, Pipoca, 104 figuras de palavras, cenários das regiões e um kit de interface (painéis, botões, molduras, ícones). O kit segue o método da skill SpriteCook: conceito da tela → folhas de componentes → recorte e 9-slice.
+- Arte (Nano Banana 3; as primeiras no Higgsfield, as novas no ElevenLabs): 26 bichos, Pipoca, 104 figuras de palavras, cenários das regiões e um kit de interface (painéis, botões, molduras, ícones). O kit segue o método da skill SpriteCook: conceito da tela → folhas de componentes → recorte e 9-slice.
 - Animação: no Unity, respiração, pulo, piscar, achatar e esticar, boca no ritmo da voz, confete e desfile. Mais um vídeo de abertura gerado por IA.
 - Voz (ElevenLabs, pt-BR): apresentação e som de cada letra, famílias silábicas (ma-me-mi-mo-mu) e palavras soletradas ("pi · pó · ca... Pipoca!").
-- Música e efeitos: Higgsfield (ElevenLabs Music e Mirelo).
+- Música e efeitos: ElevenLabs (Music v2.5 e Sound Effects). Os efeitos atuais vieram do Mirelo, via Higgsfield.
+- Vídeos: HappyWan, no ElevenLabs (os atuais e os novos). Tudo o que é gerado daqui em diante sai do ElevenLabs (ver `CLAUDE.md`).
 
 ## 8. Versões em Libras (inclusão de crianças surdas)
 Cada criança escolhe a versão do jogo ao criar o perfil (dá para trocar nas Opções; o Painel do Professor mostra qual é):
