@@ -44,7 +44,7 @@ Our questions:
 1. Can you approve this use in writing? We are happy to send screenshots, a test build or our privacy notice if that helps.
 2. We understand the Startup Grants do not cover projects for children. Is there another program (startup, education or accessibility) that could support a children's literacy product like ours?
 3. Our founder also runs a registered Brazilian nonprofit, Amigos do Castelinho (amigosdocastelinho.org.br). We would like the nonprofit to distribute a free edition of the game to public schools and to deaf and autistic children. That edition would reuse content that Delumo generates on its own paid plan. Would the same approval cover that free edition, or does the nonprofit need its own request? And could the nonprofit apply to the Impact Program for its own mission-related content (never for Delumo's commercial product)?
-4. We plan to subscribe to the Pro plan and use Eleven Music. We understand our game currently qualifies as an Indie Game under the Music Terms. Please let us know if you see it differently.
+4. Our workspace is currently on Pay As You Go, and the narration already in the game was generated with those paid credits. Please confirm that this content is covered by a commercial license. Once approved, we plan to subscribe to the Creator plan and then the Pro plan, and to use Eleven Music. We understand our game currently qualifies as an Indie Game under the Music Terms. Please let us know if you see it differently.
 
 Thank you very much.
 
