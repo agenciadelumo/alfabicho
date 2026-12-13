@@ -20,6 +20,7 @@ Publicado em alfabicho.com.br/jogar. Um push na `main` que mexa em `Assets/`, `P
 - Antes de gerar em lote, confira o custo no primeiro item. O app mostra o preço antes de gerar.
 - **Libras nunca por IA.** Nenhum gerador (HappyWan, Nano Banana 3 ou qualquer outro) cria, anima ou corrige sinais, mãos ou rosto de intérprete. Libras só com VLibras (glosas fixas revisadas) ou sinalizante surdo humano.
 - **Não usar HeyGen**, nem os avatares da HeyGen que aparecem dentro do ElevenLabs.
+- **Produto para crianças:** a Política de Uso do ElevenLabs proíbe produtos para menores de 18 anos sem aprovação por escrito. O pedido está em `Docs/Pedido_aprovacao_ElevenLabs.md` (enviado? ver o arquivo). Sem essa aprovação registrada lá, não gerar conteúdo novo para o jogo no ElevenLabs.
 
 ## O que não muda sem autorização da Delumo
 
