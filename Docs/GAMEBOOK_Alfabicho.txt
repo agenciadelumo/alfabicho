@@ -59,7 +59,7 @@ CAPÍTULO 1 - FICHA TÉCNICA
   Voz             ElevenLabs, voz Nandinha (924 áudios)
   Arte            Higgsfield (Nano Banana); 104 figuras de palavras, 8 cenários
   Libras          VLibras (avatar Guga), 225 vídeos de sinais
-  Código          9101 linhas de C#
+  Código          9963 linhas de C#
   Site            alfabicho.com.br (Vercel); jogo em alfabicho.com.br/jogar
   Repositório     github.com/agenciadelumo/alfabicho (branch main)
   Privacidade     Sem conta, sem anúncios, sem compras; dados só no aparelho (LGPD)
@@ -103,8 +103,12 @@ Pilares de design
   - Dica depois de 2 erros: a Pipoca fala a palavra sílaba por sílaba e
     destaca a resposta.
   - Rodadas curtas: 3 a 5 minutos por atividade.
-  - Modo calmo por padrão: sem cronômetro. O modo desafio tem tempo e pontos
-    extras.
+  - Sem cronômetro por padrão; o modo desafio tem tempo e pontos extras. "Sem
+    pressa" (nas Opções) dá ainda mais tempo.
+  - Modo Calmo (TEA), pensado para crianças com Transtorno do Espectro
+    Autista: menos movimento, sons suaves, sem música de fundo, comemoração
+    simples e mais tempo. Só muda a apresentação; o que a criança aprende é o
+    mesmo.
   - Toque grande: alvos de no mínimo 120 px em 1080p, arrastar com tolerância
     e ímã.
   - Nada pisca rápido (acessibilidade): animações de quicar, flutuar e
@@ -174,7 +178,7 @@ Regiões
     M (Macaco Miro), P (Pato Pepeu), L (Leao Léo), T (Tatu Tito).
 
   RIO DAS BOLHAS
-    B (Baleia Bia), D (Dinossauro Dino), F (Foca Fifi), V (Vaca Vivi).
+    B (Baleia Bia), D (Dinossauro Dino), F (Foca Fifi), V (Vaca Valu).
 
   MONTANHA DO ECO
     N (Narval Nino), S (Sapo Sami), R (Raposa Rita), C (Coelho Cacá).
@@ -230,7 +234,7 @@ A bicharada (26 letras)
   B      Baleia Bia       Rio das Bolhas       consoante
   D      Dinossauro Dino  Rio das Bolhas       consoante
   F      Foca Fifi        Rio das Bolhas       consoante
-  V      Vaca Vivi        Rio das Bolhas       consoante
+  V      Vaca Valu        Rio das Bolhas       consoante
   N      Narval Nino      Montanha do Eco      consoante
   S      Sapo Sami        Montanha do Eco      consoante
   R      Raposa Rita      Montanha do Eco      consoante
@@ -253,12 +257,17 @@ Quico, o quati, sempre anda com o U; Kiko (kiwi), Wil (wombat) e Yuki (yak)
 CAPÍTULO 6 - FLUXO DO JOGO E TELAS
 ==============================================================================
 
-Abertura (vídeo, com botão Pular) -> Título -> Quem vai brincar? (perfis) ->
+Tela inicial (Iniciar, Iniciar Libras ou Iniciar Modo Calmo (TEA)) -> Abertura
+(vídeo, 1 vez por sessão, com botão Pular) -> Quem vai brincar? (perfis) ->
 Vila (mapa) -> Região -> Casa da Letra (bicho + atividades) -> Atividade ->
 Resultado (estrelas e confete) -> de volta à Casa.
 
 Telas
 -----
+  - Tela inicial: três botões grandes. Iniciar; Iniciar Libras (pergunta se a
+    criança é surda, Libras primeiro, ou ouvinte, aprender Libras); Iniciar
+    Modo Calmo (TEA). O botão só liga o modo escolhido para a criança que
+    entrar; nada é desligado.
   - Perfis: até 6 crianças por aparelho, cada uma com um bichinho de avatar,
     um apelido e a versão do jogo (Português, Libras ou Aprender Libras).
   - Vila: mapa das regiões; anel de domínio em cada letra; acesso à Missão do
@@ -268,10 +277,43 @@ Telas
   - Álbum da Bicharada: figurinhas das amizades (som ao tocar), medalhas e a
     aba Meus sinais.
   - Ilha das Sílabas: os 5 modos do jogo de sílabas, em 4 níveis.
-  - Opções: música, efeitos, voz, modo calmo, versão do jogo e Créditos.
-  - Painel do Professor: abre segurando o botão por 3 segundos.
+  - Opções: música, efeitos, voz, Modo calmo (TEA) da criança, Sem pressa,
+    versão do jogo e Créditos.
+  - Painel do Professor: abre segurando o botão por 3 segundos; ali se ajusta
+    o Modo Calmo de cada criança, item por item.
   - Créditos: no fim do jogo e nas Opções, terminando com "Desenvolvido por" e
     o logo da Delumo.
+
+Modo Calmo (TEA): o que muda no jogo
+------------------------------------
+Só a apresentação muda. O que conta como acerto, o número de opções, rodadas e
+pares, a ordem das letras, o motor adaptativo e o Libras ficam iguais. Com o
+modo desligado, o jogo é exatamente o mesmo.
+  - Fundo: nuvens e sol parados, véu um pouco mais escuro atrás da tela, sem
+    confete e sem estrelinhas.
+  - Pipoca: comemora com "joinha", sem pulo e sem som de pulo; o balão de fala
+    aparece com fade.
+  - Peças arrastadas: crescem pouco ao serem pegas, sem som, e voltam ao lugar
+    sem passar do ponto.
+  - Vídeos: antes da abertura, das fases e do encerramento aparece "Vamos ver
+    um filminho?" (Assistir / Agora não). O "Pular" aparece desde o começo.
+    Recusar não marca o vídeo como visto, e o jogo não pergunta de novo até
+    ser aberto outra vez.
+  - Pega-Sílaba: as sílabas sobem e descem devagar e ficam pelo menos 6 s fora
+    do buraco.
+  - Memória: as cartas viram mais devagar, com mais tempo para olhar o par.
+  - Roleta: cerca de 1,5 volta em 2 s, suave, sem pulinho ao parar.
+  - Estoura-letra: balões mais lentos, no máximo 3 na tela; o errado fica
+    apagadinho por um instante em vez de tremer.
+  - Conhecer: a dica só vem depois de 10 s sem toque.
+  - Conquistas (amizade nova, região completa, medalhas, Missão cumprida):
+    cartão parado com as falas da Pipoca e "Toque para continuar", sem tempo-
+    limite.
+  - Telas: logo, mãozinha e letras flutuam bem menos; as estrelas do resultado
+    acendem uma a uma; os créditos rolam mais devagar.
+  - Ajuste por criança no Painel do Professor: menos movimento, sons suaves,
+    música de fundo, comemoração simples, avisar antes dos vídeos, sem pressa,
+    dica no primeiro erro.
 
 ==============================================================================
 CAPÍTULO 7 - A CASA DA LETRA: AS ATIVIDADES
@@ -604,13 +646,15 @@ CAPÍTULO 15 - VÍDEOS
 Vídeos 1080p 16:9 sem áudio próprio, no estilo de livro ilustrado, comprimidos
 para o jogo em StreamingAssets/Videos.
   Arquivo                   Quando toca
-  ------------------------  ----------------------------------------------------
-  abertura                  ao abrir o jogo, antes do título (botão Pular)
+  ------------------------  -----------------------------------------------------------------
+  abertura                  depois da escolha na tela inicial, 1 vez por sessão (botão Pular)
   fase_praca ... fase_lago  na primeira visita de cada criança a cada região
   fase_ilha                 na primeira visita à Ilha das Sílabas
   encerramento              quando as 26 letras viram amigas, antes dos créditos
 
-Se um vídeo faltar ou der erro, o jogo segue sem ele.
+Se um vídeo faltar ou der erro, o jogo segue sem ele. No Modo Calmo o jogo
+pergunta antes ("Vamos ver um filminho?"); se a criança disser "Agora não",
+ele não pergunta de novo até o jogo ser aberto outra vez.
 
 ==============================================================================
 CAPÍTULO 16 - MARCA E IDENTIDADE
@@ -769,15 +813,28 @@ Pronto
   - Três versões de língua, intérprete de Libras e 225 sinais gravados e
     auditados.
   - Site no ar em alfabicho.com.br (DNS verificado na Vercel); repositório no
-    GitHub; compilação e publicação automáticas configuradas.
+    GitHub.
+  - Compilação WebGL automática (GameCI) e publicação na Vercel funcionando: o
+    jogo está em alfabicho.com.br/jogar.
+  - Tela inicial com 3 botões (Iniciar, Iniciar Libras, Iniciar Modo Calmo
+    (TEA)) e Modo Calmo por criança, ajustável no Painel do Professor.
+  - A vaca passou a se chamar Valu (voz e sinal regravados).
+  - Pilotos: fichas de personagem no Nano Banana 3, folha de bocas com fala
+    sincronizada e música da letra B (Docs/Pilotos).
 
 Pendente
 --------
-  - Cadastrar no GitHub os segredos UNITY_LICENSE, UNITY_EMAIL e
-    UNITY_PASSWORD (DNS e VERCEL_TOKEN já feitos) e rodar a primeira
-    compilação WebGL.
-  - Validação dos sinais por surdo fluente ou intérprete de Libras (TILS).
-  - Criar o e-mail contato@alfabicho.com.br citado no site.
+  - Testar o jogo no navegador (alfabicho.com.br/jogar), no computador e no
+    celular.
+  - Validação dos sinais por surdo fluente ou intérprete de Libras (TILS) e,
+    depois, vídeo com tradutor-ator surdo (Docs/PROPOSTA_v2.md).
+  - Músicas das 26 letras (modelo aprovado no piloto do B) — precisa de plano
+    pago do ElevenLabs.
+  - Fichas de personagem e folhas de bocas dos 26 bichos (Nano Banana 3) e a
+    animação com voz no mapa.
+  - Teste de nomeação das figuras com crianças; renomear o quati (Quico soa
+    igual a Kiko); artigo do yak.
+  - Conferir se o e-mail contato@alfabicho.com.br recebe mensagens.
   - Testes com crianças e professores; publicação nas lojas Android e iOS.
   - Neon (banco de dados): avaliar depois, se houver recursos online.
 
@@ -879,8 +936,8 @@ F f  ·  FOCA FIFI  ·  Rio das Bolhas
     (fo-go), flor (flor)
   - Traçado: 2 traço(s)  ·  cor #A77BFF
 
-V v  ·  VACA VIVI  ·  Rio das Bolhas
-  - Apresentação: "Oi! Eu sou a Vivi, a vaca! Eu sou a letra V!"
+V v  ·  VACA VALU  ·  Rio das Bolhas
+  - Apresentação: "Oi! Eu sou a Valu, a vaca! Eu sou a letra V!"
   - Som: "O V faz vvvv, de vaca!"
   - Família: va - ve - vi - vo - vu
   - Palavras: vaca (va-ca), vela (ve-la), vaso (va-so), violão (vi-o-lão)
