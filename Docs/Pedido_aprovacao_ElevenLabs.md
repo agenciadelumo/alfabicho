@@ -29,7 +29,14 @@ A frase sobre os dados das crianças foi conferida no código em 13/12/2026: os 
 
 Hello ElevenLabs team,
 
-We are Delumo, an early-stage startup incubated at CIT in Erechim, Rio Grande do Sul, Brazil. We are building Alfabicho, an early-literacy game in Brazilian Portuguese for young children in pre-school and the first years of primary school. The game supports Brazilian Sign Language (Libras) and has a calm mode designed for autistic children. It is published as a web game at alfabicho.com.br.
+We are Delumo, an early-stage startup incubated at CIT in Erechim, Rio Grande do Sul, Brazil. We are building Alfabicho, a game that teaches young children to read and write in Brazilian Portuguese, from pre-school to the first years of primary school. Each letter is an animal, and children learn letter sounds, syllables and words through short, guided activities.
+
+The game was designed to include children who are often left out of literacy tools:
+- Deaf and hard-of-hearing children: every word and instruction is also shown in Brazilian Sign Language (Libras), so a deaf child can learn to read Portuguese with Libras as their first language.
+- Autistic children: a calm mode reduces movement, sounds and time pressure, warns before videos and gives help after the first mistake, following accessibility guidance for autistic children.
+- All children: clear narration, simple visuals and an adaptive engine that adjusts practice to each child's pace.
+
+It is published as a web game at alfabicho.com.br.
 
 The game is already live. We have just read in your Prohibited Use Policy that products directed at individuals under 18 need your written assessment and approval, so we are writing to request that approval, including for the content already in the game. This is how we use ElevenLabs:
 
