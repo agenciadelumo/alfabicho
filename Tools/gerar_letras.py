@@ -53,7 +53,7 @@ BICHOS = {
     "B": ("baleia", "Bia", "a", "O B faz ba, be, bi, bo, bu, de baleia!", ["ba", "be", "bi", "bo", "bu"]),
     "D": ("dinossauro", "Dino", "o", "O D faz da, de, di, do, du, de dinossauro!", ["da", "de", "di", "do", "du"]),
     "F": ("foca", "Fifi", "a", "O F faz ffff, de foca!", ["fa", "fe", "fi", "fo", "fu"]),
-    "V": ("vaca", "Vivi", "a", "O V faz vvvv, de vaca!", ["va", "ve", "vi", "vo", "vu"]),
+    "V": ("vaca", "Valu", "a", "O V faz vvvv, de vaca!", ["va", "ve", "vi", "vo", "vu"]),
     "N": ("narval", "Nino", "o", "O N faz nnnn, de narval!", ["na", "ne", "ni", "no", "nu"]),
     "S": ("sapo", "Sami", "o", "O S faz ssss, de sapo!", ["sa", "se", "si", "so", "su"]),
     "R": ("raposa", "Rita", "a", "O R faz ra, re, ri, ro, ru, de raposa!", ["ra", "re", "ri", "ro", "ru"]),

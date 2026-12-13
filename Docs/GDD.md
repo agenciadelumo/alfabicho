@@ -30,7 +30,7 @@ A Pipoca (capivara) é a guia. As letras se espalharam pela vila na véspera da 
 |---|---|
 | Praça das Vogais | A Abelha Aninha · E Elefante Edu · I Iguana Iara · O Ovelha Olívia · U Urso Uli |
 | Bosque Cantante | M Macaco Miro · P Pato Pepeu · L Leão Léo · T Tatu Tito |
-| Rio das Bolhas | B Baleia Bia · D Dinossauro Dino · F Foca Fifi · V Vaca Vivi |
+| Rio das Bolhas | B Baleia Bia · D Dinossauro Dino · F Foca Fifi · V Vaca Valu |
 | Montanha do Eco | N Narval Nino · S Sapo Sami · R Raposa Rita · C Coelho Cacá |
 | Praia do Vento | G Gato Gugu · J Jacaré Juca · Z Zebra Zazá · X Xexéu Xuxu |
 | Lago dos Visitantes | H Hipopótamo Hugo (o "mudinho") · Q Quati Quico (anda com o U) · K Kiwi Kiko · W Wombat Wil · Y Yak Yuki (as três "vieram de longe") |

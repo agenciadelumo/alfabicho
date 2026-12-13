@@ -32,7 +32,7 @@ def sem_acento(s):
 def apresentacao(l, animal):
     """'Oi! Eu sou a Aninha, a abelha! Eu sou a letra A!' em ordem de Libras.
     O tradutor lia 'letra A/E' como artigo/conjunção, 'letra I/V/X' como algarismo romano e trocava
-    nomes por palavras parecidas (Vivi → MORAR, Miro → MIRAR, Gugu → apresentador famoso)."""
+    nomes por palavras parecidas (Vivi, antigo nome da vaca → MORAR, Miro → MIRAR, Gugu → apresentador famoso)."""
     nome = sem_acento(l["nome"]).upper()
     return f"OI [EXCLAMAÇÃO] EU NOME {nome} [PONTO] EU {animal} [PONTO] EU LETRA {l['letra']} [EXCLAMAÇÃO]"
 

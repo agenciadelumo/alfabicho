@@ -13,7 +13,7 @@ por isso **nenhuma glosa passa mais por ele**: todas são fixas e conferidas no 
 |---|---|---|
 | Letra lida como algarismo romano | "letra I/V/X" → LETRA 1 / 5 / 10 | apresentações montadas de `letras.json` |
 | Letra lida como artigo/conjunção | "letra A/E/D" → só LETRA | idem |
-| Nome trocado por palavra parecida | Vivi → MORAR, Miro → MIRAR, Gugu → apresentador famoso, Olívia → OLÍVIA&PAÍS | nomes soletrados (sem acento) após NOME |
+| Nome trocado por palavra parecida | Vivi (antigo nome da vaca) → MORAR, Miro → MIRAR, Gugu → apresentador famoso, Olívia → OLÍVIA&PAÍS | nomes soletrados (sem acento) após NOME |
 | Nome omitido | Cacá, Zazá sumiam | idem |
 | Substantivo virando verbo | roda → RODAR, foca → FOCAR, dado → DAR, escova → ESCOVAR | palavra = o próprio sinal do dicionário |
 | Sentido errado | rosa, pena, saia, dado, vela, folha, quadro, chave, vaso, estrela, porco | sentido escolhido pela figura (ROSA&FLOR, PENA&AVE…) |
@@ -81,7 +81,7 @@ naturalidade das frases precisam ser validadas por um surdo fluente ou intérpre
 | `letra_b_ola` | Oi! Eu sou a Bia, a baleia! Eu sou a letra B! | OI [EXCLAMAÇÃO] EU NOME BIA [PONTO] EU BALEIA [PONTO] EU LETRA B [EXCLAMAÇÃO] | 25.1 | soletrados: BIA |
 | `letra_d_ola` | Oi! Eu sou o Dino, o dinossauro! Eu sou a letra D! | OI [EXCLAMAÇÃO] EU NOME DINO [PONTO] EU DINOSSAURO [PONTO] EU LETRA D [EXCLAMAÇÃO] | 25.8 | soletrados: DINO |
 | `letra_f_ola` | Oi! Eu sou a Fifi, a foca! Eu sou a letra F! | OI [EXCLAMAÇÃO] EU NOME FIFI [PONTO] EU FOCA [PONTO] EU LETRA F [EXCLAMAÇÃO] | 30.9 | soletrados: FIFI |
-| `letra_v_ola` | Oi! Eu sou a Vivi, a vaca! Eu sou a letra V! | OI [EXCLAMAÇÃO] EU NOME VIVI [PONTO] EU VACA [PONTO] EU LETRA V [EXCLAMAÇÃO] | 26.7 | soletrados: VIVI |
+| `letra_v_ola` | Oi! Eu sou a Valu, a vaca! Eu sou a letra V! | OI [EXCLAMAÇÃO] EU NOME VALU [PONTO] EU VACA [PONTO] EU LETRA V [EXCLAMAÇÃO] | 27.2 | soletrados: VALU |
 | `letra_n_ola` | Oi! Eu sou o Nino, o narval! Eu sou a letra N! | OI [EXCLAMAÇÃO] EU NOME NINO [PONTO] EU NARVAL [PONTO] EU LETRA N [EXCLAMAÇÃO] | 26.4 | soletrados: NINO NARVAL |
 | `letra_s_ola` | Oi! Eu sou o Sami, o sapo! Eu sou a letra S! | OI [EXCLAMAÇÃO] EU NOME SAMI [PONTO] EU SAPO [PONTO] EU LETRA S [EXCLAMAÇÃO] | 26.6 | soletrados: SAMI |
 | `letra_r_ola` | Oi! Eu sou a Rita, a raposa! Eu sou a letra R! | OI [EXCLAMAÇÃO] EU NOME RITA [PONTO] EU RAPOSA [PONTO] EU LETRA R [EXCLAMAÇÃO] | 26.1 | soletrados: RITA |

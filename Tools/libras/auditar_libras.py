@@ -30,7 +30,7 @@ por isso **nenhuma glosa passa mais por ele**: todas são fixas e conferidas no 
 |---|---|---|
 | Letra lida como algarismo romano | "letra I/V/X" → LETRA 1 / 5 / 10 | apresentações montadas de `letras.json` |
 | Letra lida como artigo/conjunção | "letra A/E/D" → só LETRA | idem |
-| Nome trocado por palavra parecida | Vivi → MORAR, Miro → MIRAR, Gugu → apresentador famoso, Olívia → OLÍVIA&PAÍS | nomes soletrados (sem acento) após NOME |
+| Nome trocado por palavra parecida | Vivi (antigo nome da vaca) → MORAR, Miro → MIRAR, Gugu → apresentador famoso, Olívia → OLÍVIA&PAÍS | nomes soletrados (sem acento) após NOME |
 | Nome omitido | Cacá, Zazá sumiam | idem |
 | Substantivo virando verbo | roda → RODAR, foca → FOCAR, dado → DAR, escova → ESCOVAR | palavra = o próprio sinal do dicionário |
 | Sentido errado | rosa, pena, saia, dado, vela, folha, quadro, chave, vaso, estrela, porco | sentido escolhido pela figura (ROSA&FLOR, PENA&AVE…) |

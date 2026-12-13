@@ -83,7 +83,7 @@ As regiões viram **bairros-habitat**, e cada bichinho mora dentro do bairro, no
 | **Rio das Bolhas** (o rio que corre para o mar) | Bia, baleia | foz do rio, onde ele encontra o mar |
 | | Dino, dinossauro | barranco de fósseis do rio (é o único bicho que "acordou" do passado) |
 | | Fifi, foca | pedras molhadas da foz |
-| | Vivi, vaca | pasto verde na beira do rio |
+| | Valu, vaca | pasto verde na beira do rio |
 | **Montanha do Eco** | Nino, narval | lago gelado ao pé da montanha |
 | | Sami, sapo | riacho da cachoeira na encosta |
 | | Rita, raposa | toca entre as pedras do caminho |
@@ -117,7 +117,7 @@ Os habitats evoluem em 3 estágios: chegada, amizades pela metade e bairro compl
 |---|---|---|
 | **Aninha**, abelha (A) | trabalhadeira, animada, faz tudo zunindo | menina, aguda e leve, fala rápido e ri fácil; alonga o "aaa" de alegria |
 | **Bia**, baleia (B) | calma, carinhosa, a maior e a mais gentil | grave e redonda para uma criança, devagar, um pouco aveludada; parece falar "dentro d'água" |
-| **Vivi**, vaca (V) | tranquila, sonhadora, ama música e o violão | média, doce e preguiçosa, sotaque leve do interior; alonga o "vvvv" como um ventinho |
+| **Valu**, vaca (V) | tranquila, sonhadora, ama música e o violão | média, doce e preguiçosa, sotaque leve do interior; alonga o "vvvv" como um ventinho |
 
 **Regra de ouro (em toda fala):** quando o bichinho diz a letra ou a palavra do jeito dele,
 a tutora repete logo em seguida no modelo correto.
