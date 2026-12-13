@@ -19,6 +19,7 @@ A Startup Grant não serve ao Alfabicho, mesmo com a Delumo sendo startup incuba
 - Para: sales@elevenlabs.io (endereço que a página da Startup Grant indica para conversas comerciais)
 - Cópia: legal@elevenlabs.io (endereço dos Termos de Uso)
 - Enviar de um e-mail com o domínio da empresa, se houver.
+- Enviar ANTES de inscrever a ONG no Impact Program. A ONG só se inscreve depois da resposta por escrito.
 
 A frase sobre os dados das crianças foi conferida no código em 13/12/2026: os perfis ficam no aparelho (PlayerPrefs e arquivos locais) e o jogo não faz chamadas de rede. Se isso mudar, ajuste o texto.
 
@@ -30,7 +31,7 @@ Hello ElevenLabs team,
 
 We are Delumo, an early-stage startup incubated at CIT in Erechim, Rio Grande do Sul, Brazil. We are building Alfabicho, an early-literacy game in Brazilian Portuguese for young children in pre-school and the first years of primary school. The game supports Brazilian Sign Language (Libras) and has a calm mode designed for autistic children. It is published as a web game at alfabicho.com.br.
 
-Your Prohibited Use Policy says that products directed at individuals under 18 need your written assessment and approval. We are writing to request that approval. This is how we use ElevenLabs:
+The game is already live. We have just read in your Prohibited Use Policy that products directed at individuals under 18 need your written assessment and approval, so we are writing to request that approval, including for the content already in the game. This is how we use ElevenLabs:
 
 - Only adults on our team hold the ElevenLabs account. We generate content in the ElevenLabs app: narration with a Voice Library voice, music, sound effects, images and short videos.
 - Our team reviews every file before it goes into the game. The game itself never calls ElevenLabs: there is no real-time generation, no API key inside the game, no microphone or voice input and no voice cloning.
@@ -42,7 +43,8 @@ Our questions:
 
 1. Can you approve this use in writing? We are happy to send screenshots, a test build or our privacy notice if that helps.
 2. We understand the Startup Grants do not cover projects for children. Is there another program (startup, education or accessibility) that could support a children's literacy product like ours?
-3. We plan to subscribe to the Pro plan and use Eleven Music. We understand our game currently qualifies as an Indie Game under the Music Terms. Please let us know if you see it differently.
+3. Our founder also runs a registered Brazilian nonprofit, Amigos do Castelinho (amigosdocastelinho.org.br). We would like the nonprofit to distribute a free edition of the game to public schools and to deaf and autistic children. That edition would reuse content that Delumo generates on its own paid plan. Would the same approval cover that free edition, or does the nonprofit need its own request? And could the nonprofit apply to the Impact Program for its own mission-related content (never for Delumo's commercial product)?
+4. We plan to subscribe to the Pro plan and use Eleven Music. We understand our game currently qualifies as an Indie Game under the Music Terms. Please let us know if you see it differently.
 
 Thank you very much.
 
