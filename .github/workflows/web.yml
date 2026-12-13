@@ -6,6 +6,8 @@
 #   UNITY_EMAIL     e-mail da conta Unity
 #   UNITY_PASSWORD  senha da conta Unity
 #   VERCEL_TOKEN    token criado em vercel.com/account/tokens
+#
+# Para publicar de novo sem mudar nada: Actions → Publicar site e jogo → Run workflow.
 name: Publicar site e jogo
 
 on:
