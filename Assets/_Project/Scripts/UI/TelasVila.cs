@@ -842,6 +842,7 @@ namespace JogoDasSilabas
             bicho.rectTransform.Posicionar(new Vector2(0.5f, 0.6f), new Vector2(250, 250));
             var vivo = bicho.gameObject.AddComponent<Vivo>();
             vivo.parado = !livre;
+            vivo.Quadros(l);
             vivo.aoTocar = () =>
             {
                 if (!Dominio.Liberada(l))

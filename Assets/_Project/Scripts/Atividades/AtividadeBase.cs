@@ -110,7 +110,7 @@ namespace JogoDasSilabas
             img.rectTransform.pivot = new Vector2(0.5f, 0.1f);
             img.rectTransform.anchoredPosition += new Vector2(0, -tamanho * 0.4f);
             img.raycastTarget = true;
-            return img.gameObject.AddComponent<Vivo>();
+            return img.gameObject.AddComponent<Vivo>().Quadros(l);
         }
 
         /// <summary>Figura da palavra que responde ao toque.</summary>
@@ -151,6 +151,8 @@ namespace JogoDasSilabas
     /// <summary>
     /// Deixa um personagem "vivo": respira, dá pulinhos e inclina de vez em quando,
     /// e achata no ritmo da voz quando é ele quem fala. Toque = pulinho e risada.
+    /// Com os quadros 3D (Resources/Bichos/&lt;letra&gt;_boca, _olhos, _comemora, _pensando) ele também
+    /// pisca, mexe a boca com a voz e reage ao acerto e ao erro. Sem os quadros, fica só o sprite da letra.
     /// </summary>
     public class Vivo : MonoBehaviour, IPointerClickHandler
     {
@@ -160,20 +162,95 @@ namespace JogoDasSilabas
         float t, proximoPulo;
         RectTransform rt;
 
+        // quadros (opcionais)
+        static readonly System.Collections.Generic.List<Vivo> ativos = new System.Collections.Generic.List<Vivo>();
+        Image img;
+        Sprite sprAberta, sprFechada, sprPisca, sprComemora, sprPensando;
+        float proximaPiscada, fimPiscada, fimReacao, podeTrocarBoca;
+        bool bocaAberta;
+
         void Awake()
         {
             rt = (RectTransform)transform;
             t = UnityEngine.Random.value * 10f;
             proximoPulo = Time.unscaledTime + UnityEngine.Random.Range(2f, 6f);
+            proximaPiscada = Time.unscaledTime + UnityEngine.Random.Range(1.5f, 4f);
+        }
+
+        void OnEnable() => ativos.Add(this);
+        void OnDisable() => ativos.Remove(this);
+
+        /// <summary>Liga os quadros 3D do bicho da letra, se existirem.</summary>
+        public Vivo Quadros(Letra l)
+        {
+            if (l == null || !TryGetComponent(out img)) return this;
+            var fechada = Resources.Load<Sprite>("Bichos/" + l.letra + "_boca");
+            if (fechada == null) return this; // arte antiga: sem quadros
+            sprAberta = img.sprite;
+            sprFechada = fechada;
+            sprPisca = Resources.Load<Sprite>("Bichos/" + l.letra + "_olhos");
+            sprComemora = Resources.Load<Sprite>("Bichos/" + l.letra + "_comemora");
+            sprPensando = Resources.Load<Sprite>("Bichos/" + l.letra + "_pensando");
+            img.sprite = parado && sprPisca != null ? sprPisca : sprFechada; // dormindo = olhos fechados
+            img.preserveAspect = true;
+            return this;
+        }
+
+        /// <summary>Todos os bichos na tela reagem (acerto: comemora; erro: pensa). Só muda a imagem.</summary>
+        public static void ReagirTodos(bool acerto, float duracao = 1.3f)
+        {
+            foreach (var v in ativos) v.Reagir(acerto, duracao);
+        }
+
+        public void Reagir(bool acerto, float duracao = 1.3f)
+        {
+            var s = acerto ? sprComemora : sprPensando;
+            if (img == null || s == null || parado) return;
+            img.sprite = s;
+            fimReacao = Time.unscaledTime + duracao;
+        }
+
+        void AtualizarQuadros(bool calmo)
+        {
+            float agora = Time.unscaledTime;
+            if (parado)
+            {
+                if (sprPisca != null) img.sprite = sprPisca;
+                return;
+            }
+            if (agora < fimReacao) return;
+            if (falando)
+            {
+                // boca no ritmo da voz, com histerese e um tempo mínimo em cada posição (sem tremedeira)
+                float v = Som.I != null ? Som.I.NivelVoz : 0f;
+                bool quer = bocaAberta ? v > 0.05f : v > 0.12f;
+                if (quer != bocaAberta && agora >= podeTrocarBoca)
+                {
+                    bocaAberta = quer;
+                    podeTrocarBoca = agora + 0.08f;
+                }
+                img.sprite = bocaAberta ? sprAberta : sprFechada;
+                return;
+            }
+            bocaAberta = false;
+            if (sprPisca != null && agora >= proximaPiscada)
+            {
+                fimPiscada = agora + 0.14f;
+                // calmo: piscadas mais espaçadas e sempre iguais
+                proximaPiscada = agora + (calmo ? UnityEngine.Random.Range(5f, 8f) : UnityEngine.Random.Range(2.5f, 6f));
+            }
+            img.sprite = agora < fimPiscada && sprPisca != null ? sprPisca : sprFechada;
         }
 
         void Update()
         {
+            bool calmo = Calmo.MenosMovimento;
+            if (img != null && sprFechada != null) AtualizarQuadros(calmo);
             if (parado) return;
             // calmo: balança bem menos (x0,4) e não dá pulinhos de surpresa (movimento imprevisível)
-            bool calmo = Calmo.MenosMovimento;
             t += Time.unscaledDeltaTime;
             float v = falando && Som.I != null ? Som.I.NivelVoz : 0f;
+            if (sprFechada != null) v *= 0.4f; // com boca de verdade, o achatamento fica bem leve
             float resp = Mathf.Sin(t * 2.4f) * 0.018f;
             if (!Anim.Ocupado(rt, "escala"))
                 rt.localScale = new Vector3(1f + resp * 0.5f + v * 0.03f, 1f + resp - v * 0.03f + Mathf.Abs(Mathf.Sin(t * 17f)) * v * 0.06f, 1f);
@@ -193,6 +270,7 @@ namespace JogoDasSilabas
             {
                 Anim.Pulo(rt, 0.8f);
                 Som.I?.Efeito("pipoca_risada", 0.2f);
+                Reagir(true, 0.7f);
             }
             aoTocar?.Invoke();
         }

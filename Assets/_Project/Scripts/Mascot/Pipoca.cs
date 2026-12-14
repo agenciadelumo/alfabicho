@@ -10,7 +10,9 @@ namespace JogoDasSilabas
     /// A mascote Pipoca (capivara): troca de pose, respira, "fala" no ritmo da voz
     /// e mostra um balão com o texto (ajuda quem já começa a ler).
     /// Poses em Resources/Mascote: acenando, pulando, pensando, apontando,
-    /// comemorando, joinha, surpresa, falando.
+    /// comemorando, joinha, surpresa, falando. Quadros extras (opcionais): "olhos" (a pose acenando
+    /// de olhos fechados, para piscar) e "falando_boca" (a pose falando de boca fechada, para a boca
+    /// acompanhar a voz).
     /// </summary>
     public class Pipoca : MonoBehaviour
     {
@@ -22,8 +24,10 @@ namespace JogoDasSilabas
         TextMeshProUGUI textoBalao;
         CanvasGroup balaoGrupo;
         readonly Dictionary<string, Sprite> poses = new Dictionary<string, Sprite>();
-        string poseBase = Acenando;
-        float tempo;
+        string poseBase = Acenando, poseAtual = Acenando;
+        Sprite sprPisca, sprBocaFechada;
+        float tempo, proximaPiscada = 2f, fimPiscada, podeTrocarBoca;
+        bool bocaAberta = true;
         Coroutine falaAtual;
         int falaSeq; // cada fala ganha um número: só a mais recente esconde o balão
 
@@ -103,6 +107,8 @@ namespace JogoDasSilabas
                 var s = Resources.Load<Sprite>("Mascote/" + nome);
                 if (s != null) poses[nome] = s;
             }
+            sprPisca = Resources.Load<Sprite>("Mascote/olhos");
+            sprBocaFechada = Resources.Load<Sprite>("Mascote/falando_boca");
             Pose(Acenando);
         }
 
@@ -119,6 +125,8 @@ namespace JogoDasSilabas
         public void Pose(string nome, bool definirBase = true)
         {
             if (definirBase) poseBase = nome;
+            poseAtual = nome;
+            bocaAberta = true;
             if (poses.TryGetValue(nome, out var s)) corpo.sprite = s;
             corpo.preserveAspect = true;
         }
@@ -127,11 +135,41 @@ namespace JogoDasSilabas
         {
             tempo += Time.unscaledDeltaTime;
             float v = Som.I != null ? Som.I.NivelVoz : 0f;
-            // respiração + "boca" (achatamento no ritmo da voz)
+            Quadros(v);
+            // respiração + "boca" (achatamento no ritmo da voz; bem mais leve quando há boca de verdade)
             float resp = Mathf.Sin(tempo * 2.2f) * 0.015f;
-            float fala = v * 0.06f;
+            float fala = v * (sprBocaFechada != null ? 0.025f : 0.06f);
             if (!Anim.Ocupado(corpoRT, "escala"))
                 corpoRT.localScale = new Vector3(1f + resp * 0.5f + fala * 0.4f, 1f + resp - fala * 0.5f + Mathf.Abs(Mathf.Sin(tempo * 18f)) * fala, 1f);
+        }
+
+        /// <summary>Piscar (na pose acenando, parada) e boca abrindo e fechando com a voz (na pose falando).</summary>
+        void Quadros(float v)
+        {
+            if (!poses.TryGetValue(poseAtual, out var spr)) return;
+            float agora = Time.unscaledTime;
+            if (poseAtual == FalandoPose && sprBocaFechada != null)
+            {
+                bool falandoAgora = Som.I != null && Som.I.Falando;
+                bool quer = falandoAgora && (bocaAberta ? v > 0.05f : v > 0.12f);
+                if (quer != bocaAberta && agora >= podeTrocarBoca)
+                {
+                    bocaAberta = quer;
+                    podeTrocarBoca = agora + 0.08f;
+                }
+                corpo.sprite = bocaAberta ? spr : sprBocaFechada;
+                return;
+            }
+            if (poseAtual == Acenando && sprPisca != null)
+            {
+                if (agora >= proximaPiscada)
+                {
+                    fimPiscada = agora + 0.14f;
+                    // calmo: piscadas mais espaçadas
+                    proximaPiscada = agora + (Calmo.MenosMovimento ? Random.Range(5f, 8f) : Random.Range(2.5f, 6f));
+                }
+                corpo.sprite = agora < fimPiscada ? sprPisca : spr;
+            }
         }
 
         // ---------- ações ----------

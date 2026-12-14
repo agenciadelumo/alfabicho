@@ -190,6 +190,7 @@ namespace JogoDasSilabas
             if (onde != null && !simples) Efeitos.Brilho(onde);
             if (Libras.Surdo) Clarao.Mostrar(jogo.CamadaEfeitos, Cores.Acerto, onde); // retorno que se vê (o "plim" não é ouvido)
             Pipoca.Comemorar();
+            Vivo.ReagirTodos(true);
             if (simples)
             {
                 // calmo: o elogio é sempre o mesmo (previsível) e não fala de velocidade
@@ -211,6 +212,7 @@ namespace JogoDasSilabas
             if (onde != null) Anim.Tremer(onde);
             if (Libras.Surdo) Clarao.Mostrar(jogo.CamadaEfeitos, Cores.Coral, null, 0.16f);
             Pipoca.Pensar();
+            Vivo.ReagirTodos(false);
             Pipoca.DizerSemEsperar(errosNaRodada >= 3 ? "erro_3" : "erro_" + Mathf.Clamp(errosNaRodada, 1, 2), Pipoca.Pensando);
             // a dica pode vir já no 1º erro (ajuste do adulto no Modo Calmo); o registro no motor é o mesmo
             return errosNaRodada >= (global::JogoDasSilabas.Calmo.DicaNoPrimeiroErro ? 1 : 2);
