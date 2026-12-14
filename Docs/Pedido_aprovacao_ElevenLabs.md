@@ -2,6 +2,8 @@
 
 **Situação:** rascunho, ainda não enviado. Quando enviar, anotar aqui a data e o endereço. Quando a resposta chegar, anotar o que disseram.
 
+**14/12/2026:** a Delumo assinou o plano pago do ElevenLabs e decidiu seguir a produção antes da resposta, ciente do risco descrito abaixo. O pedido continua para ser enviado.
+
 ## Por que é preciso
 
 A Política de Uso do ElevenLabs (Prohibited Use Policy, atualizada em 09/10/2026, https://elevenlabs.io/use-policy), seção "Use by and for Minors", diz:

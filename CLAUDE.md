@@ -17,10 +17,12 @@ Publicado em alfabicho.com.br/jogar. Um push na `main` que mexa em `Assets/`, `P
 | Efeitos | ElevenLabs Sound Effects v3, `eleven_text_to_sound_v3` | No Modo Calmo, sons suaves. |
 
 - Outro modelo só com autorização da Delumo.
+- A Pipoca tem uma flor amarela-clara de 5 pétalas, com miolo laranja, junto da orelha (decidido em 14/12/2026). Toda arte nova da Pipoca leva a flor.
+- Músicas: o ElevenLabs Music não segue melodia dada. Nunca escrever o nome da cantiga nem trechos da letra original no prompt (termos do Eleven Music). Não ligar áudio na porta `audio` do nó de música: em 14/12/2026 as 4 gerações com áudio ligado falharam.
 - Antes de gerar em lote, confira o custo no primeiro item. O app mostra o preço antes de gerar.
 - **Libras nunca por IA.** Nenhum gerador (HappyWan, Nano Banana 3 ou qualquer outro) cria, anima ou corrige sinais, mãos ou rosto de intérprete. Libras só com VLibras (glosas fixas revisadas) ou sinalizante surdo humano.
 - **Não usar HeyGen**, nem os avatares da HeyGen que aparecem dentro do ElevenLabs.
-- **Produto para crianças:** a Política de Uso do ElevenLabs proíbe produtos para menores de 18 anos sem aprovação por escrito. O pedido está em `Docs/Pedido_aprovacao_ElevenLabs.md` (enviado? ver o arquivo). Sem essa aprovação registrada lá, não gerar conteúdo novo para o jogo no ElevenLabs.
+- **Produto para crianças:** a Política de Uso do ElevenLabs proíbe produtos para menores de 18 anos sem aprovação por escrito. O pedido está em `Docs/Pedido_aprovacao_ElevenLabs.md` (enviado? ver o arquivo). Em 14/12/2026 a Delumo decidiu seguir a produção antes da resposta (registrado no arquivo). O pedido ainda deve ser enviado.
 
 ## O que não muda sem autorização da Delumo
 
