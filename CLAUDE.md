@@ -11,9 +11,9 @@ Publicado em alfabicho.com.br/jogar. Um push na `main` que mexa em `Assets/`, `P
 | O quê | Modelo no ElevenLabs | Observações |
 |---|---|---|
 | Imagens e animações | Nano Banana 3, `gemini-nano-banana-3` | Fichas, poses, folhas de bocas e quadros de animação (animados no Unity). Também cenários, figuras de palavras, ícones e kit de interface. Padrão 2K, cenários em 4K. Sprites com `background: transparent`. Sempre ligar a ficha aprovada na porta `images`. |
-| Vídeos | HappyWan, `happy-wan` | 1080p, 16:9, o mesmo modelo dos vídeos que já estão no jogo. `generate_audio: false`, porque música, efeitos e voz vêm do jogo. O primeiro quadro (`start_frame`) não combina com `reference_images`. Por isso o Nano Banana 3 faz o primeiro quadro (o bicho na cena, a partir da ficha), e o HappyWan anima a partir dele. No prompt, só movimento e câmera, com "no voice lines, no background music, one continuous take". |
+| Vídeos | HappyWan, `happy-wan` (a Delumo pediu o MAGI-2 em 14/12/2026, mas ele não existe no ElevenLabs; até nova decisão, fica o HappyWan) | 1080p, 16:9, o mesmo modelo dos vídeos que já estão no jogo. `generate_audio: false`, porque música, efeitos e voz vêm do jogo. O primeiro quadro (`start_frame`) não combina com `reference_images`. Por isso o Nano Banana 3 faz o primeiro quadro (o bicho na cena, a partir da ficha), e o HappyWan anima a partir dele. No prompt, só movimento e câmera, com "no voice lines, no background music, one continuous take". |
 | Músicas | ElevenLabs Music v2.5, `eleven_music_v2_5` | Letra escrita por pessoa (`lyrics_type: custom`). |
-| Locução | Nandinha (`2X9Z76WMMBAwEqPIZQjd`), `eleven_multilingual_v2` | Áudio processado como em `montar_voz` (loudnorm −16 LUFS, MP3 mono 96k). |
+| Locução | Nandinha (`2X9Z76WMMBAwEqPIZQjd`), `eleven_multilingual_v2` | Áudio processado como em `montar_voz` (loudnorm −16 LUFS, MP3 mono 96k). Eleven v4 (`eleven_v4`), com a mesma voz Nandinha, só para refazer uma fala que esteja ruim e só se ficar melhor (autorizado pela Delumo em 14/12/2026). Antes de trocar, comparar as duas versões. |
 | Efeitos | ElevenLabs Sound Effects v3, `eleven_text_to_sound_v3` | No Modo Calmo, sons suaves. |
 
 - Outro modelo só com autorização da Delumo.
