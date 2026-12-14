@@ -21,7 +21,7 @@ Publicado em alfabicho.com.br/jogar. Um push na `main` que mexa em `Assets/`, `P
 - A Pipoca tem uma flor amarela-clara de 5 pétalas, com miolo laranja, junto da orelha (decidido em 14/12/2026). Toda arte nova da Pipoca leva a flor.
 - Músicas: o ElevenLabs Music não segue melodia dada. Nunca escrever o nome da cantiga nem trechos da letra original no prompt (termos do Eleven Music). Não ligar áudio na porta `audio` do nó de música: em 14/12/2026 as 4 gerações com áudio ligado falharam.
 - Antes de gerar em lote, confira o custo no primeiro item. O app mostra o preço antes de gerar.
-- **Libras nunca por IA.** Nenhum gerador (HappyWan, Nano Banana 3 ou qualquer outro) cria, anima ou corrige sinais, mãos ou rosto de intérprete. Libras só com VLibras (glosas fixas revisadas) ou sinalizante surdo humano.
+- **Libras nunca por IA.** Nenhum gerador (HappyWan, Nano Banana 3 ou qualquer outro) cria, anima ou corrige sinais, mãos ou rosto de intérprete. Libras só com VLibras (glosas fixas revisadas) ou sinalizante surdo humano. Exceção autorizada pela Delumo em 14/12/2026: as figuras das palavras "dedo" e "unha" e o ícone da mão da interface, refeitos em 3D nos mesmos gestos dos desenhos antigos (não são sinais nem ensinam Libras).
 - **Não usar HeyGen**, nem os avatares da HeyGen que aparecem dentro do ElevenLabs.
 - **Produto para crianças:** a Política de Uso do ElevenLabs proíbe produtos para menores de 18 anos sem aprovação por escrito. O pedido está em `Docs/Pedido_aprovacao_ElevenLabs.md` (enviado? ver o arquivo). Em 14/12/2026 a Delumo decidiu seguir a produção antes da resposta (registrado no arquivo). O pedido ainda deve ser enviado.
 
