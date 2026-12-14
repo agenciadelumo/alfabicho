@@ -630,12 +630,17 @@ Música (ElevenLabs Music)
   - tema_menu: tema do menu, em loop.
   - trilha_jogo: trilha calma das brincadeiras, em loop.
   - vinheta_vitoria: vinheta curta de vitória.
+  - tema_menu_calmo e trilha_jogo_calmo: versões do Modo Calmo, mais lentas,
+    sem percussão e sem mudanças bruscas, em loop sem emenda. No Modo Calmo
+    não toca a vinheta de vitória.
 
 Efeitos sonoros (os atuais do Mirelo, via Higgsfield; os novos do ElevenLabs Sound Effects)
 -------------------------------------------------------------------------------------------
-  acerto, botao, carta_virar, confete, encaixe, erro, estrela,
+  acerto, acerto_suave, botao, botao_suave, carta_virar, carta_virar_suave,
+  confete, encaixe, encaixe_suave, erro, estrela, estrela_suave,
   nivel_liberado, pegar_peca, pipoca_pulo, pipoca_risada, roleta_girando,
-  roleta_para, silaba_pega, silaba_sai_buraco, transicao.
+  roleta_para, roleta_para_suave, silaba_pega, silaba_pega_suave,
+  silaba_sai_buraco, transicao.
 
 Opções de áudio
 ---------------
