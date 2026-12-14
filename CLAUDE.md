@@ -17,6 +17,7 @@ Publicado em alfabicho.com.br/jogar. Um push na `main` que mexa em `Assets/`, `P
 | Efeitos | ElevenLabs Sound Effects v3, `eleven_text_to_sound_v3` | No Modo Calmo, sons suaves. |
 
 - Outro modelo só com autorização da Delumo.
+- **Personagens em 3D de pelúcia (decidido em 14/12/2026):** a Delumo vai testar o estilo 3D de pelúcia, com personagens animados. Ela mesma gera os 27 personagens no Gemini, com os prompts de `Docs/Personagens_3D_Gemini.md`, e manda as imagens. O Claude usa essas imagens como referência: tira o fundo, encaixa no jogo e faz as animações e interações. Nunca escrever nome de marca ou desenho existente (ex.: Cocomelon) em prompt ou divulgação; o estilo é descrito pelas características.
 - A Pipoca tem uma flor amarela-clara de 5 pétalas, com miolo laranja, junto da orelha (decidido em 14/12/2026). Toda arte nova da Pipoca leva a flor.
 - Músicas: o ElevenLabs Music não segue melodia dada. Nunca escrever o nome da cantiga nem trechos da letra original no prompt (termos do Eleven Music). Não ligar áudio na porta `audio` do nó de música: em 14/12/2026 as 4 gerações com áudio ligado falharam.
 - Antes de gerar em lote, confira o custo no primeiro item. O app mostra o preço antes de gerar.
