@@ -29,7 +29,11 @@ fonético). Com o áudio em silêncio, a boca fecha.
 
 Por que assim, e não vídeo gerado: custa 0,75 crédito por bicho (uma folha de bocas), serve para
 todas as falas sem gerar nada de novo, pesa quase nada no WebGL, funciona offline e pode ficar
-parado no Modo Calmo. No Unity é um componente que troca o sprite da boca pela linha do tempo.
+parado no Modo Calmo. Este piloto foi um vídeo de teste: no jogo não há componente de 8 bocas.
+
+Atualização de 14/12/2026: com a arte 3D de pelúcia, cada bicho tem dois quadros de boca (aberta e
+fechada) e um de olhos fechados. No jogo, o `Vivo` (em `AtividadeBase.cs`) e a `Pipoca` trocam esses
+quadros pelo volume da voz, piscam de vez em quando e mostram comemora/pensando no acerto e no erro.
 
 ## 3. Música da letra B (`musica_B_bia_baleia.mp3`)
 

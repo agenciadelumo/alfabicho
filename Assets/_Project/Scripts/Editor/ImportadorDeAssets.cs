@@ -27,7 +27,10 @@ namespace JogoDasSilabas.EditorTools
             ti.maxTextureSize = assetPath.Contains("/Cenarios/") || assetPath.Contains("/Marca/") ? 2048 : 1024;
             ti.textureCompression = TextureImporterCompression.Compressed;
             ti.crunchedCompression = true;
-            ti.compressionQuality = 60;
+            // arte 3D de pelúcia (sombreado suave): crunch mais alto para não manchar os degradês
+            bool arte3d = assetPath.Contains("/Letras/") || assetPath.Contains("/Bichos/") || assetPath.Contains("/Mascote/")
+                || assetPath.Contains("/Palavras/") || assetPath.Contains("/Cenarios/");
+            ti.compressionQuality = arte3d ? 85 : 60;
 
             // kit de interface: bordas 9-slice vindas de Resources/UI/ui_kit.json
             if (assetPath.Contains("/Resources/UI/"))

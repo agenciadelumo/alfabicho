@@ -497,7 +497,11 @@ Os planos estão na tabela de compras (ElevenLabs Creator recomendado; Starter c
    - O som do gerador fica desligado, porque a música e os efeitos são do jogo.
    - No Modo Calmo, o vídeo só toca depois da pergunta, como já foi decidido.
 
-5. **[A decidir] Personagens em 3D só se forem mesmo necessários, e só depois do piloto.**
+5. **[Decidido em 14/12/2026] Visual 3D de pelúcia, em imagens (sem modelo 3D).** A Delumo aprovou o estilo 3D de pelúcia para personagens, cenários, figuras das palavras e interface. Tudo sai do Nano Banana 3 no ElevenLabs como imagem, e a animação é feita no jogo com quadros: cada bicho tem boca aberta, boca fechada, olhos fechados, comemora e pensando (o `Vivo` pisca, mexe a boca com a voz e reage ao acerto e ao erro). A Pipoca tem 9 poses, mais piscar e boca. Não há modelo 3D nem esqueleto, então o jogo continua leve. A arte nova fica no ramo `arte-3d` até tudo estar pronto. Os 9 vídeos de história continuam em 2D até nova decisão.
+
+   O texto abaixo era o plano anterior, para o caso de personagens 3D de verdade:
+
+   **[Substituído] Personagens em 3D só se forem mesmo necessários, e só depois do piloto.**
    - Se houver 3D, os bichos ficam em pé como mascotes sempre que der, com exceção de baleia, narval e aves.
    - Nesse caso, a IA gera um modelo leve (Hyper3D Low Poly, o único no Higgsfield com esqueleto de quadrúpede e de ave), e o acabamento é feito no Blender com o Rigify, que é grátis.
    - O Auto-Rig Pro (~US$ 50) só entra se o Rigify der trabalho demais.
