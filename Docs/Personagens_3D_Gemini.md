@@ -25,7 +25,8 @@ Estas duas regras valem para toda arte nova e passam na frente dos prompts antig
 - **Patas da frente:** cada pata é um toco arredondado e liso, como a ponta fechada de uma meia de pelúcia. É uma forma única e inteira: sem dedos, sem polegar, sem vincos, sem garras, sem almofadinhas e sem palma. Nada de pata no queixo ou no rosto, nem dedo apontando. Assim nenhuma pose lembra um sinal de Libras. Na pose "pensando", os bracinhos descem soltos ao lado do corpo. Casco fendido (ovelha, vaca) e asa com penas abertas não contam como dedos.
 - **Letra do bicho:** no peito, preso no meio do lenço (ou logo abaixo do laço), um broche redondo de feltro branco com borda costurada e a letra maiúscula do bicho bordada em azul-escuro, grande e legível. Só essa letra. A Pipoca não tem letra. Prompt usado:
   > No peito, bem visível de frente, preso no meio do lenço (ou logo abaixo do laço, se o bicho usar laço), coloque um broche redondo de feltro branco com borda costurada e a letra maiúscula "X" bordada em azul-escuro, grande, centralizada e bem legível. Só essa letra; nenhuma outra letra, número ou texto.
-- **Resolução:** desde 15/12/2026, as edições no Nano Banana 3 saem em 1K, porque as de 2K travavam no provedor. O processamento amplia para o tamanho do quadro original.
+- **Pose "pensando":** os bracinhos ficam atrás das costas, com as patas escondidas. Foi o único jeito de a ponta da pata não voltar com gomo de dedo.
+- **Base e resolução:** imagens de base de 2048 px com mais de ~14 MB travam e falham no provedor. Use como base a prévia leve da geração (webp 1024 px), anexada pela URL. As edições saem em 1K e o processamento amplia para o tamanho do quadro original.
 
 ## Estilo (já está dentro do prompt 1 de cada personagem)
 
