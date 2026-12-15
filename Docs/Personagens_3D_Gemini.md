@@ -18,6 +18,15 @@ Decisão da Delumo em 14/12/2026: testar o estilo 3D de pelúcia, com personagen
 - Fundo liso de uma cor só, sem cenário e sem chão. O Claude tira o fundo depois.
 - Personagem centralizado e longe das bordas.
 
+### Patas e letra no peito (decidido em 15/12/2026)
+
+Estas duas regras valem para toda arte nova e passam na frente dos prompts antigos abaixo (onde eles dizem "mão no queixo", "mão aberta", "joinha" ou "dedinhos", vale esta regra).
+
+- **Patas da frente:** cada pata é um toco arredondado e liso, como a ponta fechada de uma meia de pelúcia. É uma forma única e inteira: sem dedos, sem polegar, sem vincos, sem garras, sem almofadinhas e sem palma. Nada de pata no queixo ou no rosto, nem dedo apontando. Assim nenhuma pose lembra um sinal de Libras. Na pose "pensando", os bracinhos descem soltos ao lado do corpo. Casco fendido (ovelha, vaca) e asa com penas abertas não contam como dedos.
+- **Letra do bicho:** no peito, preso no meio do lenço (ou logo abaixo do laço), um broche redondo de feltro branco com borda costurada e a letra maiúscula do bicho bordada em azul-escuro, grande e legível. Só essa letra. A Pipoca não tem letra. Prompt usado:
+  > No peito, bem visível de frente, preso no meio do lenço (ou logo abaixo do laço, se o bicho usar laço), coloque um broche redondo de feltro branco com borda costurada e a letra maiúscula "X" bordada em azul-escuro, grande, centralizada e bem legível. Só essa letra; nenhuma outra letra, número ou texto.
+- **Resolução:** desde 15/12/2026, as edições no Nano Banana 3 saem em 1K, porque as de 2K travavam no provedor. O processamento amplia para o tamanho do quadro original.
+
 ## Estilo (já está dentro do prompt 1 de cada personagem)
 
 > Estilo: personagem 3D de animação infantil para crianças pequenas, com cara de brinquedo de pelúcia macio. Proporções fofas e arredondadas: cabeça grande (quase metade da altura), corpo pequeno e gordinho, patas curtas. Olhos grandes e brilhantes, com dois pontinhos de luz. Bochechas rosadas suaves. Textura de pelúcia aveludada, com pelinhos curtos visíveis de perto (nas partes lisas, como bico, chifre ou casco, um acabamento de borracha macia). Luz de estúdio suave vinda de cima e da esquerda, sombras leves, cores quentes e alegres, sem neon. Expressão simpática e acolhedora. Personagem original: não copie nenhum personagem de desenho, filme ou marca. Sem texto, sem letras, sem logotipo.
