@@ -136,9 +136,16 @@ namespace JogoDasSilabas
             tempo += Time.unscaledDeltaTime;
             float v = Som.I != null ? Som.I.NivelVoz : 0f;
             Quadros(v);
-            // respiração + "boca" (achatamento no ritmo da voz; bem mais leve quando há boca de verdade)
+            if (sprBocaFechada != null)
+            {
+                // Pipoca 3D: só respira, devagar (a boca de verdade já fala; achatar rápido parece tremer)
+                float r = Mathf.Sin(tempo * 1.6f) * (Calmo.MenosMovimento ? 0.006f : 0.01f);
+                if (!Anim.Ocupado(corpoRT, "escala")) corpoRT.localScale = new Vector3(1f - r * 0.4f, 1f + r, 1f);
+                return;
+            }
+            // arte antiga: respiração + "boca" (achatamento no ritmo da voz)
             float resp = Mathf.Sin(tempo * 2.2f) * 0.015f;
-            float fala = v * (sprBocaFechada != null ? 0.025f : 0.06f);
+            float fala = v * 0.06f;
             if (!Anim.Ocupado(corpoRT, "escala"))
                 corpoRT.localScale = new Vector3(1f + resp * 0.5f + fala * 0.4f, 1f + resp - fala * 0.5f + Mathf.Abs(Mathf.Sin(tempo * 18f)) * fala, 1f);
         }

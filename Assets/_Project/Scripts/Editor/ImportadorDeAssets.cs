@@ -5,13 +5,16 @@ namespace JogoDasSilabas.EditorTools
 {
     /// <summary>
     /// Ajusta a importação automaticamente:
-    ///  • imagens em _Project/Resources e _Project/Art → Sprite, sem mipmaps, transparência;
+    ///  • imagens em _Project/Resources e _Project/Art → Sprite, transparência (mipmaps só nos personagens e figuras 3D);
     ///  • música → streaming; efeitos e voz → curtos, descomprimidos ao carregar, mono.
     /// </summary>
     public class ImportadorDeAssets : AssetPostprocessor
     {
         static bool NoProjeto(string caminho) =>
             caminho.StartsWith("Assets/_Project/Resources/") || caminho.StartsWith("Assets/_Project/Art/");
+
+        // mudou a regra de importação? suba o número para o Unity reimportar as imagens
+        public override uint GetVersion() => 2;
 
         void OnPreprocessTexture()
         {
@@ -31,6 +34,16 @@ namespace JogoDasSilabas.EditorTools
             bool arte3d = assetPath.Contains("/Letras/") || assetPath.Contains("/Bichos/") || assetPath.Contains("/Mascote/")
                 || assetPath.Contains("/Palavras/") || assetPath.Contains("/Cenarios/");
             ti.compressionQuality = arte3d ? 85 : 60;
+            // personagens e figuras 3D aparecem menores que o arquivo e se mexem (respiram):
+            // sem mipmaps o pelo fino "ferve" e parece tremer. Com mipmaps (trilinear) fica liso.
+            bool personagem = assetPath.Contains("/Letras/") || assetPath.Contains("/Bichos/")
+                || assetPath.Contains("/Mascote/") || assetPath.Contains("/Palavras/");
+            if (personagem)
+            {
+                ti.mipmapEnabled = true;
+                ti.mipmapFilter = TextureImporterMipFilter.KaiserFilter; // Kaiser: mais nítido que o Box
+                ti.filterMode = FilterMode.Trilinear;
+            }
 
             // kit de interface: bordas 9-slice vindas de Resources/UI/ui_kit.json
             if (assetPath.Contains("/Resources/UI/"))

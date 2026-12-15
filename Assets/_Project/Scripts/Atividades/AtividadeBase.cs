@@ -122,10 +122,29 @@ namespace JogoDasSilabas
             return t;
         }
 
+        /// <summary>
+        /// Nome da palavra numa plaquinha creme, embaixo da figura: legível sobre o cenário 3D
+        /// (texto escuro direto sobre o chão de pedras some). <paramref name="rico"/> já vem de <see cref="Destacar"/>.
+        /// </summary>
+        public static TextMeshProUGUI RotuloPalavra(RectTransform pai, string rico, float tamanho, Vector2 deslocamento, string nome = "Rotulo")
+        {
+            var placa = UIKit.Imagem(pai, nome, Formas.Arredondado, Cores.Creme, true);
+            placa.raycastTarget = false;
+            var sombra = placa.gameObject.AddComponent<Shadow>();
+            sombra.effectColor = new Color(0, 0, 0, 0.22f);
+            sombra.effectDistance = new Vector2(0, -5);
+            var t = UIKit.Texto(placa.rectTransform, rico, tamanho, Cores.Contorno);
+            t.textWrappingMode = TextWrappingModes.NoWrap;
+            float largura = t.GetPreferredValues(rico).x + tamanho * 0.9f;
+            placa.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(largura, tamanho * 1.45f), deslocamento);
+            return t;
+        }
+
         /// <summary>Texto com a letra destacada na cor do bichinho: "<b>M</b>acaco".</summary>
         public static string Destacar(string palavra, Letra l, bool maiusculas = true)
         {
-            var hex = ColorUtility.ToHtmlStringRGB(l.Cor);
+            // um pouco mais escura que a cor do bicho, para contrastar com o fundo claro
+            var hex = ColorUtility.ToHtmlStringRGB(Cores.Escurecer(l.Cor, 0.82f));
             var sb = new System.Text.StringBuilder();
             foreach (var ch in maiusculas ? palavra.ToUpperInvariant() : palavra)
             {
@@ -247,10 +266,25 @@ namespace JogoDasSilabas
             bool calmo = Calmo.MenosMovimento;
             if (img != null && sprFechada != null) AtualizarQuadros(calmo);
             if (parado) return;
-            // calmo: balança bem menos (x0,4) e não dá pulinhos de surpresa (movimento imprevisível)
             t += Time.unscaledDeltaTime;
+            if (sprFechada != null)
+            {
+                // bicho 3D: só respira, devagar. Nada de girar nem de achatar com a voz (a boca já fala);
+                // movimento rápido e pequeno no pelo detalhado parece tremedeira.
+                float r = Mathf.Sin(t * 1.6f) * (calmo ? 0.006f : 0.01f);
+                if (!Anim.Ocupado(rt, "escala")) rt.localScale = new Vector3(1f - r * 0.4f, 1f + r, 1f);
+                if (!Anim.Ocupado(rt, "girar")) rt.localEulerAngles = Vector3.zero;
+                // um pulinho raro e pequeno, só fora do Modo Calmo e quando está quieto
+                if (!calmo && Time.unscaledTime > proximoPulo && !falando)
+                {
+                    proximoPulo = Time.unscaledTime + UnityEngine.Random.Range(12f, 20f);
+                    Anim.Pulo(rt, 0.35f);
+                }
+                return;
+            }
+            // arte antiga (sem quadros): balança e "fala" achatando
+            // calmo: balança bem menos (x0,4) e não dá pulinhos de surpresa (movimento imprevisível)
             float v = falando && Som.I != null ? Som.I.NivelVoz : 0f;
-            if (sprFechada != null) v *= 0.4f; // com boca de verdade, o achatamento fica bem leve
             float resp = Mathf.Sin(t * 2.4f) * 0.018f;
             if (!Anim.Ocupado(rt, "escala"))
                 rt.localScale = new Vector3(1f + resp * 0.5f + v * 0.03f, 1f + resp - v * 0.03f + Mathf.Abs(Mathf.Sin(t * 17f)) * v * 0.06f, 1f);
