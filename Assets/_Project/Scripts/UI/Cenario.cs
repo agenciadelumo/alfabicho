@@ -151,7 +151,7 @@ namespace JogoDasSilabas
                 var n = UIKit.Novo("Nuvem", pai);
                 n.anchorMin = n.anchorMax = new Vector2(0f, 0.62f + 0.3f * (i % 3) / 3f);
                 n.sizeDelta = new Vector2(260, 110);
-                n.anchoredPosition = new Vector2(Random.Range(0f, Jogo.Resolucao.x), Random.Range(-30f, 30f));
+                n.anchoredPosition = new Vector2(Random.Range(0f, Jogo.LarguraTela), Random.Range(-30f, 30f));
                 float escala = Random.Range(0.7f, 1.2f);
                 n.localScale = Vector3.one * escala;
                 Bolha(n, new Vector2(-70, -10), 110);
@@ -184,7 +184,7 @@ namespace JogoDasSilabas
                 if (rt == null) continue;
                 var p = rt.anchoredPosition;
                 p.x += vel * Time.unscaledDeltaTime;
-                if (p.x > Jogo.Resolucao.x + 300) p.x = -300;
+                if (p.x > Jogo.LarguraTela + 300) p.x = -300;
                 rt.anchoredPosition = p;
             }
             if (sol != null) sol.localScale = Vector3.one * (1f + Mathf.Sin(t * 1.3f) * 0.03f);

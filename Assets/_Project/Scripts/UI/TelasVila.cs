@@ -250,7 +250,7 @@ namespace JogoDasSilabas
                 rt.pivot = new Vector2(0.5f, 0f);
                 rt.sizeDelta = new Vector2(190, 190);
                 rt.anchoredPosition = new Vector2(150, 10);
-                Anim.Rodar(rt, "andar", Andar(rt, -Resolucao.x - 300f, 170f));
+                Anim.Rodar(rt, "andar", Andar(rt, -Jogo.LarguraTela - 300f, 170f));
                 yield return new WaitForSecondsRealtime(1.9f);
             }
         }
@@ -1447,7 +1447,7 @@ namespace JogoDasSilabas
                 rt.pivot = new Vector2(0.5f, 0f);
                 rt.sizeDelta = new Vector2(260, 260);
                 rt.anchoredPosition = new Vector2(-200 - i * 280, 40);
-                Anim.Rodar(rt, "andar", Andar(rt, Resolucao.x + 400, 330f));
+                Anim.Rodar(rt, "andar", Andar(rt, Jogo.LarguraTela + 400, 330f));
             }
             Efeitos.Confete(90);
             yield return Pipoca.Dizer("regiao_completa", Pipoca.Comemorando);

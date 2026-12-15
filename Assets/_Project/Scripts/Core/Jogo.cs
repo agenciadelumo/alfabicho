@@ -24,6 +24,9 @@ namespace JogoDasSilabas
 
         public static readonly Vector2 Resolucao = new Vector2(1920, 1080);
 
+        /// <summary>Largura real do Canvas (maior que 1920 em celular 20:9, quando a altura manda).</summary>
+        public static float LarguraTela => I != null && I.Raiz != null && I.Raiz.rect.width > 0f ? I.Raiz.rect.width : Resolucao.x;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void AutoIniciar()
         {
@@ -117,6 +120,7 @@ namespace JogoDasSilabas
             scaler.referenceResolution = Resolucao;
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
             scaler.matchWidthOrHeight = 0.5f;
+            go.AddComponent<AjusteDeTela>();
             go.AddComponent<GraphicRaycaster>();
             Raiz = (RectTransform)go.transform;
 
@@ -196,6 +200,31 @@ namespace JogoDasSilabas
             rt.anchorMin = new Vector2(s.x / Screen.width, s.y / Screen.height);
             rt.anchorMax = new Vector2((s.x + s.width) / Screen.width, (s.y + s.height) / Screen.height);
             rt.offsetMin = rt.offsetMax = Vector2.zero;
+        }
+    }
+
+    /// <summary>
+    /// Escolhe como a tela de 1920x1080 se encaixa no aparelho. Em telas mais largas
+    /// que 16:9 (celular deitado, 19,5:9 ou 20:9) a altura manda, e sobra espaço dos lados.
+    /// Em telas mais estreitas (tablet 4:3 ou 3:2) a largura manda, e sobra espaço em cima e embaixo.
+    /// Assim nada fica cortado nas bordas.
+    /// </summary>
+    [RequireComponent(typeof(CanvasScaler))]
+    public class AjusteDeTela : MonoBehaviour
+    {
+        CanvasScaler scaler;
+        int largura, altura;
+
+        void Awake() => scaler = GetComponent<CanvasScaler>();
+
+        void Update()
+        {
+            if (Screen.width == largura && Screen.height == altura) return;
+            largura = Screen.width; altura = Screen.height;
+            if (largura == 0 || altura == 0) return;
+            float aspecto = (float)largura / altura;
+            float referencia = Jogo.Resolucao.x / Jogo.Resolucao.y;
+            scaler.matchWidthOrHeight = aspecto >= referencia ? 1f : 0f;
         }
     }
 }
