@@ -145,7 +145,7 @@ namespace JogoDasSilabas
                     rt.Posicionar(new Vector2(x, y), new Vector2(400, 300));
                     Anim.Pop(rt, 0.4f, 0.1f + i * 0.08f);
 
-                    var ic = UIKit.Imagem(b.Conteudo, "Icone", Resources.Load<Sprite>("Palavras/" + m.icone) ?? Formas.Estrela); // sem a figura: estrela, não um quadrado branco
+                    var ic = UIKit.Imagem(b.Conteudo, "Icone", Arte.Carregar("Palavras/" + m.icone) ?? Formas.Estrela); // sem a figura: estrela, não um quadrado branco
                     ic.rectTransform.Posicionar(new Vector2(0.5f, 0.62f), new Vector2(170, 170));
                     var nome = UIKit.Texto(b.Conteudo, m.nome, 50, Color.white, TextAlignmentOptions.Center, 0.2f);
                     nome.rectTransform.Posicionar(new Vector2(0.5f, 0.17f), new Vector2(380, 70));

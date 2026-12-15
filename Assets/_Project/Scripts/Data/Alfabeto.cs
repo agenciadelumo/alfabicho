@@ -46,7 +46,7 @@ namespace JogoDasSilabas
 
         public char C => letra[0];
         public Color Cor => Cores.Hex(cor);
-        public Sprite Sprite => string.IsNullOrEmpty(imagem) ? null : Resources.Load<Sprite>(imagem);
+        public Sprite Sprite => string.IsNullOrEmpty(imagem) ? null : Arte.Carregar(imagem);
         public bool TemFamilia => familia != null && familia.Length > 0;
 
         /// <summary>

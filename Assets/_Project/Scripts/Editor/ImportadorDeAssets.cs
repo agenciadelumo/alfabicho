@@ -14,7 +14,7 @@ namespace JogoDasSilabas.EditorTools
             caminho.StartsWith("Assets/_Project/Resources/") || caminho.StartsWith("Assets/_Project/Art/");
 
         // mudou a regra de importação? suba o número para o Unity reimportar as imagens
-        public override uint GetVersion() => 2;
+        public override uint GetVersion() => 3;
 
         void OnPreprocessTexture()
         {
@@ -40,6 +40,11 @@ namespace JogoDasSilabas.EditorTools
                 || assetPath.Contains("/Mascote/") || assetPath.Contains("/Palavras/");
             if (personagem)
             {
+                // Figuras 3D: vêm numa tela quadrada em potência de 2 (Tools/preparar_texturas.py), porque no
+                // navegador só assim comprimem com mipmaps. Sem isso ficavam descomprimidas (182 MB de download).
+                // Entram como textura comum e o jogo recorta o desenho (Arte.Carregar + Data/recortes.json).
+                ti.textureType = TextureImporterType.Default;
+                ti.npotScale = TextureImporterNPOTScale.None;
                 ti.mipmapEnabled = true;
                 ti.mipmapFilter = TextureImporterMipFilter.KaiserFilter; // Kaiser: mais nítido que o Box
                 ti.filterMode = FilterMode.Trilinear;

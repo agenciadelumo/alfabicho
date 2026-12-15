@@ -203,12 +203,12 @@ namespace JogoDasSilabas
         public Vivo Quadros(Letra l)
         {
             if (l == null || !TryGetComponent(out img)) return this;
-            var fechada = Resources.Load<Sprite>("Bichos/" + l.letra + "_boca");
+            var fechada = Arte.Carregar("Bichos/" + l.letra + "_boca");
             if (fechada == null) return this; // arte antiga: sem quadros
             sprFechada = fechada;
-            sprPisca = Resources.Load<Sprite>("Bichos/" + l.letra + "_olhos");
-            sprComemora = Resources.Load<Sprite>("Bichos/" + l.letra + "_comemora");
-            sprPensando = Resources.Load<Sprite>("Bichos/" + l.letra + "_pensando");
+            sprPisca = Arte.Carregar("Bichos/" + l.letra + "_olhos");
+            sprComemora = Arte.Carregar("Bichos/" + l.letra + "_comemora");
+            sprPensando = Arte.Carregar("Bichos/" + l.letra + "_pensando");
             img.sprite = parado && sprPisca != null ? sprPisca : sprFechada; // dormindo = olhos fechados
             img.preserveAspect = true;
             return this;

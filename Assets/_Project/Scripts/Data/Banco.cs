@@ -98,7 +98,7 @@ namespace JogoDasSilabas
             return id != null && porId.TryGetValue(id, out var p) ? p : null;
         }
 
-        public static Sprite Imagem(Palavra p) => string.IsNullOrEmpty(p?.imagem) ? null : Resources.Load<Sprite>(p.imagem);
+        public static Sprite Imagem(Palavra p) => string.IsNullOrEmpty(p?.imagem) ? null : Arte.Carregar(p.imagem);
 
         /// <summary>Sílabas parecidas com a correta (mesma consoante ou mesma vogal) para servirem de distrator.</summary>
         public static List<string> Distratores(string correta, int quantas, ICollection<string> evitar = null)

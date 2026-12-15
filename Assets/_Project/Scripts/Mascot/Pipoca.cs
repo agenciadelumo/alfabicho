@@ -104,11 +104,11 @@ namespace JogoDasSilabas
 
             foreach (var nome in new[] { Acenando, Pulando, Pensando, Apontando, Comemorando, Joinha, Surpresa, FalandoPose })
             {
-                var s = Resources.Load<Sprite>("Mascote/" + nome);
+                var s = Arte.Carregar("Mascote/" + nome);
                 if (s != null) poses[nome] = s;
             }
-            sprPisca = Resources.Load<Sprite>("Mascote/olhos");
-            sprBocaFechada = Resources.Load<Sprite>("Mascote/falando_boca");
+            sprPisca = Arte.Carregar("Mascote/olhos");
+            sprBocaFechada = Arte.Carregar("Mascote/falando_boca");
             Pose(Acenando);
         }
 

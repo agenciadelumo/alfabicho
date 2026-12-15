@@ -1,0 +1,1964 @@
+{
+"itens": [
+{
+"id": "Bichos/A_boca",
+"x": 0,
+"y": 224,
+"w": 475,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/A_comemora",
+"x": 0,
+"y": 224,
+"w": 483,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/A_olhos",
+"x": 0,
+"y": 224,
+"w": 475,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/A_pensando",
+"x": 0,
+"y": 224,
+"w": 451,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/B_boca",
+"x": 0,
+"y": 224,
+"w": 554,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/B_comemora",
+"x": 0,
+"y": 224,
+"w": 651,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/B_olhos",
+"x": 0,
+"y": 224,
+"w": 554,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/B_pensando",
+"x": 0,
+"y": 224,
+"w": 476,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/C_boca",
+"x": 0,
+"y": 224,
+"w": 448,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/C_comemora",
+"x": 0,
+"y": 224,
+"w": 508,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/C_olhos",
+"x": 0,
+"y": 224,
+"w": 448,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/C_pensando",
+"x": 0,
+"y": 224,
+"w": 425,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/D_boca",
+"x": 0,
+"y": 224,
+"w": 547,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/D_comemora",
+"x": 0,
+"y": 224,
+"w": 546,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/D_olhos",
+"x": 0,
+"y": 224,
+"w": 547,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/D_pensando",
+"x": 0,
+"y": 224,
+"w": 468,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/E_boca",
+"x": 0,
+"y": 224,
+"w": 629,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/E_comemora",
+"x": 0,
+"y": 224,
+"w": 627,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/E_olhos",
+"x": 0,
+"y": 224,
+"w": 629,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/E_pensando",
+"x": 0,
+"y": 224,
+"w": 611,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/F_boca",
+"x": 0,
+"y": 224,
+"w": 660,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/F_comemora",
+"x": 0,
+"y": 224,
+"w": 653,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/F_olhos",
+"x": 0,
+"y": 224,
+"w": 660,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/F_pensando",
+"x": 0,
+"y": 224,
+"w": 604,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/G_boca",
+"x": 0,
+"y": 224,
+"w": 545,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/G_comemora",
+"x": 0,
+"y": 224,
+"w": 587,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/G_olhos",
+"x": 0,
+"y": 224,
+"w": 545,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/G_pensando",
+"x": 0,
+"y": 224,
+"w": 502,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/H_boca",
+"x": 0,
+"y": 224,
+"w": 578,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/H_comemora",
+"x": 0,
+"y": 224,
+"w": 622,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/H_olhos",
+"x": 0,
+"y": 224,
+"w": 578,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/H_pensando",
+"x": 0,
+"y": 224,
+"w": 467,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/I_boca",
+"x": 0,
+"y": 224,
+"w": 558,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/I_comemora",
+"x": 0,
+"y": 224,
+"w": 571,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/I_olhos",
+"x": 0,
+"y": 224,
+"w": 558,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/I_pensando",
+"x": 0,
+"y": 224,
+"w": 466,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/J_boca",
+"x": 0,
+"y": 224,
+"w": 608,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/J_comemora",
+"x": 0,
+"y": 224,
+"w": 596,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/J_olhos",
+"x": 0,
+"y": 224,
+"w": 608,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/J_pensando",
+"x": 0,
+"y": 224,
+"w": 515,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/K_boca",
+"x": 0,
+"y": 224,
+"w": 512,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/K_comemora",
+"x": 0,
+"y": 224,
+"w": 594,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/K_olhos",
+"x": 0,
+"y": 224,
+"w": 512,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/K_pensando",
+"x": 0,
+"y": 224,
+"w": 512,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/L_boca",
+"x": 0,
+"y": 224,
+"w": 564,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/L_comemora",
+"x": 0,
+"y": 224,
+"w": 587,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/L_olhos",
+"x": 0,
+"y": 224,
+"w": 564,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/L_pensando",
+"x": 0,
+"y": 224,
+"w": 496,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/M_boca",
+"x": 0,
+"y": 224,
+"w": 566,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/M_comemora",
+"x": 0,
+"y": 224,
+"w": 587,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/M_olhos",
+"x": 0,
+"y": 224,
+"w": 566,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/M_pensando",
+"x": 0,
+"y": 224,
+"w": 547,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/N_boca",
+"x": 0,
+"y": 224,
+"w": 519,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/N_comemora",
+"x": 0,
+"y": 224,
+"w": 563,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/N_olhos",
+"x": 0,
+"y": 224,
+"w": 519,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/N_pensando",
+"x": 0,
+"y": 224,
+"w": 463,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/O_boca",
+"x": 0,
+"y": 224,
+"w": 615,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/O_comemora",
+"x": 0,
+"y": 224,
+"w": 616,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/O_olhos",
+"x": 0,
+"y": 224,
+"w": 615,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/O_pensando",
+"x": 0,
+"y": 224,
+"w": 616,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/P_boca",
+"x": 0,
+"y": 224,
+"w": 513,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/P_comemora",
+"x": 0,
+"y": 224,
+"w": 581,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/P_olhos",
+"x": 0,
+"y": 224,
+"w": 513,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/P_pensando",
+"x": 0,
+"y": 224,
+"w": 397,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/Q_boca",
+"x": 0,
+"y": 224,
+"w": 626,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/Q_comemora",
+"x": 0,
+"y": 224,
+"w": 634,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/Q_olhos",
+"x": 0,
+"y": 224,
+"w": 626,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/Q_pensando",
+"x": 0,
+"y": 224,
+"w": 533,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/R_boca",
+"x": 0,
+"y": 224,
+"w": 591,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/R_comemora",
+"x": 0,
+"y": 224,
+"w": 598,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/R_olhos",
+"x": 0,
+"y": 224,
+"w": 591,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/R_pensando",
+"x": 0,
+"y": 224,
+"w": 542,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/S_boca",
+"x": 0,
+"y": 224,
+"w": 564,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/S_comemora",
+"x": 0,
+"y": 224,
+"w": 619,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/S_olhos",
+"x": 0,
+"y": 224,
+"w": 564,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/S_pensando",
+"x": 0,
+"y": 224,
+"w": 429,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/T_boca",
+"x": 0,
+"y": 224,
+"w": 502,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/T_comemora",
+"x": 0,
+"y": 224,
+"w": 517,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/T_olhos",
+"x": 0,
+"y": 224,
+"w": 502,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/T_pensando",
+"x": 0,
+"y": 224,
+"w": 425,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/U_boca",
+"x": 0,
+"y": 224,
+"w": 561,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/U_comemora",
+"x": 0,
+"y": 224,
+"w": 623,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/U_olhos",
+"x": 0,
+"y": 224,
+"w": 561,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/U_pensando",
+"x": 0,
+"y": 224,
+"w": 473,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/V_boca",
+"x": 0,
+"y": 224,
+"w": 608,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/V_comemora",
+"x": 0,
+"y": 224,
+"w": 609,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/V_olhos",
+"x": 0,
+"y": 224,
+"w": 608,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/V_pensando",
+"x": 0,
+"y": 224,
+"w": 588,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/W_boca",
+"x": 0,
+"y": 224,
+"w": 629,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/W_comemora",
+"x": 0,
+"y": 224,
+"w": 719,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/W_olhos",
+"x": 0,
+"y": 224,
+"w": 629,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/W_pensando",
+"x": 0,
+"y": 224,
+"w": 545,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/X_boca",
+"x": 0,
+"y": 224,
+"w": 568,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/X_comemora",
+"x": 0,
+"y": 224,
+"w": 645,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/X_olhos",
+"x": 0,
+"y": 224,
+"w": 568,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/X_pensando",
+"x": 0,
+"y": 224,
+"w": 464,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/Y_boca",
+"x": 0,
+"y": 224,
+"w": 564,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/Y_comemora",
+"x": 0,
+"y": 224,
+"w": 604,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/Y_olhos",
+"x": 0,
+"y": 224,
+"w": 564,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/Y_pensando",
+"x": 0,
+"y": 224,
+"w": 527,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/Z_boca",
+"x": 0,
+"y": 224,
+"w": 478,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/Z_comemora",
+"x": 0,
+"y": 224,
+"w": 522,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/Z_olhos",
+"x": 0,
+"y": 224,
+"w": 478,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Bichos/Z_pensando",
+"x": 0,
+"y": 224,
+"w": 445,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/A",
+"x": 0,
+"y": 224,
+"w": 475,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/B",
+"x": 0,
+"y": 224,
+"w": 554,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/C",
+"x": 0,
+"y": 224,
+"w": 448,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/D",
+"x": 0,
+"y": 224,
+"w": 547,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/E",
+"x": 0,
+"y": 224,
+"w": 629,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/F",
+"x": 0,
+"y": 224,
+"w": 660,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/G",
+"x": 0,
+"y": 224,
+"w": 545,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/H",
+"x": 0,
+"y": 224,
+"w": 578,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/I",
+"x": 0,
+"y": 224,
+"w": 558,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/J",
+"x": 0,
+"y": 224,
+"w": 608,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/K",
+"x": 0,
+"y": 224,
+"w": 512,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/L",
+"x": 0,
+"y": 224,
+"w": 564,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/M",
+"x": 0,
+"y": 224,
+"w": 566,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/N",
+"x": 0,
+"y": 224,
+"w": 519,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/O",
+"x": 0,
+"y": 224,
+"w": 615,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/P",
+"x": 0,
+"y": 224,
+"w": 513,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/Q",
+"x": 0,
+"y": 224,
+"w": 626,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/R",
+"x": 0,
+"y": 224,
+"w": 591,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/S",
+"x": 0,
+"y": 224,
+"w": 564,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/T",
+"x": 0,
+"y": 224,
+"w": 502,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/U",
+"x": 0,
+"y": 224,
+"w": 561,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/V",
+"x": 0,
+"y": 224,
+"w": 608,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/W",
+"x": 0,
+"y": 224,
+"w": 629,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/X",
+"x": 0,
+"y": 224,
+"w": 568,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/Y",
+"x": 0,
+"y": 224,
+"w": 564,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Letras/Z",
+"x": 0,
+"y": 224,
+"w": 478,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Mascote/acenando",
+"x": 0,
+"y": 224,
+"w": 549,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Mascote/apontando",
+"x": 0,
+"y": 224,
+"w": 583,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Mascote/comemorando",
+"x": 0,
+"y": 224,
+"w": 578,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Mascote/falando",
+"x": 0,
+"y": 224,
+"w": 477,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Mascote/falando_boca",
+"x": 0,
+"y": 224,
+"w": 477,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Mascote/festa",
+"x": 0,
+"y": 224,
+"w": 516,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Mascote/joinha",
+"x": 0,
+"y": 224,
+"w": 448,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Mascote/olhos",
+"x": 0,
+"y": 224,
+"w": 549,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Mascote/pensando",
+"x": 0,
+"y": 224,
+"w": 483,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Mascote/pulando",
+"x": 0,
+"y": 224,
+"w": 644,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Mascote/surpresa",
+"x": 0,
+"y": 224,
+"w": 636,
+"h": 800,
+"caixa": 1024
+},
+{
+"id": "Palavras/abelha",
+"x": 0,
+"y": 20,
+"w": 512,
+"h": 492,
+"caixa": 512
+},
+{
+"id": "Palavras/anel",
+"x": 0,
+"y": 0,
+"w": 431,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/aranha",
+"x": 0,
+"y": 143,
+"w": 512,
+"h": 369,
+"caixa": 512
+},
+{
+"id": "Palavras/aviao",
+"x": 0,
+"y": 134,
+"w": 512,
+"h": 378,
+"caixa": 512
+},
+{
+"id": "Palavras/banana",
+"x": 0,
+"y": 0,
+"w": 473,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/bicicleta",
+"x": 0,
+"y": 48,
+"w": 512,
+"h": 464,
+"caixa": 512
+},
+{
+"id": "Palavras/bola",
+"x": 0,
+"y": 1,
+"w": 512,
+"h": 511,
+"caixa": 512
+},
+{
+"id": "Palavras/bolo",
+"x": 0,
+"y": 0,
+"w": 416,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/boneca",
+"x": 0,
+"y": 0,
+"w": 455,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/bota",
+"x": 0,
+"y": 0,
+"w": 425,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/cachorro",
+"x": 0,
+"y": 0,
+"w": 437,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/cama",
+"x": 0,
+"y": 74,
+"w": 512,
+"h": 438,
+"caixa": 512
+},
+{
+"id": "Palavras/camelo",
+"x": 0,
+"y": 30,
+"w": 512,
+"h": 482,
+"caixa": 512
+},
+{
+"id": "Palavras/caneca",
+"x": 0,
+"y": 63,
+"w": 512,
+"h": 449,
+"caixa": 512
+},
+{
+"id": "Palavras/casa",
+"x": 0,
+"y": 45,
+"w": 512,
+"h": 467,
+"caixa": 512
+},
+{
+"id": "Palavras/cavalo",
+"x": 0,
+"y": 7,
+"w": 512,
+"h": 505,
+"caixa": 512
+},
+{
+"id": "Palavras/chave",
+"x": 0,
+"y": 0,
+"w": 473,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/chinelo",
+"x": 0,
+"y": 37,
+"w": 512,
+"h": 475,
+"caixa": 512
+},
+{
+"id": "Palavras/coelho",
+"x": 0,
+"y": 0,
+"w": 394,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/coruja",
+"x": 0,
+"y": 0,
+"w": 405,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/cubo",
+"x": 0,
+"y": 0,
+"w": 508,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/dado",
+"x": 0,
+"y": 0,
+"w": 497,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/dedo",
+"x": 0,
+"y": 78,
+"w": 512,
+"h": 434,
+"caixa": 512
+},
+{
+"id": "Palavras/dragao",
+"x": 0,
+"y": 0,
+"w": 457,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/escada",
+"x": 0,
+"y": 0,
+"w": 339,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/escova",
+"x": 0,
+"y": 0,
+"w": 473,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/estrela",
+"x": 0,
+"y": 12,
+"w": 512,
+"h": 500,
+"caixa": 512
+},
+{
+"id": "Palavras/faca",
+"x": 0,
+"y": 0,
+"w": 512,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/fada",
+"x": 0,
+"y": 0,
+"w": 485,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/flor",
+"x": 0,
+"y": 0,
+"w": 374,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/foca",
+"x": 0,
+"y": 107,
+"w": 512,
+"h": 405,
+"caixa": 512
+},
+{
+"id": "Palavras/fogo",
+"x": 0,
+"y": 0,
+"w": 438,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/folha",
+"x": 0,
+"y": 0,
+"w": 463,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/galinha",
+"x": 0,
+"y": 0,
+"w": 383,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/gato",
+"x": 0,
+"y": 0,
+"w": 468,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/girafa",
+"x": 0,
+"y": 0,
+"w": 342,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/gorro",
+"x": 0,
+"y": 0,
+"w": 437,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/gota",
+"x": 0,
+"y": 0,
+"w": 355,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/helicoptero",
+"x": 0,
+"y": 67,
+"w": 512,
+"h": 445,
+"caixa": 512
+},
+{
+"id": "Palavras/iglu",
+"x": 0,
+"y": 110,
+"w": 512,
+"h": 402,
+"caixa": 512
+},
+{
+"id": "Palavras/ilha",
+"x": 0,
+"y": 5,
+"w": 512,
+"h": 507,
+"caixa": 512
+},
+{
+"id": "Palavras/ima",
+"x": 0,
+"y": 0,
+"w": 511,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/ioio",
+"x": 0,
+"y": 0,
+"w": 477,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/jacare",
+"x": 0,
+"y": 186,
+"w": 512,
+"h": 326,
+"caixa": 512
+},
+{
+"id": "Palavras/janela",
+"x": 0,
+"y": 100,
+"w": 512,
+"h": 412,
+"caixa": 512
+},
+{
+"id": "Palavras/jarra",
+"x": 0,
+"y": 0,
+"w": 452,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/jipe",
+"x": 0,
+"y": 126,
+"w": 512,
+"h": 386,
+"caixa": 512
+},
+{
+"id": "Palavras/joaninha",
+"x": 0,
+"y": 71,
+"w": 512,
+"h": 441,
+"caixa": 512
+},
+{
+"id": "Palavras/karate",
+"x": 0,
+"y": 0,
+"w": 367,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/lapis",
+"x": 0,
+"y": 0,
+"w": 475,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/lata",
+"x": 0,
+"y": 0,
+"w": 318,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/livro",
+"x": 0,
+"y": 152,
+"w": 512,
+"h": 360,
+"caixa": 512
+},
+{
+"id": "Palavras/lua",
+"x": 0,
+"y": 0,
+"w": 485,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/macaco",
+"x": 0,
+"y": 0,
+"w": 459,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/mala",
+"x": 0,
+"y": 21,
+"w": 512,
+"h": 491,
+"caixa": 512
+},
+{
+"id": "Palavras/mapa",
+"x": 0,
+"y": 86,
+"w": 512,
+"h": 426,
+"caixa": 512
+},
+{
+"id": "Palavras/menina",
+"x": 0,
+"y": 0,
+"w": 398,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/mesa",
+"x": 0,
+"y": 111,
+"w": 512,
+"h": 401,
+"caixa": 512
+},
+{
+"id": "Palavras/minhoca",
+"x": 0,
+"y": 52,
+"w": 512,
+"h": 460,
+"caixa": 512
+},
+{
+"id": "Palavras/moto",
+"x": 0,
+"y": 7,
+"w": 512,
+"h": 505,
+"caixa": 512
+},
+{
+"id": "Palavras/nariz",
+"x": 0,
+"y": 0,
+"w": 437,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/navio",
+"x": 0,
+"y": 0,
+"w": 509,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/ninho",
+"x": 0,
+"y": 128,
+"w": 512,
+"h": 384,
+"caixa": 512
+},
+{
+"id": "Palavras/nuvem",
+"x": 0,
+"y": 181,
+"w": 512,
+"h": 331,
+"caixa": 512
+},
+{
+"id": "Palavras/olho",
+"x": 0,
+"y": 143,
+"w": 512,
+"h": 369,
+"caixa": 512
+},
+{
+"id": "Palavras/onibus",
+"x": 0,
+"y": 128,
+"w": 512,
+"h": 384,
+"caixa": 512
+},
+{
+"id": "Palavras/ovelha",
+"x": 0,
+"y": 15,
+"w": 512,
+"h": 497,
+"caixa": 512
+},
+{
+"id": "Palavras/ovo",
+"x": 0,
+"y": 0,
+"w": 415,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/palhaco",
+"x": 0,
+"y": 0,
+"w": 335,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/panela",
+"x": 0,
+"y": 110,
+"w": 512,
+"h": 402,
+"caixa": 512
+},
+{
+"id": "Palavras/pao",
+"x": 0,
+"y": 124,
+"w": 512,
+"h": 388,
+"caixa": 512
+},
+{
+"id": "Palavras/pato",
+"x": 0,
+"y": 0,
+"w": 496,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/pena",
+"x": 0,
+"y": 0,
+"w": 416,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/peteca",
+"x": 0,
+"y": 0,
+"w": 374,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/pipa",
+"x": 0,
+"y": 0,
+"w": 470,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/pipoca",
+"x": 0,
+"y": 0,
+"w": 412,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/porco",
+"x": 0,
+"y": 43,
+"w": 512,
+"h": 469,
+"caixa": 512
+},
+{
+"id": "Palavras/prato",
+"x": 0,
+"y": 152,
+"w": 512,
+"h": 360,
+"caixa": 512
+},
+{
+"id": "Palavras/quadro",
+"x": 0,
+"y": 7,
+"w": 512,
+"h": 505,
+"caixa": 512
+},
+{
+"id": "Palavras/queijo",
+"x": 0,
+"y": 43,
+"w": 512,
+"h": 469,
+"caixa": 512
+},
+{
+"id": "Palavras/rato",
+"x": 0,
+"y": 0,
+"w": 477,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/rei",
+"x": 0,
+"y": 0,
+"w": 343,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/roda",
+"x": 0,
+"y": 0,
+"w": 512,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/rosa",
+"x": 0,
+"y": 0,
+"w": 375,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/saia",
+"x": 0,
+"y": 99,
+"w": 512,
+"h": 413,
+"caixa": 512
+},
+{
+"id": "Palavras/sapato",
+"x": 0,
+"y": 123,
+"w": 512,
+"h": 389,
+"caixa": 512
+},
+{
+"id": "Palavras/sapo",
+"x": 0,
+"y": 0,
+"w": 501,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/sol",
+"x": 0,
+"y": 0,
+"w": 512,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/sorvete",
+"x": 0,
+"y": 0,
+"w": 257,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/suco",
+"x": 0,
+"y": 0,
+"w": 460,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/tapete",
+"x": 0,
+"y": 44,
+"w": 512,
+"h": 468,
+"caixa": 512
+},
+{
+"id": "Palavras/tesoura",
+"x": 0,
+"y": 0,
+"w": 487,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/tomate",
+"x": 0,
+"y": 0,
+"w": 495,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/trem",
+"x": 0,
+"y": 0,
+"w": 510,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/umbigo",
+"x": 0,
+"y": 2,
+"w": 512,
+"h": 510,
+"caixa": 512
+},
+{
+"id": "Palavras/unha",
+"x": 0,
+"y": 0,
+"w": 449,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/uva",
+"x": 0,
+"y": 0,
+"w": 421,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/vaca",
+"x": 0,
+"y": 55,
+"w": 512,
+"h": 457,
+"caixa": 512
+},
+{
+"id": "Palavras/vaso",
+"x": 0,
+"y": 0,
+"w": 400,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/vela",
+"x": 0,
+"y": 0,
+"w": 349,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/violao",
+"x": 0,
+"y": 0,
+"w": 493,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/xampu",
+"x": 0,
+"y": 0,
+"w": 424,
+"h": 512,
+"caixa": 512
+},
+{
+"id": "Palavras/xicara",
+"x": 0,
+"y": 16,
+"w": 512,
+"h": 496,
+"caixa": 512
+},
+{
+"id": "Palavras/ziper",
+"x": 0,
+"y": 0,
+"w": 341,
+"h": 512,
+"caixa": 512
+}
+]
+}
