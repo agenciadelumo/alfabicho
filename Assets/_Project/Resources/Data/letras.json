@@ -120,6 +120,16 @@
    "audioApresentacao": "Voz/letra_a_ola",
    "audioSom": "Voz/letra_a_som",
    "audioNome": "Voz/letra_a_nome",
+   "sonsExtras": [
+    "A! Aaaa, de asa!",
+    "A! Aaaa, de abacaxi!",
+    "A! Aaaa, de árvore!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_a_som_2",
+    "Voz/letra_a_som_3",
+    "Voz/letra_a_som_4"
+   ],
    "familia": [
     "ai",
     "au"
@@ -288,6 +298,12 @@
    "audioApresentacao": "Voz/letra_e_ola",
    "audioSom": "Voz/letra_e_som",
    "audioNome": "Voz/letra_e_nome",
+   "sonsExtras": [
+    "É! Ééé, de égua!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_e_som_2"
+   ],
    "familia": [
     "ei",
     "eu"
@@ -452,6 +468,14 @@
    "audioApresentacao": "Voz/letra_i_ola",
    "audioSom": "Voz/letra_i_som",
    "audioNome": "Voz/letra_i_nome",
+   "sonsExtras": [
+    "I! Iiii, de igreja!",
+    "I! Iiii, de irmão!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_i_som_2",
+    "Voz/letra_i_som_3"
+   ],
    "familia": [
     "ia",
     "io"
@@ -537,6 +561,14 @@
    "audioApresentacao": "Voz/letra_o_ola",
    "audioSom": "Voz/letra_o_som",
    "audioNome": "Voz/letra_o_nome",
+   "sonsExtras": [
+    "Ô! Ôôô, de osso!",
+    "Ô! Ôôô, de orelha!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_o_som_2",
+    "Voz/letra_o_som_3"
+   ],
    "familia": [
     "oi",
     "ou"
@@ -705,6 +737,14 @@
    "audioApresentacao": "Voz/letra_u_ola",
    "audioSom": "Voz/letra_u_som",
    "audioNome": "Voz/letra_u_nome",
+   "sonsExtras": [
+    "U! Uuuu, de urubu!",
+    "U! Uuuu, de unicórnio!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_u_som_2",
+    "Voz/letra_u_som_3"
+   ],
    "familia": [
     "ui",
     "ua"
@@ -849,6 +889,16 @@
    "audioApresentacao": "Voz/letra_m_ola",
    "audioSom": "Voz/letra_m_som",
    "audioNome": "Voz/letra_m_nome",
+   "sonsExtras": [
+    "O M faz mmmm, de mamãe!",
+    "O M faz mmmm, de melancia!",
+    "O M faz mmmm, de morango!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_m_som_2",
+    "Voz/letra_m_som_3",
+    "Voz/letra_m_som_4"
+   ],
    "familia": [
     "ma",
     "me",
@@ -1058,6 +1108,16 @@
    "audioApresentacao": "Voz/letra_p_ola",
    "audioSom": "Voz/letra_p_som",
    "audioNome": "Voz/letra_p_nome",
+   "sonsExtras": [
+    "O P faz pa, pe, pi, po, pu, de peixe!",
+    "O P faz pa, pe, pi, po, pu, de pera!",
+    "O P faz pa, pe, pi, po, pu, de pente!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_p_som_2",
+    "Voz/letra_p_som_3",
+    "Voz/letra_p_som_4"
+   ],
    "familia": [
     "pa",
     "pe",
@@ -1222,6 +1282,16 @@
    "audioApresentacao": "Voz/letra_l_ola",
    "audioSom": "Voz/letra_l_som",
    "audioNome": "Voz/letra_l_nome",
+   "sonsExtras": [
+    "O L faz llll, de limão!",
+    "O L faz llll, de laranja!",
+    "O L faz llll, de lobo!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_l_som_2",
+    "Voz/letra_l_som_3",
+    "Voz/letra_l_som_4"
+   ],
    "familia": [
     "la",
     "le",
@@ -1339,6 +1409,16 @@
    "audioApresentacao": "Voz/letra_t_ola",
    "audioSom": "Voz/letra_t_som",
    "audioNome": "Voz/letra_t_nome",
+   "sonsExtras": [
+    "O T faz ta, te, ti, to, tu, de tartaruga!",
+    "O T faz ta, te, ti, to, tu, de tigre!",
+    "O T faz ta, te, ti, to, tu, de telefone!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_t_som_2",
+    "Voz/letra_t_som_3",
+    "Voz/letra_t_som_4"
+   ],
    "familia": [
     "ta",
     "te",
@@ -1472,6 +1552,16 @@
    "audioApresentacao": "Voz/letra_b_ola",
    "audioSom": "Voz/letra_b_som",
    "audioNome": "Voz/letra_b_nome",
+   "sonsExtras": [
+    "O B faz ba, be, bi, bo, bu, de barco!",
+    "O B faz ba, be, bi, bo, bu, de boi!",
+    "O B faz ba, be, bi, bo, bu, de beijo!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_b_som_2",
+    "Voz/letra_b_som_3",
+    "Voz/letra_b_som_4"
+   ],
    "familia": [
     "ba",
     "be",
@@ -1707,6 +1797,14 @@
    "audioApresentacao": "Voz/letra_d_ola",
    "audioSom": "Voz/letra_d_som",
    "audioNome": "Voz/letra_d_nome",
+   "sonsExtras": [
+    "O D faz da, de, di, do, du, de dente!",
+    "O D faz da, de, di, do, du, de doce!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_d_som_2",
+    "Voz/letra_d_som_3"
+   ],
    "familia": [
     "da",
     "de",
@@ -1885,6 +1983,16 @@
    "audioApresentacao": "Voz/letra_f_ola",
    "audioSom": "Voz/letra_f_som",
    "audioNome": "Voz/letra_f_nome",
+   "sonsExtras": [
+    "O F faz ffff, de formiga!",
+    "O F faz ffff, de festa!",
+    "O F faz ffff, de feijão!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_f_som_2",
+    "Voz/letra_f_som_3",
+    "Voz/letra_f_som_4"
+   ],
    "familia": [
     "fa",
     "fe",
@@ -2031,6 +2139,14 @@
    "audioApresentacao": "Voz/letra_v_ola",
    "audioSom": "Voz/letra_v_som",
    "audioNome": "Voz/letra_v_nome",
+   "sonsExtras": [
+    "O V faz vvvv, de vovó!",
+    "O V faz vvvv, de vento!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_v_som_2",
+    "Voz/letra_v_som_3"
+   ],
    "familia": [
     "va",
     "ve",
@@ -2173,6 +2289,14 @@
    "audioApresentacao": "Voz/letra_n_ola",
    "audioSom": "Voz/letra_n_som",
    "audioNome": "Voz/letra_n_nome",
+   "sonsExtras": [
+    "O N faz nnnn, de neve!",
+    "O N faz nnnn, de noite!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_n_som_2",
+    "Voz/letra_n_som_3"
+   ],
    "familia": [
     "na",
     "ne",
@@ -2362,6 +2486,16 @@
    "audioApresentacao": "Voz/letra_s_ola",
    "audioSom": "Voz/letra_s_som",
    "audioNome": "Voz/letra_s_nome",
+   "sonsExtras": [
+    "O S faz ssss, de sino!",
+    "O S faz ssss, de sorriso!",
+    "O S faz ssss, de sacola!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_s_som_2",
+    "Voz/letra_s_som_3",
+    "Voz/letra_s_som_4"
+   ],
    "familia": [
     "sa",
     "se",
@@ -2522,6 +2656,16 @@
    "audioApresentacao": "Voz/letra_r_ola",
    "audioSom": "Voz/letra_r_som",
    "audioNome": "Voz/letra_r_nome",
+   "sonsExtras": [
+    "O R faz ra, re, ri, ro, ru, de relógio!",
+    "O R faz ra, re, ri, ro, ru, de rio!",
+    "O R faz ra, re, ri, ro, ru, de rua!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_r_som_2",
+    "Voz/letra_r_som_3",
+    "Voz/letra_r_som_4"
+   ],
    "familia": [
     "ra",
     "re",
@@ -2717,6 +2861,16 @@
    "audioApresentacao": "Voz/letra_c_ola",
    "audioSom": "Voz/letra_c_som",
    "audioNome": "Voz/letra_c_nome",
+   "sonsExtras": [
+    "O C faz ca, co, cu, de copo!",
+    "O C faz ca, co, cu, de caju!",
+    "O C faz ca, co, cu, de cabelo!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_c_som_2",
+    "Voz/letra_c_som_3",
+    "Voz/letra_c_som_4"
+   ],
    "familia": [
     "ca",
     "co",
@@ -2861,6 +3015,14 @@
    "audioApresentacao": "Voz/letra_g_ola",
    "audioSom": "Voz/letra_g_som",
    "audioNome": "Voz/letra_g_nome",
+   "sonsExtras": [
+    "O G faz ga, go, gu, de garfo!",
+    "O G faz ga, go, gu, de goiaba!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_g_som_2",
+    "Voz/letra_g_som_3"
+   ],
    "familia": [
     "ga",
     "go",
@@ -3029,6 +3191,14 @@
    "audioApresentacao": "Voz/letra_j_ola",
    "audioSom": "Voz/letra_j_som",
    "audioNome": "Voz/letra_j_nome",
+   "sonsExtras": [
+    "O J faz jjjj, de joelho!",
+    "O J faz jjjj, de jabuti!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_j_som_2",
+    "Voz/letra_j_som_3"
+   ],
    "familia": [
     "ja",
     "je",
@@ -3146,6 +3316,12 @@
    "audioApresentacao": "Voz/letra_z_ola",
    "audioSom": "Voz/letra_z_som",
    "audioNome": "Voz/letra_z_nome",
+   "sonsExtras": [
+    "O Z faz zzzz, de zero!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_z_som_2"
+   ],
    "familia": [
     "za",
     "ze",
@@ -3306,6 +3482,12 @@
    "audioApresentacao": "Voz/letra_x_ola",
    "audioSom": "Voz/letra_x_som",
    "audioNome": "Voz/letra_x_nome",
+   "sonsExtras": [
+    "O X faz xxxx, de xarope!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_x_som_2"
+   ],
    "familia": [
     "xa",
     "xe",
@@ -3465,6 +3647,12 @@
    "audioApresentacao": "Voz/letra_h_ola",
    "audioSom": "Voz/letra_h_som",
    "audioNome": "Voz/letra_h_nome",
+   "sonsExtras": [
+    "O H é mudinho! Não faz som. Horta!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_h_som_2"
+   ],
    "familia": [
     "ha",
     "he",
@@ -3637,6 +3825,12 @@
    "audioApresentacao": "Voz/letra_q_ola",
    "audioSom": "Voz/letra_q_som",
    "audioNome": "Voz/letra_q_nome",
+   "sonsExtras": [
+    "O Q anda sempre com o U: qua, que, qui, de quatro!"
+   ],
+   "audioSonsExtras": [
+    "Voz/letra_q_som_2"
+   ],
    "familia": [
     "qua",
     "que",
@@ -3830,6 +4024,8 @@
    "audioApresentacao": "Voz/letra_k_ola",
    "audioSom": "Voz/letra_k_som",
    "audioNome": "Voz/letra_k_nome",
+   "sonsExtras": [],
+   "audioSonsExtras": [],
    "familia": [],
    "audioFamilia": [],
    "palavras": [
@@ -3986,6 +4182,8 @@
    "audioApresentacao": "Voz/letra_w_ola",
    "audioSom": "Voz/letra_w_som",
    "audioNome": "Voz/letra_w_nome",
+   "sonsExtras": [],
+   "audioSonsExtras": [],
    "familia": [],
    "audioFamilia": [],
    "palavras": [
@@ -4167,6 +4365,8 @@
    "audioApresentacao": "Voz/letra_y_ola",
    "audioSom": "Voz/letra_y_som",
    "audioNome": "Voz/letra_y_nome",
+   "sonsExtras": [],
+   "audioSonsExtras": [],
    "familia": [],
    "audioFamilia": [],
    "palavras": [

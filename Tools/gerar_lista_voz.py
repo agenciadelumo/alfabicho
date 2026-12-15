@@ -95,6 +95,8 @@ def main():
         nome = l["letra"]
         clipes.append({"arquivo": l["audioApresentacao"].split("/")[-1], "texto": l["apresentacao"], "tipo": "letra"})
         clipes.append({"arquivo": l["audioSom"].split("/")[-1], "texto": l["som"], "tipo": "letra"})
+        for t, a in zip(l.get("sonsExtras", []), l.get("audioSonsExtras", [])):
+            clipes.append({"arquivo": a.split("/")[-1], "texto": t, "tipo": "letra"})
         clipes.append({"arquivo": l["audioNome"].split("/")[-1], "texto": f"{nome_da_letra(nome)}.", "tipo": "letra"})
 
     for f in palavras["falas"]:

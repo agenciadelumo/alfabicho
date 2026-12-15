@@ -159,14 +159,14 @@ namespace JogoDasSilabas
 
         /// <summary>
         /// Qual sinal corresponde a um áudio de voz ("Voz/palavra_bola" → "palavra_bola").
-        /// Nome e som da letra viram a letra em datilologia ("letra_b"); a soletração vira o sinal
+        /// Nome e som da letra (e as variações "letra_b_som_2"...) viram a letra em datilologia ("letra_b"); a soletração vira o sinal
         /// da palavra. Sílabas não têm sinal: o intérprete mostra as mãos de cada letra.
         /// </summary>
         public static string IdDaVoz(string caminho)
         {
             if (string.IsNullOrEmpty(caminho)) return null;
             string n = caminho.StartsWith("Voz/") ? caminho.Substring(4) : caminho;
-            if (n.StartsWith("letra_") && (n.EndsWith("_nome") || n.EndsWith("_som")))
+            if (n.StartsWith("letra_") && (n.EndsWith("_nome") || n.EndsWith("_som") || n.Contains("_som_")))
                 return n.Substring(0, "letra_".Length + 1);
             if (n.StartsWith("soletrar_")) return "palavra_" + n.Substring("soletrar_".Length);
             if (n.StartsWith("silaba_") || n.StartsWith("familia_") || n.StartsWith("sil_")) return null;

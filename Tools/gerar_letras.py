@@ -69,6 +69,35 @@ BICHOS = {
     "Y": ("yak", "Yuki", "a", "O Y veio de longe! Faz i, de yak!", []),
 }
 
+# Outras palavras para o som da letra (pedido da Delumo em 15/12/2026: ouvir sempre "A, de abelha"
+# cansa). Palavras simples, fora das 120 do jogo, com o mesmo som inicial da frase do bicho.
+# No jogo a frase varia; no Modo Calmo e na sondagem fica sempre a do bicho (previsível).
+SONS_EXTRAS = {
+    "A": ["A! Aaaa, de asa!", "A! Aaaa, de abacaxi!", "A! Aaaa, de árvore!"],
+    "E": ["É! Ééé, de égua!"],
+    "I": ["I! Iiii, de igreja!", "I! Iiii, de irmão!"],
+    "O": ["Ô! Ôôô, de osso!", "Ô! Ôôô, de orelha!"],
+    "U": ["U! Uuuu, de urubu!", "U! Uuuu, de unicórnio!"],
+    "M": ["O M faz mmmm, de mamãe!", "O M faz mmmm, de melancia!", "O M faz mmmm, de morango!"],
+    "P": ["O P faz pa, pe, pi, po, pu, de peixe!", "O P faz pa, pe, pi, po, pu, de pera!", "O P faz pa, pe, pi, po, pu, de pente!"],
+    "L": ["O L faz llll, de limão!", "O L faz llll, de laranja!", "O L faz llll, de lobo!"],
+    "T": ["O T faz ta, te, ti, to, tu, de tartaruga!", "O T faz ta, te, ti, to, tu, de tigre!", "O T faz ta, te, ti, to, tu, de telefone!"],
+    "B": ["O B faz ba, be, bi, bo, bu, de barco!", "O B faz ba, be, bi, bo, bu, de boi!", "O B faz ba, be, bi, bo, bu, de beijo!"],
+    "D": ["O D faz da, de, di, do, du, de dente!", "O D faz da, de, di, do, du, de doce!"],
+    "F": ["O F faz ffff, de formiga!", "O F faz ffff, de festa!", "O F faz ffff, de feijão!"],
+    "V": ["O V faz vvvv, de vovó!", "O V faz vvvv, de vento!"],
+    "N": ["O N faz nnnn, de neve!", "O N faz nnnn, de noite!"],
+    "S": ["O S faz ssss, de sino!", "O S faz ssss, de sorriso!", "O S faz ssss, de sacola!"],
+    "R": ["O R faz ra, re, ri, ro, ru, de relógio!", "O R faz ra, re, ri, ro, ru, de rio!", "O R faz ra, re, ri, ro, ru, de rua!"],
+    "C": ["O C faz ca, co, cu, de copo!", "O C faz ca, co, cu, de caju!", "O C faz ca, co, cu, de cabelo!"],
+    "G": ["O G faz ga, go, gu, de garfo!", "O G faz ga, go, gu, de goiaba!"],
+    "J": ["O J faz jjjj, de joelho!", "O J faz jjjj, de jabuti!"],
+    "Z": ["O Z faz zzzz, de zero!"],
+    "X": ["O X faz xxxx, de xarope!"],
+    "H": ["O H é mudinho! Não faz som. Horta!"],
+    "Q": ["O Q anda sempre com o U: qua, que, qui, de quatro!"],
+}
+
 CORES = ["FF7A45", "4AA8FF", "5DBB63", "A77BFF", "FF8FB8", "FFC93C", "2EC4B6", "F25F5C"]
 
 # Palavras de cada letra (o som inicial precisa ser o som "principal" da letra:
@@ -205,6 +234,8 @@ def main():
                 "audioApresentacao": f"Voz/letra_{L.lower()}_ola",
                 "audioSom": f"Voz/letra_{L.lower()}_som",
                 "audioNome": f"Voz/letra_{L.lower()}_nome",
+                "sonsExtras": SONS_EXTRAS.get(L, []),
+                "audioSonsExtras": [f"Voz/letra_{L.lower()}_som_{i + 2}" for i in range(len(SONS_EXTRAS.get(L, [])))],
                 "familia": familia,
                 "audioFamilia": [f"Voz/familia_{s}" for s in familia],
                 "palavras": palavras,

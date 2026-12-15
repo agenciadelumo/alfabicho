@@ -28,7 +28,7 @@ namespace JogoDasSilabas
             yield return FalarSom();
         }
 
-        protected IEnumerator FalarSom() => Som.I.FalarEEsperar(letra.audioSom, letra.som);
+        protected IEnumerator FalarSom() => Som.I.FalarSomDaLetraEEsperar(letra);
 
         protected void Responder(string habilidade, bool certo, int opcoes, string escolhido = null) =>
             Dominio.Registrar(habilidade, certo, opcoes, SegundosRodada, escolhido);

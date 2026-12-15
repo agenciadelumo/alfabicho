@@ -83,7 +83,7 @@ namespace JogoDasSilabas
 
             // o bichinho da letra fica no alto, como "dica" visual
             var bicho = Bicho(area, letra, new Vector2(0.5f, 0.86f), 200);
-            bicho.aoTocar = () => Som.I.Falar(letra.audioSom, letra.som);
+            bicho.aoTocar = () => Som.I.FalarSomDaLetra(letra);
             // criança surda: o "som" vira a letra escrita e a mão do alfabeto manual, sempre à vista
             if (Libras.Surdo)
             {

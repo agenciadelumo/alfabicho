@@ -36,6 +36,9 @@ namespace JogoDasSilabas
         public string audioApresentacao;
         public string audioSom;
         public string audioNome;
+        public string[] sonsExtras;      // "A! Aaaa, de asa!": outras palavras para o som da letra
+        public string[] audioSonsExtras;
+        [NonSerialized] int ultimoSom = -1;
         public string[] familia;
         public string[] audioFamilia;
         public string[] palavras;
@@ -45,6 +48,21 @@ namespace JogoDasSilabas
         public Color Cor => Cores.Hex(cor);
         public Sprite Sprite => string.IsNullOrEmpty(imagem) ? null : Resources.Load<Sprite>(imagem);
         public bool TemFamilia => familia != null && familia.Length > 0;
+
+        /// <summary>
+        /// Som da letra para falar agora. Varia a palavra de exemplo ("de abelha", "de asa", "de abacaxi"...),
+        /// sem repetir a da vez anterior. No Modo Calmo fica sempre a frase do bicho (previsível).
+        /// A sondagem usa <see cref="audioSom"/> direto, para medir sempre do mesmo jeito.
+        /// </summary>
+        public (string audio, string texto) SomDaVez()
+        {
+            int n = audioSonsExtras == null || sonsExtras == null ? 0 : Mathf.Min(audioSonsExtras.Length, sonsExtras.Length);
+            if (n == 0 || Calmo.Ativo) return (audioSom, som);
+            int i;
+            do i = UnityEngine.Random.Range(-1, n); while (i == ultimoSom);
+            ultimoSom = i;
+            return i < 0 ? (audioSom, som) : (audioSonsExtras[i], sonsExtras[i]);
+        }
 
         /// <summary>Palavras da letra (inclui o próprio bicho).</summary>
         public List<Palavra> Palavras()

@@ -1284,6 +1284,21 @@
    "tipo": "letra"
   },
   {
+   "arquivo": "letra_a_som_2",
+   "texto": "A! Aaaa, de asa!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_a_som_3",
+   "texto": "A! Aaaa, de abacaxi!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_a_som_4",
+   "texto": "A! Aaaa, de árvore!",
+   "tipo": "letra"
+  },
+  {
    "arquivo": "letra_a_nome",
    "texto": "á.",
    "tipo": "letra"
@@ -1306,6 +1321,11 @@
   {
    "arquivo": "letra_e_som",
    "texto": "É! Ééé, de elefante!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_e_som_2",
+   "texto": "É! Ééé, de égua!",
    "tipo": "letra"
   },
   {
@@ -1334,6 +1354,16 @@
    "tipo": "letra"
   },
   {
+   "arquivo": "letra_i_som_2",
+   "texto": "I! Iiii, de igreja!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_i_som_3",
+   "texto": "I! Iiii, de irmão!",
+   "tipo": "letra"
+  },
+  {
    "arquivo": "letra_i_nome",
    "texto": "í.",
    "tipo": "letra"
@@ -1359,6 +1389,16 @@
    "tipo": "letra"
   },
   {
+   "arquivo": "letra_o_som_2",
+   "texto": "Ô! Ôôô, de osso!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_o_som_3",
+   "texto": "Ô! Ôôô, de orelha!",
+   "tipo": "letra"
+  },
+  {
    "arquivo": "letra_o_nome",
    "texto": "ó.",
    "tipo": "letra"
@@ -1376,6 +1416,16 @@
   {
    "arquivo": "letra_u_som",
    "texto": "U! Uuuu, de urso!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_u_som_2",
+   "texto": "U! Uuuu, de urubu!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_u_som_3",
+   "texto": "U! Uuuu, de unicórnio!",
    "tipo": "letra"
   },
   {
@@ -1399,6 +1449,21 @@
    "tipo": "letra"
   },
   {
+   "arquivo": "letra_m_som_2",
+   "texto": "O M faz mmmm, de mamãe!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_m_som_3",
+   "texto": "O M faz mmmm, de melancia!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_m_som_4",
+   "texto": "O M faz mmmm, de morango!",
+   "tipo": "letra"
+  },
+  {
    "arquivo": "letra_m_nome",
    "texto": "ême.",
    "tipo": "letra"
@@ -1411,6 +1476,21 @@
   {
    "arquivo": "letra_p_som",
    "texto": "O P faz pa, pe, pi, po, pu, de pato!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_p_som_2",
+   "texto": "O P faz pa, pe, pi, po, pu, de peixe!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_p_som_3",
+   "texto": "O P faz pa, pe, pi, po, pu, de pera!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_p_som_4",
+   "texto": "O P faz pa, pe, pi, po, pu, de pente!",
    "tipo": "letra"
   },
   {
@@ -1429,6 +1509,21 @@
    "tipo": "letra"
   },
   {
+   "arquivo": "letra_l_som_2",
+   "texto": "O L faz llll, de limão!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_l_som_3",
+   "texto": "O L faz llll, de laranja!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_l_som_4",
+   "texto": "O L faz llll, de lobo!",
+   "tipo": "letra"
+  },
+  {
    "arquivo": "letra_l_nome",
    "texto": "éle.",
    "tipo": "letra"
@@ -1441,6 +1536,21 @@
   {
    "arquivo": "letra_t_som",
    "texto": "O T faz ta, te, ti, to, tu, de tatu!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_t_som_2",
+   "texto": "O T faz ta, te, ti, to, tu, de tartaruga!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_t_som_3",
+   "texto": "O T faz ta, te, ti, to, tu, de tigre!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_t_som_4",
+   "texto": "O T faz ta, te, ti, to, tu, de telefone!",
    "tipo": "letra"
   },
   {
@@ -1464,6 +1574,21 @@
    "tipo": "letra"
   },
   {
+   "arquivo": "letra_b_som_2",
+   "texto": "O B faz ba, be, bi, bo, bu, de barco!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_b_som_3",
+   "texto": "O B faz ba, be, bi, bo, bu, de boi!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_b_som_4",
+   "texto": "O B faz ba, be, bi, bo, bu, de beijo!",
+   "tipo": "letra"
+  },
+  {
    "arquivo": "letra_b_nome",
    "texto": "bê.",
    "tipo": "letra"
@@ -1481,6 +1606,16 @@
   {
    "arquivo": "letra_d_som",
    "texto": "O D faz da, de, di, do, du, de dinossauro!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_d_som_2",
+   "texto": "O D faz da, de, di, do, du, de dente!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_d_som_3",
+   "texto": "O D faz da, de, di, do, du, de doce!",
    "tipo": "letra"
   },
   {
@@ -1514,6 +1649,21 @@
    "tipo": "letra"
   },
   {
+   "arquivo": "letra_f_som_2",
+   "texto": "O F faz ffff, de formiga!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_f_som_3",
+   "texto": "O F faz ffff, de festa!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_f_som_4",
+   "texto": "O F faz ffff, de feijão!",
+   "tipo": "letra"
+  },
+  {
    "arquivo": "letra_f_nome",
    "texto": "éfe.",
    "tipo": "letra"
@@ -1531,6 +1681,16 @@
   {
    "arquivo": "letra_v_som",
    "texto": "O V faz vvvv, de vaca!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_v_som_2",
+   "texto": "O V faz vvvv, de vovó!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_v_som_3",
+   "texto": "O V faz vvvv, de vento!",
    "tipo": "letra"
   },
   {
@@ -1559,6 +1719,16 @@
    "tipo": "letra"
   },
   {
+   "arquivo": "letra_n_som_2",
+   "texto": "O N faz nnnn, de neve!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_n_som_3",
+   "texto": "O N faz nnnn, de noite!",
+   "tipo": "letra"
+  },
+  {
    "arquivo": "letra_n_nome",
    "texto": "ene.",
    "tipo": "letra"
@@ -1581,6 +1751,21 @@
   {
    "arquivo": "letra_s_som",
    "texto": "O S faz ssss, de sapo!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_s_som_2",
+   "texto": "O S faz ssss, de sino!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_s_som_3",
+   "texto": "O S faz ssss, de sorriso!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_s_som_4",
+   "texto": "O S faz ssss, de sacola!",
    "tipo": "letra"
   },
   {
@@ -1609,6 +1794,21 @@
    "tipo": "letra"
   },
   {
+   "arquivo": "letra_r_som_2",
+   "texto": "O R faz ra, re, ri, ro, ru, de relógio!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_r_som_3",
+   "texto": "O R faz ra, re, ri, ro, ru, de rio!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_r_som_4",
+   "texto": "O R faz ra, re, ri, ro, ru, de rua!",
+   "tipo": "letra"
+  },
+  {
    "arquivo": "letra_r_nome",
    "texto": "érre.",
    "tipo": "letra"
@@ -1621,6 +1821,21 @@
   {
    "arquivo": "letra_c_som",
    "texto": "O C faz ca, co, cu, de coelho!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_c_som_2",
+   "texto": "O C faz ca, co, cu, de copo!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_c_som_3",
+   "texto": "O C faz ca, co, cu, de caju!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_c_som_4",
+   "texto": "O C faz ca, co, cu, de cabelo!",
    "tipo": "letra"
   },
   {
@@ -1641,6 +1856,16 @@
   {
    "arquivo": "letra_g_som",
    "texto": "O G faz ga, go, gu, de gato!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_g_som_2",
+   "texto": "O G faz ga, go, gu, de garfo!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_g_som_3",
+   "texto": "O G faz ga, go, gu, de goiaba!",
    "tipo": "letra"
   },
   {
@@ -1666,6 +1891,16 @@
   {
    "arquivo": "letra_j_som",
    "texto": "O J faz jjjj, de jacaré!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_j_som_2",
+   "texto": "O J faz jjjj, de joelho!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_j_som_3",
+   "texto": "O J faz jjjj, de jabuti!",
    "tipo": "letra"
   },
   {
@@ -1699,6 +1934,11 @@
    "tipo": "letra"
   },
   {
+   "arquivo": "letra_z_som_2",
+   "texto": "O Z faz zzzz, de zero!",
+   "tipo": "letra"
+  },
+  {
    "arquivo": "letra_z_nome",
    "texto": "zê.",
    "tipo": "letra"
@@ -1726,6 +1966,11 @@
   {
    "arquivo": "letra_x_som",
    "texto": "O X faz xxxx, de xexéu!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_x_som_2",
+   "texto": "O X faz xxxx, de xarope!",
    "tipo": "letra"
   },
   {
@@ -1769,6 +2014,11 @@
    "tipo": "letra"
   },
   {
+   "arquivo": "letra_h_som_2",
+   "texto": "O H é mudinho! Não faz som. Horta!",
+   "tipo": "letra"
+  },
+  {
    "arquivo": "letra_h_nome",
    "texto": "agá.",
    "tipo": "letra"
@@ -1786,6 +2036,11 @@
   {
    "arquivo": "letra_q_som",
    "texto": "O Q anda sempre com o U: qua, que, qui, de quati!",
+   "tipo": "letra"
+  },
+  {
+   "arquivo": "letra_q_som_2",
+   "texto": "O Q anda sempre com o U: qua, que, qui, de quatro!",
    "tipo": "letra"
   },
   {

@@ -892,7 +892,8 @@ namespace JogoDasSilabas
                 tile.gameObject.AddComponent<Toque>().acao = () =>
                 {
                     Anim.Pulo(tile, 0.6f);
-                    Anim.Rodar(vivo, "falar", Falar(vivo, l.audioSom, l.som));
+                    var (somAudio, somTexto) = l.SomDaVez();
+                    Anim.Rodar(vivo, "falar", Falar(vivo, somAudio, somTexto));
                 };
 
                 // painel de brincadeiras
@@ -973,7 +974,11 @@ namespace JogoDasSilabas
             // já saiu da casa (tocou numa brincadeira logo de cara): não fala por cima da atividade
             if (vivo == null || trocando) yield break;
             if (est.estrelas.Sum() == 0) yield return Falar(vivo, l.audioApresentacao, l.apresentacao);
-            else yield return Falar(vivo, l.audioSom, l.som);
+            else
+            {
+                var (somAudio, somTexto) = l.SomDaVez();
+                yield return Falar(vivo, somAudio, somTexto);
+            }
         }
 
         // ================================================================== Atividade

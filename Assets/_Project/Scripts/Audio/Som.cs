@@ -168,6 +168,19 @@ namespace JogoDasSilabas
             yield return new WaitForSecondsRealtime(d + folga);
         }
 
+        /// <summary>Som da letra, variando a palavra de exemplo (ver <see cref="Letra.SomDaVez"/>).</summary>
+        public float FalarSomDaLetra(Letra l)
+        {
+            var (audio, texto) = l.SomDaVez();
+            return Falar(audio, texto);
+        }
+
+        public IEnumerator FalarSomDaLetraEEsperar(Letra l, float folga = 0.15f)
+        {
+            float d = FalarSomDaLetra(l);
+            yield return new WaitForSecondsRealtime(d + folga);
+        }
+
         public IEnumerator FalarSilabas(Palavra p, float pausa = 0.7f)
         {
             for (int i = 0; i < p.Quantas; i++)

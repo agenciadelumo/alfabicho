@@ -74,7 +74,7 @@ namespace JogoDasSilabas
                     Anim.Pulo(t, 0.8f);
                     if (!global::JogoDasSilabas.Calmo.ComemoracaoSimples) Efeitos.Brilho(t, 6); // calmo: sem estrelinhas voando
                     bicho.falando = true;
-                    Som.I.Falar(letra.audioSom, letra.som);
+                    Som.I.FalarSomDaLetra(letra);
                 };
                 tiles.Add(t);
             }
@@ -154,7 +154,7 @@ namespace JogoDasSilabas
         public override void RepetirAudio()
         {
             if (etapa == 0) Som.I.Falar(letra.audioApresentacao, letra.apresentacao);
-            else if (etapa == 1) Som.I.Falar(letra.audioSom, letra.som);
+            else if (etapa == 1) Som.I.FalarSomDaLetra(letra);
             else StartCoroutine(Pipoca.Dizer(FalaInstrucao));
         }
     }

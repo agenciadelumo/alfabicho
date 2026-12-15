@@ -52,7 +52,7 @@ namespace JogoDasSilabas
             Responder(Dominio.Forma(letra), errosNaRodada <= 3, 3);
             bicho.falando = true;
             // espera o som da letra: a fala da Pipoca no Acertou cortaria o áudio logo no começo
-            yield return Som.I.FalarEEsperar(letra.audioSom, letra.som);
+            yield return Som.I.FalarSomDaLetraEEsperar(letra);
             bicho.falando = false;
             yield return Acertou(caixa);
         }
