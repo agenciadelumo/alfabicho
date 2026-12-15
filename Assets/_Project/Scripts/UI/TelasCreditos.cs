@@ -60,7 +60,7 @@ namespace JogoDasSilabas
         {
             ("Um jogo de alfabetização", "onde cada letra é um bichinho"),
             ("Ideia, design e programação", "Delumo"),
-            ("Personagens, cenários e interface", "Arte criada com Higgsfield · Nano Banana"),
+            ("Personagens, cenários e interface", "Arte em 3D de pelúcia criada com ElevenLabs · Nano Banana 3"),
             ("Vozes em português do Brasil", "ElevenLabs · voz Nandinha"),
             ("Vídeos de abertura e das fases", "HappyWan no ElevenLabs"),
             ("Sinais em Libras", "Avatar da Suíte VLibras (UFPB / Governo Federal) · software livre LGPL-3.0"),

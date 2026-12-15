@@ -56,10 +56,10 @@ CAPÍTULO 1 - FICHA TÉCNICA
   Mascote         Pipoca, a capivara
   Conteúdo        26 letras-bicho, 6 regiões + Ilha das Sílabas, 120 palavras
   Atividades      7 na Casa da Letra + 2 de Libras + 5 modos na Ilha + Sondagem
-  Voz             ElevenLabs, voz Nandinha (924 áudios)
+  Voz             ElevenLabs, voz Nandinha (981 áudios)
   Arte            3D de pelúcia, Nano Banana 3 no ElevenLabs; 104 figuras de palavras, 8 cenários
   Libras          VLibras (avatar Guga), 225 vídeos de sinais
-  Código          10085 linhas de C#
+  Código          10732 linhas de C#
   Site            alfabicho.com.br (Vercel); jogo em alfabicho.com.br/jogar
   Repositório     github.com/agenciadelumo/alfabicho (branch main)
   Privacidade     Sem conta, sem anúncios, sem compras; dados só no aparelho (LGPD)
@@ -258,9 +258,11 @@ CAPÍTULO 6 - FLUXO DO JOGO E TELAS
 ==============================================================================
 
 Tela inicial (Iniciar, Iniciar Libras ou Iniciar Modo Calmo (TEA)) -> Abertura
-(vídeo, 1 vez por sessão, com botão Pular) -> Quem vai brincar? (perfis) ->
-Vila (mapa) -> Região -> Casa da Letra (bicho + atividades) -> Atividade ->
-Resultado (estrelas e confete) -> de volta à Casa.
+(vídeo, 1 vez por sessão, com botão Pular) -> Quem vai brincar? (perfis, só o
+nome) -> Vila com a Trilha da Pipoca -> Etapa da letra (todas as brincadeiras
+da casa e depois os 5 jogos de sílabas com palavras da letra) -> próxima
+letra, de A a Z. Com "Uma letra por aula" ligado no Painel do Professor, a
+próxima letra espera o adulto liberar. As letras feitas podem ser repetidas.
 
 Telas
 -----
@@ -268,11 +270,13 @@ Telas
     criança é surda, Libras primeiro, ou ouvinte, aprender Libras); Iniciar
     Modo Calmo (TEA). O botão só liga o modo escolhido para a criança que
     entrar; nada é desligado.
-  - Perfis: até 6 crianças por aparelho, cada uma com um bichinho de avatar,
-    um apelido e a versão do jogo (Português, Libras ou Aprender Libras).
-  - Vila: mapa das regiões; anel de domínio em cada letra; acesso à Missão do
-    Dia, Álbum, Ilha e Opções.
-  - Casa da Letra: o bicho em destaque e as atividades com suas estrelas.
+  - Perfis: até 6 crianças por aparelho. O perfil é só o nome (vazio vira
+    "Amigo") e a versão do jogo (Português, Libras ou Aprender Libras); a
+    criança não escolhe bichinho nem região.
+  - Vila: cartão da Trilha com a letra da vez e uma fileira com as 26 letras
+    (feitas, atual e trancadas); acesso à Missão do Dia, Álbum, Ilha e Opções.
+  - Casa da Letra (etapa da trilha): o bicho em destaque, a Pipoca no canto
+    conduzindo, e os passos da etapa em ordem.
   - Missão do Dia: sessão de 5 a 8 atividades montada pelo motor adaptativo.
   - Álbum da Bicharada: figurinhas das amizades (som ao tocar), medalhas e a
     aba Meus sinais.
@@ -280,7 +284,8 @@ Telas
   - Opções: música, efeitos, voz, Modo calmo (TEA) da criança, Sem pressa,
     versão do jogo e Créditos.
   - Painel do Professor: abre segurando o botão por 3 segundos; ali se ajusta
-    o Modo Calmo de cada criança, item por item.
+    o Modo Calmo de cada criança, item por item, e se liga "Uma letra por
+    aula" com o botão "Liberar a letra X".
   - Créditos: no fim do jogo e nas Opções, terminando com "Desenvolvido por" e
     o logo da Delumo.
 
@@ -631,7 +636,7 @@ CAPÍTULO 14 - ÁUDIO: VOZ, MÚSICA E EFEITOS
 Voz
 ---
 ElevenLabs, voz Nandinha (doce, jovem, brasileira), escolhida num teste com
-Iris e Juliana. 924 arquivos: apresentação, nome e som de cada letra, famílias
+Iris e Juliana. 981 arquivos: apresentação, nome e som de cada letra, famílias
 silábicas (ma-me-mi-mo-mu), cada palavra inteira, soletrada ("pi · pó · ca...
 Pipoca!") e sílaba por sílaba, e as falas da Pipoca. A música abaixa durante
 as falas.
@@ -662,12 +667,15 @@ mono, carregados descomprimidos; música em streaming.
 CAPÍTULO 15 - VÍDEOS
 ==============================================================================
 
-Vídeos 1080p 16:9 sem áudio próprio, no estilo de livro ilustrado, comprimidos
-para o jogo em StreamingAssets/Videos.
+Vídeos 1080p 16:9 sem áudio próprio, em 3D de pelúcia: cada cenário 3D animado
+no HappyWan (ElevenLabs), comprimidos para o jogo em StreamingAssets/Videos. A
+abertura voa do mapa da cidade até a Pipoca acenando na praça, com o logotipo
+novo. Ainda faltam, por falta de crédito: o Bosque (segue o vídeo 2D antigo) e
+o encerramento animado (hoje é um zoom lento na Pipoca ao pôr do sol).
   Arquivo                   Quando toca
   ------------------------  -----------------------------------------------------------------
   abertura                  depois da escolha na tela inicial, 1 vez por sessão (botão Pular)
-  fase_praca ... fase_lago  na primeira visita de cada criança a cada região
+  fase_praca ... fase_lago  ao chegar na trilha à primeira letra de cada região
   fase_ilha                 na primeira visita à Ilha das Sílabas
   encerramento              quando as 26 letras viram amigas, antes dos créditos
 
@@ -680,10 +688,13 @@ CAPÍTULO 16 - MARCA E IDENTIDADE
 ==============================================================================
 
   - Nome: Alfabicho = alfabeto + bicho. Slogan: Cada letra é um amigo!
-  - Logotipo: letras "bolha" arredondadas, cada uma de uma cor do arco-íris do
-    jogo, com contorno marrom-escuro. A Pipoca se apoia no A e no B, o macaco
-    senta no C, e abelha, gato e coelho completam. Orelhinhas de urso no A,
-    maçã no pingo do i e rabo enrolado no O.
+  - Logotipo (3D de pelúcia, 15/12/2026): letras de feltro fofinho com costura
+    aparente, cada uma de uma cor do arco-íris do jogo. A Pipoca, com a flor
+    junto da orelha e o lenço de pipoca, acena atrás do A e do B; a abelha voa
+    sobre o L, o macaco senta no C, o gato e o coelho ficam nas pontas, cada
+    um com o broche da sua letra. Orelhinhas de urso no A, maçã no pingo do i
+    e rabo enrolado no O. A mesma arte está no jogo, no site, na tela de
+    carregamento, no ícone e na abertura.
   - Uso: área de respiro mínima da altura do L; largura mínima de 240 px na
     tela ou 35 mm impresso; sobre céu, creme ou marinho. Não distorcer nem
     trocar cores.
@@ -692,7 +703,7 @@ CAPÍTULO 16 - MARCA E IDENTIDADE
     aprender: maiúscula primeiro, depois minúscula, nunca cursiva no início.
   - Tom de voz: frases curtas, no presente, encorajando ("Quase! Tenta de
     novo!"). Os nomes dos bichos levam artigo ("a Aninha, a abelha").
-  - Créditos: Alfabicho, slogan, arte (Higgsfield · Nano Banana), vozes
+  - Créditos: Alfabicho, slogan, arte 3D (ElevenLabs · Nano Banana 3), vozes
     (ElevenLabs · Nandinha), vídeos (HappyWan), Pipoca e os 26 amigos, Unity,
     "Obrigado por brincar!", e por fim "Desenvolvido por" com o logo da
     Delumo.
@@ -865,7 +876,7 @@ ANEXO A - AS 26 LETRAS-BICHO EM DETALHE
 ==============================================================================
 
 A a  ·  ABELHA ANINHA  ·  Praça das Vogais
-  - Apresentação: "Oi! Eu sou a Aninha, a abelha! Eu sou a letra A!"
+  - Apresentação: "Olha só! Esta é a Aninha, a abelha! Ela é a letra A!"
   - Som: "A! Aaaa, de abelha!"
   - Família: ai - au
   - Palavras: abelha (a-be-lha), aranha (a-ra-nha), avião (a-vi-ão), anel
@@ -873,7 +884,7 @@ A a  ·  ABELHA ANINHA  ·  Praça das Vogais
   - Traçado: 3 traço(s)  ·  cor #FF7A45
 
 E e  ·  ELEFANTE EDU  ·  Praça das Vogais
-  - Apresentação: "Oi! Eu sou o Edu, o elefante! Eu sou a letra E!"
+  - Apresentação: "Olha só! Este é o Edu, o elefante! Ele é a letra E!"
   - Som: "É! Ééé, de elefante!"
   - Família: ei - eu
   - Palavras: elefante (e-le-fan-te), escada (es-ca-da), escova (es-co-va),
@@ -881,7 +892,7 @@ E e  ·  ELEFANTE EDU  ·  Praça das Vogais
   - Traçado: 2 traço(s)  ·  cor #4AA8FF
 
 I i  ·  IGUANA IARA  ·  Praça das Vogais
-  - Apresentação: "Oi! Eu sou a Iara, a iguana! Eu sou a letra I!"
+  - Apresentação: "Olha só! Esta é a Iara, a iguana! Ela é a letra I!"
   - Som: "I! Iiii, de iguana!"
   - Família: ia - io
   - Palavras: iguana (i-gua-na), ilha (i-lha), ioiô (i-o-iô), iglu (i-glu),
@@ -889,21 +900,21 @@ I i  ·  IGUANA IARA  ·  Praça das Vogais
   - Traçado: 1 traço(s)  ·  cor #5DBB63
 
 O o  ·  OVELHA OLÍVIA  ·  Praça das Vogais
-  - Apresentação: "Oi! Eu sou a Olívia, a ovelha! Eu sou a letra O!"
+  - Apresentação: "Olha só! Esta é a Olívia, a ovelha! Ela é a letra O!"
   - Som: "Ô! Ôôô, de ovelha!"
   - Família: oi - ou
   - Palavras: ovelha (o-ve-lha), ovo (o-vo), olho (o-lho), ônibus (ô-ni-bus)
   - Traçado: 1 traço(s)  ·  cor #A77BFF
 
 U u  ·  URSO ULI  ·  Praça das Vogais
-  - Apresentação: "Oi! Eu sou o Uli, o urso! Eu sou a letra U!"
+  - Apresentação: "Olha só! Este é o Uli, o urso! Ele é a letra U!"
   - Som: "U! Uuuu, de urso!"
   - Família: ui - ua
   - Palavras: urso (ur-so), uva (u-va), unha (u-nha), umbigo (um-bi-go)
   - Traçado: 1 traço(s)  ·  cor #FF8FB8
 
 M m  ·  MACACO MIRO  ·  Bosque Cantante
-  - Apresentação: "Oi! Eu sou o Miro, o macaco! Eu sou a letra M!"
+  - Apresentação: "Olha só! Este é o Miro, o macaco! Ele é a letra M!"
   - Som: "O M faz mmmm, de macaco!"
   - Família: ma - me - mi - mo - mu
   - Palavras: macaco (ma-ca-co), mala (ma-la), menina (me-ni-na), minhoca (mi-
@@ -911,7 +922,7 @@ M m  ·  MACACO MIRO  ·  Bosque Cantante
   - Traçado: 1 traço(s)  ·  cor #FFC93C
 
 P p  ·  PATO PEPEU  ·  Bosque Cantante
-  - Apresentação: "Oi! Eu sou o Pepeu, o pato! Eu sou a letra P!"
+  - Apresentação: "Olha só! Este é o Pepeu, o pato! Ele é a letra P!"
   - Som: "O P faz pa, pe, pi, po, pu, de pato!"
   - Família: pa - pe - pi - po - pu
   - Palavras: pato (pa-to), pipa (pi-pa), pipoca (pi-po-ca), panela (pa-ne-
@@ -919,7 +930,7 @@ P p  ·  PATO PEPEU  ·  Bosque Cantante
   - Traçado: 2 traço(s)  ·  cor #2EC4B6
 
 L l  ·  LEAO LÉO  ·  Bosque Cantante
-  - Apresentação: "Oi! Eu sou o Léo, o leão! Eu sou a letra L!"
+  - Apresentação: "Olha só! Este é o Léo, o leão! Ele é a letra L!"
   - Som: "O L faz llll, de leão!"
   - Família: la - le - li - lo - lu
   - Palavras: leão (le-ão), lua (lu-a), livro (li-vro), lápis (lá-pis), lata
@@ -927,7 +938,7 @@ L l  ·  LEAO LÉO  ·  Bosque Cantante
   - Traçado: 1 traço(s)  ·  cor #F25F5C
 
 T t  ·  TATU TITO  ·  Bosque Cantante
-  - Apresentação: "Oi! Eu sou o Tito, o tatu! Eu sou a letra T!"
+  - Apresentação: "Olha só! Este é o Tito, o tatu! Ele é a letra T!"
   - Som: "O T faz ta, te, ti, to, tu, de tatu!"
   - Família: ta - te - ti - to - tu
   - Palavras: tatu (ta-tu), tomate (to-ma-te), tapete (ta-pe-te), tesoura (te-
@@ -935,7 +946,7 @@ T t  ·  TATU TITO  ·  Bosque Cantante
   - Traçado: 2 traço(s)  ·  cor #FF7A45
 
 B b  ·  BALEIA BIA  ·  Rio das Bolhas
-  - Apresentação: "Oi! Eu sou a Bia, a baleia! Eu sou a letra B!"
+  - Apresentação: "Olha só! Esta é a Bia, a baleia! Ela é a letra B!"
   - Som: "O B faz ba, be, bi, bo, bu, de baleia!"
   - Família: ba - be - bi - bo - bu
   - Palavras: baleia (ba-lei-a), bola (bo-la), bolo (bo-lo), boneca (bo-ne-
@@ -943,7 +954,7 @@ B b  ·  BALEIA BIA  ·  Rio das Bolhas
   - Traçado: 3 traço(s)  ·  cor #4AA8FF
 
 D d  ·  DINOSSAURO DINO  ·  Rio das Bolhas
-  - Apresentação: "Oi! Eu sou o Dino, o dinossauro! Eu sou a letra D!"
+  - Apresentação: "Olha só! Este é o Dino, o dinossauro! Ele é a letra D!"
   - Som: "O D faz da, de, di, do, du, de dinossauro!"
   - Família: da - de - di - do - du
   - Palavras: dinossauro (di-nos-sau-ro), dado (da-do), dedo (de-do), dragão
@@ -951,7 +962,7 @@ D d  ·  DINOSSAURO DINO  ·  Rio das Bolhas
   - Traçado: 2 traço(s)  ·  cor #5DBB63
 
 F f  ·  FOCA FIFI  ·  Rio das Bolhas
-  - Apresentação: "Oi! Eu sou a Fifi, a foca! Eu sou a letra F!"
+  - Apresentação: "Olha só! Esta é a Fifi, a foca! Ela é a letra F!"
   - Som: "O F faz ffff, de foca!"
   - Família: fa - fe - fi - fo - fu
   - Palavras: foca (fo-ca), faca (fa-ca), folha (fo-lha), fada (fa-da), fogo
@@ -959,14 +970,14 @@ F f  ·  FOCA FIFI  ·  Rio das Bolhas
   - Traçado: 2 traço(s)  ·  cor #A77BFF
 
 V v  ·  VACA VALU  ·  Rio das Bolhas
-  - Apresentação: "Oi! Eu sou a Valu, a vaca! Eu sou a letra V!"
+  - Apresentação: "Olha só! Esta é a Valu, a vaca! Ela é a letra V!"
   - Som: "O V faz vvvv, de vaca!"
   - Família: va - ve - vi - vo - vu
   - Palavras: vaca (va-ca), vela (ve-la), vaso (va-so), violão (vi-o-lão)
   - Traçado: 1 traço(s)  ·  cor #FF8FB8
 
 N n  ·  NARVAL NINO  ·  Montanha do Eco
-  - Apresentação: "Oi! Eu sou o Nino, o narval! Eu sou a letra N!"
+  - Apresentação: "Olha só! Este é o Nino, o narval! Ele é a letra N!"
   - Som: "O N faz nnnn, de narval!"
   - Família: na - ne - ni - no - nu
   - Palavras: narval (nar-val), ninho (ni-nho), navio (na-vi-o), nuvem (nu-
@@ -974,7 +985,7 @@ N n  ·  NARVAL NINO  ·  Montanha do Eco
   - Traçado: 1 traço(s)  ·  cor #FFC93C
 
 S s  ·  SAPO SAMI  ·  Montanha do Eco
-  - Apresentação: "Oi! Eu sou o Sami, o sapo! Eu sou a letra S!"
+  - Apresentação: "Olha só! Este é o Sami, o sapo! Ele é a letra S!"
   - Som: "O S faz ssss, de sapo!"
   - Família: sa - se - si - so - su
   - Palavras: sapo (sa-po), sapato (sa-pa-to), sorvete (sor-ve-te), sol (sol),
@@ -982,7 +993,7 @@ S s  ·  SAPO SAMI  ·  Montanha do Eco
   - Traçado: 1 traço(s)  ·  cor #2EC4B6
 
 R r  ·  RAPOSA RITA  ·  Montanha do Eco
-  - Apresentação: "Oi! Eu sou a Rita, a raposa! Eu sou a letra R!"
+  - Apresentação: "Olha só! Esta é a Rita, a raposa! Ela é a letra R!"
   - Som: "O R faz ra, re, ri, ro, ru, de raposa!"
   - Família: ra - re - ri - ro - ru
   - Palavras: raposa (ra-po-sa), rato (ra-to), rosa (ro-sa), roda (ro-da), rei
@@ -990,7 +1001,7 @@ R r  ·  RAPOSA RITA  ·  Montanha do Eco
   - Traçado: 3 traço(s)  ·  cor #F25F5C
 
 C c  ·  COELHO CACÁ  ·  Montanha do Eco
-  - Apresentação: "Oi! Eu sou o Cacá, o coelho! Eu sou a letra C!"
+  - Apresentação: "Olha só! Este é o Cacá, o coelho! Ele é a letra C!"
   - Som: "O C faz ca, co, cu, de coelho!"
   - Família: ca - co - cu
   - Palavras: coelho (co-e-lho), casa (ca-sa), cavalo (ca-va-lo), caneca (ca-
@@ -998,14 +1009,14 @@ C c  ·  COELHO CACÁ  ·  Montanha do Eco
   - Traçado: 1 traço(s)  ·  cor #FF7A45
 
 G g  ·  GATO GUGU  ·  Praia do Vento
-  - Apresentação: "Oi! Eu sou o Gugu, o gato! Eu sou a letra G!"
+  - Apresentação: "Olha só! Este é o Gugu, o gato! Ele é a letra G!"
   - Som: "O G faz ga, go, gu, de gato!"
   - Família: ga - go - gu
   - Palavras: gato (ga-to), galinha (ga-li-nha), gota (go-ta), gorro (gor-ro)
   - Traçado: 1 traço(s)  ·  cor #4AA8FF
 
 J j  ·  JACARE JUCA  ·  Praia do Vento
-  - Apresentação: "Oi! Eu sou o Juca, o jacaré! Eu sou a letra J!"
+  - Apresentação: "Olha só! Este é o Juca, o jacaré! Ele é a letra J!"
   - Som: "O J faz jjjj, de jacaré!"
   - Família: ja - je - ji - jo - ju
   - Palavras: jacaré (ja-ca-ré), janela (ja-ne-la), joaninha (jo-a-ni-nha),
@@ -1013,47 +1024,47 @@ J j  ·  JACARE JUCA  ·  Praia do Vento
   - Traçado: 1 traço(s)  ·  cor #5DBB63
 
 Z z  ·  ZEBRA ZAZÁ  ·  Praia do Vento
-  - Apresentação: "Oi! Eu sou a Zazá, a zebra! Eu sou a letra Z!"
+  - Apresentação: "Olha só! Esta é a Zazá, a zebra! Ela é a letra Z!"
   - Som: "O Z faz zzzz, de zebra!"
   - Família: za - ze - zi - zo - zu
   - Palavras: zebra (ze-bra), zíper (zí-per)
   - Traçado: 1 traço(s)  ·  cor #A77BFF
 
 X x  ·  XEXEU XUXU  ·  Praia do Vento
-  - Apresentação: "Oi! Eu sou o Xuxu, o xexéu! Eu sou a letra X!"
+  - Apresentação: "Olha só! Este é o Xuxu, o xexéu! Ele é a letra X!"
   - Som: "O X faz xxxx, de xexéu!"
   - Família: xa - xe - xi - xo - xu
   - Palavras: xexéu (xe-xéu), xícara (xí-ca-ra), xampu (xam-pu)
   - Traçado: 2 traço(s)  ·  cor #FF8FB8
 
 H h  ·  HIPOPOTAMO HUGO  ·  Lago dos Visitantes
-  - Apresentação: "Oi! Eu sou o Hugo, o hipopótamo! Eu sou a letra H!"
+  - Apresentação: "Olha só! Este é o Hugo, o hipopótamo! Ele é a letra H!"
   - Som: "O H é mudinho! Não faz som. Hipopótamo!"
   - Família: ha - he - hi - ho - hu
   - Palavras: hipopótamo (hi-po-pó-ta-mo), helicóptero (he-li-cóp-te-ro)
   - Traçado: 3 traço(s)  ·  cor #FFC93C
 
 Q q  ·  QUATI QUICO  ·  Lago dos Visitantes
-  - Apresentação: "Oi! Eu sou o Quico, o quati! Eu sou a letra Q!"
+  - Apresentação: "Olha só! Este é o Quico, o quati! Ele é a letra Q!"
   - Som: "O Q anda sempre com o U: qua, que, qui, de quati!"
   - Família: qua - que - qui
   - Palavras: quati (qua-ti), queijo (quei-jo), quadro (qua-dro)
   - Traçado: 2 traço(s)  ·  cor #2EC4B6
 
 K k  ·  KIWI KIKO  ·  Lago dos Visitantes
-  - Apresentação: "Oi! Eu sou o Kiko, o kiwi! Eu sou a letra K!"
+  - Apresentação: "Olha só! Este é o Kiko, o kiwi! Ele é a letra K!"
   - Som: "O K veio de longe! Faz cá, de kiwi!"
   - Palavras: kiwi (ki-wi), karatê (ka-ra-tê)
   - Traçado: 3 traço(s)  ·  cor #F25F5C
 
 W w  ·  WOMBAT WIL  ·  Lago dos Visitantes
-  - Apresentação: "Oi! Eu sou o Wil, o wombat! Eu sou a letra W!"
+  - Apresentação: "Olha só! Este é o Wil, o wombat! Ele é a letra W!"
   - Som: "O W veio de longe! Faz u, de wombat!"
   - Palavras: wombat (wom-bat)
   - Traçado: 1 traço(s)  ·  cor #FF7A45
 
 Y y  ·  YAK YUKI  ·  Lago dos Visitantes
-  - Apresentação: "Oi! Eu sou a Yuki, a yak! Eu sou a letra Y!"
+  - Apresentação: "Olha só! Esta é a Yuki, a yak! Ela é a letra Y!"
   - Som: "O Y veio de longe! Faz i, de yak!"
   - Palavras: yak (yak)
   - Traçado: 2 traço(s)  ·  cor #4AA8FF
@@ -1228,7 +1239,7 @@ ANEXO C - FALAS DA PIPOCA
   [ola_vila] Oi! Eu sou a Pipoca! Bem-vindo ao Alfabicho, a Vila das Letras!
       Vamos fazer amizade com as letras?
   [quem_joga] Quem vai brincar hoje?
-  [novo_perfil] Escolha um bichinho para ser você!
+  [novo_perfil] Qual é o seu nome? Um adulto pode ajudar a escrever!
   [vila_escolha] Escolha um lugar da vila!
   [regiao_escolha] Com qual letra você quer brincar?
   [casa_letra] Escolha uma brincadeira!
@@ -1251,6 +1262,13 @@ ANEXO C - FALAS DA PIPOCA
   [sondagem] Vamos ver o que você já sabe? É só uma brincadeira!
   [sondagem_fim] Pronto! Agora eu sei por onde começar!
   [ilha] Bem-vindo à Ilha das Sílabas!
+  [trilha_vamos] Vamos seguir a nossa trilha! A próxima letra é...
+  [trilha_ainda] Essa letra vem depois! Vamos seguir a trilha em ordem.
+  [trilha_jogos] Agora vamos brincar com as sílabas!
+  [trilha_letra_fim] Parabéns! Você terminou esta letra da trilha!
+  [trilha_espera] Muito bem por hoje! Na próxima aula, a gente continua a
+      trilha.
+  [trilha_fim] Uau! Você percorreu o alfabeto inteiro, do A até o Z!
   [erro_2_surdo] Hmm, olhe outra vez.
   [dica_surdo] Olhe bem a palavra, letra por letra.
   [ouca_surdo] Veja:
