@@ -168,7 +168,7 @@ namespace JogoDasSilabas
             yield return new WaitForSecondsRealtime(d + folga);
         }
 
-        public IEnumerator FalarSilabas(Palavra p, float pausa = 0.35f)
+        public IEnumerator FalarSilabas(Palavra p, float pausa = 0.7f)
         {
             for (int i = 0; i < p.Quantas; i++)
             {
