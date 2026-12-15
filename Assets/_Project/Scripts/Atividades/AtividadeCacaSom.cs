@@ -72,9 +72,7 @@ namespace JogoDasSilabas
                         // versões em Libras: o nome escrito da figura tocada ensina a palavra (e a letra com que começa)
                         if (Libras.Ativo && rt.Find("Nome") == null)
                         {
-                            var nome = UIKit.Texto(rt, Destacar(p.texto, Alfabeto.Get(Alfabeto.Inicial(p)) ?? letra), 50, Cores.Contorno);
-                            nome.name = "Nome";
-                            nome.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(420, 70), new Vector2(0, -44));
+                            RotuloPalavra(rt, Destacar(p.texto, Alfabeto.Get(Alfabeto.Inicial(p)) ?? letra), 48, new Vector2(0, -46), "Nome");
                         }
                         if (Errou(rt)) Anim.Pulsar(cartas[alvo], 0.06f, 5f);
                     }
@@ -107,8 +105,7 @@ namespace JogoDasSilabas
         IEnumerator Sequencia(RectTransform rt, Palavra p)
         {
             Anim.PararPulsar(rt);
-            var rotulo = UIKit.Texto(rt, Destacar(p.texto, letra), 56, Cores.Contorno);
-            rotulo.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(420, 80), new Vector2(0, -50));
+            RotuloPalavra(rt, Destacar(p.texto, letra), 54, new Vector2(0, -54));
             yield return Acertou(rt);
             yield return Som.I.FalarEEsperar(p.audio, p.texto);
         }

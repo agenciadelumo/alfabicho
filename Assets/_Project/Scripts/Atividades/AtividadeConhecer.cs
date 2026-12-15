@@ -129,8 +129,7 @@ namespace JogoDasSilabas
                 });
                 var rt0 = (RectTransform)carta.transform;
                 Anim.Pop(rt0, 0.4f, i * 0.12f);
-                var rotulo = UIKit.Texto(rt0, Destacar(p.texto, letra), 60, Cores.Contorno);
-                rotulo.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(420, 90), new Vector2(0, -60));
+                RotuloPalavra(rt0, Destacar(p.texto, letra), 58, new Vector2(0, -62));
                 cartas.Add(rt0);
             }
             float espera = 0f, limite = EsperaDica(7f);

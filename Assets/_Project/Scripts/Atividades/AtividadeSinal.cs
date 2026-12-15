@@ -134,8 +134,7 @@ namespace JogoDasSilabas
             }
             else
             {
-                var rotulo = UIKit.Texto(rt, Destacar(atual.texto, letra), 56, Cores.Contorno);
-                rotulo.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(420, 80), new Vector2(0, -50));
+                RotuloPalavra(rt, Destacar(atual.texto, letra), 54, new Vector2(0, -54));
             }
             float d = tela != null ? tela.Tocar(Libras.IdPalavra(atual)) : 0f;
             // a voz (para a criança ouvinte e a família) sem repetir o sinal no canto; espera a mão terminar
