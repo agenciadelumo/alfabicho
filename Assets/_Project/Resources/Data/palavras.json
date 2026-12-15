@@ -2934,7 +2934,7 @@
     },
     {
       "id": "novo_perfil",
-      "texto": "Escolha um bichinho para ser você!",
+      "texto": "Qual é o seu nome? Um adulto pode ajudar a escrever!",
       "audio": "Voz/fala_novo_perfil"
     },
     {
@@ -3041,6 +3041,36 @@
       "id": "ilha",
       "texto": "Bem-vindo à Ilha das Sílabas!",
       "audio": "Voz/fala_ilha"
+    },
+    {
+      "id": "trilha_vamos",
+      "texto": "Vamos seguir a nossa trilha! A próxima letra é...",
+      "audio": "Voz/fala_trilha_vamos"
+    },
+    {
+      "id": "trilha_ainda",
+      "texto": "Essa letra vem depois! Vamos seguir a trilha em ordem.",
+      "audio": "Voz/fala_trilha_ainda"
+    },
+    {
+      "id": "trilha_jogos",
+      "texto": "Agora vamos brincar com as sílabas!",
+      "audio": "Voz/fala_trilha_jogos"
+    },
+    {
+      "id": "trilha_letra_fim",
+      "texto": "Parabéns! Você terminou esta letra da trilha!",
+      "audio": "Voz/fala_trilha_letra_fim"
+    },
+    {
+      "id": "trilha_espera",
+      "texto": "Muito bem por hoje! Na próxima aula, a gente continua a trilha.",
+      "audio": "Voz/fala_trilha_espera"
+    },
+    {
+      "id": "trilha_fim",
+      "texto": "Uau! Você percorreu o alfabeto inteiro, do A até o Z!",
+      "audio": "Voz/fala_trilha_fim"
     },
     {
       "id": "erro_2_surdo",

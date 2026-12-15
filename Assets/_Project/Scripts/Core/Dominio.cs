@@ -115,13 +115,72 @@ namespace JogoDasSilabas
 
         public static bool Amiga(Letra l) => C.letras.FirstOrDefault(x => x.letra == l.letra)?.amiga ?? false;
 
+        // ------------------------------------------------------------------ trilha da Pipoca (A → Z)
+        // Decidido pela Delumo em 15/12/2026: a Pipoca conduz a criança pelas letras em ordem alfabética,
+        // uma etapa por letra, com todas as brincadeiras da letra e depois os jogos de sílabas.
+
+        static List<Letra> trilha;
+        static List<Letra> ListaTrilha => trilha ??= Alfabeto.Letras.OrderBy(x => x.letra, System.StringComparer.Ordinal).ToList();
+
+        /// <summary>As 26 letras na ordem da trilha (alfabética).</summary>
+        public static IReadOnlyList<Letra> Trilha => ListaTrilha;
+
+        public static int IndiceTrilha(Letra l) => ListaTrilha.IndexOf(l);
+
+        /// <summary>Jogos de sílabas que entram no fim de cada etapa, nesta ordem.</summary>
+        public static readonly Modo[] JogosDaTrilha = { Modo.Memoria, Modo.Roleta, Modo.Montar, Modo.Completar, Modo.PegaSilaba };
+
+        /// <summary>Um passo da etapa: uma brincadeira da casa da letra ou um jogo de sílabas.</summary>
+        public struct Passo
+        {
+            public bool jogo;
+            public Atividade atividade;
+            public Modo modo;
+        }
+
+        /// <summary>Os passos da etapa da letra: todas as brincadeiras disponíveis e depois os 5 jogos de sílabas.</summary>
+        public static List<Passo> Passos(Letra l)
+        {
+            var lista = Atividades(l).Select(a => new Passo { atividade = a }).ToList();
+            lista.AddRange(JogosDaTrilha.Select(m => new Passo { jogo = true, modo = m }));
+            return lista;
+        }
+
+        public static bool TrilhaFeita(Letra l) => TrilhaFeita(C, l);
+
+        public static bool TrilhaFeita(Crianca c, Letra l) => c.letras.FirstOrDefault(x => x.letra == l.letra)?.trilha ?? false;
+
+        /// <summary>A etapa anterior terminou, mas a letra espera o adulto liberar ("uma letra por aula").</summary>
+        public static bool EsperandoAula(Letra l)
+        {
+            int i = IndiceTrilha(l);
+            if (i <= 0 || !C.umaPorAula || Progresso.TodosLiberados || i <= C.aulaAte) return false;
+            var e = C.letras.FirstOrDefault(x => x.letra == l.letra);
+            if (e != null && (e.liberada || e.trilha)) return false;
+            return TrilhaFeita(Trilha[i - 1]);
+        }
+
+        /// <summary>Libera a próxima letra da trilha (botão do Painel do professor). Devolve a letra liberada.</summary>
+        public static Letra LiberarProximaAula(Crianca c)
+        {
+            int i = ListaTrilha.FindIndex(l => !TrilhaFeita(c, l));
+            if (i < 0) return null;
+            c.aulaAte = Mathf.Max(c.aulaAte, i);
+            Perfis.Salvar(c);
+            return Trilha[i];
+        }
+
+        /// <summary>A letra em que a criança está na trilha (painel do professor e cartão do perfil).</summary>
+        public static Letra LetraDaTrilha(Crianca c) => Trilha.FirstOrDefault(l => !TrilhaFeita(c, l)) ?? Trilha.Last();
+
         public static bool Liberada(Letra l)
         {
-            if (l.ordem == 0 || Progresso.TodosLiberados) return true;
+            int i = IndiceTrilha(l);
+            if (i <= 0 || Progresso.TodosLiberados) return true;
             var e = C.letras.FirstOrDefault(x => x.letra == l.letra);
-            if (e != null && (e.liberada || e.amiga)) return true;
-            var anterior = Alfabeto.Letras.FirstOrDefault(x => x.ordem == l.ordem - 1);
-            return anterior != null && Amiga(anterior);
+            if (e != null && (e.liberada || e.trilha)) return true;
+            if (!TrilhaFeita(Trilha[i - 1])) return false;
+            return !(C.umaPorAula && i > C.aulaAte);
         }
 
         public static bool RegiaoLiberada(Regiao r) => Alfabeto.DaRegiao(r).Any(Liberada);
@@ -202,9 +261,22 @@ namespace JogoDasSilabas
 
         // ------------------------------------------------------------------ escolhas inteligentes
 
-        /// <summary>Letra que a criança está aprendendo agora (a primeira liberada que ainda não é amiga).</summary>
+        /// <summary>Letra em que a criança está na trilha (a primeira liberada cuja etapa ainda não terminou).</summary>
         public static Letra LetraAtual() =>
-            Alfabeto.Letras.FirstOrDefault(l => Liberada(l) && !Amiga(l)) ?? Alfabeto.Letras.Last();
+            Trilha.FirstOrDefault(l => Liberada(l) && !TrilhaFeita(l))
+            ?? Trilha.LastOrDefault(TrilhaFeita) ?? Trilha[0];
+
+        /// <summary>Guarda as estrelas de um jogo de sílabas feito na trilha.</summary>
+        public static int ConcluirJogo(Letra l, Modo m, int estrelas)
+        {
+            var e = Estado(l);
+            if (e.jogos == null || e.jogos.Length < 5) System.Array.Resize(ref e.jogos, 5);
+            e.jogos[(int)m] = Mathf.Max(e.jogos[(int)m], estrelas);
+            int sementes = estrelas * 5;
+            C.sementes += sementes;
+            Perfis.Salvar();
+            return sementes;
+        }
 
         /// <summary>Letras conhecidas: amigas ou já apresentadas (Conhecer feito).</summary>
         public static HashSet<char> Conhecidas()

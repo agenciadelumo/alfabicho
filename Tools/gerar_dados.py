@@ -177,7 +177,7 @@ FALAS = [
     # ---- plataforma Vila das Letras ----
     ("ola_vila", "Oi! Eu sou a Pipoca! Bem-vindo ao Alfabicho, a Vila das Letras! Vamos fazer amizade com as letras?"),
     ("quem_joga", "Quem vai brincar hoje?"),
-    ("novo_perfil", "Escolha um bichinho para ser você!"),
+    ("novo_perfil", "Qual é o seu nome? Um adulto pode ajudar a escrever!"),
     ("vila_escolha", "Escolha um lugar da vila!"),
     ("regiao_escolha", "Com qual letra você quer brincar?"),
     ("casa_letra", "Escolha uma brincadeira!"),
@@ -199,6 +199,13 @@ FALAS = [
     ("sondagem", "Vamos ver o que você já sabe? É só uma brincadeira!"),
     ("sondagem_fim", "Pronto! Agora eu sei por onde começar!"),
     ("ilha", "Bem-vindo à Ilha das Sílabas!"),
+    # ---- trilha da Pipoca, de A a Z (decidido em 15/12/2026) ----
+    ("trilha_vamos", "Vamos seguir a nossa trilha! A próxima letra é..."),
+    ("trilha_ainda", "Essa letra vem depois! Vamos seguir a trilha em ordem."),
+    ("trilha_jogos", "Agora vamos brincar com as sílabas!"),
+    ("trilha_letra_fim", "Parabéns! Você terminou esta letra da trilha!"),
+    ("trilha_espera", "Muito bem por hoje! Na próxima aula, a gente continua a trilha."),
+    ("trilha_fim", "Uau! Você percorreu o alfabeto inteiro, do A até o Z!"),
     # ---- versões em Libras ----
     # "_surdo": versão visual de uma fala, usada quando a criança é surda (Banco.Fala escolhe sozinho)
     ("erro_2_surdo", "Hmm, olhe outra vez."),

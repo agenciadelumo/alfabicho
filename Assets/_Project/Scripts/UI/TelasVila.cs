@@ -396,56 +396,36 @@ namespace JogoDasSilabas
                     if (Perfis.Lista().Count > 0) MostrarPerfis(); else MostrarAbertura();
                 });
 
-                var titulo = UIKit.Texto(tela, "Escolha seu bichinho!", 80, Color.white, TextAlignmentOptions.Center, 0.22f);
+                // desde 15/12/2026 a criança não escolhe um bichinho: só diz o nome, e a Pipoca conduz a trilha
+                var titulo = UIKit.Texto(tela, "Qual é o seu nome?", 80, Color.white, TextAlignmentOptions.Center, 0.22f);
                 titulo.rectTransform.Posicionar(new Vector2(0.55f, 0.91f), new Vector2(1300, 120));
 
                 var painel = Pele.Painel(tela, "Painel", new Vector2(1560, 690));
                 painel.rectTransform.Posicionar(new Vector2(0.55f, 0.535f), painel.rectTransform.sizeDelta);
                 EscolhaLingua(painel.transform, new Vector2(-190, -268), true, 360f);
                 ChaveCalmoPrevia(painel.transform, new Vector2(585, -268));
-                string escolhido = Alfabeto.Letras.Count > 0 ? Alfabeto.Letras[UnityEngine.Random.Range(0, Alfabeto.Letras.Count)].letra : "A";
-                var marcas = new Dictionary<string, RectTransform>();
-                var letras = Alfabeto.Letras.OrderBy(l => l.letra).ToList();
-                for (int i = 0; i < letras.Count; i++)
-                {
-                    var l = letras[i];
-                    int linha = i / 9, col = i % 9;
-                    int naLinha = Mathf.Min(9, letras.Count - linha * 9);
-                    var img = UIKit.Imagem(painel.transform, "Op_" + l.letra, l.Sprite);
-                    img.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(130, 130),
-                        new Vector2((col - (naLinha - 1) / 2f) * 148f, 195f - linha * 145f));
-                    var toque = img.gameObject.AddComponent<Toque>();
-                    toque.acao = () =>
-                    {
-                        escolhido = l.letra;
-                        foreach (var kv in marcas)
-                        {
-                            Anim.Parar(kv.Value, "escala");
-                            kv.Value.localScale = Vector3.one * 0.9f;
-                        }
-                        // o Pulo terminava em escala 1 e apagava o destaque (1,25) do escolhido
-                        Anim.Escala(img.rectTransform, Vector3.one * 1.25f, 0.35f, Ease.OutBack);
-                        Som.I.Falar(l.audioNome, l.letra);
-                    };
-                    marcas[l.letra] = img.rectTransform;
-                }
-                foreach (var kv in marcas) kv.Value.localScale = Vector3.one * (kv.Key == escolhido ? 1.25f : 0.9f);
 
-                var campo = CampoTexto(tela, "Apelido (opcional)", new Vector2(0.58f, 0.14f), new Vector2(620, 110));
-                ((RectTransform)campo.transform).anchoredPosition = new Vector2(-375, 0);
-                var pronto = UIKit.Botao(tela, "Pronto", new Vector2(330, 130), Cores.Acerto, () =>
+                // a Pipoca e a fileira de bichinhos da trilha, de A a Z, mostram o caminho que vem pela frente
+                var trilha = Dominio.Trilha;
+                for (int i = 0; i < trilha.Count; i++)
                 {
-                    var c = Perfis.Criar(campo.text, escolhido);
+                    var img = UIKit.Imagem(painel.transform, "Trilha_" + trilha[i].letra, trilha[i].Sprite);
+                    img.raycastTarget = false;
+                    int linha = i / 13, col = i % 13;
+                    img.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(100, 100),
+                        new Vector2((col - 6f) * 112f, 230f - linha * 105f));
+                    Anim.Pop(img.rectTransform, 0.3f, 0.1f + i * 0.03f);
+                }
+
+                var campo = CampoTexto(painel.transform, "Seu nome ou apelido", new Vector2(0.5f, 0.5f), new Vector2(760, 120));
+                ((RectTransform)campo.transform).anchoredPosition = new Vector2(-170, -40);
+                var pronto = UIKit.Botao(painel.transform, "Pronto", new Vector2(330, 130), Cores.Acerto, () =>
+                {
+                    var c = Perfis.Criar(campo.text, "A");
                     EntrarComo(c);
                 }, "Pronto!");
-                ((RectTransform)pronto.transform).Posicionar(new Vector2(0.58f, 0.14f), new Vector2(330, 130), new Vector2(130, 0));
-                var sei = UIKit.Botao(tela, "JaSei", new Vector2(360, 130), Cores.Roxo, () =>
-                {
-                    var c = Perfis.Criar(campo.text, escolhido);
-                    Perfis.Selecionar(c);
-                    IniciarSondagem();
-                }, "Já sei letras");
-                ((RectTransform)sei.transform).Posicionar(new Vector2(0.58f, 0.14f), new Vector2(360, 130), new Vector2(505, 0));
+                ((RectTransform)pronto.transform).Posicionar(new Vector2(0.5f, 0.5f), new Vector2(330, 130), new Vector2(420, -40));
+                StartCoroutine(PulsarDepois(pronto.transform, 1.5f));
                 StartCoroutine(Pipoca.Dizer("novo_perfil", Pipoca.Apontando));
             });
         }
@@ -605,10 +585,12 @@ namespace JogoDasSilabas
                     ? new Vector2(areaTela.x, areaTela.x / asp)
                     : new Vector2(areaTela.y * asp, areaTela.y);
 
+                // Trilha da Pipoca (desde 15/12/2026): a criança não escolhe a região; a Pipoca leva de A a Z
+                trilhaLetra = null;
+                trilhaPasso = -1;
                 var atual = Dominio.LetraAtual();
-                for (int i = 0; i < Alfabeto.Regioes.Count; i++)
-                    MarcadorRegiao(mapa.rectTransform, Alfabeto.Regioes[i], i, atual, tamMapa, areaTela);
-                MarcadorIlha(mapa.rectTransform, Alfabeto.Regioes.Count, tamMapa, areaTela);
+                CartaoDaTrilha(tela, atual);
+                FileiraDaTrilha(tela, atual);
 
                 // Missão do Dia e Álbum
                 bool feita = c.missaoDia == Perfis.Hoje;
@@ -643,7 +625,106 @@ namespace JogoDasSilabas
             if (!cumprimentouVila && tela != null && tela == telaAtual)
             {
                 cumprimentouVila = true;
-                yield return Pipoca.Dizer("vila_escolha", Pipoca.Apontando);
+                var atual = Dominio.LetraAtual();
+                if (Dominio.Trilha.All(Dominio.TrilhaFeita)) yield return Pipoca.Dizer("trilha_fim", Pipoca.Comemorando);
+                else if (Dominio.TrilhaFeita(atual)) yield return Pipoca.Dizer("trilha_espera", Pipoca.Joinha);
+                else
+                {
+                    yield return Pipoca.Dizer("trilha_vamos", Pipoca.Apontando);
+                    if (tela != null && tela == telaAtual) yield return Som.I.FalarEEsperar(atual.audioNome, atual.letra);
+                }
+            }
+        }
+
+        // ================================================================== Trilha da Pipoca
+        // A criança segue as letras em ordem alfabética. Em cada letra (uma etapa) passa por todas as
+        // brincadeiras da casa e depois pelos 5 jogos de sílabas. Com "uma letra por aula" (Painel do
+        // professor), a próxima letra espera o adulto liberar.
+
+        Letra trilhaLetra;
+        int trilhaPasso = -1;
+        bool EmTrilha => trilhaLetra != null && trilhaPasso >= 0;
+
+        /// <summary>Cartão grande da letra de agora, com o botão "Vamos!".</summary>
+        void CartaoDaTrilha(RectTransform tela, Letra atual)
+        {
+            bool tudo = Dominio.Trilha.All(Dominio.TrilhaFeita);
+            bool esperando = !tudo && Dominio.TrilhaFeita(atual); // terminou a letra e espera a próxima aula
+            var cartao = Pele.Painel(tela, "CartaoTrilha", new Vector2(900, 400)).rectTransform;
+            cartao.Posicionar(new Vector2(0.54f, 0.62f), cartao.sizeDelta);
+            Anim.Pop(cartao, 0.4f, 0.1f);
+
+            var bicho = UIKit.Imagem(cartao, "Bicho", atual.Sprite);
+            bicho.rectTransform.Posicionar(new Vector2(0f, 0.5f), new Vector2(330, 330), new Vector2(190, 10));
+            bicho.raycastTarget = false;
+            var tile = AtividadeBase.Tile(cartao, atual.letra + atual.minuscula, atual.ordem, 110);
+            tile.Posicionar(new Vector2(0f, 0f), tile.sizeDelta, new Vector2(320, 70));
+
+            string titulo = tudo ? "Trilha completa!" : esperando ? "Até a próxima aula!" : $"Letra {atual.letra}";
+            var t = UIKit.Texto(cartao, titulo, 76, Cores.Coral, TextAlignmentOptions.Center, 0.12f);
+            t.rectTransform.Posicionar(new Vector2(0.69f, 0.8f), new Vector2(520, 100));
+            t.enableAutoSizing = true;
+            t.fontSizeMin = 40;
+            t.fontSizeMax = 76;
+            var n = UIKit.Texto(cartao, atual.NomeCompleto, 40, Cores.Contorno);
+            n.rectTransform.Posicionar(new Vector2(0.69f, 0.6f), new Vector2(520, 70));
+            n.enableAutoSizing = true;
+            n.fontSizeMin = 24;
+            n.fontSizeMax = 40;
+
+            if (esperando)
+            {
+                var aviso = UIKit.Texto(cartao, "Um adulto libera a próxima letra no Painel do professor.", 30, Cores.Contorno);
+                aviso.rectTransform.Posicionar(new Vector2(0.69f, 0.3f), new Vector2(520, 130));
+                aviso.enableAutoSizing = true;
+                aviso.fontSizeMin = 20;
+                aviso.fontSizeMax = 30;
+                return;
+            }
+            var vamos = UIKit.Botao(cartao, "Vamos", new Vector2(380, 150), Cores.Acerto, () => MostrarCasa(atual), tudo ? "De novo!" : "Vamos!");
+            ((RectTransform)vamos.transform).Posicionar(new Vector2(0.69f, 0.27f), new Vector2(380, 150));
+            StartCoroutine(PulsarDepois(vamos.transform, 1.2f));
+        }
+
+        /// <summary>As 26 letras da trilha: feitas (dá para brincar de novo), a de agora e as que vêm depois.</summary>
+        void FileiraDaTrilha(RectTransform tela, Letra atual)
+        {
+            var trilha = Dominio.Trilha;
+            var faixa = Pele.Painel(tela, "FaixaTrilha", new Vector2(1440, 250), false).rectTransform;
+            faixa.Posicionar(new Vector2(0.54f, 0.27f), faixa.sizeDelta);
+            for (int i = 0; i < trilha.Count; i++)
+            {
+                var l = trilha[i];
+                bool feita = Dominio.TrilhaFeita(l), agora = l == atual && !feita, livre = Dominio.Liberada(l);
+                var cor = feita ? Cores.Acerto : agora ? Cores.Amarelo : Cores.Cinza;
+                int linha = i / 13, col = i % 13;
+                var b = UIKit.Botao(faixa, "Letra_" + l.letra, new Vector2(96, 96), cor, () =>
+                {
+                    if (Dominio.Liberada(l)) { MostrarCasa(l); return; }
+                    Som.I.Efeito("erro");
+                    Anim.Tremer((RectTransform)faixa.Find("Letra_" + l.letra));
+                    Pipoca.DizerSemEsperar(Dominio.EsperandoAula(l) ? "trilha_espera" : "trilha_ainda", Pipoca.Pensando);
+                }, null, null, Formas.Circulo);
+                var rt = (RectTransform)b.transform;
+                rt.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(96, 96), new Vector2((col - 6f) * 106f, 56f - linha * 112f));
+                Anim.Pop(rt, 0.3f, 0.2f + i * 0.025f);
+                if (agora || feita)
+                {
+                    var bicho = UIKit.Imagem(b.Conteudo, "Bicho", l.Sprite);
+                    bicho.rectTransform.Esticar(6);
+                    bicho.raycastTarget = false;
+                }
+                var letra = UIKit.Texto(b.Conteudo, l.letra, agora || feita ? 30 : 52, agora || feita ? Cores.Contorno : Color.white,
+                    TextAlignmentOptions.Center, agora || feita ? 0f : 0.2f);
+                if (agora || feita) letra.rectTransform.Posicionar(new Vector2(0.82f, 0.16f), new Vector2(44, 44));
+                else letra.rectTransform.Esticar();
+                if (!livre && !feita)
+                {
+                    var cad = UIKit.Imagem(b.Conteudo, "Cadeado", Pele.IcCadeado, new Color(1, 1, 1, 0.85f));
+                    cad.rectTransform.Posicionar(new Vector2(0.8f, 0.18f), new Vector2(38, 38));
+                    cad.raycastTarget = false;
+                }
+                if (agora) StartCoroutine(PulsarDepois(rt, 0.8f + i * 0.02f));
             }
         }
 
@@ -871,16 +952,32 @@ namespace JogoDasSilabas
         }
 
         // ================================================================== Casa da Letra
+        /// <summary>
+        /// Casa da letra = etapa da trilha. A Pipoca apresenta o bichinho e mostra os passos da etapa
+        /// (todas as brincadeiras e os 5 jogos de sílabas). "Vamos!" segue do passo em que a criança parou;
+        /// os passos já feitos dá para repetir tocando neles.
+        /// </summary>
         void MostrarCasa(Letra l)
         {
             missaoIndice = -1;
             var reg = Alfabeto.Regiao(l.regiao);
+            var est = Dominio.Estado(l);
+            var passos = Dominio.Passos(l);
+            int feitos = est.trilha ? passos.Count : Mathf.Clamp(est.passo, 0, passos.Count);
+            int proximo = trilhaLetra == l && trilhaPasso >= 0 && trilhaPasso < passos.Count
+                ? trilhaPasso
+                : (est.trilha ? 0 : Mathf.Min(feitos, passos.Count - 1));
+            trilhaLetra = l;
+            trilhaPasso = proximo;
+            // primeira vez num lugar da cidade: o vídeo da região abre a etapa
+            if (reg != null && VideoAntes(Cinema.Fase(reg.id), () => MostrarCasa(l))) return;
+            Som.I.TocarMusica("tema_menu");
             Cenario.I?.Definir(reg?.cenario, 0.2f);
             TrocarTela(tela =>
             {
                 // a Pipoca fica no canto e é quem apresenta o bichinho (os bichos não falam)
                 PosicionarPipoca(new Vector2(0.05f, 0.01f), 0.45f, true, true);
-                Topo(tela, () => { if (reg != null) MostrarRegiao(reg); else MostrarVila(); });
+                Topo(tela, () => MostrarVila());
 
                 // o bichinho grandão à esquerda
                 var vivo = AtividadeBase.Bicho(tela, l, new Vector2(0.2f, 0.52f), 460);
@@ -897,46 +994,90 @@ namespace JogoDasSilabas
                     Anim.Rodar(vivo, "falar", Falar(vivo, somAudio, somTexto));
                 };
 
-                // painel de brincadeiras
-                var painel = Pele.Painel(tela, "Painel", new Vector2(1120, 780));
+                // os passos da etapa
+                var painel = Pele.Painel(tela, "Painel", new Vector2(1160, 800));
                 // com o intérprete de Libras no canto direito, o painel chega um pouco para a esquerda
                 painel.rectTransform.Posicionar(new Vector2(Libras.Ativo ? 0.62f : 0.67f, 0.46f), painel.rectTransform.sizeDelta);
-                var est = Dominio.Estado(l);
-                var lista = Dominio.Atividades(l);
-                // até 8 brincadeiras: 4 + 4; com as de Libras (9): 5 em cima e 4 embaixo (a de baixo
-                // fica mais estreita e não passa por baixo do intérprete)
-                int primeira = lista.Count > 8 ? 5 : 4;
-                float passo = primeira == 5 ? 205f : 240f;
-                var tamBotao = primeira == 5 ? new Vector2(196, 206) : new Vector2(220, 210);
-                for (int i = 0; i < lista.Count; i++)
+                var titulo = UIKit.Texto(painel.transform, $"Trilha da letra {l.letra}", 54, Cores.Coral, TextAlignmentOptions.Center, 0.1f);
+                titulo.rectTransform.Posicionar(new Vector2(0.5f, 1f), new Vector2(900, 80), new Vector2(0, -62));
+
+                int porLinha = Mathf.CeilToInt(passos.Count / 2f);
+                const float passoX = 152f;
+                var tamBotao = new Vector2(140, 150);
+                for (int i = 0; i < passos.Count; i++)
                 {
-                    var info = Info(lista[i]);
-                    int linha = i < primeira ? 0 : 1;
-                    int naLinha = linha == 0 ? Mathf.Min(primeira, lista.Count) : lista.Count - primeira;
-                    int col = linha == 0 ? i : i - primeira;
-                    var pos = new Vector2((col - (naLinha - 1) / 2f) * passo, linha == 0 ? 150f : -130f);
-                    var b = UIKit.Botao(painel.transform, "At_" + info.a, tamBotao, info.cor, () => IniciarAtividade(l, info.a));
+                    int idx = i;
+                    var p = passos[i];
+                    string rotulo, icone = null, glifo = null;
+                    Color cor;
+                    int estrelas;
+                    Sprite figura = null;
+                    if (p.jogo)
+                    {
+                        var m = Modos.First(x => x.modo == p.modo);
+                        rotulo = m.nome;
+                        cor = m.cor;
+                        figura = Arte.Carregar("Palavras/" + m.icone);
+                        estrelas = est.jogos != null && est.jogos.Length > (int)p.modo ? est.jogos[(int)p.modo] : 0;
+                    }
+                    else
+                    {
+                        var info = Info(p.atividade);
+                        rotulo = info.nome;
+                        cor = info.cor;
+                        icone = info.icone;
+                        glifo = info.glifo;
+                        estrelas = est.estrelas[(int)p.atividade];
+                    }
+                    bool feito = i < feitos, agora = i == proximo, aberto = feito || agora;
+                    int linha = i < porLinha ? 0 : 1;
+                    int naLinha = linha == 0 ? Mathf.Min(porLinha, passos.Count) : passos.Count - porLinha;
+                    int col = linha == 0 ? i : i - porLinha;
+                    var pos = new Vector2((col - (naLinha - 1) / 2f) * passoX, linha == 0 ? 175f : -10f);
+                    var b = UIKit.Botao(painel.transform, "Passo_" + i, tamBotao, aberto ? cor : Cores.Cinza, () =>
+                    {
+                        if (!aberto)
+                        {
+                            Som.I.Efeito("erro");
+                            Pipoca.DizerSemEsperar("trilha_ainda", Pipoca.Pensando);
+                            return;
+                        }
+                        trilhaPasso = idx;
+                        ExecutarPasso();
+                    });
                     var rt = (RectTransform)b.transform;
                     rt.Posicionar(new Vector2(0.5f, 0.5f), tamBotao, pos);
-                    Anim.Pop(rt, 0.35f, 0.2f + i * 0.06f);
-                    if (info.icone != null)
+                    Anim.Pop(rt, 0.3f, 0.2f + i * 0.04f);
+                    if (agora) StartCoroutine(PulsarDepois(rt, 1f));
+                    if (figura != null)
                     {
-                        var ic = UIKit.Imagem(b.Conteudo, "Icone", Pele.Icone(info.icone, Formas.Estrela), Color.white);
-                        ic.rectTransform.Posicionar(new Vector2(0.5f, 0.62f), new Vector2(110, 110));
+                        var ic = UIKit.Imagem(b.Conteudo, "Figura", figura);
+                        ic.rectTransform.Posicionar(new Vector2(0.5f, 0.62f), new Vector2(92, 92));
+                        ic.raycastTarget = false;
+                    }
+                    else if (icone != null)
+                    {
+                        var ic = UIKit.Imagem(b.Conteudo, "Icone", Pele.Icone(icone, Formas.Estrela), Color.white);
+                        ic.rectTransform.Posicionar(new Vector2(0.5f, 0.62f), new Vector2(80, 80));
                         ic.raycastTarget = false;
                     }
                     else
                     {
-                        var g = UIKit.Texto(b.Conteudo, info.glifo, 70, Color.white, TextAlignmentOptions.Center, 0.2f);
-                        g.rectTransform.Posicionar(new Vector2(0.5f, 0.62f), new Vector2(200, 110));
+                        var g = UIKit.Texto(b.Conteudo, glifo, 54, Color.white, TextAlignmentOptions.Center, 0.2f);
+                        g.rectTransform.Posicionar(new Vector2(0.5f, 0.62f), new Vector2(130, 90));
                     }
-                    var n = UIKit.Texto(b.Conteudo, info.nome, 30, Color.white, TextAlignmentOptions.Center, 0.2f);
-                    n.rectTransform.Posicionar(new Vector2(0.5f, 0.17f), new Vector2(210, 60));
+                    var n = UIKit.Texto(b.Conteudo, rotulo, 24, Color.white, TextAlignmentOptions.Center, 0.2f);
+                    n.rectTransform.Posicionar(new Vector2(0.5f, 0.15f), new Vector2(134, 50));
                     n.enableAutoSizing = true;
-                    n.fontSizeMin = 18;
-                    n.fontSizeMax = 30;
-                    Estrelas(rt, est.estrelas[(int)info.a], new Vector2(0.5f, 1f), 48, new Vector2(0, 6));
+                    n.fontSizeMin = 14;
+                    n.fontSizeMax = 24;
+                    Estrelas(rt, estrelas, new Vector2(0.5f, 1f), 34, new Vector2(0, 4));
                 }
+
+                var vamos = UIKit.Botao(painel.transform, "Vamos", new Vector2(360, 140), Cores.Acerto, ExecutarPasso,
+                    est.trilha ? "De novo!" : feitos > 0 ? "Continuar!" : "Vamos!");
+                ((RectTransform)vamos.transform).Posicionar(new Vector2(0.5f, 0.5f), new Vector2(360, 140), new Vector2(0, -185));
+                StartCoroutine(PulsarDepois(vamos.transform, 1.6f));
 
                 // corações da amizade: Conhecer, Traçar e mais 2 brincadeiras
                 // (sem traçado são 3 outras, como em Dominio.Concluir: senão os 4 enchiam antes da amizade)
@@ -949,16 +1090,180 @@ namespace JogoDasSilabas
                     est.amiga || outras >= (semTraco ? 2 : 1),
                     est.amiga || outras >= (semTraco ? 3 : 2),
                 };
-                var rotulo = UIKit.Texto(painel.transform, est.amiga ? "Amigos!" : "Amizade:", 44, Cores.Contorno, TextAlignmentOptions.Right);
-                rotulo.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(300, 80), new Vector2(-230, 105));
+                var rotuloAmizade = UIKit.Texto(painel.transform, est.amiga ? "Amigos!" : "Amizade:", 40, Cores.Contorno, TextAlignmentOptions.Right);
+                rotuloAmizade.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(300, 70), new Vector2(-230, 78));
                 for (int i = 0; i < 4; i++)
                 {
                     var h = UIKit.Imagem(painel.transform, "Coracao" + i, Pele.IcCoracao, cheios[i] ? Color.white : new Color(0.3f, 0.3f, 0.3f, 0.35f));
-                    h.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(72, 64), new Vector2(-40 + i * 86, 105));
+                    h.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(64, 57), new Vector2(-40 + i * 80, 78));
                     h.raycastTarget = false;
                 }
 
                 Anim.Rodar(vivo, "falar", PrimeiraFala(vivo, l, est));
+            });
+        }
+
+        /// <summary>Começa o passo atual da etapa (brincadeira da casa ou jogo de sílabas).</summary>
+        void ExecutarPasso()
+        {
+            if (trilhaLetra == null) { MostrarVila(); return; }
+            var passos = Dominio.Passos(trilhaLetra);
+            if (trilhaPasso < 0 || trilhaPasso >= passos.Count) trilhaPasso = 0;
+            var p = passos[trilhaPasso];
+            if (p.jogo) IniciarJogoDaTrilha(trilhaLetra, p.modo);
+            else IniciarAtividade(trilhaLetra, p.atividade);
+        }
+
+        /// <summary>Terminou um passo: guarda o avanço e segue para o próximo (ou fecha a etapa).</summary>
+        void AvancarTrilha()
+        {
+            var l = trilhaLetra;
+            if (l == null) { MostrarVila(); return; }
+            var passos = Dominio.Passos(l);
+            var est = Dominio.Estado(l);
+            bool eraJogo = trilhaPasso >= 0 && trilhaPasso < passos.Count && passos[trilhaPasso].jogo;
+            trilhaPasso++;
+            if (!est.trilha) est.passo = Mathf.Max(est.passo, trilhaPasso);
+            Perfis.Salvar();
+            if (trilhaPasso >= passos.Count) { FimDaEtapa(l); return; }
+            // das brincadeiras da casa para os jogos de sílabas: a Pipoca avisa
+            if (!eraJogo && passos[trilhaPasso].jogo) StartCoroutine(Aviso("trilha_jogos", ExecutarPasso));
+            else ExecutarPasso();
+        }
+
+        /// <summary>A Pipoca fala sozinha na tela (sem nada para tocar) e depois segue.</summary>
+        IEnumerator Aviso(string fala, Action depois)
+        {
+            RectTransform minha = null;
+            TrocarTela(tela =>
+            {
+                minha = tela;
+                PosicionarPipoca(new Vector2(0.5f, 0.08f), 1.1f);
+                Pipoca.Pose(Pipoca.Pulando);
+            });
+            yield return new WaitForSecondsRealtime(0.4f);
+            yield return Pipoca.Dizer(fala, Pipoca.Pulando);
+            yield return new WaitForSecondsRealtime(0.3f);
+            if (minha != null && minha == telaAtual) depois();
+        }
+
+        /// <summary>Fim da etapa da letra: festa, e a próxima letra (ou espera a próxima aula).</summary>
+        void FimDaEtapa(Letra l)
+        {
+            var est = Dominio.Estado(l);
+            bool primeiraVez = !est.trilha;
+            est.trilha = true;
+            est.passo = Dominio.Passos(l).Count;
+            if (primeiraVez) Perfis.Atual.sementes += 30;
+            var novas = Conquistas.Verificar();
+            Perfis.Salvar();
+            trilhaPasso = -1;
+            int i = Dominio.IndiceTrilha(l);
+            var proxima = i + 1 < Dominio.Trilha.Count ? Dominio.Trilha[i + 1] : null;
+            bool fimDoAlfabeto = Dominio.Trilha.All(Dominio.TrilhaFeita);
+            bool espera = proxima != null && !Dominio.Liberada(proxima);
+            TrocarTela(tela =>
+            {
+                Som.I.TocarMusica("vinheta_vitoria");
+                PosicionarPipoca(new Vector2(0.16f, 0.04f), 1f);
+                Pipoca.Pose(Pipoca.Comemorando);
+                var painel = Pele.Painel(tela, "Painel", new Vector2(1060, 760)).rectTransform;
+                painel.Posicionar(new Vector2(0.62f, 0.5f), painel.sizeDelta);
+                Anim.Pop(painel, 0.45f);
+                var titulo = UIKit.Texto(painel, fimDoAlfabeto ? "De A a Z!" : $"Letra {l.letra} completa!", 84, Cores.Coral, TextAlignmentOptions.Center, 0.12f);
+                titulo.rectTransform.Posicionar(new Vector2(0.5f, 0.86f), new Vector2(980, 120));
+                titulo.enableAutoSizing = true;
+                titulo.fontSizeMin = 48;
+                titulo.fontSizeMax = 84;
+                var bicho = UIKit.Imagem(painel, "Bicho", l.Sprite);
+                bicho.rectTransform.Posicionar(new Vector2(0.3f, 0.5f), new Vector2(330, 330));
+                bicho.raycastTarget = false;
+                if (primeiraVez) Pele.Contador(painel, "semente", "+30", new Vector2(0.3f, 0.2f), Vector2.zero);
+                if (!CelebracaoCalma) Efeitos.Confete(90);
+
+                if (proxima != null && !espera)
+                {
+                    var prox = UIKit.Imagem(painel, "Proxima", proxima.Sprite);
+                    prox.rectTransform.Posicionar(new Vector2(0.72f, 0.56f), new Vector2(240, 240));
+                    prox.raycastTarget = false;
+                    var t = UIKit.Texto(painel, $"Agora: {proxima.letra}", 46, Cores.Contorno);
+                    t.rectTransform.Posicionar(new Vector2(0.72f, 0.3f), new Vector2(420, 70));
+                    var seguir = UIKit.Botao(painel, "Proxima", new Vector2(300, 140), Cores.Acerto, () => MostrarCasa(proxima), "Vamos!");
+                    ((RectTransform)seguir.transform).Posicionar(new Vector2(0.72f, 0.13f), new Vector2(300, 140));
+                    StartCoroutine(PulsarDepois(seguir.transform, 2f));
+                }
+                else
+                {
+                    var t = UIKit.Texto(painel, espera ? "Na próxima aula tem mais!" : "Você conhece todas as letras!", 44, Cores.Contorno);
+                    t.rectTransform.Posicionar(new Vector2(0.72f, 0.5f), new Vector2(440, 200));
+                    t.enableAutoSizing = true;
+                    t.fontSizeMin = 28;
+                    t.fontSizeMax = 44;
+                }
+                var mapa = UIKit.Botao(painel, "Mapa", new Vector2(150, 140), Cores.Azul, () => MostrarVila(null, novas), null, Pele.IcMapa);
+                ((RectTransform)mapa.transform).Posicionar(new Vector2(proxima != null && !espera ? 0.4f : 0.72f, 0.13f), new Vector2(150, 140));
+
+                StartCoroutine(FalaFimDaEtapa(fimDoAlfabeto, espera));
+            });
+        }
+
+        IEnumerator FalaFimDaEtapa(bool fimDoAlfabeto, bool espera)
+        {
+            yield return Pipoca.Dizer(fimDoAlfabeto ? "trilha_fim" : "trilha_letra_fim", Pipoca.Comemorando);
+            if (espera) yield return Pipoca.Dizer("trilha_espera", Pipoca.Joinha);
+            if (fimDoAlfabeto) yield return TalvezFinal();
+        }
+
+        /// <summary>Jogo de sílabas dentro da trilha: as palavras têm a letra da etapa.</summary>
+        void IniciarJogoDaTrilha(Letra l, Modo modo)
+        {
+            Som.I.TocarMusica("trilha_jogo");
+            Cenario.I?.Definir("Cenarios/ilha", 0.45f);
+            TrocarTela(tela =>
+            {
+                PosicionarPipoca(new Vector2(0.09f, 0.02f), 0.7f);
+                Pipoca.Pose(Pipoca.Acenando);
+                var area = AreaDeJogo(tela);
+                ModoBase m = modo switch
+                {
+                    Modo.Completar => tela.gameObject.AddComponent<ModoCompletar>(),
+                    Modo.Montar => tela.gameObject.AddComponent<ModoMontar>(),
+                    Modo.PegaSilaba => tela.gameObject.AddComponent<ModoPegaSilaba>(),
+                    Modo.Memoria => tela.gameObject.AddComponent<ModoMemoria>(),
+                    _ => tela.gameObject.AddComponent<ModoRoleta>(),
+                };
+                m.palavrasDaTrilha = Banco.Palavras.Where(p => Alfabeto.LetrasDe(p).Contains(l.C) && Banco.Imagem(p) != null).ToList();
+                BotaoVoltar(tela, () => MostrarCasa(l));
+                BotaoOuvir(tela, m.RepetirAudio);
+                var etapa = UIKit.Texto(tela, $"Trilha da letra {l.letra}", 40, Color.white, TextAlignmentOptions.Center, 0.2f);
+                etapa.rectTransform.Posicionar(new Vector2(0.5f, 1f), new Vector2(600, 60), new Vector2(0, -150));
+                m.Iniciar(this, modo, 1, area, CriarBarraProgresso(tela), estrelas => MostrarResultadoJogoDaTrilha(l, modo, estrelas));
+            });
+        }
+
+        void MostrarResultadoJogoDaTrilha(Letra l, Modo modo, int estrelas)
+        {
+            int sementes = Dominio.ConcluirJogo(l, modo, estrelas);
+            TrocarTela(tela =>
+            {
+                Som.I.PararMusica();
+                PosicionarPipoca(new Vector2(0.17f, 0.06f), 1f);
+                Pipoca.Pose(Pipoca.Comemorando);
+                var painel = Pele.Painel(tela, "Painel", new Vector2(1000, 740)).rectTransform;
+                painel.Posicionar(new Vector2(0.63f, 0.5f), painel.sizeDelta);
+                Anim.Pop(painel, 0.45f);
+                var titulo = UIKit.Texto(painel, "Muito bem!", 96, Cores.Coral, TextAlignmentOptions.Center, 0.12f);
+                titulo.rectTransform.Posicionar(new Vector2(0.5f, 0.82f), new Vector2(800, 130));
+                var sub = UIKit.Texto(painel, $"{Modos.First(x => x.modo == modo).nome} · {l.letra}", 44, Cores.Contorno);
+                sub.rectTransform.Posicionar(new Vector2(0.5f, 0.7f), new Vector2(800, 70));
+                var linha = Estrelas(painel, 0, new Vector2(0.5f, 0.5f), 150);
+                Pele.Contador(painel, "semente", "+" + sementes, new Vector2(0.5f, 0.31f), Vector2.zero);
+                var denovo = UIKit.Botao(painel, "DeNovo", new Vector2(220, 170), Cores.Azul, () => IniciarJogoDaTrilha(l, modo), null, Formas.Repetir);
+                ((RectTransform)denovo.transform).Posicionar(new Vector2(0.3f, 0.12f), new Vector2(220, 170));
+                var seguir = UIKit.Botao(painel, "Seguir", new Vector2(220, 170), Cores.Acerto, AvancarTrilha, null, Pele.IcPlay);
+                ((RectTransform)seguir.transform).Posicionar(new Vector2(0.7f, 0.12f), new Vector2(220, 170));
+                StartCoroutine(AnimarEstrelas(linha, estrelas, false));
+                StartCoroutine(PulsarDepois(seguir.transform, 2.5f));
             });
         }
 
@@ -1069,6 +1374,7 @@ namespace JogoDasSilabas
                         missaoIndice++;
                         ProximaDaMissao();
                     }
+                    else if (EmTrilha && trilhaLetra == l) AvancarTrilha();
                     else MostrarCasa(l);
                 }, null, Pele.IcPlay);
                 ((RectTransform)seguir.transform).Posicionar(new Vector2(0.7f, 0.12f), new Vector2(220, 170));

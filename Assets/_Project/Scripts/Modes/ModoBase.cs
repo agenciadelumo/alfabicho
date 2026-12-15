@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -220,13 +221,32 @@ namespace JogoDasSilabas
 
         // ---------- utilidades comuns ----------
 
+        /// <summary>Na trilha da Pipoca: palavras com a letra da etapa (o jogo usa estas antes das do nível).</summary>
+        [System.NonSerialized] public List<Palavra> palavrasDaTrilha;
+
+        /// <summary>Palavras para o jogo: as da letra da trilha (se houver) e depois as do nível.</summary>
+        protected List<Palavra> Pool(int minSilabas = 1)
+        {
+            var lista = new List<Palavra>();
+            if (palavrasDaTrilha != null) lista.AddRange(palavrasDaTrilha.Where(p => p.Quantas >= minSilabas));
+            return lista;
+        }
+
         protected List<Palavra> Sortear(int quantas, int minSilabas = 1)
         {
+            var daTrilha = Pool(minSilabas);
+            if (daTrilha.Count >= quantas) return Sorteio.Alguns(daTrilha, quantas);
             var lista = Banco.DoNivel(nivel, minSilabas);
             if (lista.Count < quantas)
             {
                 // completa com palavras de níveis anteriores
                 for (int n = nivel - 1; n >= 1 && lista.Count < quantas; n--) lista.AddRange(Banco.DoNivel(n, minSilabas));
+            }
+            if (daTrilha.Count > 0)
+            {
+                // poucas palavras com a letra: todas entram, e o resto vem do nível
+                var resto = Sorteio.Alguns(lista.Except(daTrilha).ToList(), quantas - daTrilha.Count);
+                return daTrilha.Concat(resto).ToList();
             }
             return Sorteio.Alguns(lista, quantas);
         }

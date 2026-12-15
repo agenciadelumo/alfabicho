@@ -47,6 +47,10 @@ namespace JogoDasSilabas
         public int[] estrelas = new int[Total];
         public bool amiga;
         public bool liberada;
+        // Trilha da Pipoca (A → Z): cada letra passa por todas as brincadeiras e pelos jogos de sílabas
+        public bool trilha;              // terminou a etapa desta letra na trilha
+        public int passo;                // próximo passo da etapa (para continuar de onde parou)
+        public int[] jogos = new int[5]; // estrelas dos jogos de sílabas desta letra (índice = Modo)
     }
 
     /// <summary>Tudo de uma criança. Fica só no aparelho (PlayerPrefs), nunca sai dele (LGPD).</summary>
@@ -75,8 +79,16 @@ namespace JogoDasSilabas
         public List<Habilidade> habilidades = new List<Habilidade>();
         public List<Confusao> confusoes = new List<Confusao>();
         public List<EstadoLetra> letras = new List<EstadoLetra>();
+        // Trilha: "uma letra por aula" faz a próxima letra esperar o adulto liberar (Painel do professor)
+        public bool umaPorAula;
+        public int aulaAte;               // índice (na ordem da trilha) da última letra liberada pelo adulto
+        public int versaoTrilha;          // 1 = perfil já convertido para a trilha em ordem alfabética
 
-        public Letra Avatar => Alfabeto.Get(string.IsNullOrEmpty(avatar) ? 'A' : avatar[0]) ?? Alfabeto.Letras[0];
+        /// <summary>
+        /// Bichinho que representa a criança no cartão e na barra de cima: o da letra em que ela está na trilha
+        /// (desde 15/12/2026 a criança não escolhe um bichinho para ser ela).
+        /// </summary>
+        public Letra Avatar => Alfabeto.Letras.Count > 0 ? Dominio.LetraDaTrilha(this) : null;
     }
 
     /// <summary>Até 6 crianças por aparelho, cada uma com um bichinho de avatar e um apelido.</summary>
@@ -138,7 +150,16 @@ namespace JogoDasSilabas
             }
             if (c == null) return null;
             foreach (var e in c.letras)
+            {
                 if (e.estrelas == null || e.estrelas.Length < EstadoLetra.Total) Array.Resize(ref e.estrelas, EstadoLetra.Total);
+                if (e.jogos == null || e.jogos.Length < 5) Array.Resize(ref e.jogos, 5);
+            }
+            if (c.versaoTrilha < 1)
+            {
+                // perfis de antes da trilha: as letras amigas contam como etapas feitas (dá para jogar de novo)
+                foreach (var e in c.letras) if (e.amiga) e.trilha = true;
+                c.versaoTrilha = 1;
+            }
             cache[id] = c;
             return c;
         }
@@ -149,12 +170,13 @@ namespace JogoDasSilabas
             var c = new Crianca
             {
                 id = Guid.NewGuid().ToString("N").Substring(0, 8),
-                apelido = string.IsNullOrWhiteSpace(apelido) ? (Alfabeto.Get(avatar[0])?.nome ?? "Amigo") : apelido.Trim(),
+                apelido = string.IsNullOrWhiteSpace(apelido) ? "Amigo" : apelido.Trim(),
                 avatar = avatar,
                 lingua = (int)(Libras.Previa ?? Libras.Padrao), // escolhida na tela de criar perfil
                 calmo = Calmo.Previa ?? Calmo.Padrao,
                 criadoDia = Hoje,
                 ultimoDia = -1,
+                versaoTrilha = 1,
             };
             ids.Add(c.id);
             PlayerPrefs.SetString("perfis", string.Join(",", ids));

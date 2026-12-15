@@ -26,9 +26,12 @@ namespace JogoDasSilabas
         protected override void Preparar()
         {
             // palavras com primeira sílaba diferente entre si (no som: "la" e "lá" contam como iguais)
-            var pool = Banco.DoNivel(nivel);
-            for (int n = nivel - 1; n >= 1 && pool.Select(p => SomSilaba(p.silabas[0])).Distinct().Count() < Rodadas; n--) pool.AddRange(Banco.DoNivel(n));
+            var pool = Pool();
             Sorteio.Embaralhar(pool);
+            var doNivel = Banco.DoNivel(nivel).Except(pool).ToList();
+            Sorteio.Embaralhar(doNivel);
+            pool.AddRange(doNivel); // as palavras com a letra da trilha (se houver) vêm primeiro
+            for (int n = nivel - 1; n >= 1 && pool.Select(p => SomSilaba(p.silabas[0])).Distinct().Count() < Rodadas; n--) pool.AddRange(Banco.DoNivel(n));
             palavras = new List<Palavra>();
             var usadas = new HashSet<string>();
             foreach (var p in pool)

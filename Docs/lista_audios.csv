@@ -261,7 +261,7 @@ fala_novo_nivel,fala,Um novo nível foi liberado!
 fala_tchau,fala,Até a próxima! Tchau!
 fala_ola_vila,fala,"Oi! Eu sou a Pipoca! Bem-vindo ao Alfabicho, a Vila das Letras! Vamos fazer amizade com as letras?"
 fala_quem_joga,fala,Quem vai brincar hoje?
-fala_novo_perfil,fala,Escolha um bichinho para ser você!
+fala_novo_perfil,fala,Qual é o seu nome? Um adulto pode ajudar a escrever!
 fala_vila_escolha,fala,Escolha um lugar da vila!
 fala_regiao_escolha,fala,Com qual letra você quer brincar?
 fala_casa_letra,fala,Escolha uma brincadeira!
@@ -283,6 +283,12 @@ fala_album,fala,Este é o seu álbum de figurinhas!
 fala_sondagem,fala,Vamos ver o que você já sabe? É só uma brincadeira!
 fala_sondagem_fim,fala,Pronto! Agora eu sei por onde começar!
 fala_ilha,fala,Bem-vindo à Ilha das Sílabas!
+fala_trilha_vamos,fala,Vamos seguir a nossa trilha! A próxima letra é...
+fala_trilha_ainda,fala,Essa letra vem depois! Vamos seguir a trilha em ordem.
+fala_trilha_jogos,fala,Agora vamos brincar com as sílabas!
+fala_trilha_letra_fim,fala,Parabéns! Você terminou esta letra da trilha!
+fala_trilha_espera,fala,"Muito bem por hoje! Na próxima aula, a gente continua a trilha."
+fala_trilha_fim,fala,"Uau! Você percorreu o alfabeto inteiro, do A até o Z!"
 fala_erro_2_surdo,fala,"Hmm, olhe outra vez."
 fala_dica_surdo,fala,"Olhe bem a palavra, letra por letra."
 fala_ouca_surdo,fala,Veja:

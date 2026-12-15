@@ -36,12 +36,12 @@ namespace JogoDasSilabas
                 var titulo = UIKit.Texto(tela, "Painel do professor", 64, Color.white, TextAlignmentOptions.Center, 0.2f);
                 titulo.rectTransform.Posicionar(new Vector2(0.52f, 1f), new Vector2(1000, 100), new Vector2(0, -80));
 
-                var letras = Alfabeto.Letras;
+                var letras = Dominio.Trilha; // na ordem da trilha (alfabética)
                 const float cel = 50f, nomeLarg = 250f;
                 float x0 = -painel.sizeDelta.x / 2f + 50f;
                 float y = painel.sizeDelta.y / 2f - 70f;
 
-                // cabeçalho: as letras na ordem de ensino
+                // cabeçalho: as letras na ordem da trilha
                 for (int j = 0; j < letras.Count; j++)
                 {
                     var t = UIKit.Texto(painel, letras[j].letra, 38, Cores.Contorno);
@@ -137,6 +137,25 @@ namespace JogoDasSilabas
             });
         }
 
+        /// <summary>Onde a criança está na trilha, para o adulto.</summary>
+        static string TextoTrilha(Crianca c)
+        {
+            int feitas = Dominio.Trilha.Count(l => Dominio.TrilhaFeita(c, l));
+            if (feitas >= Dominio.Trilha.Count) return "completa, de A a Z";
+            var l0 = Dominio.LetraDaTrilha(c);
+            var e = c.letras.FirstOrDefault(x => x.letra == l0.letra);
+            string passo = e != null && e.passo > 0 ? $", passo {e.passo + 1} de {Dominio.Passos(l0).Count}" : "";
+            string espera = c.umaPorAula && Dominio.IndiceTrilha(l0) > c.aulaAte ? " (esperando liberar)" : "";
+            return $"letra {l0.letra}{passo}{espera} · {feitas}/26 letras feitas";
+        }
+
+        /// <summary>Há uma letra esperando o adulto liberar?</summary>
+        static bool PodeLiberar(Crianca c, out Letra proxima)
+        {
+            proxima = Dominio.LetraDaTrilha(c);
+            return !Dominio.TrilhaFeita(c, proxima) && Dominio.IndiceTrilha(proxima) > c.aulaAte;
+        }
+
         static Color CorDominio(float v) =>
             v < 0.5f ? Color.Lerp(Cores.Coral, Cores.Amarelo, v * 2f) : Color.Lerp(Cores.Amarelo, Cores.Acerto, (v - 0.5f) * 2f);
 
@@ -154,17 +173,39 @@ namespace JogoDasSilabas
                 $"Letras amigas: <b>{amigas}/26</b>   ·   Palavras lidas: <b>{c.palavrasLidas}</b>   ·   Letras traçadas: <b>{c.tracados}</b>\n" +
                 $"Tempo de uso: <b>{minutos} min</b>   ·   Dias seguidos: <b>{c.diasSeguidos}</b>   ·   Missões: <b>{c.missoes}</b>   ·   Medalhas: <b>{c.medalhas.Count}</b>\n" +
                 $"Trocas mais frequentes: <b>{confTxt}</b>\n" +
-                $"Alternativas por pergunta agora: <b>{c.opcoes}</b> (o jogo ajusta para ~80% de acerto)";
+                $"Alternativas por pergunta agora: <b>{c.opcoes}</b> (o jogo ajusta para ~80% de acerto)\n" +
+                $"Trilha: <b>{TextoTrilha(c)}</b>";
             var t = UIKit.Texto(painel, texto, 34, Cores.Contorno, TextAlignmentOptions.TopLeft);
             t.rectTransform.anchorMin = t.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             t.rectTransform.pivot = new Vector2(0f, 1f);
-            t.rectTransform.sizeDelta = new Vector2(1250, 300);
+            t.rectTransform.sizeDelta = new Vector2(1250, 360);
             t.rectTransform.anchoredPosition = new Vector2(x0, yTopo);
             t.lineSpacing = 8;
 
             // Modo Calmo da criança: ligar/desligar e ajustar cada item (o autismo é diverso)
             var calmo = UIKit.Botao(painel, "AjustesCalmo", new Vector2(360, 100), Cores.Azul, () => MostrarAjustesCalmo(c), "Modo calmo…");
             ((RectTransform)calmo.transform).Posicionar(new Vector2(0.5f, 0.5f), new Vector2(360, 100), new Vector2(painel.sizeDelta.x / 2f - 240f, yTopo - 205f));
+
+            // Trilha: "uma letra por aula" faz a próxima letra esperar o adulto liberar
+            var aula = UIKit.Botao(painel, "UmaPorAula", new Vector2(360, 100), c.umaPorAula ? Cores.Acerto : Cores.Cinza, () =>
+            {
+                c.umaPorAula = !c.umaPorAula;
+                // ao ligar, a letra em que a criança está continua liberada
+                if (c.umaPorAula) c.aulaAte = Mathf.Max(c.aulaAte, Dominio.IndiceTrilha(Dominio.LetraDaTrilha(c)));
+                Perfis.Salvar(c);
+                MostrarPainelProfessor(c);
+            }, c.umaPorAula ? "Uma letra por aula: sim" : "Uma letra por aula: não");
+            ((RectTransform)aula.transform).Posicionar(new Vector2(0.5f, 0.5f), new Vector2(360, 100), new Vector2(painel.sizeDelta.x / 2f - 240f, yTopo + 25f));
+            if (c.umaPorAula && PodeLiberar(c, out var proxima))
+            {
+                var liberar = UIKit.Botao(painel, "LiberarLetra", new Vector2(360, 100), Cores.Amarelo, () =>
+                {
+                    Dominio.LiberarProximaAula(c);
+                    Som.I.Efeito("nivel_liberado");
+                    MostrarPainelProfessor(c);
+                }, $"Liberar a letra {proxima.letra}");
+                ((RectTransform)liberar.transform).Posicionar(new Vector2(0.5f, 0.5f), new Vector2(360, 100), new Vector2(painel.sizeDelta.x / 2f - 240f, yTopo - 320f));
+            }
 
             var apagar = UIKit.Botao(painel, "ApagarPerfil", new Vector2(360, 100), Cores.Coral, null, "Apagar perfil (segure)");
             ((RectTransform)apagar.transform).Posicionar(new Vector2(0.5f, 0.5f), new Vector2(360, 100), new Vector2(painel.sizeDelta.x / 2f - 240f, yTopo - 90f));
