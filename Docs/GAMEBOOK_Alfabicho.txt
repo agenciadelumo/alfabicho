@@ -43,7 +43,7 @@ CAPÍTULO 1 - FICHA TÉCNICA
 ==============================================================================
 
   Item            Descrição
-  --------------  -----------------------------------------------------------------
+  --------------  -------------------------------------------------------------------------------
   Nome            Alfabicho (alfabeto + bicho)
   Slogan          Cada letra é um amigo!
   Assinatura      Alfabicho: aprender a ler brincando com a bicharada.
@@ -57,9 +57,9 @@ CAPÍTULO 1 - FICHA TÉCNICA
   Conteúdo        26 letras-bicho, 6 regiões + Ilha das Sílabas, 120 palavras
   Atividades      7 na Casa da Letra + 2 de Libras + 5 modos na Ilha + Sondagem
   Voz             ElevenLabs, voz Nandinha (924 áudios)
-  Arte            Higgsfield (Nano Banana); 104 figuras de palavras, 8 cenários
+  Arte            3D de pelúcia, Nano Banana 3 no ElevenLabs; 104 figuras de palavras, 8 cenários
   Libras          VLibras (avatar Guga), 225 vídeos de sinais
-  Código          9963 linhas de C#
+  Código          10085 linhas de C#
   Site            alfabicho.com.br (Vercel); jogo em alfabicho.com.br/jogar
   Repositório     github.com/agenciadelumo/alfabicho (branch main)
   Privacidade     Sem conta, sem anúncios, sem compras; dados só no aparelho (LGPD)
@@ -560,9 +560,11 @@ CAPÍTULO 12 - PERFIS, PAINEL DO PROFESSOR E PRIVACIDADE
 CAPÍTULO 13 - DIREÇÃO DE ARTE
 ==============================================================================
 
-Ilustração infantil 2D de formas arredondadas, cores chapadas com sombreado
-suave em gradiente e contorno marrom-escuro fino (nunca preto). Visual de
-livro ilustrado brasileiro, caloroso e limpo. Sem texto dentro das imagens.
+Desde 15/12/2026, toda a arte é 3D de pelúcia: personagens com cara de
+brinquedo macio, cabeça grande, olhos brilhantes e bochechas rosadas, em
+cenários de diorama de feltro e pelúcia, com luz de estúdio suave. Personagens
+originais, sem nome de marca ou desenho existente nos prompts. Sem texto
+dentro das imagens, exceto a letra no broche de cada bicho.
 
 Paleta
 ------
@@ -587,8 +589,17 @@ rosa, para a criança enxergar a divisão.
 
 Regras
 ------
+  - Bichos: cada um traz no peito um broche redondo de feltro branco com a sua
+    letra maiúscula bordada em azul-escuro. A Pipoca não tem letra e sempre
+    usa a flor amarela-clara junto da orelha.
+  - Patas da frente: tocos lisos, como ponta de meia de pelúcia, sem dedos,
+    polegar ou palma, e nunca no rosto. Na pose pensando, as patinhas ficam
+    atrás das costas. Assim nenhuma pose lembra um sinal de Libras.
+  - Cada bicho tem 5 quadros (oi, boca fechada, olhos fechados, comemora,
+    pensando), animados no Unity: piscar, boca com a voz e reação. A Pipoca
+    tem 11.
   - Figuras das palavras: um objeto por imagem, centralizado, de frente, fundo
-    transparente, mesma espessura de contorno e luz vinda de cima à esquerda.
+    transparente, mesma luz vinda de cima à esquerda.
   - Cenários: praça, bosque, rio, montanha, praia, lago, ilha e o mapa da
     vila, com clareiras para os marcadores.
   - Movimento: tudo respira e quica (OutBounce, OutBack); nada pisca rápido.
@@ -604,11 +615,11 @@ Kit de interface (9-slice)
 
 Inventário de arte
 ------------------
-  - 26 bichos-letra, 9 poses da Pipoca, 104 figuras de palavras, 8 cenários,
-    kit de interface, logo e ícone do app.
-  - Ferramenta: Nano Banana 3 (as primeiras artes no Higgsfield; as novas no
-    ElevenLabs). Animações feitas por código no Unity, com quadros e folhas de
-    bocas do Nano Banana 3.
+  - 26 bichos-letra com 5 quadros cada, 11 quadros da Pipoca, 104 figuras de
+    palavras, 8 cenários, kit de interface, logo e ícone do app.
+  - Ferramenta: Nano Banana 3 no ElevenLabs. Edições em 1K a partir da prévia
+    leve (1024 px) da imagem de base, ampliadas no processamento. Animações
+    feitas por código no Unity.
   - Vídeos: HappyWan, no ElevenLabs. Tudo o que é gerado daqui em diante sai
     do ElevenLabs.
 
@@ -829,6 +840,9 @@ Pronto
   - A vaca passou a se chamar Valu (voz e sinal regravados).
   - Pilotos: fichas de personagem no Nano Banana 3, folha de bocas com fala
     sincronizada e música da letra B (Docs/Pilotos).
+  - Arte toda em 3D de pelúcia (publicada em 15/12/2026): 26 bichos com a
+    letra no broche, Pipoca, cenários, figuras das palavras e kit de
+    interface.
 
 Pendente
 --------
