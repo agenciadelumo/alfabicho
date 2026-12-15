@@ -14,14 +14,19 @@ que já conta a ideia do jogo: cada letra do alfabeto é um bichinho amigo.
 
 | Arquivo | Uso |
 |---|---|
-| `Assets/_Project/Resources/Marca/logo_alfabicho.png` | Logo com fundo transparente (1600×664): tela de título, créditos, materiais |
+| `Assets/_Project/Resources/Marca/logo_alfabicho.png` | Logo 3D com fundo transparente (1344×568): tela de título, créditos, materiais |
 | `Assets/_Project/Resources/Marca/icone_alfabicho.png` | Ícone do app (1024×1024, cantos arredondados): Android, iOS, Windows, WebGL |
-| `Art/_Fontes/marca/logo_alfabicho_original.png` | Original gerado no Higgsfield (Nano Banana 3), com fundo branco |
-| `Assets/_Project/Resources/Marca/delumo.png` | **Coloque aqui** o logo da Delumo (PNG transparente) |
+| `site/img/logo.webp`, `Assets/WebGLTemplates/Alfabicho/TemplateData/logo.webp` | Logo leve (900 px) do site e da tela de carregamento |
+| `site/img/og.jpg`, `site/img/icone.png`, `site/favicon.png`, `site/apple-touch-icon.png` | Imagem de compartilhamento e ícones do site |
+| `Art/_Fontes/marca/logo_alfabicho_3d_original.jpg` | Original 3D gerado no ElevenLabs (Nano Banana 3), com fundo branco |
+| `Art/_Fontes/marca/logo_alfabicho_original.png` | Logo 2D antigo (até 15/12/2026), só para histórico |
+| `Assets/_Project/Resources/Marca/delumo.png` | Logo da Delumo (PNG transparente) |
 
-Construção do logo: letras "bolha" arredondadas, cada uma de uma cor do arco-íris do jogo, com contorno
-marrom-escuro. A Pipoca se apoia no "A" e no "B"; o macaco senta no "C"; abelha, gato e coelho completam.
-Detalhes que contam a história: orelhinhas de urso no "A", maçã com folha no pingo do "i" e um rabo enrolado no "O".
+Construção do logo (3D de pelúcia, desde 15/12/2026): letras gordinhas de feltro, com costura aparente, cada uma
+de uma cor do arco-íris do jogo. A Pipoca (com a flor junto da orelha) se apoia no "A" e no "B" e acena com a
+pata em toco liso; o macaco senta no "C"; a abelha voa à esquerda, o gato e o coelho ficam nas pontas, todos com
+o broche da sua letra. Detalhes que contam a história: orelhinhas de urso no "A", maçã com folha no pingo do "i"
+e um rabo enrolado no "O". O fundo foi recortado com o `rembg` (modelo isnet-general-use), no computador.
 
 **Como usar**
 - Área de respiro: no mínimo a altura da letra "L" em volta do logo.
