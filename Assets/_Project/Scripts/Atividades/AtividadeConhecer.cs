@@ -47,8 +47,10 @@ namespace JogoDasSilabas
             var fala = UIKit.Texto(area, letra.apresentacao, 52, Color.white, TextAlignmentOptions.Center, 0.2f);
             fala.rectTransform.Posicionar(new Vector2(0.5f, 0.08f), new Vector2(1300, 140));
             yield return new WaitForSecondsRealtime(0.5f);
+            // quem apresenta é a Pipoca (os bichos não falam); a legenda já está na tela, sem balão
             bicho.falando = true;
-            yield return Som.I.FalarEEsperar(letra.audioApresentacao, letra.apresentacao);
+            if (!global::JogoDasSilabas.Calmo.MenosMovimento) Anim.Pulo((RectTransform)bicho.transform, 0.4f);
+            yield return Pipoca.DizerAudio(letra.audioApresentacao, letra.apresentacao, Pipoca.FalandoPose, false);
             bicho.falando = false;
             yield return Pipoca.Dizer(FalaInstrucao, Pipoca.Apontando);
         }

@@ -497,7 +497,7 @@ Os planos estão na tabela de compras (ElevenLabs Creator recomendado; Starter c
    - O som do gerador fica desligado, porque a música e os efeitos são do jogo.
    - No Modo Calmo, o vídeo só toca depois da pergunta, como já foi decidido.
 
-5. **[Decidido em 14/12/2026] Visual 3D de pelúcia, em imagens (sem modelo 3D).** A Delumo aprovou o estilo 3D de pelúcia para personagens, cenários, figuras das palavras e interface. Tudo sai do Nano Banana 3 no ElevenLabs como imagem, e a animação é feita no jogo com quadros: cada bicho tem boca aberta, boca fechada, olhos fechados, comemora e pensando (o `Vivo` pisca, mexe a boca com a voz e reage ao acerto e ao erro). A Pipoca tem 9 poses, mais piscar e boca. Não há modelo 3D nem esqueleto, então o jogo continua leve. A arte nova fica no ramo `arte-3d` até tudo estar pronto. Os 9 vídeos de história continuam em 2D até nova decisão.
+5. **[Decidido em 14/12/2026] Visual 3D de pelúcia, em imagens (sem modelo 3D).** A Delumo aprovou o estilo 3D de pelúcia para personagens, cenários, figuras das palavras e interface. Tudo sai do Nano Banana 3 no ElevenLabs como imagem, e a animação é feita no jogo com quadros: cada bicho tem boca aberta, boca fechada, olhos fechados, comemora e pensando (o `Vivo` pisca e reage ao acerto e ao erro; desde 15/12/2026 os bichos não falam, só a Pipoca). A Pipoca tem 9 poses, mais piscar e boca. Não há modelo 3D nem esqueleto, então o jogo continua leve. A arte nova fica no ramo `arte-3d` até tudo estar pronto. Os 9 vídeos de história continuam em 2D até nova decisão.
 
    O texto abaixo era o plano anterior, para o caso de personagens 3D de verdade:
 

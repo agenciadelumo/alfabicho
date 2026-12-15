@@ -878,7 +878,8 @@ namespace JogoDasSilabas
             Cenario.I?.Definir(reg?.cenario, 0.2f);
             TrocarTela(tela =>
             {
-                PosicionarPipoca(new Vector2(0.06f, 0.01f), 0.55f, true, false);
+                // a Pipoca fica no canto e é quem apresenta o bichinho (os bichos não falam)
+                PosicionarPipoca(new Vector2(0.05f, 0.01f), 0.45f, true, true);
                 Topo(tela, () => { if (reg != null) MostrarRegiao(reg); else MostrarVila(); });
 
                 // o bichinho grandão à esquerda
@@ -961,9 +962,14 @@ namespace JogoDasSilabas
             });
         }
 
+        /// <summary>
+        /// A Pipoca fala sobre o bichinho (a boca dela mexe com a voz; o bicho não fala).
+        /// O bicho dá um pulinho e fica quietinho enquanto ela fala dele.
+        /// </summary>
         IEnumerator Falar(Vivo vivo, string audio, string texto)
         {
             vivo.falando = true;
+            if (!Calmo.MenosMovimento) Anim.Pulo((RectTransform)vivo.transform, 0.4f);
             yield return Som.I.FalarEEsperar(audio, texto);
             if (vivo != null) vivo.falando = false;
         }

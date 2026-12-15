@@ -229,7 +229,8 @@ def main():
                 "vogal": L in "AEIOU",
                 "estrangeira": L in "KWY",
                 "imagem": f"Letras/{L}",
-                "apresentacao": f"Oi! Eu sou {artigo} {nome}, {'a' if artigo == 'a' else 'o'} {next(x['texto'] for x in banco['palavras'] if x['id'] == animal) if animal in ids else animal}! Eu sou a letra {L}!",
+                # quem fala é sempre a Pipoca (decidido em 15/12/2026): ela apresenta o bichinho
+                "apresentacao": f"Olha só! {'Esta' if artigo == 'a' else 'Este'} é {artigo} {nome}, {'a' if artigo == 'a' else 'o'} {next(x['texto'] for x in banco['palavras'] if x['id'] == animal) if animal in ids else animal}! {'Ela' if artigo == 'a' else 'Ele'} é a letra {L}!",
                 "som": som,
                 "audioApresentacao": f"Voz/letra_{L.lower()}_ola",
                 "audioSom": f"Voz/letra_{L.lower()}_som",

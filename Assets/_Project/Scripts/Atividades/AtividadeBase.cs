@@ -168,10 +168,11 @@ namespace JogoDasSilabas
     }
 
     /// <summary>
-    /// Deixa um personagem "vivo": respira, dá pulinhos e inclina de vez em quando,
-    /// e achata no ritmo da voz quando é ele quem fala. Toque = pulinho e risada.
+    /// Deixa um personagem "vivo": respira, dá pulinhos e inclina de vez em quando. Toque = pulinho e risada.
     /// Com os quadros 3D (Resources/Bichos/&lt;letra&gt;_boca, _olhos, _comemora, _pensando) ele também
-    /// pisca, mexe a boca com a voz e reage ao acerto e ao erro. Sem os quadros, fica só o sprite da letra.
+    /// pisca e reage ao acerto e ao erro. Sem os quadros, fica só o sprite da letra.
+    /// Os bichinhos não falam: toda voz é da Pipoca. <see cref="falando"/> marca o bicho de quem a
+    /// Pipoca está falando, e ele fica quietinho (sem pulos) enquanto isso.
     /// </summary>
     public class Vivo : MonoBehaviour, IPointerClickHandler
     {
@@ -184,9 +185,8 @@ namespace JogoDasSilabas
         // quadros (opcionais)
         static readonly System.Collections.Generic.List<Vivo> ativos = new System.Collections.Generic.List<Vivo>();
         Image img;
-        Sprite sprAberta, sprFechada, sprPisca, sprComemora, sprPensando;
-        float proximaPiscada, fimPiscada, fimReacao, podeTrocarBoca;
-        bool bocaAberta;
+        Sprite sprFechada, sprPisca, sprComemora, sprPensando;
+        float proximaPiscada, fimPiscada, fimReacao;
 
         void Awake()
         {
@@ -205,7 +205,6 @@ namespace JogoDasSilabas
             if (l == null || !TryGetComponent(out img)) return this;
             var fechada = Resources.Load<Sprite>("Bichos/" + l.letra + "_boca");
             if (fechada == null) return this; // arte antiga: sem quadros
-            sprAberta = img.sprite;
             sprFechada = fechada;
             sprPisca = Resources.Load<Sprite>("Bichos/" + l.letra + "_olhos");
             sprComemora = Resources.Load<Sprite>("Bichos/" + l.letra + "_comemora");
@@ -238,20 +237,8 @@ namespace JogoDasSilabas
                 return;
             }
             if (agora < fimReacao) return;
-            if (falando)
-            {
-                // boca no ritmo da voz, com histerese e um tempo mínimo em cada posição (sem tremedeira)
-                float v = Som.I != null ? Som.I.NivelVoz : 0f;
-                bool quer = bocaAberta ? v > 0.05f : v > 0.12f;
-                if (quer != bocaAberta && agora >= podeTrocarBoca)
-                {
-                    bocaAberta = quer;
-                    podeTrocarBoca = agora + 0.08f;
-                }
-                img.sprite = bocaAberta ? sprAberta : sprFechada;
-                return;
-            }
-            bocaAberta = false;
+            // Os bichinhos não falam (decidido em 15/12/2026): toda voz é da Pipoca.
+            // O bicho fica de boca fechada, só pisca e reage.
             if (sprPisca != null && agora >= proximaPiscada)
             {
                 fimPiscada = agora + 0.14f;
@@ -282,12 +269,11 @@ namespace JogoDasSilabas
                 }
                 return;
             }
-            // arte antiga (sem quadros): balança e "fala" achatando
+            // arte antiga (sem quadros): só balança (o bicho não fala)
             // calmo: balança bem menos (x0,4) e não dá pulinhos de surpresa (movimento imprevisível)
-            float v = falando && Som.I != null ? Som.I.NivelVoz : 0f;
             float resp = Mathf.Sin(t * 2.4f) * 0.018f;
             if (!Anim.Ocupado(rt, "escala"))
-                rt.localScale = new Vector3(1f + resp * 0.5f + v * 0.03f, 1f + resp - v * 0.03f + Mathf.Abs(Mathf.Sin(t * 17f)) * v * 0.06f, 1f);
+                rt.localScale = new Vector3(1f + resp * 0.5f, 1f + resp, 1f);
             if (!Anim.Ocupado(rt, "girar"))
                 rt.localEulerAngles = new Vector3(0, 0, Mathf.Sin(t * 0.9f) * (calmo ? 1f : 2.5f));
             if (!calmo && Time.unscaledTime > proximoPulo && !falando)

@@ -150,14 +150,23 @@ namespace JogoDasSilabas
                 corpoRT.localScale = new Vector3(1f + resp * 0.5f + fala * 0.4f, 1f + resp - fala * 0.5f + Mathf.Abs(Mathf.Sin(tempo * 18f)) * fala, 1f);
         }
 
-        /// <summary>Piscar (na pose acenando, parada) e boca abrindo e fechando com a voz (na pose falando).</summary>
+        /// <summary>
+        /// Piscar (na pose acenando, parada) e boca abrindo e fechando com a voz (na pose falando).
+        /// Toda voz do jogo é da Pipoca (os bichinhos não falam): se a voz toca com ela na pose de
+        /// descanso, ela passa a falar, mexendo a boca.
+        /// </summary>
         void Quadros(float v)
         {
-            if (!poses.TryGetValue(poseAtual, out var spr)) return;
+            bool vozTocando = Som.I != null && Som.I.Falando;
+            string pose = poseAtual;
+            if (vozTocando && pose == poseBase && pose != Comemorando && pose != Pulando && pose != Surpresa
+                && poses.ContainsKey(FalandoPose))
+                pose = FalandoPose;
+            if (!poses.TryGetValue(pose, out var spr)) return;
             float agora = Time.unscaledTime;
-            if (poseAtual == FalandoPose && sprBocaFechada != null)
+            if (pose == FalandoPose && sprBocaFechada != null)
             {
-                bool falandoAgora = Som.I != null && Som.I.Falando;
+                bool falandoAgora = vozTocando;
                 bool quer = falandoAgora && (bocaAberta ? v > 0.05f : v > 0.12f);
                 if (quer != bocaAberta && agora >= podeTrocarBoca)
                 {
@@ -167,7 +176,7 @@ namespace JogoDasSilabas
                 corpo.sprite = bocaAberta ? spr : sprBocaFechada;
                 return;
             }
-            if (poseAtual == Acenando && sprPisca != null)
+            if (pose == Acenando && sprPisca != null)
             {
                 if (agora >= proximaPiscada)
                 {
@@ -176,7 +185,9 @@ namespace JogoDasSilabas
                     proximaPiscada = agora + (Calmo.MenosMovimento ? Random.Range(5f, 8f) : Random.Range(2.5f, 6f));
                 }
                 corpo.sprite = agora < fimPiscada ? sprPisca : spr;
+                return;
             }
+            corpo.sprite = spr; // volta da boca falando para a pose parada
         }
 
         // ---------- ações ----------
@@ -189,11 +200,12 @@ namespace JogoDasSilabas
             yield return DizerAudio(f.audio, f.texto, pose);
         }
 
-        public IEnumerator DizerAudio(string audio, string texto, string pose = FalandoPose)
+        /// <param name="balao">false quando a própria tela já mostra o texto (ex.: apresentação do bichinho)</param>
+        public IEnumerator DizerAudio(string audio, string texto, string pose = FalandoPose, bool balao = true)
         {
             int minha = ++falaSeq;
             Pose(pose, false);
-            MostrarBalao(texto);
+            if (balao) MostrarBalao(texto);
             float d = Som.I != null ? Som.I.Falar(audio, texto) : 1f;
             yield return new WaitForSecondsRealtime(d + 0.1f);
             // outra fala começou (ou a tela mudou) no meio desta: o balão e a pose agora são dela
