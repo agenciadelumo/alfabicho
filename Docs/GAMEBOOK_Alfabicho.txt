@@ -879,8 +879,10 @@ Pronto
   - Trilha da Pipoca de A a Z, com "Uma letra por aula"; layout para celular e
     tablet; logotipo 3D novo; vídeos 3D (menos Bosque e encerramento).
   - Modo Calmo com agenda visual e Cantinho da Calma (16/12/2026).
-  - Download menor (16/12/2026): interface comprimida, sem a tela do Unity e
-    voz mais leve; volume dos efeitos nivelado.
+  - Jogo mais leve no navegador (16/12/2026): interface comprimida, tela do
+    Unity desligada e voz mais leve. Os dados do jogo caíram de 74 para 64 MB,
+    mas o download continua em cerca de 57 MB, porque o gzip já encolhia bem
+    as imagens cruas. Volume dos efeitos nivelado.
   - Libras das apresentações na terceira pessoa e sinais das falas da trilha
     (16/12/2026).
 
