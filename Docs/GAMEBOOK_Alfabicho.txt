@@ -58,8 +58,8 @@ CAPÍTULO 1 - FICHA TÉCNICA
   Atividades      7 na Casa da Letra + 2 de Libras + 5 modos na Ilha + Sondagem
   Voz             ElevenLabs, voz Nandinha (981 áudios)
   Arte            3D de pelúcia, Nano Banana 3 no ElevenLabs; 104 figuras de palavras, 8 cenários
-  Libras          VLibras (avatar Guga), 225 vídeos de sinais
-  Código          10732 linhas de C#
+  Libras          VLibras (avatar Guga), 231 vídeos de sinais
+  Código          10983 linhas de C#
   Site            alfabicho.com.br (Vercel); jogo em alfabicho.com.br/jogar
   Repositório     github.com/agenciadelumo/alfabicho (branch main)
   Privacidade     Sem conta, sem anúncios, sem compras; dados só no aparelho (LGPD)
@@ -316,9 +316,20 @@ modo desligado, o jogo é exatamente o mesmo.
     limite.
   - Telas: logo, mãozinha e letras flutuam bem menos; as estrelas do resultado
     acendem uma a uma; os créditos rolam mais devagar.
+  - Agenda visual: antes de cada passo da trilha, um quadro "Agora → Depois"
+    com figuras grandes e, embaixo, a fileira com todos os passos da letra (os
+    feitos com um certinho). Nada começa sozinho: a criança toca "Vamos!"
+    quando estiver pronta.
+  - Cantinho da Calma: botão com a florzinha nas telas da Vila, da casa da
+    letra e da agenda. Abre um cantinho quieto, sem tempo e sem pontos, com
+    três jeitos de se acalmar, todos só com imagem: respirar com o balão
+    (enche em 4 s, segura, murcha em 5 s; uma bolinha acende a cada
+    respiração), apertar a almofada (afunda enquanto segura e volta devagar) e
+    contar 5 estrelinhas. "Pronto!" volta para onde a criança estava. Não abre
+    no meio das brincadeiras.
   - Ajuste por criança no Painel do Professor: menos movimento, sons suaves,
     música de fundo, comemoração simples, avisar antes dos vídeos, sem pressa,
-    dica no primeiro erro.
+    dica no primeiro erro, agenda visual e Cantinho da Calma.
 
 ==============================================================================
 CAPÍTULO 7 - A CASA DA LETRA: AS ATIVIDADES
@@ -335,10 +346,10 @@ CAPÍTULO 7 - A CASA DA LETRA: AS ATIVIDADES
   7  Ditado          codificação           ouve a palavra e monta com as letras
 
   CONHECER
-    O bichinho diz "Oi! Eu sou a Aninha, a abelha! Eu sou a letra A!",
-    mostra a maiúscula e a minúscula e faz o som ("A! Aaaa, de abelha!").
-    Tocar na letra repete o som. Nas versões em Libras, a mão da letra
-    aparece embaixo do bicho.
+    A Pipoca apresenta o bichinho ("Olha só! Esta é a Aninha, a abelha!
+    Ela é a letra A!"), mostra a maiúscula e a minúscula e faz o som ("A!
+    Aaaa, de abelha!"). Os bichos não falam. Tocar na letra repete o som.
+    Nas versões em Libras, a mão da letra aparece embaixo do bicho.
 
   TRAÇAR
     Letra bastão com pontos-guia, número de cada traço e seta de direção.
@@ -530,7 +541,7 @@ num produto; Hand Talk é proprietário.
 
 Conteúdo gravado
 ----------------
-225 vídeos de sinais (26 letras, 26 apresentações, 120 palavras e 53 falas),
+231 vídeos de sinais (26 letras, 26 apresentações, 120 palavras e 59 falas),
 360x360 H.264, cerca de 20 MB, em StreamingAssets/Libras, mais a foto da mão
 de cada letra.
 
@@ -539,11 +550,18 @@ Auditoria das glosas
 O tradutor automático português -> glosa errava muito para alfabetização
 (letras lidas como algarismo romano, nomes trocados, substantivos virando
 verbo, sentidos errados). Por isso nenhuma glosa passa mais por ele: todas são
-fixas e conferidas no dicionário oficial. Resultado da auditoria: 225 de 225
-itens gravados, nenhum a regravar, nenhuma duração estranha.
+fixas e conferidas no dicionário oficial. Resultado da auditoria: 231 de 231
+itens gravados. Na regravação de 16/12/2026 (34 itens), os únicos alertas
+foram nomes soletrados, o que é esperado, e o karatê, que agora usa o sinal
+CARATÊ.
+  - Apresentações na terceira pessoa (16/12/2026, aprovado pela Delumo): quem
+    apresenta o bicho é a Pipoca, então o sinal diz "OLHAR! NOME ANINHA.
+    ABELHA. LETRA A!" e não mais "EU...". As falas da trilha da Pipoca também
+    ganharam sinal.
   - Soletradas por falta de sinal (o que se faz em Libras): iguana, narval,
-    quati, wombat, xexéu, yak, ioiô, umbigo, jipe, karatê, joaninha, os nomes
-    dos bichos e ALFABICHO.
+    quati, wombat, xexéu, yak, ioiô, umbigo, jipe, joaninha, os nomes dos
+    bichos e ALFABICHO.
+  - Karatê usa o sinal próprio CARATÊ do dicionário (antes era soletrado).
   - Sinal genérico aceito: escada, bota, bola, macaco, janela, avião. PIPOCA é
     o sinal-nome da mascote.
   - Pendente: validação humana da execução e da naturalidade por um surdo
@@ -553,7 +571,7 @@ itens gravados, nenhum a regravar, nenhuma duração estranha.
 CAPÍTULO 12 - PERFIS, PAINEL DO PROFESSOR E PRIVACIDADE
 ==============================================================================
 
-  - Até 6 perfis por aparelho, com bichinho-avatar, apelido e versão do jogo.
+  - Até 6 perfis por aparelho, só com o nome e a versão do jogo.
   - Painel do Professor (segurar 3 segundos): mapa de calor de domínio por
     letra e por criança, pares de confusão, tempo de uso, nível de escrita
     estimado e versão de cada criança.
@@ -650,8 +668,11 @@ Música (ElevenLabs Music)
     sem percussão e sem mudanças bruscas, em loop sem emenda. No Modo Calmo
     não toca a vinheta de vitória.
 
-Efeitos sonoros (os atuais do Mirelo, via Higgsfield; os novos do ElevenLabs Sound Effects)
--------------------------------------------------------------------------------------------
+Efeitos sonoros (os mais antigos do Mirelo, via Higgsfield; os novos do ElevenLabs Sound Effects)
+-------------------------------------------------------------------------------------------------
+Volume nivelado em 16/12/2026 (Tools/nivelar_efeitos.py): todos soam igual de
+alto, -22 dBFS nos normais, -28 nas versões suaves do Modo Calmo e -26 na
+transição e no erro.
   acerto, acerto_suave, botao, botao_suave, carta_virar, carta_virar_suave,
   confete, encaixe, encaixe_suave, erro, estrela, estrela_suave,
   nivel_liberado, pegar_peca, pipoca_pulo, pipoca_risada, roleta_girando,
@@ -661,7 +682,8 @@ Efeitos sonoros (os atuais do Mirelo, via Higgsfield; os novos do ElevenLabs Sou
 Opções de áudio
 ---------------
 Música, efeitos e voz com controles separados. Voz e efeitos importados em
-mono, carregados descomprimidos; música em streaming.
+mono, carregados descomprimidos; música em streaming. No build, a voz usa
+qualidade 0.5 (a fonte já é MP3 96k) e os efeitos 0.7.
 
 ==============================================================================
 CAPÍTULO 15 - VÍDEOS
@@ -854,6 +876,13 @@ Pronto
   - Arte toda em 3D de pelúcia (publicada em 15/12/2026): 26 bichos com a
     letra no broche, Pipoca, cenários, figuras das palavras e kit de
     interface.
+  - Trilha da Pipoca de A a Z, com "Uma letra por aula"; layout para celular e
+    tablet; logotipo 3D novo; vídeos 3D (menos Bosque e encerramento).
+  - Modo Calmo com agenda visual e Cantinho da Calma (16/12/2026).
+  - Download menor (16/12/2026): interface comprimida, sem a tela do Unity e
+    voz mais leve; volume dos efeitos nivelado.
+  - Libras das apresentações na terceira pessoa e sinais das falas da trilha
+    (16/12/2026).
 
 Pendente
 --------
@@ -861,10 +890,10 @@ Pendente
     celular.
   - Validação dos sinais por surdo fluente ou intérprete de Libras (TILS) e,
     depois, vídeo com tradutor-ator surdo (Docs/PROPOSTA_v2.md).
-  - Músicas das 26 letras (modelo aprovado no piloto do B) — precisa de plano
-    pago do ElevenLabs.
-  - Fichas de personagem e folhas de bocas dos 26 bichos (Nano Banana 3) e a
-    animação com voz no mapa.
+  - Músicas das 26 letras (modelo aprovado no piloto do B), o vídeo 3D do
+    Bosque e o encerramento animado: precisam de créditos do ElevenLabs.
+  - Enviar o pedido de aprovação ao ElevenLabs (produto para crianças):
+    rascunho pronto no Gmail e em Docs/Pedido_aprovacao_ElevenLabs.md.
   - Teste de nomeação das figuras com crianças; renomear o quati (Quico soa
     igual a Kiko); artigo do yak.
   - Conferir se o e-mail contato@alfabicho.com.br recebe mensagens.
