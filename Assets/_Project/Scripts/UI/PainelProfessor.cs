@@ -117,20 +117,23 @@ namespace JogoDasSilabas
                 titulo.rectTransform.Posicionar(new Vector2(0.5f, 0.94f), new Vector2(1100, 90));
 
                 void Mudou() { Perfis.Salvar(c); Calmo.Avisar(); }
-                Chave(painel, "Modo calmo ligado", 0.84f, () => c.calmo, v => Calmo.Definir(c, v));
-                Chave(painel, "Menos movimento", 0.75f, () => cfg.menosMovimento, v => { cfg.menosMovimento = v; Mudou(); });
-                Chave(painel, "Sons suaves (sem som de erro)", 0.66f, () => cfg.sonsSuaves, v => { cfg.sonsSuaves = v; Mudou(); });
-                Chave(painel, "Música de fundo", 0.57f, () => cfg.musicaDeFundo, v => { cfg.musicaDeFundo = v; Mudou(); });
-                Chave(painel, "Comemoração simples", 0.48f, () => cfg.comemoracaoSimples, v => { cfg.comemoracaoSimples = v; Mudou(); });
-                Chave(painel, "Perguntar antes dos vídeos", 0.39f, () => cfg.avisarVideos, v => { cfg.avisarVideos = v; Mudou(); });
-                Chave(painel, "Sem pressa (mais tempo)", 0.30f, () => cfg.semPressa, v => { cfg.semPressa = v; Mudou(); });
-                Chave(painel, "Dica já no 1º erro", 0.21f, () => cfg.dicaNoPrimeiroErro, v => { cfg.dicaNoPrimeiroErro = v; Mudou(); });
+                Chave(painel, "Modo calmo ligado", 0.86f, () => c.calmo, v => Calmo.Definir(c, v));
+                // os ajustes em duas colunas (são 9; uma coluna não cabia)
+                ChaveMeia(painel, "Menos movimento", 0.25f, 0.74f, () => cfg.menosMovimento, v => { cfg.menosMovimento = v; Mudou(); });
+                ChaveMeia(painel, "Sons suaves (sem som de erro)", 0.72f, 0.74f, () => cfg.sonsSuaves, v => { cfg.sonsSuaves = v; Mudou(); });
+                ChaveMeia(painel, "Música de fundo", 0.25f, 0.62f, () => cfg.musicaDeFundo, v => { cfg.musicaDeFundo = v; Mudou(); });
+                ChaveMeia(painel, "Comemoração simples", 0.72f, 0.62f, () => cfg.comemoracaoSimples, v => { cfg.comemoracaoSimples = v; Mudou(); });
+                ChaveMeia(painel, "Perguntar antes dos vídeos", 0.25f, 0.50f, () => cfg.avisarVideos, v => { cfg.avisarVideos = v; Mudou(); });
+                ChaveMeia(painel, "Sem pressa (mais tempo)", 0.72f, 0.50f, () => cfg.semPressa, v => { cfg.semPressa = v; Mudou(); });
+                ChaveMeia(painel, "Dica já no 1º erro", 0.25f, 0.38f, () => cfg.dicaNoPrimeiroErro, v => { cfg.dicaNoPrimeiroErro = v; Mudou(); });
+                ChaveMeia(painel, "Agenda visual (agora e depois)", 0.72f, 0.38f, () => cfg.agendaVisual, v => { cfg.agendaVisual = v; Mudou(); });
+                ChaveMeia(painel, "Cantinho da Calma", 0.25f, 0.26f, () => cfg.cantinho, v => { cfg.cantinho = v; Mudou(); });
 
                 var nota = UIKit.Texto(painel,
                     "Ajustes de conforto e acessibilidade, não são tratamento. Combine com a família e a equipe que acompanha a criança. " +
                     "As letras, as atividades e o jeito de o jogo medir o aprendizado não mudam.",
                     28, Cores.Contorno, TextAlignmentOptions.Center);
-                nota.rectTransform.Posicionar(new Vector2(0.5f, 0.08f), new Vector2(1150, 110));
+                nota.rectTransform.Posicionar(new Vector2(0.5f, 0.1f), new Vector2(1150, 110));
                 nota.enableAutoSizing = true;
                 nota.fontSizeMin = 20;
                 nota.fontSizeMax = 28;

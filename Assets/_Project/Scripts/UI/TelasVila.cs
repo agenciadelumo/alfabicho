@@ -643,6 +643,9 @@ namespace JogoDasSilabas
 
         Letra trilhaLetra;
         int trilhaPasso = -1;
+        // agenda visual (Modo Calmo): o passo que já mostrou "Agora → Depois" (não repete ao tocar "Vamos!")
+        Letra agendaLetra;
+        int agendaPasso = -1;
         bool EmTrilha => trilhaLetra != null && trilhaPasso >= 0;
 
         /// <summary>Cartão grande da letra de agora, com o botão "Vamos!".</summary>
@@ -949,6 +952,8 @@ namespace JogoDasSilabas
                 cor.rectTransform.Posicionar(new Vector2(0.85f, 0.88f), new Vector2(80, 70));
                 cor.raycastTarget = false;
             }
+            // Modo Calmo: o Cantinho da Calma fica sempre à mão nas telas da Vila
+            if (Calmo.Cantinho) CantinhoCalma.CriarBotao(tela, new Vector2(0f, 1f), new Vector2(620, -95));
         }
 
         // ================================================================== Casa da Letra
@@ -969,6 +974,7 @@ namespace JogoDasSilabas
                 : (est.trilha ? 0 : Mathf.Min(feitos, passos.Count - 1));
             trilhaLetra = l;
             trilhaPasso = proximo;
+            agendaPasso = -1;
             // primeira vez num lugar da cidade: o vídeo da região abre a etapa
             if (reg != null && VideoAntes(Cinema.Fase(reg.id), () => MostrarCasa(l))) return;
             Som.I.TocarMusica("tema_menu");
@@ -1109,9 +1115,149 @@ namespace JogoDasSilabas
             if (trilhaLetra == null) { MostrarVila(); return; }
             var passos = Dominio.Passos(trilhaLetra);
             if (trilhaPasso < 0 || trilhaPasso >= passos.Count) trilhaPasso = 0;
+            // Modo Calmo: antes de cada passo, a agenda mostra o que vem agora e o que vem depois
+            if (Calmo.AgendaVisual && (agendaLetra != trilhaLetra || agendaPasso != trilhaPasso))
+            {
+                agendaLetra = trilhaLetra;
+                agendaPasso = trilhaPasso;
+                MostrarAgenda(trilhaLetra, trilhaPasso);
+                return;
+            }
             var p = passos[trilhaPasso];
             if (p.jogo) IniciarJogoDaTrilha(trilhaLetra, p.modo);
             else IniciarAtividade(trilhaLetra, p.atividade);
+        }
+
+        /// <summary>
+        /// Agenda visual do Modo Calmo (suporte visual para crianças autistas): "Agora" e "Depois" em
+        /// figuras grandes e, embaixo, a fileira com todos os passos da etapa (feitos, o de agora e os
+        /// que faltam). Nada começa sozinho: a criança toca "Vamos!" quando estiver pronta.
+        /// </summary>
+        void MostrarAgenda(Letra l, int idx)
+        {
+            var passos = Dominio.Passos(l);
+            var est = Dominio.Estado(l);
+            int feitos = est.trilha ? passos.Count : Mathf.Clamp(est.passo, 0, passos.Count);
+            var reg = Alfabeto.Regiao(l.regiao);
+            Cenario.I?.Definir(reg?.cenario, 0.35f);
+            TrocarTela(tela =>
+            {
+                PosicionarPipoca(new Vector2(0.07f, 0.01f), 0.5f, true, true);
+                Pipoca.Pose(Pipoca.Apontando);
+                Topo(tela, () => MostrarCasa(l));
+                // com o intérprete de Libras no canto direito, tudo chega um pouco para a esquerda
+                float cx = Libras.Ativo ? 0.47f : 0.53f;
+                var titulo = UIKit.Texto(tela, $"Trilha da letra {l.letra}", 56, Color.white, TextAlignmentOptions.Center, 0.22f);
+                titulo.rectTransform.Posicionar(new Vector2(cx, 1f), new Vector2(640, 90), new Vector2(0, -100));
+
+                CartaoAgenda(tela, "Agora", passos[idx], new Vector2(cx, 0.56f), new Vector2(-300, 0), true);
+                var seta = UIKit.Imagem(tela, "Seta", Pele.IcPlay, Color.white);
+                seta.rectTransform.Posicionar(new Vector2(cx, 0.56f), new Vector2(100, 100));
+                seta.raycastTarget = false;
+                if (idx + 1 < passos.Count)
+                    CartaoAgenda(tela, "Depois", passos[idx + 1], new Vector2(cx, 0.56f), new Vector2(300, 0), false);
+                else
+                {
+                    // último passo: depois vem o fim da letra
+                    var fim = Pele.Painel(tela, "Depois", new Vector2(440, 470)).rectTransform;
+                    fim.Posicionar(new Vector2(cx, 0.56f), fim.sizeDelta, new Vector2(300, 0));
+                    fim.gameObject.AddComponent<CanvasGroup>().alpha = 0.85f;
+                    var rot = UIKit.Texto(fim, "Depois", 50, Cores.Contorno);
+                    rot.rectTransform.Posicionar(new Vector2(0.5f, 1f), new Vector2(400, 70), new Vector2(0, -60));
+                    var tr = UIKit.Imagem(fim, "Trofeu", Pele.IcTrofeu, Color.white);
+                    tr.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(220, 220), new Vector2(0, -5));
+                    tr.raycastTarget = false;
+                    var nomeFim = UIKit.Texto(fim, $"Fim da letra {l.letra}!", 40, Cores.Contorno);
+                    nomeFim.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(400, 70), new Vector2(0, 62));
+                }
+
+                // a fileira de todos os passos da etapa
+                const float passoX = 92f;
+                for (int i = 0; i < passos.Count; i++)
+                {
+                    bool feito = i < feitos && i != idx, agora = i == idx;
+                    var cor = DadosPasso(passos[i]).cor;
+                    float lado = agora ? 104f : 80f;
+                    var bola = UIKit.Imagem(tela, "Passo_" + i, Formas.Circulo, agora ? cor : feito ? new Color(cor.r, cor.g, cor.b, 0.55f) : new Color(0.72f, 0.69f, 0.65f, 0.8f));
+                    bola.rectTransform.Posicionar(new Vector2(cx, 0.24f), new Vector2(lado, lado), new Vector2((i - (passos.Count - 1) / 2f) * passoX, 0));
+                    bola.raycastTarget = false;
+                    if (agora)
+                    {
+                        var anel = UIKit.Imagem(bola.transform, "Anel", Formas.Anel, Color.white);
+                        anel.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(lado + 22, lado + 22));
+                        anel.raycastTarget = false;
+                    }
+                    FiguraDoPasso(bola.transform, passos[i], lado * 0.62f);
+                    if (feito)
+                    {
+                        var ok = UIKit.Imagem(bola.transform, "Feito", Pele.IcCerto, Color.white);
+                        ok.rectTransform.Posicionar(new Vector2(1f, 1f), new Vector2(40, 40), new Vector2(-8, -8));
+                        ok.raycastTarget = false;
+                    }
+                }
+
+                var vamos = UIKit.Botao(tela, "Vamos", new Vector2(340, 140), Cores.Acerto, ExecutarPasso, "Vamos!");
+                ((RectTransform)vamos.transform).Posicionar(new Vector2(cx, 0f), new Vector2(340, 140), new Vector2(0, 95));
+            });
+        }
+
+        /// <summary>Cartão grande da agenda: "Agora" (cheio) ou "Depois" (mais apagadinho).</summary>
+        void CartaoAgenda(RectTransform tela, string rotulo, Dominio.Passo p, Vector2 ancora, Vector2 deslocamento, bool agora)
+        {
+            var d = DadosPasso(p);
+            var cartao = Pele.Painel(tela, rotulo, new Vector2(440, 470)).rectTransform;
+            cartao.Posicionar(ancora, cartao.sizeDelta, deslocamento);
+            if (!agora)
+            {
+                cartao.gameObject.AddComponent<CanvasGroup>().alpha = 0.85f;
+                cartao.localScale = Vector3.one * 0.9f;
+            }
+            var rot = UIKit.Texto(cartao, rotulo, 50, agora ? Cores.Coral : Cores.Contorno);
+            rot.rectTransform.Posicionar(new Vector2(0.5f, 1f), new Vector2(400, 70), new Vector2(0, -60));
+            var fundo = UIKit.Imagem(cartao, "Fundo", Formas.Arredondado, d.cor, true);
+            fundo.preserveAspect = false;
+            fundo.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(250, 250), new Vector2(0, -5));
+            fundo.raycastTarget = false;
+            FiguraDoPasso(fundo.transform, p, 180f);
+            var nome = UIKit.Texto(cartao, d.nome, 40, Cores.Contorno);
+            nome.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(400, 70), new Vector2(0, 62));
+            nome.enableAutoSizing = true;
+            nome.fontSizeMin = 24;
+            nome.fontSizeMax = 40;
+        }
+
+        /// <summary>Nome, cor e figura de um passo da etapa (brincadeira da casa ou jogo de sílabas).</summary>
+        (string nome, Color cor, Sprite figura, string icone, string glifo) DadosPasso(Dominio.Passo p)
+        {
+            if (p.jogo)
+            {
+                var m = Modos.First(x => x.modo == p.modo);
+                return (m.nome, m.cor, Arte.Carregar("Palavras/" + m.icone), null, null);
+            }
+            var info = Info(p.atividade);
+            return (info.nome, info.cor, null, info.icone, info.glifo);
+        }
+
+        void FiguraDoPasso(Transform pai, Dominio.Passo p, float lado)
+        {
+            var d = DadosPasso(p);
+            if (d.figura != null)
+            {
+                var ic = UIKit.Imagem(pai, "Figura", d.figura);
+                ic.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(lado, lado));
+                ic.raycastTarget = false;
+            }
+            else if (d.icone != null)
+            {
+                var ic = UIKit.Imagem(pai, "Icone", Pele.Icone(d.icone, Formas.Estrela), Color.white);
+                ic.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(lado * 0.9f, lado * 0.9f));
+                ic.raycastTarget = false;
+            }
+            else
+            {
+                var g = UIKit.Texto(pai, d.glifo ?? "", lado * 0.5f, Color.white, TextAlignmentOptions.Center, 0.2f);
+                g.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(lado * 1.5f, lado));
+            }
         }
 
         /// <summary>Terminou um passo: guarda o avanço e segue para o próximo (ou fecha a etapa).</summary>

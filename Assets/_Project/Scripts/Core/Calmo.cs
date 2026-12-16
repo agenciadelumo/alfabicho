@@ -20,6 +20,8 @@ namespace JogoDasSilabas
         public bool avisarVideos = true;      // vídeos não tocam sozinhos: a criança escolhe "Assistir"
         public bool semPressa = true;         // mais tempo em tudo; alvos ficam na tela
         public bool dicaNoPrimeiroErro = false; // mostra a dica já no 1º erro (o motor registra igual)
+        public bool agendaVisual = true;      // antes de cada passo da trilha: "Agora → Depois" e a fileira dos passos
+        public bool cantinho = true;          // botão do Cantinho da Calma (respirar, almofada, estrelinhas)
     }
 
     /// <summary>
@@ -76,6 +78,8 @@ namespace JogoDasSilabas
         public static bool AvisarVideos => Ativo && Cfg.avisarVideos;
         public static bool DicaNoPrimeiroErro => Ativo && Cfg.dicaNoPrimeiroErro;
         public static bool MusicaDeFundo => !Ativo || Cfg.musicaDeFundo;
+        public static bool AgendaVisual => Ativo && Cfg.agendaVisual;
+        public static bool Cantinho => Ativo && Cfg.cantinho;
 
         /// <summary>Sem pressa: o Modo Calmo, ou a antiga chave "sem pressa" do aparelho.</summary>
         public static bool SemPressa => (Ativo && Cfg.semPressa) || Progresso.ModoCalmo;
