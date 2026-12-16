@@ -396,38 +396,119 @@ namespace JogoDasSilabas
                     if (Perfis.Lista().Count > 0) MostrarPerfis(); else MostrarAbertura();
                 });
 
-                // desde 15/12/2026 a criança não escolhe um bichinho: só diz o nome, e a Pipoca conduz a trilha
-                var titulo = UIKit.Texto(tela, "Qual é o seu nome?", 80, Color.white, TextAlignmentOptions.Center, 0.22f);
-                titulo.rectTransform.Posicionar(new Vector2(0.55f, 0.91f), new Vector2(1300, 120));
+                // a criança escolhe um bichinho para ser ela (aparece no cartão e no canto de cima);
+                // a trilha continua igual para todos: a Pipoca conduz de A a Z
+                var titulo = UIKit.Texto(tela, "Escolha seu bichinho e diga seu nome!", 80, Color.white, TextAlignmentOptions.Center, 0.22f);
+                titulo.rectTransform.Posicionar(new Vector2(0.55f, 0.91f), new Vector2(1500, 120));
+                titulo.enableAutoSizing = true;
+                titulo.fontSizeMin = 44;
+                titulo.fontSizeMax = 80;
 
                 var painel = Pele.Painel(tela, "Painel", new Vector2(1560, 690));
                 painel.rectTransform.Posicionar(new Vector2(0.55f, 0.535f), painel.rectTransform.sizeDelta);
                 EscolhaLingua(painel.transform, new Vector2(-190, -268), true, 360f);
                 ChaveCalmoPrevia(painel.transform, new Vector2(585, -268));
 
-                // a Pipoca e a fileira de bichinhos da trilha, de A a Z, mostram o caminho que vem pela frente
-                var trilha = Dominio.Trilha;
-                for (int i = 0; i < trilha.Count; i++)
-                {
-                    var img = UIKit.Imagem(painel.transform, "Trilha_" + trilha[i].letra, trilha[i].Sprite);
-                    img.raycastTarget = false;
-                    int linha = i / 13, col = i % 13;
-                    img.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(100, 100),
-                        new Vector2((col - 6f) * 112f, 230f - linha * 105f));
-                    Anim.Pop(img.rectTransform, 0.3f, 0.1f + i * 0.03f);
-                }
+                string escolhido = null;
+                var bichos = GradeBichos(painel.transform, new Vector2(0f, 232f), null, true, l => escolhido = l.letra);
 
                 var campo = CampoTexto(painel.transform, "Seu nome ou apelido", new Vector2(0.5f, 0.5f), new Vector2(760, 120));
                 ((RectTransform)campo.transform).anchoredPosition = new Vector2(-170, -40);
                 var pronto = UIKit.Botao(painel.transform, "Pronto", new Vector2(330, 130), Cores.Acerto, () =>
                 {
-                    var c = Perfis.Criar(campo.text, "A");
+                    // sem bichinho escolhido, a fileira balança para mostrar que falta escolher
+                    if (escolhido == null)
+                    {
+                        foreach (var rt in bichos.Values) Anim.Tremer(rt, 10f, 0.45f);
+                        Pipoca.Pose(Pipoca.Apontando);
+                        return;
+                    }
+                    var c = Perfis.Criar(campo.text, escolhido);
                     EntrarComo(c);
                 }, "Pronto!");
                 ((RectTransform)pronto.transform).Posicionar(new Vector2(0.5f, 0.5f), new Vector2(330, 130), new Vector2(420, -40));
                 StartCoroutine(PulsarDepois(pronto.transform, 1.5f));
                 StartCoroutine(Pipoca.Dizer("novo_perfil", Pipoca.Apontando));
             });
+        }
+
+        /// <summary>
+        /// Os 26 bichinhos da trilha (2 fileiras de 13) para a criança escolher o seu. O escolhido cresce e ganha
+        /// um círculo amarelo atrás; a Pipoca diz o nome da letra dele. <paramref name="centro"/> é o meio da 1ª fileira.
+        /// </summary>
+        Dictionary<string, RectTransform> GradeBichos(Transform pai, Vector2 centro, string inicial, bool aparecer, Action<Letra> aoEscolher)
+        {
+            var marcas = new Dictionary<string, RectTransform>();
+            var destaque = UIKit.Imagem(pai, "Destaque", Formas.Circulo, new Color(1f, 0.85f, 0.3f, 0.9f));
+            destaque.raycastTarget = false;
+            destaque.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(128, 128), centro);
+            destaque.gameObject.SetActive(false);
+
+            void Marcar(string letra, bool animar)
+            {
+                foreach (var kv in marcas)
+                {
+                    Anim.Parar(kv.Value, "escala");
+                    var alvo = Vector3.one * (kv.Key == letra ? 1.22f : 0.92f);
+                    if (animar && kv.Key == letra) Anim.Escala(kv.Value, alvo, 0.3f, Ease.OutBack);
+                    else kv.Value.localScale = alvo;
+                }
+                if (letra != null && marcas.TryGetValue(letra, out var rt))
+                {
+                    destaque.gameObject.SetActive(true);
+                    destaque.rectTransform.anchoredPosition = rt.anchoredPosition;
+                }
+            }
+
+            var trilha = Dominio.Trilha;
+            for (int i = 0; i < trilha.Count; i++)
+            {
+                var l = trilha[i];
+                var img = UIKit.Imagem(pai, "Bicho_" + l.letra, l.Sprite);
+                img.raycastTarget = true;
+                int linha = i / 13, col = i % 13;
+                img.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(104, 104),
+                    centro + new Vector2((col - 6f) * 112f, -linha * 110f));
+                var toque = img.gameObject.AddComponent<Toque>();
+                toque.acao = () =>
+                {
+                    Marcar(l.letra, true);
+                    Som.I.Falar(l.audioNome, l.letra);
+                    aoEscolher?.Invoke(l);
+                };
+                marcas[l.letra] = img.rectTransform;
+                if (aparecer && inicial == null) Anim.Pop(img.rectTransform, 0.3f, 0.1f + i * 0.03f);
+            }
+            if (inicial != null) Marcar(inicial, false);
+            return marcas;
+        }
+
+        /// <summary>
+        /// Trocar o bichinho da criança depois de criado o perfil: toque no selo do canto de cima.
+        /// Só muda a figura que representa a criança; a trilha e o progresso ficam iguais.
+        /// </summary>
+        void TrocarBichinho(RectTransform tela, Crianca c, Image avatar)
+        {
+            if (tela == null || tela.Find("TrocarBichinho") != null) return;
+            var camada = UIKit.Novo("TrocarBichinho", tela).Esticar();
+            camada.SetAsLastSibling();
+            var veu = UIKit.Imagem(camada, "Veu", Formas.Arredondado, new Color(0, 0, 0, 0.55f), true);
+            veu.preserveAspect = false;
+            veu.rectTransform.Esticar(-20);
+            var painel = Pele.Painel(camada, "Painel", new Vector2(1560, 520));
+            painel.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), painel.rectTransform.sizeDelta);
+            var titulo = UIKit.Texto(painel.transform, "Escolha seu bichinho!", 64, Cores.Contorno);
+            titulo.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(1200, 90), new Vector2(0f, 190f));
+            GradeBichos(painel.transform, new Vector2(0f, 75f), c.avatar, false, l =>
+            {
+                c.avatar = l.letra;
+                Perfis.Salvar(c);
+                if (avatar != null) avatar.sprite = l.Sprite;
+            });
+            var pronto = UIKit.Botao(painel.transform, "Pronto", new Vector2(300, 120), Cores.Acerto,
+                () => Destroy(camada.gameObject), "Pronto!", Pele.IcCerto);
+            ((RectTransform)pronto.transform).Posicionar(new Vector2(0.5f, 0.5f), new Vector2(300, 120), new Vector2(0f, -185f));
+            Anim.Pop(painel.rectTransform, 0.3f);
         }
 
         /// <summary>
@@ -741,6 +822,9 @@ namespace JogoDasSilabas
             var av = UIKit.Imagem(chip.transform, "Avatar", c.Avatar.Sprite);
             av.rectTransform.Posicionar(new Vector2(0f, 0.5f), new Vector2(120, 120), new Vector2(55, 10));
             av.raycastTarget = false;
+            // tocar no selo abre a troca do bichinho da criança
+            chip.raycastTarget = true;
+            chip.gameObject.AddComponent<Toque>().acao = () => TrocarBichinho(tela, c, av);
             var nome = UIKit.Texto(chip.transform, c.apelido, 40, Cores.Contorno, TextAlignmentOptions.Left);
             nome.rectTransform.offsetMin = new Vector2(125, 0);
             nome.enableAutoSizing = true;

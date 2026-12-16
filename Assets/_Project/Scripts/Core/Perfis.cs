@@ -85,10 +85,21 @@ namespace JogoDasSilabas
         public int versaoTrilha;          // 1 = perfil já convertido para a trilha em ordem alfabética
 
         /// <summary>
-        /// Bichinho que representa a criança no cartão e na barra de cima: o da letra em que ela está na trilha
-        /// (desde 15/12/2026 a criança não escolhe um bichinho para ser ela).
+        /// Bichinho que representa a criança no cartão e na barra de cima: o que ela escolheu ao criar o perfil
+        /// (ou trocou tocando no selo do canto). Só muda a figura: a trilha segue de A a Z para todos.
+        /// Sem escolha válida, fica o bichinho da letra em que ela está na trilha.
         /// </summary>
-        public Letra Avatar => Alfabeto.Letras.Count > 0 ? Dominio.LetraDaTrilha(this) : null;
+        public Letra Avatar
+        {
+            get
+            {
+                if (Alfabeto.Letras.Count == 0) return null;
+                if (!string.IsNullOrEmpty(avatar))
+                    foreach (var l in Alfabeto.Letras)
+                        if (l.letra == avatar) return l;
+                return Dominio.LetraDaTrilha(this);
+            }
+        }
     }
 
     /// <summary>Até 6 crianças por aparelho, cada uma com um bichinho de avatar e um apelido.</summary>
