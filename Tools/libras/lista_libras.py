@@ -3,7 +3,7 @@
 Os ids são os mesmos dos áudios de voz (Libras.IdDaVoz no jogo):
   palavra_<id>    sinal da palavra (120)
   fala_<id>       falas da Pipoca (instruções, acertos, erros...)
-  letra_<x>_ola   apresentação de cada bichinho ("Oi! Eu sou a Aninha, a abelha!...")
+  letra_<x>_ola   a Pipoca apresenta cada bichinho ("Olha só! Esta é a Aninha, a abelha!...")
   letra_<x>       a letra no alfabeto manual (datilologia) — vira também a imagem da mão
 
 Uso: python3 Tools/libras/lista_libras.py [bundles.json]
@@ -30,11 +30,12 @@ def sem_acento(s):
 
 
 def apresentacao(l, animal):
-    """'Oi! Eu sou a Aninha, a abelha! Eu sou a letra A!' em ordem de Libras.
+    """'Olha só! Esta é a Aninha, a abelha! Ela é a letra A!' (a Pipoca apresenta o bicho, em 3ª pessoa)
+    em ordem de Libras. Sem EU: o bicho não fala (decidido em 15/12/2026; glosa aprovada em 16/12/2026).
     O tradutor lia 'letra A/E' como artigo/conjunção, 'letra I/V/X' como algarismo romano e trocava
     nomes por palavras parecidas (Vivi, antigo nome da vaca → MORAR, Miro → MIRAR, Gugu → apresentador famoso)."""
     nome = sem_acento(l["nome"]).upper()
-    return f"OI [EXCLAMAÇÃO] EU NOME {nome} [PONTO] EU {animal} [PONTO] EU LETRA {l['letra']} [EXCLAMAÇÃO]"
+    return f"OLHAR [EXCLAMAÇÃO] NOME {nome} [PONTO] {animal} [PONTO] LETRA {l['letra']} [EXCLAMAÇÃO]"
 
 
 def main():

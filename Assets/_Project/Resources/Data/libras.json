@@ -245,9 +245,9 @@
   },
   {
    "id": "fala_novo_perfil",
-   "texto": "Escolha um bichinho para ser você!",
-   "glosa": "VOCÊ ESCOLHER BICHINHO SER VOCÊ [EXCLAMAÇÃO]",
-   "seg": 15.33
+   "texto": "Qual é o seu nome? Um adulto pode ajudar a escrever!",
+   "glosa": "VOCÊ NOME QUAL [INTERROGAÇÃO] ADULTO PODER AJUDAR ESCREVER [EXCLAMAÇÃO]",
+   "seg": 21.13
   },
   {
    "id": "fala_ola",
@@ -310,6 +310,42 @@
    "seg": 12.4
   },
   {
+   "id": "fala_trilha_ainda",
+   "texto": "Essa letra vem depois! Vamos seguir a trilha em ordem.",
+   "glosa": "LETRA ESSE DEPOIS [EXCLAMAÇÃO] VAMOS SEGUIR CAMINHO ORDEM",
+   "seg": 26.4
+  },
+  {
+   "id": "fala_trilha_espera",
+   "texto": "Muito bem por hoje! Na próxima aula, a gente continua a trilha.",
+   "glosa": "MUITO BEM HOJE [EXCLAMAÇÃO] AULA PRÓXIMO&SEGUINTE NÓS CONTINUAR CAMINHO",
+   "seg": 27.83
+  },
+  {
+   "id": "fala_trilha_fim",
+   "texto": "Uau! Você percorreu o alfabeto inteiro, do A até o Z!",
+   "glosa": "UAU [EXCLAMAÇÃO] VOCÊ ALFABETO TODO A ATÉ Z [EXCLAMAÇÃO]",
+   "seg": 27.37
+  },
+  {
+   "id": "fala_trilha_jogos",
+   "texto": "Agora vamos brincar com as sílabas!",
+   "glosa": "AGORA VAMOS BRINCAR SÍLABA [EXCLAMAÇÃO]",
+   "seg": 13.87
+  },
+  {
+   "id": "fala_trilha_letra_fim",
+   "texto": "Parabéns! Você terminou esta letra da trilha!",
+   "glosa": "PARABÉNS [EXCLAMAÇÃO] VOCÊ TERMINAR LETRA ESSE [EXCLAMAÇÃO]",
+   "seg": 16.1
+  },
+  {
+   "id": "fala_trilha_vamos",
+   "texto": "Vamos seguir a nossa trilha! A próxima letra é...",
+   "glosa": "VAMOS SEGUIR CAMINHO NOSSO [EXCLAMAÇÃO] LETRA PRÓXIMO&SEGUINTE",
+   "seg": 23.37
+  },
+  {
    "id": "fala_vila_escolha",
    "texto": "Escolha um lugar da vila!",
    "glosa": "VOCÊ ESCOLHER LUGAR VILA [EXCLAMAÇÃO]",
@@ -329,9 +365,9 @@
   },
   {
    "id": "letra_a_ola",
-   "texto": "Oi! Eu sou a Aninha, a abelha! Eu sou a letra A!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME ANINHA [PONTO] EU ABELHA [PONTO] EU LETRA A [EXCLAMAÇÃO]",
-   "seg": 28.83
+   "texto": "Olha só! Esta é a Aninha, a abelha! Ela é a letra A!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME ANINHA [PONTO] ABELHA [PONTO] LETRA A [EXCLAMAÇÃO]",
+   "seg": 24.83
   },
   {
    "id": "letra_b",
@@ -341,9 +377,9 @@
   },
   {
    "id": "letra_b_ola",
-   "texto": "Oi! Eu sou a Bia, a baleia! Eu sou a letra B!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME BIA [PONTO] EU BALEIA [PONTO] EU LETRA B [EXCLAMAÇÃO]",
-   "seg": 25.2
+   "texto": "Olha só! Esta é a Bia, a baleia! Ela é a letra B!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME BIA [PONTO] BALEIA [PONTO] LETRA B [EXCLAMAÇÃO]",
+   "seg": 21.07
   },
   {
    "id": "letra_c",
@@ -353,9 +389,9 @@
   },
   {
    "id": "letra_c_ola",
-   "texto": "Oi! Eu sou o Cacá, o coelho! Eu sou a letra C!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME CACA [PONTO] EU COELHO [PONTO] EU LETRA C [EXCLAMAÇÃO]",
-   "seg": 25.83
+   "texto": "Olha só! Este é o Cacá, o coelho! Ele é a letra C!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME CACA [PONTO] COELHO [PONTO] LETRA C [EXCLAMAÇÃO]",
+   "seg": 21.7
   },
   {
    "id": "letra_d",
@@ -365,9 +401,9 @@
   },
   {
    "id": "letra_d_ola",
-   "texto": "Oi! Eu sou o Dino, o dinossauro! Eu sou a letra D!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME DINO [PONTO] EU DINOSSAURO [PONTO] EU LETRA D [EXCLAMAÇÃO]",
-   "seg": 26.0
+   "texto": "Olha só! Este é o Dino, o dinossauro! Ele é a letra D!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME DINO [PONTO] DINOSSAURO [PONTO] LETRA D [EXCLAMAÇÃO]",
+   "seg": 21.87
   },
   {
    "id": "letra_e",
@@ -377,9 +413,9 @@
   },
   {
    "id": "letra_e_ola",
-   "texto": "Oi! Eu sou o Edu, o elefante! Eu sou a letra E!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME EDU [PONTO] EU ELEFANTE [PONTO] EU LETRA E [EXCLAMAÇÃO]",
-   "seg": 24.73
+   "texto": "Olha só! Este é o Edu, o elefante! Ele é a letra E!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME EDU [PONTO] ELEFANTE [PONTO] LETRA E [EXCLAMAÇÃO]",
+   "seg": 20.6
   },
   {
    "id": "letra_f",
@@ -389,9 +425,9 @@
   },
   {
    "id": "letra_f_ola",
-   "texto": "Oi! Eu sou a Fifi, a foca! Eu sou a letra F!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME FIFI [PONTO] EU FOCA [PONTO] EU LETRA F [EXCLAMAÇÃO]",
-   "seg": 31.0
+   "texto": "Olha só! Esta é a Fifi, a foca! Ela é a letra F!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME FIFI [PONTO] FOCA [PONTO] LETRA F [EXCLAMAÇÃO]",
+   "seg": 26.9
   },
   {
    "id": "letra_g",
@@ -401,9 +437,9 @@
   },
   {
    "id": "letra_g_ola",
-   "texto": "Oi! Eu sou o Gugu, o gato! Eu sou a letra G!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME GUGU [PONTO] EU GATO [PONTO] EU LETRA G [EXCLAMAÇÃO]",
-   "seg": 29.1
+   "texto": "Olha só! Este é o Gugu, o gato! Ele é a letra G!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME GUGU [PONTO] GATO [PONTO] LETRA G [EXCLAMAÇÃO]",
+   "seg": 24.9
   },
   {
    "id": "letra_h",
@@ -413,9 +449,9 @@
   },
   {
    "id": "letra_h_ola",
-   "texto": "Oi! Eu sou o Hugo, o hipopótamo! Eu sou a letra H!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME HUGO [PONTO] EU HIPOPÓTAMO [PONTO] EU LETRA H [EXCLAMAÇÃO]",
-   "seg": 27.77
+   "texto": "Olha só! Este é o Hugo, o hipopótamo! Ele é a letra H!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME HUGO [PONTO] HIPOPÓTAMO [PONTO] LETRA H [EXCLAMAÇÃO]",
+   "seg": 23.53
   },
   {
    "id": "letra_i",
@@ -425,9 +461,9 @@
   },
   {
    "id": "letra_i_ola",
-   "texto": "Oi! Eu sou a Iara, a iguana! Eu sou a letra I!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME IARA [PONTO] EU IGUANA [PONTO] EU LETRA I [EXCLAMAÇÃO]",
-   "seg": 26.77
+   "texto": "Olha só! Esta é a Iara, a iguana! Ela é a letra I!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME IARA [PONTO] IGUANA [PONTO] LETRA I [EXCLAMAÇÃO]",
+   "seg": 22.63
   },
   {
    "id": "letra_j",
@@ -437,9 +473,9 @@
   },
   {
    "id": "letra_j_ola",
-   "texto": "Oi! Eu sou o Juca, o jacaré! Eu sou a letra J!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME JUCA [PONTO] EU JACARÉ [PONTO] EU LETRA J [EXCLAMAÇÃO]",
-   "seg": 27.87
+   "texto": "Olha só! Este é o Juca, o jacaré! Ele é a letra J!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME JUCA [PONTO] JACARÉ [PONTO] LETRA J [EXCLAMAÇÃO]",
+   "seg": 23.77
   },
   {
    "id": "letra_k",
@@ -449,9 +485,9 @@
   },
   {
    "id": "letra_k_ola",
-   "texto": "Oi! Eu sou o Kiko, o kiwi! Eu sou a letra K!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME KIKO [PONTO] EU K I W I [PONTO] EU LETRA K [EXCLAMAÇÃO]",
-   "seg": 28.77
+   "texto": "Olha só! Este é o Kiko, o kiwi! Ele é a letra K!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME KIKO [PONTO] K I W I [PONTO] LETRA K [EXCLAMAÇÃO]",
+   "seg": 24.63
   },
   {
    "id": "letra_l",
@@ -461,9 +497,9 @@
   },
   {
    "id": "letra_l_ola",
-   "texto": "Oi! Eu sou o Léo, o leão! Eu sou a letra L!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME LEO [PONTO] EU LEÃO [PONTO] EU LETRA L [EXCLAMAÇÃO]",
-   "seg": 25.8
+   "texto": "Olha só! Este é o Léo, o leão! Ele é a letra L!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME LEO [PONTO] LEÃO [PONTO] LETRA L [EXCLAMAÇÃO]",
+   "seg": 21.67
   },
   {
    "id": "letra_m",
@@ -473,9 +509,9 @@
   },
   {
    "id": "letra_m_ola",
-   "texto": "Oi! Eu sou o Miro, o macaco! Eu sou a letra M!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME MIRO [PONTO] EU MACACO [PONTO] EU LETRA M [EXCLAMAÇÃO]",
-   "seg": 27.23
+   "texto": "Olha só! Este é o Miro, o macaco! Ele é a letra M!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME MIRO [PONTO] MACACO [PONTO] LETRA M [EXCLAMAÇÃO]",
+   "seg": 23.1
   },
   {
    "id": "letra_n",
@@ -485,9 +521,9 @@
   },
   {
    "id": "letra_n_ola",
-   "texto": "Oi! Eu sou o Nino, o narval! Eu sou a letra N!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME NINO [PONTO] EU NARVAL [PONTO] EU LETRA N [EXCLAMAÇÃO]",
-   "seg": 26.47
+   "texto": "Olha só! Este é o Nino, o narval! Ele é a letra N!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME NINO [PONTO] NARVAL [PONTO] LETRA N [EXCLAMAÇÃO]",
+   "seg": 22.27
   },
   {
    "id": "letra_o",
@@ -497,9 +533,9 @@
   },
   {
    "id": "letra_o_ola",
-   "texto": "Oi! Eu sou a Olívia, a ovelha! Eu sou a letra O!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME OLIVIA [PONTO] EU OVELHA [PONTO] EU LETRA O [EXCLAMAÇÃO]",
-   "seg": 27.13
+   "texto": "Olha só! Esta é a Olívia, a ovelha! Ela é a letra O!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME OLIVIA [PONTO] OVELHA [PONTO] LETRA O [EXCLAMAÇÃO]",
+   "seg": 23.03
   },
   {
    "id": "letra_p",
@@ -509,9 +545,9 @@
   },
   {
    "id": "letra_p_ola",
-   "texto": "Oi! Eu sou o Pepeu, o pato! Eu sou a letra P!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME PEPEU [PONTO] EU PATO [PONTO] EU LETRA P [EXCLAMAÇÃO]",
-   "seg": 26.47
+   "texto": "Olha só! Este é o Pepeu, o pato! Ele é a letra P!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME PEPEU [PONTO] PATO [PONTO] LETRA P [EXCLAMAÇÃO]",
+   "seg": 22.23
   },
   {
    "id": "letra_q",
@@ -521,9 +557,9 @@
   },
   {
    "id": "letra_q_ola",
-   "texto": "Oi! Eu sou o Quico, o quati! Eu sou a letra Q!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME QUICO [PONTO] EU QUATI [PONTO] EU LETRA Q [EXCLAMAÇÃO]",
-   "seg": 26.5
+   "texto": "Olha só! Este é o Quico, o quati! Ele é a letra Q!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME QUICO [PONTO] QUATI [PONTO] LETRA Q [EXCLAMAÇÃO]",
+   "seg": 22.27
   },
   {
    "id": "letra_r",
@@ -533,9 +569,9 @@
   },
   {
    "id": "letra_r_ola",
-   "texto": "Oi! Eu sou a Rita, a raposa! Eu sou a letra R!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME RITA [PONTO] EU RAPOSA [PONTO] EU LETRA R [EXCLAMAÇÃO]",
-   "seg": 26.2
+   "texto": "Olha só! Esta é a Rita, a raposa! Ela é a letra R!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME RITA [PONTO] RAPOSA [PONTO] LETRA R [EXCLAMAÇÃO]",
+   "seg": 22.07
   },
   {
    "id": "letra_s",
@@ -545,9 +581,9 @@
   },
   {
    "id": "letra_s_ola",
-   "texto": "Oi! Eu sou o Sami, o sapo! Eu sou a letra S!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME SAMI [PONTO] EU SAPO [PONTO] EU LETRA S [EXCLAMAÇÃO]",
-   "seg": 26.73
+   "texto": "Olha só! Este é o Sami, o sapo! Ele é a letra S!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME SAMI [PONTO] SAPO [PONTO] LETRA S [EXCLAMAÇÃO]",
+   "seg": 22.53
   },
   {
    "id": "letra_t",
@@ -557,9 +593,9 @@
   },
   {
    "id": "letra_t_ola",
-   "texto": "Oi! Eu sou o Tito, o tatu! Eu sou a letra T!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME TITO [PONTO] EU TATU [PONTO] EU LETRA T [EXCLAMAÇÃO]",
-   "seg": 26.33
+   "texto": "Olha só! Este é o Tito, o tatu! Ele é a letra T!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME TITO [PONTO] TATU [PONTO] LETRA T [EXCLAMAÇÃO]",
+   "seg": 22.13
   },
   {
    "id": "letra_u",
@@ -569,9 +605,9 @@
   },
   {
    "id": "letra_u_ola",
-   "texto": "Oi! Eu sou o Uli, o urso! Eu sou a letra U!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME ULI [PONTO] EU URSO [PONTO] EU LETRA U [EXCLAMAÇÃO]",
-   "seg": 27.27
+   "texto": "Olha só! Este é o Uli, o urso! Ele é a letra U!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME ULI [PONTO] URSO [PONTO] LETRA U [EXCLAMAÇÃO]",
+   "seg": 23.17
   },
   {
    "id": "letra_v",
@@ -581,9 +617,9 @@
   },
   {
    "id": "letra_v_ola",
-   "texto": "Oi! Eu sou a Valu, a vaca! Eu sou a letra V!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME VALU [PONTO] EU VACA [PONTO] EU LETRA V [EXCLAMAÇÃO]",
-   "seg": 27.17
+   "texto": "Olha só! Esta é a Valu, a vaca! Ela é a letra V!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME VALU [PONTO] VACA [PONTO] LETRA V [EXCLAMAÇÃO]",
+   "seg": 22.67
   },
   {
    "id": "letra_w",
@@ -593,9 +629,9 @@
   },
   {
    "id": "letra_w_ola",
-   "texto": "Oi! Eu sou o Wil, o wombat! Eu sou a letra W!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME WIL [PONTO] EU WOMBAT [PONTO] EU LETRA W [EXCLAMAÇÃO]",
-   "seg": 26.0
+   "texto": "Olha só! Este é o Wil, o wombat! Ele é a letra W!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME WIL [PONTO] WOMBAT [PONTO] LETRA W [EXCLAMAÇÃO]",
+   "seg": 21.8
   },
   {
    "id": "letra_x",
@@ -605,9 +641,9 @@
   },
   {
    "id": "letra_x_ola",
-   "texto": "Oi! Eu sou o Xuxu, o xexéu! Eu sou a letra X!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME XUXU [PONTO] EU XEXEU [PONTO] EU LETRA X [EXCLAMAÇÃO]",
-   "seg": 26.1
+   "texto": "Olha só! Este é o Xuxu, o xexéu! Ele é a letra X!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME XUXU [PONTO] XEXEU [PONTO] LETRA X [EXCLAMAÇÃO]",
+   "seg": 21.97
   },
   {
    "id": "letra_y",
@@ -617,9 +653,9 @@
   },
   {
    "id": "letra_y_ola",
-   "texto": "Oi! Eu sou a Yuki, a yak! Eu sou a letra Y!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME YUKI [PONTO] EU YAK [PONTO] EU LETRA Y [EXCLAMAÇÃO]",
-   "seg": 24.7
+   "texto": "Olha só! Esta é a Yuki, a yak! Ela é a letra Y!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME YUKI [PONTO] YAK [PONTO] LETRA Y [EXCLAMAÇÃO]",
+   "seg": 20.5
   },
   {
    "id": "letra_z",
@@ -629,9 +665,9 @@
   },
   {
    "id": "letra_z_ola",
-   "texto": "Oi! Eu sou a Zazá, a zebra! Eu sou a letra Z!",
-   "glosa": "OI [EXCLAMAÇÃO] EU NOME ZAZA [PONTO] EU ZEBRA [PONTO] EU LETRA Z [EXCLAMAÇÃO]",
-   "seg": 29.57
+   "texto": "Olha só! Esta é a Zazá, a zebra! Ela é a letra Z!",
+   "glosa": "OLHAR [EXCLAMAÇÃO] NOME ZAZA [PONTO] ZEBRA [PONTO] LETRA Z [EXCLAMAÇÃO]",
+   "seg": 25.37
   },
   {
    "id": "palavra_abelha",
@@ -954,8 +990,8 @@
   {
    "id": "palavra_karate",
    "texto": "karatê",
-   "glosa": "KARATE",
-   "seg": 3.93
+   "glosa": "CARATÊ",
+   "seg": 5.93
   },
   {
    "id": "palavra_kiwi",

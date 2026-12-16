@@ -1,8 +1,8 @@
 # Proposta: glosas de Libras das apresentações (só a Pipoca fala)
 
-Status: **proposta, aguardando revisão e autorização da Delumo** (regras de Libras não mudam sem autorização).
+Status: **aprovada pela Delumo em 16/12/2026 e gravada no VLibras** (avatar Guga). Falta a validação por uma pessoa surda fluente ou intérprete (TILS), como para todos os outros sinais do jogo. Se a revisão pedir mudança, ajustar a glosa em `Tools/libras/lista_libras.py` ou `glosas_manuais.json` e regravar só os itens mudados.
 
-Em 15/12/2026 as 26 apresentações passaram para a terceira pessoa, na voz da Pipoca. Os clipes do VLibras ainda sinalizam a versão antiga, na primeira pessoa do bicho ("EU NOME ANINHA... EU LETRA A"). A proposta abaixo troca só a pessoa: tira o EU e abre com OLHAR. Depois de aprovada, regravar os 26 clipes com `Tools/libras/gravar_libras.js` e conferir com `auditar_libras.py`. Antes de publicar, uma pessoa surda ou intérprete deve revisar.
+Em 15/12/2026 as 26 apresentações passaram para a terceira pessoa, na voz da Pipoca. Os clipes do VLibras ainda sinalizam a versão antiga, na primeira pessoa do bicho ("EU NOME ANINHA... EU LETRA A"). A proposta abaixo troca só a pessoa: tira o EU e abre com OLHAR. Os 26 clipes foram regravados com `Tools/libras/gravar_libras.js` e conferidos com `auditar_libras.py`.
 
 | Letra | Fala nova (Pipoca) | Glosa atual | Glosa proposta |
 |---|---|---|---|
@@ -34,18 +34,18 @@ Em 15/12/2026 as 26 apresentações passaram para a terceira pessoa, na voz da P
 | Z | Olha só! Esta é a Zazá, a zebra! Ela é a letra Z! | OI [EXCLAMAÇÃO] EU NOME ZAZA [PONTO] EU ZEBRA [PONTO] EU LETRA Z [EXCLAMAÇÃO] | OLHAR [EXCLAMAÇÃO] NOME ZAZA [PONTO] ZEBRA [PONTO] LETRA Z [EXCLAMAÇÃO] |
 
 
-## Falas novas da trilha (15/12/2026), também aguardando revisão
+## Falas novas da trilha (15/12/2026), aprovadas e gravadas em 16/12/2026
 
-Estas falas foram gravadas na voz da Pipoca, mas ainda não têm sinal no VLibras. Até a revisão, o jogo mostra só o texto.
+Estas falas, na voz da Pipoca, agora têm sinal no VLibras. PRÓXIMO&SEGUINTE é a entrada do dicionário com o sentido de "o seguinte" (e não "perto"). Todos os termos foram conferidos no dicionário.
 
 | Fala | Texto | Glosa proposta |
 |---|---|---|
 | `fala_novo_perfil` | Qual é o seu nome? Um adulto pode ajudar a escrever! | VOCÊ NOME QUAL [INTERROGAÇÃO] ADULTO PODER AJUDAR ESCREVER [EXCLAMAÇÃO] |
-| `fala_trilha_vamos` | Vamos seguir a nossa trilha! A próxima letra é... | VAMOS SEGUIR CAMINHO NOSSO [EXCLAMAÇÃO] LETRA PRÓXIMO |
+| `fala_trilha_vamos` | Vamos seguir a nossa trilha! A próxima letra é... | VAMOS SEGUIR CAMINHO NOSSO [EXCLAMAÇÃO] LETRA PRÓXIMO&SEGUINTE |
 | `fala_trilha_ainda` | Essa letra vem depois! Vamos seguir a trilha em ordem. | LETRA ESSE DEPOIS [EXCLAMAÇÃO] VAMOS SEGUIR CAMINHO ORDEM |
 | `fala_trilha_jogos` | Agora vamos brincar com as sílabas! | AGORA VAMOS BRINCAR SÍLABA [EXCLAMAÇÃO] |
 | `fala_trilha_letra_fim` | Parabéns! Você terminou esta letra da trilha! | PARABÉNS [EXCLAMAÇÃO] VOCÊ TERMINAR LETRA ESSE [EXCLAMAÇÃO] |
-| `fala_trilha_espera` | Muito bem por hoje! Na próxima aula, a gente continua a trilha. | MUITO BEM HOJE [EXCLAMAÇÃO] AULA PRÓXIMO NÓS CONTINUAR CAMINHO |
+| `fala_trilha_espera` | Muito bem por hoje! Na próxima aula, a gente continua a trilha. | MUITO BEM HOJE [EXCLAMAÇÃO] AULA PRÓXIMO&SEGUINTE NÓS CONTINUAR CAMINHO |
 | `fala_trilha_fim` | Uau! Você percorreu o alfabeto inteiro, do A até o Z! | UAU [EXCLAMAÇÃO] VOCÊ ALFABETO TODO A ATÉ Z [EXCLAMAÇÃO] |
 
-A glosa antiga de `fala_novo_perfil` ("VOCÊ ESCOLHER BICHINHO SER VOCÊ") não vale mais. Depois da revisão, gravar com `Tools/libras/gravar_libras.js` e conferir com `auditar_libras.py`.
+A glosa antiga de `fala_novo_perfil` ("VOCÊ ESCOLHER BICHINHO SER VOCÊ") não vale mais. Também em 16/12/2026: a palavra karatê deixou de ser soletrada e usa o sinal CARATÊ do dicionário.

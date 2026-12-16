@@ -44,7 +44,7 @@
  "fala_tchau": "ATÉ PRÓXIMO [EXCLAMAÇÃO] TCHAU [EXCLAMAÇÃO]",
  "fala_ola_vila": "OI [EXCLAMAÇÃO] EU PIPOCA [EXCLAMAÇÃO] BEM_VINDO ALFABICHO [PONTO] VILA LETRA [EXCLAMAÇÃO] VAMOS FAZER AMIZADE LETRA [INTERROGAÇÃO]",
  "fala_quem_joga": "HOJE BRINCAR QUEM [INTERROGAÇÃO]",
- "fala_novo_perfil": "VOCÊ ESCOLHER BICHINHO SER VOCÊ [EXCLAMAÇÃO]",
+ "fala_novo_perfil": "VOCÊ NOME QUAL [INTERROGAÇÃO] ADULTO PODER AJUDAR ESCREVER [EXCLAMAÇÃO]",
  "fala_vila_escolha": "VOCÊ ESCOLHER LUGAR VILA [EXCLAMAÇÃO]",
  "fala_regiao_escolha": "VOCÊ QUERER BRINCAR LETRA QUAL [INTERROGAÇÃO]",
  "fala_instr_conhecer": "VOCÊ TOCAR&TATO LETRA FIGURA [PONTO] VOCÊ OUVIR [EXCLAMAÇÃO]",
@@ -71,5 +71,12 @@
  "fala_instr_sinal": "VOCÊ VER SINAL&LIBRAS [PONTO] VOCÊ TOCAR&TATO FIGURA CERTO [EXCLAMAÇÃO]",
  "fala_instr_sinal_surdo": "VOCÊ VER SINAL&LIBRAS [PONTO] VOCÊ TOCAR&TATO PALAVRA CERTO [EXCLAMAÇÃO]",
  "fala_instr_maos": "VOCÊ OLHAR MÃO [PONTO] VOCÊ ENCONTRAR LETRA [EXCLAMAÇÃO]",
- "_falas": "Falas da Pipoca em ordem de Libras (tópico–comentário, imperativo com VOCÊ, pergunta no fim). ALFABICHO é soletrado; PIPOCA é usado como sinal-nome da mascote."
+ "_falas": "Falas da Pipoca em ordem de Libras (tópico–comentário, imperativo com VOCÊ, pergunta no fim). ALFABICHO é soletrado; PIPOCA é usado como sinal-nome da mascote.",
+ "palavra_karate": "CARATÊ",
+ "fala_trilha_vamos": "VAMOS SEGUIR CAMINHO NOSSO [EXCLAMAÇÃO] LETRA PRÓXIMO&SEGUINTE",
+ "fala_trilha_ainda": "LETRA ESSE DEPOIS [EXCLAMAÇÃO] VAMOS SEGUIR CAMINHO ORDEM",
+ "fala_trilha_jogos": "AGORA VAMOS BRINCAR SÍLABA [EXCLAMAÇÃO]",
+ "fala_trilha_letra_fim": "PARABÉNS [EXCLAMAÇÃO] VOCÊ TERMINAR LETRA ESSE [EXCLAMAÇÃO]",
+ "fala_trilha_espera": "MUITO BEM HOJE [EXCLAMAÇÃO] AULA PRÓXIMO&SEGUINTE NÓS CONTINUAR CAMINHO",
+ "fala_trilha_fim": "UAU [EXCLAMAÇÃO] VOCÊ ALFABETO TODO A ATÉ Z [EXCLAMAÇÃO]"
 }
