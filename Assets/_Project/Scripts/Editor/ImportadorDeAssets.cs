@@ -14,7 +14,7 @@ namespace JogoDasSilabas.EditorTools
             caminho.StartsWith("Assets/_Project/Resources/") || caminho.StartsWith("Assets/_Project/Art/");
 
         // mudou a regra de importação? suba o número para o Unity reimportar as imagens
-        public override uint GetVersion() => 3;
+        public override uint GetVersion() => 4;
 
         void OnPreprocessTexture()
         {
@@ -107,7 +107,9 @@ namespace JogoDasSilabas.EditorTools
                 ai.forceToMono = true;
                 s.loadType = AudioClipLoadType.DecompressOnLoad;
                 s.compressionFormat = AudioCompressionFormat.Vorbis;
-                s.quality = 0.7f;
+                // A voz já chega em MP3 96k (Tools/montar_voz.py); com 0.7 o build a regravava maior que a
+                // fonte (18 MB viravam 27,7 MB). 0.5 ainda fica acima de 96k e deixa a fala igual de clara.
+                s.quality = assetPath.Contains("/Voz/") ? 0.5f : 0.7f;
             }
             ai.defaultSampleSettings = s;
         }

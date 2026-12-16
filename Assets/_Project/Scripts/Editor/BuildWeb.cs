@@ -65,6 +65,9 @@ namespace JogoDasSilabas.EditorTools
             if (File.Exists("Assets/WebGLTemplates/Alfabicho/index.html"))
                 PlayerSettings.WebGL.template = "PROJECT:Alfabicho";
             PlayerSettings.SplashScreen.backgroundColor = new Color(0.75f, 0.9f, 1f);
+            // Sem a tela "Made with Unity" (opcional desde o Unity 6): a tela de carregamento já é a da cidade,
+            // e o logotipo dela pesava 2,7 MB no download.
+            PlayerSettings.SplashScreen.show = false;
             PlayerSettings.colorSpace = ColorSpace.Gamma;
             AtivarAsDuasEntradas();
         }

@@ -3,163 +3,163 @@
  "sprites": {
   "balao": {
    "tamanho": [
-    278,
+    280,
     184
    ],
    "borda": [
-    100,
+    101,
     72,
-    52,
+    53,
     52
    ],
    "tipo": "9slice"
   },
   "barra_contador": {
    "tamanho": [
-    426,
-    94
+    428,
+    96
    ],
    "borda": [
-    47,
-    42,
-    47,
-    42
+    48,
+    43,
+    48,
+    43
    ],
    "tipo": "9slice"
   },
   "botao_amarelo": {
    "tamanho": [
     176,
-    126
+    128
    ],
    "borda": [
     40,
-    58,
+    59,
     40,
-    50
+    51
    ],
    "tipo": "9slice"
   },
   "botao_azul": {
    "tamanho": [
-    174,
-    126
+    176,
+    128
    ],
    "borda": [
-    40,
-    58,
-    40,
-    50
+    41,
+    59,
+    41,
+    51
    ],
    "tipo": "9slice"
   },
   "botao_cinza": {
    "tamanho": [
-    247,
+    248,
     124
    ],
    "borda": [
     40,
     57,
-    40,
+    41,
     50
    ],
    "tipo": "9slice"
   },
   "botao_coral": {
    "tamanho": [
-    174,
-    126
+    176,
+    128
    ],
    "borda": [
-    40,
-    58,
-    40,
-    50
+    41,
+    59,
+    41,
+    51
    ],
    "tipo": "9slice"
   },
   "botao_creme": {
    "tamanho": [
     248,
-    125
+    128
    ],
    "borda": [
     40,
-    58,
+    60,
     40,
-    50
+    51
    ],
    "tipo": "9slice"
   },
   "botao_roxo": {
    "tamanho": [
-    174,
-    126
+    176,
+    128
    ],
    "borda": [
-    40,
-    58,
-    40,
-    50
+    41,
+    59,
+    41,
+    51
    ],
    "tipo": "9slice"
   },
   "botao_verde": {
    "tamanho": [
-    174,
-    126
+    176,
+    128
    ],
    "borda": [
-    40,
-    58,
-    40,
-    50
+    41,
+    59,
+    41,
+    51
    ],
    "tipo": "9slice"
   },
   "faixa": {
    "tamanho": [
-    410,
+    412,
     108
    ],
    "borda": [
-    125,
+    126,
     0,
-    125,
+    126,
     0
    ],
    "tipo": "9slice"
   },
   "painel_moldura": {
    "tamanho": [
-    930,
-    438
+    932,
+    440
    ],
    "borda": [
-    225,
-    172,
-    225,
-    176
+    226,
+    173,
+    226,
+    177
    ],
    "tipo": "9slice"
   },
   "painel_simples": {
    "tamanho": [
-    543,
+    544,
     172
    ],
    "borda": [
     48,
     48,
-    48,
+    49,
     48
    ],
    "tipo": "9slice"
   },
   "redondo_amarelo": {
    "tamanho": [
-    162,
+    164,
     172
    ],
    "borda": [
@@ -172,8 +172,8 @@
   },
   "redondo_azul": {
    "tamanho": [
-    161,
-    171
+    164,
+    172
    ],
    "borda": [
     0,
@@ -186,7 +186,7 @@
   "redondo_cinza": {
    "tamanho": [
     160,
-    170
+    172
    ],
    "borda": [
     0,
@@ -198,8 +198,8 @@
   },
   "redondo_coral": {
    "tamanho": [
-    161,
-    171
+    164,
+    172
    ],
    "borda": [
     0,
@@ -211,8 +211,8 @@
   },
   "redondo_roxo": {
    "tamanho": [
-    161,
-    171
+    164,
+    172
    ],
    "borda": [
     0,
@@ -224,8 +224,8 @@
   },
   "redondo_verde": {
    "tamanho": [
-    161,
-    171
+    164,
+    172
    ],
    "borda": [
     0,
@@ -237,13 +237,13 @@
   },
   "tile_amarelo": {
    "tamanho": [
-    134,
-    139
+    136,
+    140
    ],
    "borda": [
-    40,
-    46,
-    40,
+    41,
+    47,
+    41,
     42
    ],
    "tipo": "9slice"
@@ -251,72 +251,72 @@
   "tile_azul": {
    "tamanho": [
     132,
-    138
+    140
    ],
    "borda": [
     40,
-    46,
+    47,
     40,
-    41
+    42
    ],
    "tipo": "9slice"
   },
   "tile_laranja": {
    "tamanho": [
-    133,
-    138
+    136,
+    140
    ],
    "borda": [
-    40,
-    46,
-    40,
-    41
+    41,
+    47,
+    42,
+    42
    ],
    "tipo": "9slice"
   },
   "tile_rosa": {
    "tamanho": [
     132,
-    138
+    140
    ],
    "borda": [
     40,
-    46,
+    47,
     40,
-    41
+    42
    ],
    "tipo": "9slice"
   },
   "tile_roxo": {
    "tamanho": [
     132,
-    138
+    140
    ],
    "borda": [
     40,
-    46,
+    47,
     40,
-    41
+    42
    ],
    "tipo": "9slice"
   },
   "tile_verde": {
    "tamanho": [
     132,
-    138
+    140
    ],
    "borda": [
     40,
-    46,
+    47,
     40,
-    41
+    42
    ],
    "tipo": "9slice"
   },
   "Icones/album": {
    "tamanho": [
     256,
-    198
+    200
    ],
    "borda": [
     0,
@@ -328,7 +328,7 @@
   },
   "Icones/cadeado": {
    "tamanho": [
-    195,
+    196,
     256
    ],
    "borda": [
@@ -342,7 +342,7 @@
   "Icones/casa": {
    "tamanho": [
     256,
-    246
+    248
    ],
    "borda": [
     0,
@@ -355,7 +355,7 @@
   "Icones/certo": {
    "tamanho": [
     256,
-    214
+    216
    ],
    "borda": [
     0,
@@ -368,7 +368,7 @@
   "Icones/coracao": {
    "tamanho": [
     256,
-    223
+    224
    ],
    "borda": [
     0,
@@ -381,7 +381,7 @@
   "Icones/engrenagem": {
    "tamanho": [
     256,
-    255
+    256
    ],
    "borda": [
     0,
@@ -433,7 +433,7 @@
   "Icones/mapa": {
    "tamanho": [
     256,
-    215
+    216
    ],
    "borda": [
     0,
@@ -471,7 +471,7 @@
   },
   "Icones/semente": {
    "tamanho": [
-    254,
+    256,
     256
    ],
    "borda": [
@@ -498,7 +498,7 @@
   "Icones/trofeu": {
    "tamanho": [
     256,
-    255
+    256
    ],
    "borda": [
     0,
@@ -511,7 +511,7 @@
   "Icones/voltar": {
    "tamanho": [
     256,
-    222
+    224
    ],
    "borda": [
     0,
