@@ -1,7 +1,7 @@
 {
  "voz": "Nandinha",
  "voice_id": "2X9Z76WMMBAwEqPIZQjd",
- "modelo": "eleven_multilingual_v2",
+ "modelo": "eleven_v4",
  "clipes": [
   {
    "arquivo": "silaba_ba",
@@ -1350,17 +1350,17 @@
   },
   {
    "arquivo": "letra_i_som",
-   "texto": "I! Iiii, de iguana!",
+   "texto": "Í! Iiii, de iguana!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_i_som_2",
-   "texto": "I! Iiii, de igreja!",
+   "texto": "Í! Iiii, de igreja!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_i_som_3",
-   "texto": "I! Iiii, de irmão!",
+   "texto": "Í! Iiii, de irmão!",
    "tipo": "letra"
   },
   {
@@ -1475,22 +1475,22 @@
   },
   {
    "arquivo": "letra_p_som",
-   "texto": "O P faz pa, pe, pi, po, pu, de pato!",
+   "texto": "O P faz pá, pê, pí, pô, pú, de pato!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_p_som_2",
-   "texto": "O P faz pa, pe, pi, po, pu, de peixe!",
+   "texto": "O P faz pá, pê, pí, pô, pú, de peixe!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_p_som_3",
-   "texto": "O P faz pa, pe, pi, po, pu, de pera!",
+   "texto": "O P faz pá, pê, pí, pô, pú, de pera!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_p_som_4",
-   "texto": "O P faz pa, pe, pi, po, pu, de pente!",
+   "texto": "O P faz pá, pê, pí, pô, pú, de pente!",
    "tipo": "letra"
   },
   {
@@ -1535,22 +1535,22 @@
   },
   {
    "arquivo": "letra_t_som",
-   "texto": "O T faz ta, te, ti, to, tu, de tatu!",
+   "texto": "O T faz tá, tê, tí, tô, tú, de tatu!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_t_som_2",
-   "texto": "O T faz ta, te, ti, to, tu, de tartaruga!",
+   "texto": "O T faz tá, tê, tí, tô, tú, de tartaruga!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_t_som_3",
-   "texto": "O T faz ta, te, ti, to, tu, de tigre!",
+   "texto": "O T faz tá, tê, tí, tô, tú, de tigre!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_t_som_4",
-   "texto": "O T faz ta, te, ti, to, tu, de telefone!",
+   "texto": "O T faz tá, tê, tí, tô, tú, de telefone!",
    "tipo": "letra"
   },
   {
@@ -1570,22 +1570,22 @@
   },
   {
    "arquivo": "letra_b_som",
-   "texto": "O B faz ba, be, bi, bo, bu, de baleia!",
+   "texto": "O B faz bá, bê, bí, bô, bú, de baleia!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_b_som_2",
-   "texto": "O B faz ba, be, bi, bo, bu, de barco!",
+   "texto": "O B faz bá, bê, bí, bô, bú, de barco!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_b_som_3",
-   "texto": "O B faz ba, be, bi, bo, bu, de boi!",
+   "texto": "O B faz bá, bê, bí, bô, bú, de boi!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_b_som_4",
-   "texto": "O B faz ba, be, bi, bo, bu, de beijo!",
+   "texto": "O B faz bá, bê, bí, bô, bú, de beijo!",
    "tipo": "letra"
   },
   {
@@ -1605,17 +1605,17 @@
   },
   {
    "arquivo": "letra_d_som",
-   "texto": "O D faz da, de, di, do, du, de dinossauro!",
+   "texto": "O D faz dá, dê, dí, dô, dú, de dinossauro!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_d_som_2",
-   "texto": "O D faz da, de, di, do, du, de dente!",
+   "texto": "O D faz dá, dê, dí, dô, dú, de dente!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_d_som_3",
-   "texto": "O D faz da, de, di, do, du, de doce!",
+   "texto": "O D faz dá, dê, dí, dô, dú, de doce!",
    "tipo": "letra"
   },
   {
@@ -1730,7 +1730,7 @@
   },
   {
    "arquivo": "letra_n_nome",
-   "texto": "ene.",
+   "texto": "êne.",
    "tipo": "letra"
   },
   {
@@ -1790,22 +1790,22 @@
   },
   {
    "arquivo": "letra_r_som",
-   "texto": "O R faz ra, re, ri, ro, ru, de raposa!",
+   "texto": "O R faz rá, rê, rí, rô, rú, de raposa!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_r_som_2",
-   "texto": "O R faz ra, re, ri, ro, ru, de relógio!",
+   "texto": "O R faz rá, rê, rí, rô, rú, de relógio!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_r_som_3",
-   "texto": "O R faz ra, re, ri, ro, ru, de rio!",
+   "texto": "O R faz rá, rê, rí, rô, rú, de rio!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_r_som_4",
-   "texto": "O R faz ra, re, ri, ro, ru, de rua!",
+   "texto": "O R faz rá, rê, rí, rô, rú, de rua!",
    "tipo": "letra"
   },
   {
@@ -1820,22 +1820,22 @@
   },
   {
    "arquivo": "letra_c_som",
-   "texto": "O C faz ca, co, cu, de coelho!",
+   "texto": "O C faz cá, cô, cú, de coelho!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_c_som_2",
-   "texto": "O C faz ca, co, cu, de copo!",
+   "texto": "O C faz cá, cô, cú, de copo!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_c_som_3",
-   "texto": "O C faz ca, co, cu, de caju!",
+   "texto": "O C faz cá, cô, cú, de caju!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_c_som_4",
-   "texto": "O C faz ca, co, cu, de cabelo!",
+   "texto": "O C faz cá, cô, cú, de cabelo!",
    "tipo": "letra"
   },
   {
@@ -1855,17 +1855,17 @@
   },
   {
    "arquivo": "letra_g_som",
-   "texto": "O G faz ga, go, gu, de gato!",
+   "texto": "O G faz gá, gô, gú, de gato!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_g_som_2",
-   "texto": "O G faz ga, go, gu, de garfo!",
+   "texto": "O G faz gá, gô, gú, de garfo!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_g_som_3",
-   "texto": "O G faz ga, go, gu, de goiaba!",
+   "texto": "O G faz gá, gô, gú, de goiaba!",
    "tipo": "letra"
   },
   {
@@ -2035,12 +2035,12 @@
   },
   {
    "arquivo": "letra_q_som",
-   "texto": "O Q anda sempre com o U: qua, que, qui, de quati!",
+   "texto": "O Q anda sempre com o U: quá, quê, quí, de quati!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_q_som_2",
-   "texto": "O Q anda sempre com o U: qua, que, qui, de quatro!",
+   "texto": "O Q anda sempre com o U: quá, quê, quí, de quatro!",
    "tipo": "letra"
   },
   {
