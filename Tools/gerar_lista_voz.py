@@ -58,8 +58,22 @@ def para_voz(texto: str) -> str:
     """
     texto = FAMILIA_NA_FRASE.sub(
         lambda m: m.group(1) + ", ".join(tonica_isolada(x) for x in m.group(2).split(", ")), texto)
+    # "xxxx" o v4 lê "xis, xis": com "chhhh" sai o chiado arrastado (revisão da Delumo, 19/12/2026).
+    texto = texto.replace("faz xxxx,", "faz chhhh,")
     # "I!" sozinho no começo a voz lê como "ai" (inglês): com acento sai "í".
     return re.sub(r"^I! ", "Í! ", texto)
+
+
+# Palavra escrita de outro jeito só para a voz (revisão da Delumo, 19/12/2026).
+VOZ_PALAVRA = {"trem": "trêm"}
+
+# Clipes que ficaram com a gravação antiga (eleven_multilingual_v2): a Delumo preferiu a antiga
+# na revisão de 19/12/2026, ou o v4 ainda não acertou a pronúncia (J, Y, narval, quati).
+GRAVACAO_V2 = {
+    "letra_a_som", "letra_l_nome", "letra_l_som_4", "letra_m_nome", "letra_s_nome",
+    "palavra_casa", "palavra_iglu", "palavra_karate", "palavra_olho", "palavra_vaso", "palavra_wombat",
+    "letra_j_nome", "letra_y_nome", "palavra_narval", "palavra_quati",
+}
 
 
 def nome_arquivo(forma: str) -> str:
@@ -107,7 +121,7 @@ def main():
         arqs = [silaba(s) for s in fal]
         for i, a in enumerate(arqs):
             copias[f"sil_{p['id']}_{i + 1}"] = a
-        clipes.append({"arquivo": f"palavra_{p['id']}", "texto": p["texto"] + ".", "tipo": "palavra"})
+        clipes.append({"arquivo": f"palavra_{p['id']}", "texto": VOZ_PALAVRA.get(p["texto"], p["texto"]) + ".", "tipo": "palavra"})
         soletrar[p["id"]] = arqs + [f"palavra_{p['id']}"]
 
     for l in letras["letras"]:
@@ -128,6 +142,8 @@ def main():
     for c in clipes:
         if c["arquivo"] not in vistos:
             vistos.add(c["arquivo"])
+            if c["arquivo"] in GRAVACAO_V2:
+                c["modelo"] = "eleven_multilingual_v2"
             unicos.append(c)
 
     saida = {"voz": "Nandinha", "voice_id": "2X9Z76WMMBAwEqPIZQjd", "modelo": "eleven_v4",
@@ -141,7 +157,7 @@ def main():
 
 NOMES_LETRAS = {
     "A": "á", "B": "bê", "C": "cê", "D": "dê", "E": "é", "F": "éfe", "G": "gê", "H": "agá", "I": "í",
-    "J": "jóta", "K": "cá", "L": "éle", "M": "ême", "N": "êne", "O": "ó", "P": "pê", "Q": "quê", "R": "érre",
+    "J": "jóta", "K": "cá", "L": "éle", "M": "ême", "N": "êne", "O": "ó", "P": "pê", "Q": "quê", "R": "érrê",
     "S": "ésse", "T": "tê", "U": "ú", "V": "vê", "W": "dáblio", "X": "xis", "Y": "ípsilon", "Z": "zê",
 }
 

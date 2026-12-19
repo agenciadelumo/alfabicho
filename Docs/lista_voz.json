@@ -156,7 +156,8 @@
   {
    "arquivo": "palavra_narval",
    "texto": "narval.",
-   "tipo": "palavra"
+   "tipo": "palavra",
+   "modelo": "eleven_multilingual_v2"
   },
   {
    "arquivo": "silaba_qua",
@@ -171,7 +172,8 @@
   {
    "arquivo": "palavra_quati",
    "texto": "quati.",
-   "tipo": "palavra"
+   "tipo": "palavra",
+   "modelo": "eleven_multilingual_v2"
   },
   {
    "arquivo": "silaba_ra",
@@ -226,7 +228,8 @@
   {
    "arquivo": "palavra_wombat",
    "texto": "wombat.",
-   "tipo": "palavra"
+   "tipo": "palavra",
+   "modelo": "eleven_multilingual_v2"
   },
   {
    "arquivo": "silaba_xe",
@@ -346,7 +349,8 @@
   {
    "arquivo": "palavra_iglu",
    "texto": "iglu.",
-   "tipo": "palavra"
+   "tipo": "palavra",
+   "modelo": "eleven_multilingual_v2"
   },
   {
    "arquivo": "silaba_ma_t",
@@ -376,7 +380,8 @@
   {
    "arquivo": "palavra_olho",
    "texto": "olho.",
-   "tipo": "palavra"
+   "tipo": "palavra",
+   "modelo": "eleven_multilingual_v2"
   },
   {
    "arquivo": "silaba_ni",
@@ -516,7 +521,8 @@
   {
    "arquivo": "palavra_vaso",
    "texto": "vaso.",
-   "tipo": "palavra"
+   "tipo": "palavra",
+   "modelo": "eleven_multilingual_v2"
   },
   {
    "arquivo": "silaba_vi",
@@ -741,7 +747,8 @@
   {
    "arquivo": "palavra_karate",
    "texto": "karatê.",
-   "tipo": "palavra"
+   "tipo": "palavra",
+   "modelo": "eleven_multilingual_v2"
   },
   {
    "arquivo": "silaba_su",
@@ -811,7 +818,8 @@
   {
    "arquivo": "palavra_casa",
    "texto": "casa.",
-   "tipo": "palavra"
+   "tipo": "palavra",
+   "modelo": "eleven_multilingual_v2"
   },
   {
    "arquivo": "silaba_do",
@@ -1235,7 +1243,7 @@
   },
   {
    "arquivo": "palavra_trem",
-   "texto": "trem.",
+   "texto": "trêm.",
    "tipo": "palavra"
   },
   {
@@ -1281,7 +1289,8 @@
   {
    "arquivo": "letra_a_som",
    "texto": "A! Aaaa, de abelha!",
-   "tipo": "letra"
+   "tipo": "letra",
+   "modelo": "eleven_multilingual_v2"
   },
   {
    "arquivo": "letra_a_som_2",
@@ -1466,7 +1475,8 @@
   {
    "arquivo": "letra_m_nome",
    "texto": "ême.",
-   "tipo": "letra"
+   "tipo": "letra",
+   "modelo": "eleven_multilingual_v2"
   },
   {
    "arquivo": "letra_p_ola",
@@ -1521,12 +1531,14 @@
   {
    "arquivo": "letra_l_som_4",
    "texto": "O L faz llll, de lobo!",
-   "tipo": "letra"
+   "tipo": "letra",
+   "modelo": "eleven_multilingual_v2"
   },
   {
    "arquivo": "letra_l_nome",
    "texto": "éle.",
-   "tipo": "letra"
+   "tipo": "letra",
+   "modelo": "eleven_multilingual_v2"
   },
   {
    "arquivo": "letra_t_ola",
@@ -1771,7 +1783,8 @@
   {
    "arquivo": "letra_s_nome",
    "texto": "ésse.",
-   "tipo": "letra"
+   "tipo": "letra",
+   "modelo": "eleven_multilingual_v2"
   },
   {
    "arquivo": "silaba_re",
@@ -1810,7 +1823,7 @@
   },
   {
    "arquivo": "letra_r_nome",
-   "texto": "érre.",
+   "texto": "érrê.",
    "tipo": "letra"
   },
   {
@@ -1906,7 +1919,8 @@
   {
    "arquivo": "letra_j_nome",
    "texto": "jóta.",
-   "tipo": "letra"
+   "tipo": "letra",
+   "modelo": "eleven_multilingual_v2"
   },
   {
    "arquivo": "silaba_za",
@@ -1965,12 +1979,12 @@
   },
   {
    "arquivo": "letra_x_som",
-   "texto": "O X faz xxxx, de xexéu!",
+   "texto": "O X faz chhhh, de xexéu!",
    "tipo": "letra"
   },
   {
    "arquivo": "letra_x_som_2",
-   "texto": "O X faz xxxx, de xarope!",
+   "texto": "O X faz chhhh, de xarope!",
    "tipo": "letra"
   },
   {
@@ -2091,7 +2105,8 @@
   {
    "arquivo": "letra_y_nome",
    "texto": "ípsilon.",
-   "tipo": "letra"
+   "tipo": "letra",
+   "modelo": "eleven_multilingual_v2"
   },
   {
    "arquivo": "fala_ola",
