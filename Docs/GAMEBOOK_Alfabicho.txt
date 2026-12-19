@@ -56,10 +56,10 @@ CAPÍTULO 1 - FICHA TÉCNICA
   Mascote         Pipoca, a capivara
   Conteúdo        26 letras-bicho, 6 regiões + Ilha das Sílabas, 120 palavras
   Atividades      7 na Casa da Letra + 2 de Libras + 5 modos na Ilha + Sondagem
-  Voz             ElevenLabs, voz Nandinha (981 áudios)
+  Voz             ElevenLabs Eleven v4, voz Nandinha (981 áudios)
   Arte            3D de pelúcia, Nano Banana 3 no ElevenLabs; 104 figuras de palavras, 8 cenários
   Libras          VLibras (avatar Guga), 231 vídeos de sinais
-  Código          10983 linhas de C#
+  Código          11078 linhas de C#
   Site            alfabicho.com.br (Vercel); jogo em alfabicho.com.br/jogar
   Repositório     github.com/agenciadelumo/alfabicho (branch main)
   Privacidade     Sem conta, sem anúncios, sem compras; dados só no aparelho (LGPD)
@@ -658,6 +658,10 @@ Iris e Juliana. 981 arquivos: apresentação, nome e som de cada letra, família
 silábicas (ma-me-mi-mo-mu), cada palavra inteira, soletrada ("pi · pó · ca...
 Pipoca!") e sílaba por sílaba, e as falas da Pipoca. A música abaixa durante
 as falas.
+Modelo: Eleven v4 desde 19/12/2026, depois que a Delumo ouviu e revisou as 477
+falas uma a uma. 15 clipes ficaram com a gravação antiga (Multilingual v2),
+marcados em Docs/lista_voz.json: 11 por escolha dela (casa, vaso, olho, iglu…)
+e 4 que ainda estão em revisão (nome do J e do Y, narval, quati).
 
 Música (ElevenLabs Music)
 -------------------------
