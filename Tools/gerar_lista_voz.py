@@ -1,4 +1,8 @@
-"""Gera a lista de locuções do Alfabicho (voz Nandinha, ElevenLabs eleven_multilingual_v2).
+"""Gera a lista de locuções do Alfabicho (voz Nandinha, ElevenLabs eleven_v4).
+
+O texto de cada clipe é o que vai para a voz. Ele pode ser diferente do texto mostrado no jogo
+(letras.json): nas famílias silábicas ("O D faz da, de, di...") as sílabas vão com acento
+(dá, dê, dí, dô, dú), senão a voz lê "di" como "dji" e "te" como "ti" (auditoria de 16/12/2026).
 
 Regra da soletração: CADA SÍLABA é gravada sozinha, num áudio próprio, e depois o
 Tools/montar_voz.py junta as sílabas (com pausas) e a palavra inteira no
@@ -12,6 +16,7 @@ Saída: Docs/lista_voz.json
 Uso: python3 Tools/gerar_lista_voz.py
 """
 import json
+import re
 import unicodedata
 from pathlib import Path
 
@@ -39,6 +44,36 @@ def tonica_isolada(s: str) -> str:
             continue
         return s[:i] + AGUDO[c] + s[i + 1:]
     return s
+
+
+FAMILIA_NA_FRASE = re.compile(r"(faz |o U: )([a-zç]{1,3}(?:, [a-zç]{1,3})+)(?=, de )")
+
+
+def para_voz(texto: str) -> str:
+    """Texto que vai para a voz: sílabas da família com acento, como na sílaba gravada sozinha.
+
+    "O D faz da, de, di, do, du, de dado!" → "O D faz dá, dê, dí, dô, dú, de dado!"
+    "I! Iiii, de iguana!" → "Í! Iiii, de iguana!"
+    O texto mostrado no jogo (letras.json) não muda.
+    """
+    texto = FAMILIA_NA_FRASE.sub(
+        lambda m: m.group(1) + ", ".join(tonica_isolada(x) for x in m.group(2).split(", ")), texto)
+    # "xxxx" o v4 lê "xis, xis": com "chhhh" sai o chiado arrastado (revisão da Delumo, 19/12/2026).
+    texto = texto.replace("faz xxxx,", "faz chhhh,")
+    # "I!" sozinho no começo a voz lê como "ai" (inglês): com acento sai "í".
+    return re.sub(r"^I! ", "Í! ", texto)
+
+
+# Palavra escrita de outro jeito só para a voz (revisão da Delumo, 19/12/2026).
+VOZ_PALAVRA = {"trem": "trêm"}
+
+# Clipes que ficaram com a gravação antiga (eleven_multilingual_v2): a Delumo preferiu a antiga
+# na revisão de 19/12/2026, ou o v4 ainda não acertou a pronúncia (J, Y, narval, quati).
+GRAVACAO_V2 = {
+    "letra_a_som", "letra_l_nome", "letra_l_som_4", "letra_m_nome", "letra_s_nome",
+    "palavra_casa", "palavra_iglu", "palavra_karate", "palavra_olho", "palavra_vaso", "palavra_wombat",
+    "letra_j_nome", "letra_y_nome", "palavra_narval", "palavra_quati",
+}
 
 
 def nome_arquivo(forma: str) -> str:
@@ -86,7 +121,7 @@ def main():
         arqs = [silaba(s) for s in fal]
         for i, a in enumerate(arqs):
             copias[f"sil_{p['id']}_{i + 1}"] = a
-        clipes.append({"arquivo": f"palavra_{p['id']}", "texto": p["texto"] + ".", "tipo": "palavra"})
+        clipes.append({"arquivo": f"palavra_{p['id']}", "texto": VOZ_PALAVRA.get(p["texto"], p["texto"]) + ".", "tipo": "palavra"})
         soletrar[p["id"]] = arqs + [f"palavra_{p['id']}"]
 
     for l in letras["letras"]:
@@ -94,9 +129,9 @@ def main():
             copias[destino.split("/")[-1]] = silaba(s)
         nome = l["letra"]
         clipes.append({"arquivo": l["audioApresentacao"].split("/")[-1], "texto": l["apresentacao"], "tipo": "letra"})
-        clipes.append({"arquivo": l["audioSom"].split("/")[-1], "texto": l["som"], "tipo": "letra"})
+        clipes.append({"arquivo": l["audioSom"].split("/")[-1], "texto": para_voz(l["som"]), "tipo": "letra"})
         for t, a in zip(l.get("sonsExtras", []), l.get("audioSonsExtras", [])):
-            clipes.append({"arquivo": a.split("/")[-1], "texto": t, "tipo": "letra"})
+            clipes.append({"arquivo": a.split("/")[-1], "texto": para_voz(t), "tipo": "letra"})
         clipes.append({"arquivo": l["audioNome"].split("/")[-1], "texto": f"{nome_da_letra(nome)}.", "tipo": "letra"})
 
     for f in palavras["falas"]:
@@ -107,9 +142,11 @@ def main():
     for c in clipes:
         if c["arquivo"] not in vistos:
             vistos.add(c["arquivo"])
+            if c["arquivo"] in GRAVACAO_V2:
+                c["modelo"] = "eleven_multilingual_v2"
             unicos.append(c)
 
-    saida = {"voz": "Nandinha", "voice_id": "2X9Z76WMMBAwEqPIZQjd", "modelo": "eleven_multilingual_v2",
+    saida = {"voz": "Nandinha", "voice_id": "2X9Z76WMMBAwEqPIZQjd", "modelo": "eleven_v4",
              "clipes": unicos, "copias": copias, "soletrar": soletrar}
     (RAIZ / "Docs/lista_voz.json").write_text(json.dumps(saida, ensure_ascii=False, indent=1), encoding="utf-8")
     por_tipo = {}
@@ -120,7 +157,7 @@ def main():
 
 NOMES_LETRAS = {
     "A": "á", "B": "bê", "C": "cê", "D": "dê", "E": "é", "F": "éfe", "G": "gê", "H": "agá", "I": "í",
-    "J": "jóta", "K": "cá", "L": "éle", "M": "ême", "N": "ene", "O": "ó", "P": "pê", "Q": "quê", "R": "érre",
+    "J": "jóta", "K": "cá", "L": "éle", "M": "ême", "N": "êne", "O": "ó", "P": "pê", "Q": "quê", "R": "érrê",
     "S": "ésse", "T": "tê", "U": "ú", "V": "vê", "W": "dáblio", "X": "xis", "Y": "ípsilon", "Z": "zê",
 }
 
