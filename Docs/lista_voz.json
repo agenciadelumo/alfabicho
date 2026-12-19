@@ -155,9 +155,8 @@
   },
   {
    "arquivo": "palavra_narval",
-   "texto": "narval.",
-   "tipo": "palavra",
-   "modelo": "eleven_multilingual_v2"
+   "texto": "nar-vál.",
+   "tipo": "palavra"
   },
   {
    "arquivo": "silaba_qua",
@@ -1918,9 +1917,8 @@
   },
   {
    "arquivo": "letra_j_nome",
-   "texto": "jóta.",
-   "tipo": "letra",
-   "modelo": "eleven_multilingual_v2"
+   "texto": "Jóta.",
+   "tipo": "letra"
   },
   {
    "arquivo": "silaba_za",
@@ -2104,9 +2102,8 @@
   },
   {
    "arquivo": "letra_y_nome",
-   "texto": "ípsilon.",
-   "tipo": "letra",
-   "modelo": "eleven_multilingual_v2"
+   "texto": "Ipsôlom.",
+   "tipo": "letra"
   },
   {
    "arquivo": "fala_ola",

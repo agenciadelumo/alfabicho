@@ -65,14 +65,14 @@ def para_voz(texto: str) -> str:
 
 
 # Palavra escrita de outro jeito só para a voz (revisão da Delumo, 19/12/2026).
-VOZ_PALAVRA = {"trem": "trêm"}
+VOZ_PALAVRA = {"trem": "trêm", "narval": "nar-vál"}
 
 # Clipes que ficaram com a gravação antiga (eleven_multilingual_v2): a Delumo preferiu a antiga
-# na revisão de 19/12/2026, ou o v4 ainda não acertou a pronúncia (J, Y, narval, quati).
+# na revisão de 19/12/2026, ou o v4 ainda não acertou a pronúncia (quati).
 GRAVACAO_V2 = {
     "letra_a_som", "letra_l_nome", "letra_l_som_4", "letra_m_nome", "letra_s_nome",
     "palavra_casa", "palavra_iglu", "palavra_karate", "palavra_olho", "palavra_vaso", "palavra_wombat",
-    "letra_j_nome", "letra_y_nome", "palavra_narval", "palavra_quati",
+    "palavra_quati",
 }
 
 
@@ -157,8 +157,8 @@ def main():
 
 NOMES_LETRAS = {
     "A": "á", "B": "bê", "C": "cê", "D": "dê", "E": "é", "F": "éfe", "G": "gê", "H": "agá", "I": "í",
-    "J": "jóta", "K": "cá", "L": "éle", "M": "ême", "N": "êne", "O": "ó", "P": "pê", "Q": "quê", "R": "érrê",
-    "S": "ésse", "T": "tê", "U": "ú", "V": "vê", "W": "dáblio", "X": "xis", "Y": "ípsilon", "Z": "zê",
+    "J": "Jóta", "K": "cá", "L": "éle", "M": "ême", "N": "êne", "O": "ó", "P": "pê", "Q": "quê", "R": "érrê",
+    "S": "ésse", "T": "tê", "U": "ú", "V": "vê", "W": "dáblio", "X": "xis", "Y": "Ipsôlom", "Z": "zê",
 }
 
 
