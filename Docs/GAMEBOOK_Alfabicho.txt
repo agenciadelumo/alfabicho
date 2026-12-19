@@ -659,9 +659,9 @@ silábicas (ma-me-mi-mo-mu), cada palavra inteira, soletrada ("pi · pó · ca..
 Pipoca!") e sílaba por sílaba, e as falas da Pipoca. A música abaixa durante
 as falas.
 Modelo: Eleven v4 desde 19/12/2026, depois que a Delumo ouviu e revisou as 477
-falas uma a uma. 15 clipes ficaram com a gravação antiga (Multilingual v2),
+falas uma a uma. 12 clipes ficaram com a gravação antiga (Multilingual v2),
 marcados em Docs/lista_voz.json: 11 por escolha dela (casa, vaso, olho, iglu…)
-e 4 que ainda estão em revisão (nome do J e do Y, narval, quati).
+e quati, que ainda está em revisão.
 
 Música (ElevenLabs Music)
 -------------------------
