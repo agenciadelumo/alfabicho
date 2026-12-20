@@ -83,6 +83,7 @@ namespace JogoDasSilabas
         public bool umaPorAula;
         public int aulaAte;               // índice (na ordem da trilha) da última letra liberada pelo adulto
         public int versaoTrilha;          // 1 = perfil já convertido para a trilha em ordem alfabética
+        public int versaoCalmo;           // 1 = perfil já passou pelo Modo Calmo ligado por padrão (20/12/2026)
 
         /// <summary>
         /// Bichinho que representa a criança no cartão e na barra de cima: o que ela escolheu ao criar o perfil
@@ -171,6 +172,14 @@ namespace JogoDasSilabas
                 foreach (var e in c.letras) if (e.amiga) e.trilha = true;
                 c.versaoTrilha = 1;
             }
+            if (c.versaoCalmo < 1)
+            {
+                // Modo Calmo (TEA) ligado por padrão desde 20/12/2026: liga uma vez nas crianças que já existiam
+                // (depois, quem desligar em Opções ou no Painel do professor fica desligado)
+                c.calmo = true;
+                c.cfgCalmo ??= new ConfigCalmo();
+                c.versaoCalmo = 1;
+            }
             cache[id] = c;
             return c;
         }
@@ -188,6 +197,7 @@ namespace JogoDasSilabas
                 criadoDia = Hoje,
                 ultimoDia = -1,
                 versaoTrilha = 1,
+                versaoCalmo = 1,
             };
             ids.Add(c.id);
             PlayerPrefs.SetString("perfis", string.Join(",", ids));

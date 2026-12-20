@@ -382,8 +382,8 @@ namespace JogoDasSilabas
         // ------------------------------------------------------------------ criar perfil
         void MostrarCriarPerfil()
         {
-            // criança nova: começa calma só se a tela inicial pediu (ou se o adulto ligar aqui)
-            Calmo.Experimentar(inicioCalmo);
+            // criança nova: começa calma (Modo Calmo ligado por padrão desde 20/12/2026); o adulto desliga aqui
+            Calmo.Experimentar(true);
             Cenario.I?.Definir("Cenarios/praca", 0.35f);
             TrocarTela(tela =>
             {
@@ -770,7 +770,10 @@ namespace JogoDasSilabas
             StartCoroutine(PulsarDepois(vamos.transform, 1.2f));
         }
 
-        /// <summary>As 26 letras da trilha: feitas (dá para brincar de novo), a de agora e as que vêm depois.</summary>
+        /// <summary>
+        /// As 26 letras da trilha: feitas (verde, dá para brincar de novo), a de agora (amarela) e as outras.
+        /// Com todas as letras abertas (padrão desde 20/12/2026), cada uma mostra o seu bicho e abre a casa.
+        /// </summary>
         void FileiraDaTrilha(RectTransform tela, Letra atual)
         {
             var trilha = Dominio.Trilha;
@@ -780,7 +783,8 @@ namespace JogoDasSilabas
             {
                 var l = trilha[i];
                 bool feita = Dominio.TrilhaFeita(l), agora = l == atual && !feita, livre = Dominio.Liberada(l);
-                var cor = feita ? Cores.Acerto : agora ? Cores.Amarelo : Cores.Cinza;
+                bool comBicho = agora || feita || livre;
+                var cor = feita ? Cores.Acerto : agora ? Cores.Amarelo : livre ? Cores.Ceu : Cores.Cinza;
                 int linha = i / 13, col = i % 13;
                 var b = UIKit.Botao(faixa, "Letra_" + l.letra, new Vector2(96, 96), cor, () =>
                 {
@@ -792,15 +796,15 @@ namespace JogoDasSilabas
                 var rt = (RectTransform)b.transform;
                 rt.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(96, 96), new Vector2((col - 6f) * 106f, 56f - linha * 112f));
                 Anim.Pop(rt, 0.3f, 0.2f + i * 0.025f);
-                if (agora || feita)
+                if (comBicho)
                 {
                     var bicho = UIKit.Imagem(b.Conteudo, "Bicho", l.Sprite);
                     bicho.rectTransform.Esticar(6);
                     bicho.raycastTarget = false;
                 }
-                var letra = UIKit.Texto(b.Conteudo, l.letra, agora || feita ? 30 : 52, agora || feita ? Cores.Contorno : Color.white,
-                    TextAlignmentOptions.Center, agora || feita ? 0f : 0.2f);
-                if (agora || feita) letra.rectTransform.Posicionar(new Vector2(0.82f, 0.16f), new Vector2(44, 44));
+                var letra = UIKit.Texto(b.Conteudo, l.letra, comBicho ? 30 : 52, comBicho ? Cores.Contorno : Color.white,
+                    TextAlignmentOptions.Center, comBicho ? 0f : 0.2f);
+                if (comBicho) letra.rectTransform.Posicionar(new Vector2(0.82f, 0.16f), new Vector2(44, 44));
                 else letra.rectTransform.Esticar();
                 if (!livre && !feita)
                 {

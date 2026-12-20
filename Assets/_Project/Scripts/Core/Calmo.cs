@@ -44,11 +44,15 @@ namespace JogoDasSilabas
         /// <summary>Avisa quem precisa se ajustar na hora (música, cenário, intérprete).</summary>
         public static event Action AoMudar;
 
-        /// <summary>Último estado usado no aparelho (vale na abertura, antes de escolher a criança).</summary>
+        /// <summary>
+        /// Último estado usado no aparelho (vale na abertura, antes de escolher a criança). Começa ligado:
+        /// desde 20/12/2026 o Modo Calmo (TEA) vem ligado (pedido da Delumo; chave nova, para valer também
+        /// nos aparelhos que já tinham jogado).
+        /// </summary>
         public static bool Padrao
         {
-            get => PlayerPrefs.GetInt("calmo_padrao", 0) == 1;
-            set { PlayerPrefs.SetInt("calmo_padrao", value ? 1 : 0); PlayerPrefs.Save(); }
+            get => PlayerPrefs.GetInt("calmo_ligado", 1) == 1;
+            set { PlayerPrefs.SetInt("calmo_ligado", value ? 1 : 0); PlayerPrefs.Save(); }
         }
 
         public static bool Ativo

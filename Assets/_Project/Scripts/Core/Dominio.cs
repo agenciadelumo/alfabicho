@@ -154,7 +154,8 @@ namespace JogoDasSilabas
         public static bool EsperandoAula(Letra l)
         {
             int i = IndiceTrilha(l);
-            if (i <= 0 || !C.umaPorAula || Progresso.TodosLiberados || i <= C.aulaAte) return false;
+            // "uma letra por aula" é escolha do adulto para esta criança: vale mesmo com todas as letras abertas
+            if (i <= 0 || !C.umaPorAula || i <= C.aulaAte) return false;
             var e = C.letras.FirstOrDefault(x => x.letra == l.letra);
             if (e != null && (e.liberada || e.trilha)) return false;
             return TrilhaFeita(Trilha[i - 1]);
@@ -176,11 +177,14 @@ namespace JogoDasSilabas
         public static bool Liberada(Letra l)
         {
             int i = IndiceTrilha(l);
-            if (i <= 0 || Progresso.TodosLiberados) return true;
+            if (i <= 0) return true;
             var e = C.letras.FirstOrDefault(x => x.letra == l.letra);
             if (e != null && (e.liberada || e.trilha)) return true;
-            if (!TrilhaFeita(Trilha[i - 1])) return false;
-            return !(C.umaPorAula && i > C.aulaAte);
+            // com "uma letra por aula" (Painel do professor) a criança segue a ordem e espera o adulto liberar
+            if (C.umaPorAula) return TrilhaFeita(Trilha[i - 1]) && i <= C.aulaAte;
+            // todas as letras abertas (padrão desde 20/12/2026): entra em qualquer uma; a Pipoca sugere A → Z
+            if (Progresso.TodosLiberados) return true;
+            return TrilhaFeita(Trilha[i - 1]);
         }
 
         public static bool RegiaoLiberada(Regiao r) => Alfabeto.DaRegiao(r).Any(Liberada);

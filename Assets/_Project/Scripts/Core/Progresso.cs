@@ -53,8 +53,12 @@ namespace JogoDasSilabas
         /// <summary>Modo calmo: sem pressa, sílabas ficam mais tempo na tela.</summary>
         public static bool ModoCalmo { get => PlayerPrefs.GetInt("modo_calmo", 0) == 1; set => PlayerPrefs.SetInt("modo_calmo", value ? 1 : 0); }
 
-        /// <summary>Área do professor: libera todos os níveis.</summary>
-        public static bool TodosLiberados { get => PlayerPrefs.GetInt("todos_liberados", 0) == 1; set => PlayerPrefs.SetInt("todos_liberados", value ? 1 : 0); }
+        /// <summary>
+        /// Todas as letras (e níveis) abertas: a criança entra em qualquer letra. Ligado por padrão desde 20/12/2026
+        /// (pedido da Delumo; chave nova, para valer também nos aparelhos que já tinham jogado). Desliga na
+        /// Área do professor, e "uma letra por aula" (Painel do professor) continua valendo mesmo ligado.
+        /// </summary>
+        public static bool TodosLiberados { get => PlayerPrefs.GetInt("letras_abertas", 1) == 1; set => PlayerPrefs.SetInt("letras_abertas", value ? 1 : 0); }
 
         public static void ApagarTudo()
         {
