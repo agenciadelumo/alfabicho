@@ -59,7 +59,7 @@ CAPÍTULO 1 - FICHA TÉCNICA
   Voz             ElevenLabs Eleven v4, voz Nandinha (981 áudios)
   Arte            3D de pelúcia, Nano Banana 3 no ElevenLabs; 104 figuras de palavras, 8 cenários
   Libras          VLibras (avatar Guga), 231 vídeos de sinais
-  Código          11078 linhas de C#
+  Código          11104 linhas de C#
   Site            alfabicho.com.br (Vercel); jogo em alfabicho.com.br/jogar
   Repositório     github.com/agenciadelumo/alfabicho (branch main)
   Privacidade     Sem conta, sem anúncios, sem compras; dados só no aparelho (LGPD)
@@ -261,20 +261,29 @@ Tela inicial (Iniciar, Iniciar Libras ou Iniciar Modo Calmo (TEA)) -> Abertura
 (vídeo, 1 vez por sessão, com botão Pular) -> Quem vai brincar? (perfis, só o
 nome) -> Vila com a Trilha da Pipoca -> Etapa da letra (todas as brincadeiras
 da casa e depois os 5 jogos de sílabas com palavras da letra) -> próxima
-letra, de A a Z. Com "Uma letra por aula" ligado no Painel do Professor, a
-próxima letra espera o adulto liberar. As letras feitas podem ser repetidas.
+letra, de A a Z. Desde 20/12/2026 todas as letras ficam abertas: a criança
+entra em qualquer letra pela fileira da Vila, e a Pipoca continua sugerindo a
+ordem de A a Z. Com "Uma letra por aula" ligado no Painel do Professor, a
+próxima letra espera o adulto liberar (a chave "Liberar todas as letras e
+níveis" da Área do professor volta à ordem fechada). As letras feitas podem
+ser repetidas.
 
 Telas
 -----
   - Tela inicial: três botões grandes. Iniciar; Iniciar Libras (pergunta se a
     criança é surda, Libras primeiro, ou ouvinte, aprender Libras); Iniciar
     Modo Calmo (TEA). O botão só liga o modo escolhido para a criança que
-    entrar; nada é desligado.
+    entrar; nada é desligado. Desde 20/12/2026 o Modo Calmo (TEA) já vem
+    ligado no aparelho e em toda criança (as que já existiam foram ligadas uma
+    vez); o adulto desliga em Opções, no Painel do Professor ou na criação do
+    perfil.
   - Perfis: até 6 crianças por aparelho. O perfil é só o nome (vazio vira
     "Amigo") e a versão do jogo (Português, Libras ou Aprender Libras); a
     criança não escolhe bichinho nem região.
-  - Vila: cartão da Trilha com a letra da vez e uma fileira com as 26 letras
-    (feitas, atual e trancadas); acesso à Missão do Dia, Álbum, Ilha e Opções.
+  - Vila: cartão da Trilha com a letra sugerida e uma fileira com as 26
+    letras, cada uma com o seu bicho (verde: feita; amarela: a da vez; azul-
+    clara: aberta). Tocar numa letra abre a casa dela. Acesso à Missão do Dia,
+    Álbum, Ilha e Opções.
   - Casa da Letra (etapa da trilha): o bicho em destaque, a Pipoca no canto
     conduzindo, e os passos da etapa em ordem.
   - Missão do Dia: sessão de 5 a 8 atividades montada pelo motor adaptativo.
@@ -889,6 +898,8 @@ Pronto
     as imagens cruas. Volume dos efeitos nivelado.
   - Libras das apresentações na terceira pessoa e sinais das falas da trilha
     (16/12/2026).
+  - Todas as letras abertas e Modo Calmo (TEA) ligado por padrão (20/12/2026,
+    pedido da Delumo).
 
 Pendente
 --------
