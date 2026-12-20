@@ -65,14 +65,13 @@ def para_voz(texto: str) -> str:
 
 
 # Palavra escrita de outro jeito só para a voz (revisão da Delumo, 19/12/2026).
-VOZ_PALAVRA = {"trem": "trêm", "narval": "nar-vál"}
+VOZ_PALAVRA = {"trem": "trêm", "narval": "nar-vál", "quati": "Quatí"}
 
 # Clipes que ficaram com a gravação antiga (eleven_multilingual_v2): a Delumo preferiu a antiga
-# na revisão de 19/12/2026, ou o v4 ainda não acertou a pronúncia (quati).
+# na revisão de 19/12/2026.
 GRAVACAO_V2 = {
     "letra_a_som", "letra_l_nome", "letra_l_som_4", "letra_m_nome", "letra_s_nome",
     "palavra_casa", "palavra_iglu", "palavra_karate", "palavra_olho", "palavra_vaso", "palavra_wombat",
-    "palavra_quati",
 }
 
 

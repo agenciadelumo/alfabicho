@@ -170,9 +170,8 @@
   },
   {
    "arquivo": "palavra_quati",
-   "texto": "quati.",
-   "tipo": "palavra",
-   "modelo": "eleven_multilingual_v2"
+   "texto": "Quatí.",
+   "tipo": "palavra"
   },
   {
    "arquivo": "silaba_ra",
