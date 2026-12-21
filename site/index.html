@@ -97,6 +97,7 @@
   footer .faixa { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
   footer small { color: #cfd9ea; display: block; margin-top: 8px; font-size: .9rem; }
   footer .delumo { width: 170px; }
+  footer small a { color: #cfd9ea; }
 
   @media (max-width: 860px) {
     .heroi .faixa { grid-template-columns: 1fr; text-align: center; }
@@ -244,9 +245,28 @@
       <strong>Alfabicho</strong>: aprender a ler brincando com a bicharada.
       <small>Sinais em Libras: avatar da Suíte VLibras (UFPB / Governo Federal), software livre sob a licença LGPL-3.0.</small>
       <small>© 2026 Delumo. Todos os direitos reservados.</small>
+      <small id="contador" hidden><a href="/visitas/">Visitas: <span id="contador-total"></span></a></small>
     </div>
     <img class="delumo" src="/img/delumo.webp" alt="Delumo" loading="lazy" width="360" height="99">
   </div>
 </footer>
+<script>
+// Contador de visitas: conta cada aba aberta uma vez, só o total, o dia e o estado (sem cookie e sem guardar IP).
+(function () {
+  var nova = '1', contada = false;
+  try { nova = sessionStorage.getItem('ab_visita') ? '0' : '1'; contada = !!sessionStorage.getItem('ab_site'); } catch (e) {}
+  var pedido = contada
+    ? fetch('/api/visita/?resumo=1')
+    : fetch('/api/visita/?pagina=site&nova=' + nova, { method: 'POST', keepalive: true });
+  pedido.then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d) return;
+    if (!contada) try { sessionStorage.setItem('ab_visita', '1'); sessionStorage.setItem('ab_site', '1'); } catch (e) {}
+    if (d.total > 0) {
+      document.getElementById('contador-total').textContent = d.total.toLocaleString('pt-BR');
+      document.getElementById('contador').hidden = false;
+    }
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>

@@ -8,6 +8,8 @@ Site estático publicado na Vercel. Na Vercel, o projeto `alfabicho` usa **Root 
 | `jogar/` | Página "em breve"; na publicação o Actions põe o jogo compilado aqui |
 | `img/` | Imagens otimizadas (WebP), geradas a partir de `Assets/_Project/Resources` |
 | `vercel.json` | Cache dos arquivos e publicação só pelo GitHub Actions |
+| `api/visita.js` | Contador de visitas (função da Vercel) |
+| `visitas/` | Página com as visitas por estado e por dia (fora dos buscadores) |
 
 ## Como o site e o jogo são publicados
 A publicação é automática pelo GitHub Actions (`.github/workflows/web.yml`). A cada `git push` na `main`
@@ -30,3 +32,14 @@ O jogo sai comprimido em gzip com descompressão no navegador, então abre em qu
 ## Domínio
 Domínios no projeto da Vercel: `alfabicho.com.br` (principal) e `www.alfabicho.com.br`
 (redireciona para o principal). DNS no Registro.br: veja os valores na aba *Domains* do projeto.
+
+## Contador de visitas
+Pedido da Delumo em 21/12/2026. O rodapé do site mostra o total de visitas, que leva para `/visitas/`
+(visitas por estado, por país fora do Brasil e por dia, nos últimos 30 dias).
+- Uma visita = uma aba aberta (site ou jogo), marcada no `sessionStorage`. O jogo (`/jogar`) também conta,
+  pelo molde `Assets/WebGLTemplates/Alfabicho/index.html`; sem internet, falha calado e o jogo segue.
+- O estado vem do cabeçalho `x-vercel-ip-country-region` que a Vercel põe no pedido (pelo IP; aproximado).
+- Só totais: não guarda IP, cookie nem dado pessoal.
+- Banco: Upstash Redis (integração da Vercel, plano grátis), ligado ao projeto `alfabicho`. A função lê
+  `KV_REST_API_URL` e `KV_REST_API_TOKEN` (ou `UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN`).
+  Sem o banco, responde 503 e o rodapé não mostra nada. Chaves no Redis: `alfabicho:visitas:*`.

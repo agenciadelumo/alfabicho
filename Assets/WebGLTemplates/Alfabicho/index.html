@@ -185,5 +185,23 @@
     script.onerror = function () { mostrarErro("loader"); };
     document.body.appendChild(script);
   </script>
+  <script>
+    // Contador de visitas (o mesmo do site): conta a aba uma vez, só o total, o dia e o estado
+    // (sem cookie e sem guardar IP). Sem internet ou fora do site, falha calado e o jogo segue.
+    (function () {
+      if (location.protocol !== "https:") return;
+      try {
+        if (sessionStorage.getItem("ab_jogo")) return;
+        var nova = sessionStorage.getItem("ab_visita") ? "0" : "1";
+        fetch("/api/visita/?pagina=jogo&nova=" + nova, { method: "POST", keepalive: true })
+          .then(function (r) {
+            if (!r.ok) return;
+            sessionStorage.setItem("ab_visita", "1");
+            sessionStorage.setItem("ab_jogo", "1");
+          })
+          .catch(function () {});
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visitas do Alfabicho</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#BFE6FF">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #FF7A45; --ceu: #BFE6FF; --ceu-forte: #8FD0FF; --creme: #FFF6E5; --contorno: #3B2A20;
+    --texto: #3B2A20; --texto-suave: #6B5646; --cartao: #FFF6E5; --grade: rgba(59,42,32,.12);
+    --serie: #257de0;      /* uma série só: a mesma cor nas duas figuras */
+    --trilho: rgba(37,125,224,.12);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Nunito', system-ui, sans-serif; color: var(--texto); font-size: 17px; line-height: 1.5;
+    background: linear-gradient(180deg, var(--ceu) 0%, var(--ceu-forte) 55%, var(--ceu) 100%); min-height: 100vh; }
+  h1, h2 { font-family: 'Baloo 2', 'Nunito', sans-serif; line-height: 1.1; margin: 0 0 .4em; color: var(--contorno); }
+  h1 { font-size: clamp(2rem, 6vw, 2.8rem); }
+  h2 { font-size: 1.5rem; }
+  .faixa { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 18px 0 8px; }
+  header img { width: 150px; height: auto; display: block; }
+  main { padding: 8px 0 48px; }
+  .cartao { background: var(--cartao); border: 4px solid var(--contorno); border-radius: 24px; padding: 22px; margin-top: 20px;
+    box-shadow: 0 8px 0 rgba(59,42,32,.18); }
+  .sub { color: var(--texto-suave); margin: 0; }
+
+  /* números grandes */
+  .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+  .numero { background: #fff; border: 3px solid var(--contorno); border-radius: 20px; padding: 14px 18px; }
+  .numero span { display: block; color: var(--texto-suave); font-weight: 700; }
+  .numero b { font-family: 'Baloo 2'; font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+  /* por estado: barras deitadas */
+  .lista { list-style: none; margin: 12px 0 0; padding: 0; }
+  .lista li { display: grid; grid-template-columns: minmax(9em, 14em) 1fr auto; gap: 12px; align-items: center; padding: 5px 6px;
+    border-radius: 10px; }
+  .lista li:hover { background: rgba(255,255,255,.7); }
+  .lista .nome { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lista .trilho { height: 14px; }
+  .lista .barra { height: 14px; background: var(--serie); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .lista .valor { font-variant-numeric: tabular-nums; text-align: right; min-width: 6.5em; }
+  .lista .valor small { color: var(--texto-suave); }
+  .grupo { margin: 18px 0 0; font-weight: 800; color: var(--texto-suave); font-size: .95rem; text-transform: uppercase; letter-spacing: .04em; }
+
+  /* últimos 30 dias: colunas */
+  .dias { position: relative; margin-top: 14px; }
+  .grafico { display: grid; grid-template-columns: repeat(30, 1fr); gap: 2px; height: 180px; align-items: end;
+    border-bottom: 1px solid var(--grade); background: linear-gradient(var(--grade) 1px, transparent 1px) 0 0 / 100% 50%; }
+  .coluna { height: 100%; display: flex; align-items: flex-end; cursor: default; border: 0; padding: 0; background: none; }
+  .coluna i { display: block; width: 100%; background: var(--serie); border-radius: 4px 4px 0 0; min-height: 0; }
+  .coluna:hover i, .coluna:focus-visible i { background: #1b5fae; }
+  .coluna:focus-visible { outline: 2px solid var(--contorno); outline-offset: 1px; }
+  .eixo { display: flex; justify-content: space-between; color: var(--texto-suave); font-size: .85rem; margin-top: 4px; }
+  .topo-eixo { position: absolute; top: -2px; left: 0; color: var(--texto-suave); font-size: .8rem; background: var(--cartao); padding-right: 4px; }
+  .dica { position: absolute; pointer-events: none; background: var(--contorno); color: #fff; padding: 6px 10px; border-radius: 10px;
+    font-size: .9rem; white-space: nowrap; transform: translate(-50%, -110%); display: none; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; font-weight: 700; }
+  table { border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  td, th { padding: 3px 14px 3px 0; text-align: left; }
+  td:last-child, th:last-child { text-align: right; }
+
+  .aviso { color: var(--texto-suave); font-size: .95rem; margin-top: 22px; }
+  .vazio { color: var(--texto-suave); margin: 10px 0 0; }
+
+  @media (max-width: 620px) {
+    .numeros { grid-template-columns: 1fr 1fr; }
+    .numeros .numero:first-child { grid-column: 1 / -1; }
+    .lista li { grid-template-columns: 1fr auto; }
+    .lista .nome { white-space: normal; }
+    .lista .trilho { grid-column: 1 / -1; grid-row: 2; }
+    .grafico { height: 140px; gap: 1px; }
+  }
+</style>
+</head>
+<body>
+<header><div class="faixa"><a href="/"><img src="/img/logo.webp" alt="Alfabicho" width="560" height="200"></a></div></header>
+<main class="faixa">
+  <h1>Visitas</h1>
+  <p class="sub" id="estado-geral">Carregando…</p>
+
+  <div class="numeros">
+    <div class="numero"><span>Visitas</span><b id="n-total">–</b></div>
+    <div class="numero"><span>Abriram o jogo</span><b id="n-jogo">–</b></div>
+    <div class="numero"><span>Hoje</span><b id="n-hoje">–</b></div>
+  </div>
+
+  <section class="cartao">
+    <h2>De onde vêm as visitas</h2>
+    <p class="sub">Por estado (e por país, fora do Brasil).</p>
+    <div id="lugares"></div>
+  </section>
+
+  <section class="cartao">
+    <h2>Últimos 30 dias</h2>
+    <p class="sub">Visitas por dia (horário de Brasília).</p>
+    <div class="dias">
+      <span class="topo-eixo" id="eixo-max"></span>
+      <div class="grafico" id="grafico" role="img" aria-label="Visitas por dia nos últimos 30 dias"></div>
+      <div class="eixo"><span id="eixo-ini"></span><span id="eixo-meio"></span><span id="eixo-fim"></span></div>
+      <div class="dica" id="dica"></div>
+    </div>
+    <details>
+      <summary>Ver em tabela</summary>
+      <table><thead><tr><th>Dia</th><th>Visitas</th></tr></thead><tbody id="tabela-dias"></tbody></table>
+    </details>
+  </section>
+
+  <p class="aviso">Contagem anônima: cada aba aberta no site ou no jogo conta uma visita. O estado vem da localização aproximada
+    da conexão de internet (no celular, às vezes aparece o estado da operadora). Não guardamos IP, cookie nem nenhum dado pessoal,
+    só os totais.</p>
+</main>
+
+<script>
+(function () {
+  var UF = { AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal',
+    ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais',
+    PA: 'Pará', PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte',
+    RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima', SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins' };
+  var paises = null;
+  try { paises = new Intl.DisplayNames(['pt-BR'], { type: 'region' }); } catch (e) {}
+  var fmt = function (n) { return Number(n || 0).toLocaleString('pt-BR'); };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, cls, texto) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (texto != null) e.textContent = texto;
+    return e;
+  }
+
+  function nomeDoLugar(k) {
+    if (k.indexOf('BR-') === 0) { var uf = k.slice(3); return (UF[uf] || uf) + ' (' + uf + ')'; }
+    if (k === '??') return 'Sem localização';
+    var n = paises ? paises.of(k) : null;
+    return n && n !== k ? n : k;
+  }
+
+  function listaDeBarras(itens, total, maior) {
+    var ul = el('ul', 'lista');
+    itens.forEach(function (it) {
+      var li = el('li');
+      li.appendChild(el('span', 'nome', nomeDoLugar(it[0])));
+      var trilho = el('div', 'trilho');
+      var barra = el('div', 'barra');
+      barra.style.width = (100 * it[1] / maior).toFixed(1) + '%';
+      trilho.appendChild(barra);
+      li.appendChild(trilho);
+      var v = el('span', 'valor', fmt(it[1]) + ' ');
+      var pct = 100 * it[1] / total;
+      v.appendChild(el('small', null, '(' + (pct > 0 && pct < 0.5 ? 'menos de 1' : Math.round(pct)) + '%)'));
+      li.appendChild(v);
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
+  function lugares(m) {
+    var caixa = $('lugares');
+    var itens = Object.keys(m).map(function (k) { return [k, m[k]]; }).filter(function (x) { return x[1] > 0; });
+    if (!itens.length) { caixa.appendChild(el('p', 'vazio', 'Ainda não há visitas contadas.')); return; }
+    var total = itens.reduce(function (s, x) { return s + x[1]; }, 0);
+    var maior = Math.max.apply(null, itens.map(function (x) { return x[1]; }));
+    var porValor = function (a, b) { return b[1] - a[1] || nomeDoLugar(a[0]).localeCompare(nomeDoLugar(b[0]), 'pt-BR'); };
+    var br = itens.filter(function (x) { return x[0].indexOf('BR-') === 0; }).sort(porValor);
+    var fora = itens.filter(function (x) { return x[0].indexOf('BR-') !== 0; }).sort(porValor);
+    if (br.length) {
+      caixa.appendChild(el('p', 'grupo', 'Brasil'));
+      caixa.appendChild(listaDeBarras(br, total, maior));
+    }
+    if (fora.length) {
+      caixa.appendChild(el('p', 'grupo', 'Fora do Brasil'));
+      caixa.appendChild(listaDeBarras(fora, total, maior));
+    }
+  }
+
+  function diaTexto(iso, longo) {
+    var p = iso.split('-');
+    if (!longo) return p[2] + '/' + p[1];
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12));
+    return d.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'UTC' });
+  }
+
+  function dias(m, hoje) {
+    var p = hoje.split('-');
+    var base = Date.UTC(+p[0], +p[1] - 1, +p[2], 12);
+    var serie = [];
+    for (var i = 29; i >= 0; i--) {
+      var iso = new Date(base - i * 86400000).toISOString().slice(0, 10);
+      serie.push([iso, m[iso] || 0]);
+    }
+    var maior = Math.max(1, Math.max.apply(null, serie.map(function (x) { return x[1]; })));
+    var g = $('grafico'), dica = $('dica'), tabela = $('tabela-dias');
+    serie.forEach(function (d) {
+      var b = el('button', 'coluna');
+      b.type = 'button';
+      b.setAttribute('aria-label', diaTexto(d[0], true) + ': ' + fmt(d[1]) + ' visitas');
+      var barra = el('i');
+      barra.style.height = (100 * d[1] / maior) + '%';
+      b.appendChild(barra);
+      var mostrar = function () {
+        dica.textContent = diaTexto(d[0], true) + ': ' + fmt(d[1]) + (d[1] === 1 ? ' visita' : ' visitas');
+        var caixa = g.getBoundingClientRect(), r = b.getBoundingClientRect(), pai = g.parentNode.getBoundingClientRect();
+        var x = r.left + r.width / 2 - pai.left;
+        x = Math.max(80, Math.min(pai.width - 80, x));
+        dica.style.left = x + 'px';
+        dica.style.top = (caixa.top - pai.top + caixa.height * (1 - d[1] / maior)) + 'px';
+        dica.style.display = 'block';
+      };
+      var esconder = function () { dica.style.display = 'none'; };
+      b.addEventListener('mouseenter', mostrar);
+      b.addEventListener('focus', mostrar);
+      b.addEventListener('mouseleave', esconder);
+      b.addEventListener('blur', esconder);
+      g.appendChild(b);
+      var tr = el('tr');
+      tr.appendChild(el('td', null, diaTexto(d[0], true)));
+      tr.appendChild(el('td', null, fmt(d[1])));
+      tabela.insertBefore(tr, tabela.firstChild);
+    });
+    $('eixo-max').textContent = fmt(maior);
+    $('eixo-ini').textContent = diaTexto(serie[0][0]);
+    $('eixo-meio').textContent = diaTexto(serie[15][0]);
+    $('eixo-fim').textContent = 'hoje';
+  }
+
+  fetch('/api/visita/', { cache: 'no-store' })
+    .then(function (r) {
+      if (r.status === 503) throw new Error('sem banco');
+      if (!r.ok) throw new Error('falhou');
+      return r.json();
+    })
+    .then(function (d) {
+      $('estado-geral').textContent = 'Atualizado agora há pouco. Recarregue a página para ver os números novos.';
+      $('n-total').textContent = fmt(d.total);
+      $('n-jogo').textContent = fmt(d.paginas && d.paginas.jogo);
+      $('n-hoje').textContent = fmt(d.dias && d.dias[d.hoje]);
+      lugares(d.lugares || {});
+      dias(d.dias || {}, d.hoje);
+    })
+    .catch(function (e) {
+      $('estado-geral').textContent = e.message === 'sem banco'
+        ? 'O contador ainda não foi ligado ao banco de dados.'
+        : 'Não consegui carregar os números agora. Tente de novo daqui a pouco.';
+    });
+})();
+</script>
+</body>
+</html>
