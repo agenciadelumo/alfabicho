@@ -908,7 +908,8 @@ Pronto
     letra no broche, Pipoca, cenários, figuras das palavras e kit de
     interface.
   - Trilha da Pipoca de A a Z, com "Uma letra por aula"; layout para celular e
-    tablet; logotipo 3D novo; vídeos 3D (menos Bosque e encerramento).
+    tablet; logotipo 3D novo; todos os vídeos em 3D (abertura, 7 fases e
+    encerramento, 16/12/2026).
   - Modo Calmo com agenda visual e Cantinho da Calma (16/12/2026).
   - Jogo mais leve no navegador (16/12/2026): interface comprimida, tela do
     Unity desligada e voz mais leve. Os dados do jogo caíram de 74 para 64 MB,
@@ -916,6 +917,10 @@ Pronto
     as imagens cruas. Volume dos efeitos nivelado.
   - Libras das apresentações na terceira pessoa e sinais das falas da trilha
     (16/12/2026).
+  - Voz da Pipoca no Eleven v4, revisada fala por fala pela Delumo e publicada
+    (19 e 20/12/2026): 466 falas no v4 e 11 na gravação antiga, por escolha
+    dela. Conferido em 22/12/2026: o jogo no ar tem todas as tomadas
+    aprovadas.
   - Todas as letras abertas e Modo Calmo (TEA) ligado por padrão (20/12/2026,
     pedido da Delumo).
   - Contador de visitas com estado no site e no jogo (21/12/2026), com banco
@@ -927,8 +932,9 @@ Pendente
     celular.
   - Validação dos sinais por surdo fluente ou intérprete de Libras (TILS) e,
     depois, vídeo com tradutor-ator surdo (Docs/PROPOSTA_v2.md).
-  - Músicas das 26 letras (modelo aprovado no piloto do B), o vídeo 3D do
-    Bosque e o encerramento animado: precisam de créditos do ElevenLabs.
+  - Músicas das 26 letras: a Delumo escolhe uma das 4 versões do piloto do B
+    (Art/_Fontes/musicas/B) e aprova as letras e o custo; depois, as outras 25
+    (créditos do ElevenLabs).
   - Enviar o pedido de aprovação ao ElevenLabs (produto para crianças):
     rascunho pronto no Gmail e em Docs/Pedido_aprovacao_ElevenLabs.md.
   - Teste de nomeação das figuras com crianças; renomear o quati (Quico soa
