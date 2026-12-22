@@ -584,8 +584,12 @@ CAPÍTULO 12 - PERFIS, PAINEL DO PROFESSOR E PRIVACIDADE
   - Painel do Professor (segurar 3 segundos): mapa de calor de domínio por
     letra e por criança, pares de confusão, tempo de uso, nível de escrita
     estimado e versão de cada criança.
-  - Tudo fica salvo no aparelho (PlayerPrefs em JSON). Nada é enviado para a
-    internet; não há conta, anúncios nem compras (LGPD).
+  - Tudo fica salvo no aparelho (PlayerPrefs em JSON). Nenhum dado da criança
+    é enviado para a internet; não há conta, anúncios nem compras (LGPD).
+  - Contador de visitas (21/12/2026, pedido da Delumo): no navegador, o site e
+    o jogo somam uma visita por aba aberta. Guarda só totais por dia, por
+    estado (aproximado, pela localização da Vercel) e por página; nada de IP,
+    cookie, nome ou progresso. O jogo instalado não conta nada.
   - Funciona offline em todas as plataformas.
 
 ==============================================================================
@@ -832,15 +836,28 @@ avatar, 360x360). Um item cuja glosa manual muda é regravado sozinho.
 CAPÍTULO 19 - PUBLICAÇÃO NA INTERNET
 ==============================================================================
 
-  Peça               Situação
-  -----------------  --------------------------------------------------------------
-  Repositório        github.com/agenciadelumo/alfabicho, branch main
-  Site               página de apresentação em site/ (Vercel, projeto "alfabicho")
-  Jogo no navegador  alfabicho.com.br/jogar (página "em breve" até a 1ª compilação)
-  Compilação         GitHub Actions (GameCI) compila o WebGL a cada push
-  Publicação         o Actions publica site + jogo em produção na Vercel
-  Domínios           alfabicho.com.br (principal) e www (redireciona)
-  Banco de dados     Neon: adiado (não usado nesta fase)
+  Peça                 Situação
+  -------------------  --------------------------------------------------------------------------------------------
+  Repositório          github.com/agenciadelumo/alfabicho, branch main
+  Site                 página de apresentação em site/ (Vercel, projeto "alfabicho")
+  Jogo no navegador    alfabicho.com.br/jogar (página "em breve" até a 1ª compilação)
+  Compilação           GitHub Actions (GameCI) compila o WebGL a cada push
+  Publicação           o Actions publica site + jogo em produção na Vercel
+  Domínios             alfabicho.com.br (principal) e www (redireciona)
+  Banco de dados       Neon: adiado (não usado nesta fase)
+  Contador de visitas  site/api/visita.js com Upstash Redis (plano grátis); total no rodapé e detalhes em /visitas/
+
+Contador de visitas
+-------------------
+Uma função da Vercel (site/api/visita.js) recebe uma visita por aba do site e
+outra quando o jogo abre. Lê o país e o estado pelos cabeçalhos de localização
+da Vercel e soma em quatro contadores no Upstash Redis: total, por página, por
+lugar e por dia (horário de Brasília). O rodapé do site mostra o total, com
+link para a página /visitas/ (fora do Google), que mostra os estados, os
+países e os últimos 30 dias. Sem banco ligado, a função responde 503 e o
+contador fica escondido. O banco é criado no painel da Vercel (projeto
+alfabicho, Storage, Upstash for Redis, Free, ligado em Production) e precisa
+de uma nova publicação para valer.
 
 Como funciona a publicação
 --------------------------
@@ -900,9 +917,13 @@ Pronto
     (16/12/2026).
   - Todas as letras abertas e Modo Calmo (TEA) ligado por padrão (20/12/2026,
     pedido da Delumo).
+  - Contador de visitas com estado no site e no jogo (21/12/2026); começa a
+    contar quando o banco Upstash for ligado.
 
 Pendente
 --------
+  - Criar o banco Upstash Redis na Vercel e ligá-lo ao projeto alfabicho, para
+    o contador de visitas começar a contar.
   - Testar o jogo no navegador (alfabicho.com.br/jogar), no computador e no
     celular.
   - Validação dos sinais por surdo fluente ou intérprete de Libras (TILS) e,
