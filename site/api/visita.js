@@ -6,6 +6,8 @@
 // aproximado (no celular pode aparecer o estado da operadora).
 //
 // Uma visita = uma aba aberta: a página manda nova=1 só na primeira página da aba (sessionStorage).
+// Robôs não contam: as páginas só contam em alfabicho.com.br fora de navegador automático, e aqui
+// um POST com user-agent de robô (ROBO) só devolve o total.
 //   POST /api/visita/?pagina=site|jogo&nova=0|1  conta e devolve { total }
 //   GET  /api/visita/?resumo=1                   devolve { total }
 //   GET  /api/visita/                            devolve tudo (página /visitas/)
@@ -16,6 +18,8 @@
 
 const P = 'alfabicho:visitas:';
 const PAGINAS = new Set(['site', 'jogo']);
+// robôs, capturas de tela e testes automáticos não contam
+const ROBO = /bot|crawl|spider|slurp|headless|lighthouse|screenshot|vercel|preview|python|curl|wget/i;
 
 function banco() {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
@@ -68,6 +72,10 @@ module.exports = async (req, res) => {
   if (!b) return responder(res, 503, { erro: 'contador sem banco de dados' });
   const q = req.query || {};
   try {
+    if (req.method === 'POST' && ROBO.test(String(req.headers['user-agent'] || ''))) {
+      const [total] = await comandos(b, [['GET', P + 'total']]);
+      return responder(res, 200, { total: Number(total) || 0 });
+    }
     if (req.method === 'POST') {
       const pagina = PAGINAS.has(q.pagina) ? q.pagina : 'site';
       const lista = [['HINCRBY', P + 'pagina', pagina, 1]];

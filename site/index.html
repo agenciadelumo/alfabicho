@@ -252,9 +252,11 @@
 </footer>
 <script>
 // Contador de visitas: conta cada aba aberta uma vez, só o total, o dia e o estado (sem cookie e sem guardar IP).
+// Só conta em alfabicho.com.br e fora de navegador automático (robôs e capturas de tela da Vercel).
 (function () {
   var nova = '1', contada = false;
   try { nova = sessionStorage.getItem('ab_visita') ? '0' : '1'; contada = !!sessionStorage.getItem('ab_site'); } catch (e) {}
+  if (!/(^|\.)alfabicho\.com\.br$/.test(location.hostname) || navigator.webdriver) contada = true;
   var pedido = contada
     ? fetch('/api/visita/?resumo=1')
     : fetch('/api/visita/?pagina=site&nova=' + nova, { method: 'POST', keepalive: true });

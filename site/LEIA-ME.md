@@ -40,6 +40,10 @@ Pedido da Delumo em 21/12/2026. O rodapé do site mostra o total de visitas, que
   pelo molde `Assets/WebGLTemplates/Alfabicho/index.html`; sem internet, falha calado e o jogo segue.
 - O estado vem do cabeçalho `x-vercel-ip-country-region` que a Vercel põe no pedido (pelo IP; aproximado).
 - Só totais: não guarda IP, cookie nem dado pessoal.
+- Robôs não contam: as páginas só somam visitas em `alfabicho.com.br` (nos endereços `*.vercel.app` só mostram
+  o total) e fora de navegador automático (`navigator.webdriver`); a função também ignora POST com user-agent
+  de robô. Antes desse filtro, as capturas de tela da Vercel somaram 2 visitas "US" em 21/12/2026.
 - Banco: Upstash Redis (integração da Vercel, plano grátis), ligado ao projeto `alfabicho`. A função lê
   `KV_REST_API_URL` e `KV_REST_API_TOKEN` (ou `UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN`).
   Sem o banco, responde 503 e o rodapé não mostra nada. Chaves no Redis: `alfabicho:visitas:*`.
+  Banco criado em 21/12/2026: `alfabicho-visitas` (Upstash for Redis, Free, ligado em Production e Preview).

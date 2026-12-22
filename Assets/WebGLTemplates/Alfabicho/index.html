@@ -190,6 +190,7 @@
     // (sem cookie e sem guardar IP). Sem internet ou fora do site, falha calado e o jogo segue.
     (function () {
       if (location.protocol !== "https:") return;
+      if (!/(^|\.)alfabicho\.com\.br$/.test(location.hostname) || navigator.webdriver) return;
       try {
         if (sessionStorage.getItem("ab_jogo")) return;
         var nova = sessionStorage.getItem("ab_visita") ? "0" : "1";
