@@ -3,182 +3,234 @@
   "letra": "A",
   "arquivo": "musica_a",
   "duracao": 75,
-  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha a Aninha, a abelha!\nEla é a letra A!\nA, A, A, de abelha,\nvem cantar com a Aninha, vem!\n\n[Refrão]\nA letra A faz a, a, a!\nAi, au, ai, au!\nA letra A faz a, a, a,\nde abelha!\n\n[Verso 2]\nA-ra-nha, a-vi-ão\ne a-nel também!\nTudo isso começa com A,\nA de Aninha, de abelha, A!\n\n[Refrão]\nA letra A faz a, a, a!\nAi, au, ai, au!\nA letra A faz a, a, a,\nde abelha!\n\n[Final]\nOlha a Aninha, a abelha!\nEla é a letra A!"
+  "cantor": "menino",
+  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one cheerful adult male singer with a light, bright, boyish, childlike high voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
+  "letra_cancao": "[Verso 1]\nOlha a Aninha, a abelha!\nEla é a letra A!\nA, A, A, de abelha,\nvem cantar com a Aninha, vem!\n\n[Refrão]\nA letra A faz a, a, a!\nAi, au, ai, au!\nA letra A faz a, a, a,\nde abelha!\n\n[Verso 2]\nAranha, avião\ne anel também!\nTudo isso começa com A,\nA de Aninha, de abelha, A!\n\n[Refrão]\nA letra A faz a, a, a!\nAi, au, ai, au!\nA letra A faz a, a, a,\nde abelha!\n\n[Final]\nOlha a Aninha, a abelha!\nEla é a letra A!",
+  "letra_voz": "[Verso 1]\nOlha a Aninha, a abelha!\nEla é a letra á!\ná, á, á, de abelha,\nvem cantar com a Aninha, vem!\n\n[Refrão]\nA letra á faz a, a, a!\nAi, au, ai, au!\nA letra á faz a, a, a,\nde abelha!\n\n[Verso 2]\nAranha, avião\ne anel também!\nTudo isso começa com á,\ná de Aninha, de abelha, á!\n\n[Refrão]\nA letra á faz a, a, a!\nAi, au, ai, au!\nA letra á faz a, a, a,\nde abelha!\n\n[Final]\nOlha a Aninha, a abelha!\nEla é a letra á!"
  },
  {
   "letra": "B",
   "arquivo": "musica_b",
   "duracao": 75,
+  "cantor": "feminina",
   "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha a Bia, a baleia!\nEla é a letra B!\nB, B, B, de baleia,\nvem cantar com a Bia, vem!\n\n[Refrão]\nO B faz ba, be, bi, bo, bu!\nBa, be, bi, bo, bu!\nO B faz ba, be, bi, bo, bu,\nde baleia!\n\n[Verso 2]\nBo-la, bo-lo, bo-ne-ca,\nba-na-na e bo-ta também!\nTudo isso começa com B,\nB de Bia, de baleia, B!\n\n[Refrão]\nO B faz ba, be, bi, bo, bu!\nBa, be, bi, bo, bu!\nO B faz ba, be, bi, bo, bu,\nde baleia!\n\n[Final]\nOlha a Bia, a baleia!\nEla é a letra B!"
+  "letra_cancao": "[Verso 1]\nOlha a Bia, a baleia!\nEla é a letra B!\nB, B, B, de baleia,\nvem cantar com a Bia, vem!\n\n[Refrão]\nO B faz ba, be, bi, bo, bu!\nBa, be, bi, bo, bu!\nO B faz ba, be, bi, bo, bu,\nde baleia!\n\n[Verso 2]\nBola, bolo, boneca,\nbanana e bota também!\nTudo isso começa com B,\nB de Bia, de baleia, B!\n\n[Refrão]\nO B faz ba, be, bi, bo, bu!\nBa, be, bi, bo, bu!\nO B faz ba, be, bi, bo, bu,\nde baleia!\n\n[Final]\nOlha a Bia, a baleia!\nEla é a letra B!",
+  "letra_voz": "[Verso 1]\nOlha a Bia, a baleia!\nEla é a letra bê!\nbê, bê, bê, de baleia,\nvem cantar com a Bia, vem!\n\n[Refrão]\nO bê faz ba, be, bi, bo, bu!\nBa, be, bi, bo, bu!\nO bê faz ba, be, bi, bo, bu,\nde baleia!\n\n[Verso 2]\nBola, bolo, boneca,\nbanana e bota também!\nTudo isso começa com bê,\nbê de Bia, de baleia, bê!\n\n[Refrão]\nO bê faz ba, be, bi, bo, bu!\nBa, be, bi, bo, bu!\nO bê faz ba, be, bi, bo, bu,\nde baleia!\n\n[Final]\nOlha a Bia, a baleia!\nEla é a letra bê!"
  },
  {
   "letra": "C",
   "arquivo": "musica_c",
   "duracao": 75,
-  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha o Cacá, o coelho!\nEle é a letra C!\nC, C, C, de coelho,\nvem cantar com o Cacá, vem!\n\n[Refrão]\nO C faz ca, co, cu!\nCa-sa, co-ru-ja, ca-ma!\nO C faz ca, co, cu,\nde coelho!\n\n[Verso 2]\nCa-sa, ca-va-lo, ca-ne-ca,\nca-me-lo e co-ru-ja também!\nTudo isso começa com C,\nC de Cacá, de coelho, C!\n\n[Refrão]\nO C faz ca, co, cu!\nCa-sa, co-ru-ja, ca-ma!\nO C faz ca, co, cu,\nde coelho!\n\n[Final]\nOlha o Cacá, o coelho!\nEle é a letra C!"
+  "cantor": "menino",
+  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one cheerful adult male singer with a light, bright, boyish, childlike high voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
+  "letra_cancao": "[Verso 1]\nOlha o Cacá, o coelho!\nEle é a letra C!\nC, C, C, de coelho,\nvem cantar com o Cacá, vem!\n\n[Refrão]\nO C faz ca, co, cu!\nCasa, coruja, cama!\nO C faz ca, co, cu,\nde coelho!\n\n[Verso 2]\nCasa, cavalo, caneca,\ncamelo e coruja também!\nTudo isso começa com C,\nC de Cacá, de coelho, C!\n\n[Refrão]\nO C faz ca, co, cu!\nCasa, coruja, cama!\nO C faz ca, co, cu,\nde coelho!\n\n[Final]\nOlha o Cacá, o coelho!\nEle é a letra C!",
+  "letra_voz": "[Verso 1]\nOlha o Cacá, o coelho!\nEle é a letra cê!\ncê, cê, cê, de coelho,\nvem cantar com o Cacá, vem!\n\n[Refrão]\nO cê faz ca, co, cu!\nCasa, coruja, cama!\nO cê faz ca, co, cu,\nde coelho!\n\n[Verso 2]\nCasa, cavalo, caneca,\ncamelo e coruja também!\nTudo isso começa com cê,\ncê de Cacá, de coelho, cê!\n\n[Refrão]\nO cê faz ca, co, cu!\nCasa, coruja, cama!\nO cê faz ca, co, cu,\nde coelho!\n\n[Final]\nOlha o Cacá, o coelho!\nEle é a letra cê!"
  },
  {
   "letra": "D",
   "arquivo": "musica_d",
   "duracao": 75,
+  "cantor": "feminina",
   "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha o Dino, o dinossauro!\nEle é a letra D!\nD, D, D, de dinossauro,\nvem cantar com o Dino, vem!\n\n[Refrão]\nO D faz da, de, di, do, du!\nDa, de, di, do, du!\nO D faz da, de, di, do, du,\nde dinossauro!\n\n[Verso 2]\nDa-do, de-do\ne dra-gão também!\nTudo isso começa com D,\nD de Dino, de dinossauro, D!\n\n[Refrão]\nO D faz da, de, di, do, du!\nDa, de, di, do, du!\nO D faz da, de, di, do, du,\nde dinossauro!\n\n[Final]\nOlha o Dino, o dinossauro!\nEle é a letra D!"
+  "letra_cancao": "[Verso 1]\nOlha o Dino, o dinossauro!\nEle é a letra D!\nD, D, D, de dinossauro,\nvem cantar com o Dino, vem!\n\n[Refrão]\nO D faz da, de, di, do, du!\nDa, de, di, do, du!\nO D faz da, de, di, do, du,\nde dinossauro!\n\n[Verso 2]\nDado, dedo\ne dragão também!\nTudo isso começa com D,\nD de Dino, de dinossauro, D!\n\n[Refrão]\nO D faz da, de, di, do, du!\nDa, de, di, do, du!\nO D faz da, de, di, do, du,\nde dinossauro!\n\n[Final]\nOlha o Dino, o dinossauro!\nEle é a letra D!",
+  "letra_voz": "[Verso 1]\nOlha o Dino, o dinossauro!\nEle é a letra dê!\ndê, dê, dê, de dinossauro,\nvem cantar com o Dino, vem!\n\n[Refrão]\nO dê faz da, de, di, do, du!\nDa, de, di, do, du!\nO dê faz da, de, di, do, du,\nde dinossauro!\n\n[Verso 2]\nDado, dedo\ne dragão também!\nTudo isso começa com dê,\ndê de Dino, de dinossauro, dê!\n\n[Refrão]\nO dê faz da, de, di, do, du!\nDa, de, di, do, du!\nO dê faz da, de, di, do, du,\nde dinossauro!\n\n[Final]\nOlha o Dino, o dinossauro!\nEle é a letra dê!"
  },
  {
   "letra": "E",
   "arquivo": "musica_e",
   "duracao": 75,
-  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha o Edu, o elefante!\nEle é a letra E!\nE, E, E, de elefante,\nvem cantar com o Edu, vem!\n\n[Refrão]\nA letra E faz é, é, é!\nEi, eu, ei, eu!\nA letra E faz é, é, é,\nde elefante!\n\n[Verso 2]\nEs-ca-da, es-co-va\ne es-tre-la também!\nTudo isso começa com E,\nE de Edu, de elefante, E!\n\n[Refrão]\nA letra E faz é, é, é!\nEi, eu, ei, eu!\nA letra E faz é, é, é,\nde elefante!\n\n[Final]\nOlha o Edu, o elefante!\nEle é a letra E!"
+  "cantor": "menino",
+  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one cheerful adult male singer with a light, bright, boyish, childlike high voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
+  "letra_cancao": "[Verso 1]\nOlha o Edu, o elefante!\nEle é a letra E!\nE, E, E, de elefante,\nvem cantar com o Edu, vem!\n\n[Refrão]\nA letra E faz é, é, é!\nEi, eu, ei, eu!\nA letra E faz é, é, é,\nde elefante!\n\n[Verso 2]\nEscada, escova\ne estrela também!\nTudo isso começa com E,\nE de Edu, de elefante, E!\n\n[Refrão]\nA letra E faz é, é, é!\nEi, eu, ei, eu!\nA letra E faz é, é, é,\nde elefante!\n\n[Final]\nOlha o Edu, o elefante!\nEle é a letra E!",
+  "letra_voz": "[Verso 1]\nOlha o Edu, o elefante!\nEle é a letra é!\né, é, é, de elefante,\nvem cantar com o Edu, vem!\n\n[Refrão]\nA letra é faz é, é, é!\nEi, eu, ei, eu!\nA letra é faz é, é, é,\nde elefante!\n\n[Verso 2]\nEscada, escova\ne estrela também!\nTudo isso começa com é,\né de Edu, de elefante, é!\n\n[Refrão]\nA letra é faz é, é, é!\nEi, eu, ei, eu!\nA letra é faz é, é, é,\nde elefante!\n\n[Final]\nOlha o Edu, o elefante!\nEle é a letra é!"
  },
  {
   "letra": "F",
   "arquivo": "musica_f",
   "duracao": 75,
+  "cantor": "feminina",
   "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha a Fifi, a foca!\nEla é a letra F!\nF, F, F, de foca,\nvem cantar com a Fifi, vem!\n\n[Refrão]\nO F faz fa, fe, fi, fo, fu!\nFa, fe, fi, fo, fu!\nO F faz fa, fe, fi, fo, fu,\nde foca!\n\n[Verso 2]\nFa-ca, fo-lha, fa-da,\nfo-go e flor também!\nTudo isso começa com F,\nF de Fifi, de foca, F!\n\n[Refrão]\nO F faz fa, fe, fi, fo, fu!\nFa, fe, fi, fo, fu!\nO F faz fa, fe, fi, fo, fu,\nde foca!\n\n[Final]\nOlha a Fifi, a foca!\nEla é a letra F!"
+  "letra_cancao": "[Verso 1]\nOlha a Fifi, a foca!\nEla é a letra F!\nF, F, F, de foca,\nvem cantar com a Fifi, vem!\n\n[Refrão]\nO F faz fa, fe, fi, fo, fu!\nFa, fe, fi, fo, fu!\nO F faz fa, fe, fi, fo, fu,\nde foca!\n\n[Verso 2]\nFaca, folha, fada,\nfogo e flor também!\nTudo isso começa com F,\nF de Fifi, de foca, F!\n\n[Refrão]\nO F faz fa, fe, fi, fo, fu!\nFa, fe, fi, fo, fu!\nO F faz fa, fe, fi, fo, fu,\nde foca!\n\n[Final]\nOlha a Fifi, a foca!\nEla é a letra F!",
+  "letra_voz": "[Verso 1]\nOlha a Fifi, a foca!\nEla é a letra éfe!\néfe, éfe, éfe, de foca,\nvem cantar com a Fifi, vem!\n\n[Refrão]\nO éfe faz fa, fe, fi, fo, fu!\nFa, fe, fi, fo, fu!\nO éfe faz fa, fe, fi, fo, fu,\nde foca!\n\n[Verso 2]\nFaca, folha, fada,\nfogo e flor também!\nTudo isso começa com éfe,\néfe de Fifi, de foca, éfe!\n\n[Refrão]\nO éfe faz fa, fe, fi, fo, fu!\nFa, fe, fi, fo, fu!\nO éfe faz fa, fe, fi, fo, fu,\nde foca!\n\n[Final]\nOlha a Fifi, a foca!\nEla é a letra éfe!"
  },
  {
   "letra": "G",
   "arquivo": "musica_g",
   "duracao": 75,
-  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha o Gugu, o gato!\nEle é a letra G!\nG, G, G, de gato,\nvem cantar com o Gugu, vem!\n\n[Refrão]\nO G faz ga, go, gu!\nGa, go, gu!\nO G faz ga, go, gu,\nde gato!\n\n[Verso 2]\nGa-li-nha, go-ta\ne gor-ro também!\nTudo isso começa com G,\nG de Gugu, de gato, G!\n\n[Refrão]\nO G faz ga, go, gu!\nGa, go, gu!\nO G faz ga, go, gu,\nde gato!\n\n[Final]\nOlha o Gugu, o gato!\nEle é a letra G!"
+  "cantor": "menino",
+  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one cheerful adult male singer with a light, bright, boyish, childlike high voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
+  "letra_cancao": "[Verso 1]\nOlha o Gugu, o gato!\nEle é a letra G!\nG, G, G, de gato,\nvem cantar com o Gugu, vem!\n\n[Refrão]\nO G faz ga, go, gu!\nGa, go, gu!\nO G faz ga, go, gu,\nde gato!\n\n[Verso 2]\nGalinha, gota\ne gorro também!\nTudo isso começa com G,\nG de Gugu, de gato, G!\n\n[Refrão]\nO G faz ga, go, gu!\nGa, go, gu!\nO G faz ga, go, gu,\nde gato!\n\n[Final]\nOlha o Gugu, o gato!\nEle é a letra G!",
+  "letra_voz": "[Verso 1]\nOlha o Gugu, o gato!\nEle é a letra gê!\ngê, gê, gê, de gato,\nvem cantar com o Gugu, vem!\n\n[Refrão]\nO gê faz ga, go, gu!\nGa, go, gu!\nO gê faz ga, go, gu,\nde gato!\n\n[Verso 2]\nGalinha, gota\ne gorro também!\nTudo isso começa com gê,\ngê de Gugu, de gato, gê!\n\n[Refrão]\nO gê faz ga, go, gu!\nGa, go, gu!\nO gê faz ga, go, gu,\nde gato!\n\n[Final]\nOlha o Gugu, o gato!\nEle é a letra gê!"
  },
  {
   "letra": "H",
   "arquivo": "musica_h",
   "duracao": 75,
+  "cantor": "feminina",
   "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha o Hugo, o hipopótamo!\nEle é a letra H!\nH, H, H, de hipopótamo,\nvem cantar com o Hugo, vem!\n\n[Refrão]\nO H é mudinho, não faz som!\nHa, he, hi, ho, hu!\nO H é mudinho, não faz som,\nde hipopótamo!\n\n[Verso 2]\nHe-li-cóp-te-ro\ne hi-po-pó-ta-mo também!\nTudo isso começa com H,\nH de Hugo, de hipopótamo, H!\n\n[Refrão]\nO H é mudinho, não faz som!\nHa, he, hi, ho, hu!\nO H é mudinho, não faz som,\nde hipopótamo!\n\n[Final]\nOlha o Hugo, o hipopótamo!\nEle é a letra H!"
+  "letra_cancao": "[Verso 1]\nOlha o Hugo, o hipopótamo!\nEle é a letra H!\nH, H, H, de hipopótamo,\nvem cantar com o Hugo, vem!\n\n[Refrão]\nO H é mudinho, não faz som!\nHa, he, hi, ho, hu!\nO H é mudinho, não faz som,\nde hipopótamo!\n\n[Verso 2]\nHelicóptero\ne hipopótamo também!\nTudo isso começa com H,\nH de Hugo, de hipopótamo, H!\n\n[Refrão]\nO H é mudinho, não faz som!\nHa, he, hi, ho, hu!\nO H é mudinho, não faz som,\nde hipopótamo!\n\n[Final]\nOlha o Hugo, o hipopótamo!\nEle é a letra H!",
+  "letra_voz": "[Verso 1]\nOlha o Hugo, o hipopótamo!\nEle é a letra agá!\nagá, agá, agá, de hipopótamo,\nvem cantar com o Hugo, vem!\n\n[Refrão]\nO agá é mudinho, não faz som!\ná, ê, í, ó, ú!\nO agá é mudinho, não faz som,\nde hipopótamo!\n\n[Verso 2]\nHelicóptero\ne hipopótamo também!\nTudo isso começa com agá,\nagá de Hugo, de hipopótamo, agá!\n\n[Refrão]\nO agá é mudinho, não faz som!\ná, ê, í, ó, ú!\nO agá é mudinho, não faz som,\nde hipopótamo!\n\n[Final]\nOlha o Hugo, o hipopótamo!\nEle é a letra agá!"
  },
  {
   "letra": "I",
   "arquivo": "musica_i",
   "duracao": 75,
-  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha a Iara, a iguana!\nEla é a letra I!\nI, I, I, de iguana,\nvem cantar com a Iara, vem!\n\n[Refrão]\nA letra I faz i, i, i!\nIa, io, ia, io!\nA letra I faz i, i, i,\nde iguana!\n\n[Verso 2]\nI-lha, i-o-iô,\ni-glu e í-mã também!\nTudo isso começa com I,\nI de Iara, de iguana, I!\n\n[Refrão]\nA letra I faz i, i, i!\nIa, io, ia, io!\nA letra I faz i, i, i,\nde iguana!\n\n[Final]\nOlha a Iara, a iguana!\nEla é a letra I!"
+  "cantor": "menino",
+  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one cheerful adult male singer with a light, bright, boyish, childlike high voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
+  "letra_cancao": "[Verso 1]\nOlha a Iara, a iguana!\nEla é a letra I!\nI, I, I, de iguana,\nvem cantar com a Iara, vem!\n\n[Refrão]\nA letra I faz i, i, i!\nIa, io, ia, io!\nA letra I faz i, i, i,\nde iguana!\n\n[Verso 2]\nIlha, ioiô,\niglu e ímã também!\nTudo isso começa com I,\nI de Iara, de iguana, I!\n\n[Refrão]\nA letra I faz i, i, i!\nIa, io, ia, io!\nA letra I faz i, i, i,\nde iguana!\n\n[Final]\nOlha a Iara, a iguana!\nEla é a letra I!",
+  "letra_voz": "[Verso 1]\nOlha a Iara, a iguana!\nEla é a letra í!\ní, í, í, de iguana,\nvem cantar com a Iara, vem!\n\n[Refrão]\nA letra í faz i, i, i!\nIa, io, ia, io!\nA letra í faz i, i, i,\nde iguana!\n\n[Verso 2]\nIlha, ioiô,\niglu e ímã também!\nTudo isso começa com í,\ní de Iara, de iguana, í!\n\n[Refrão]\nA letra í faz i, i, i!\nIa, io, ia, io!\nA letra í faz i, i, i,\nde iguana!\n\n[Final]\nOlha a Iara, a iguana!\nEla é a letra í!"
  },
  {
   "letra": "J",
   "arquivo": "musica_j",
   "duracao": 75,
+  "cantor": "feminina",
   "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha o Juca, o jacaré!\nEle é a letra J!\nJ, J, J, de jacaré,\nvem cantar com o Juca, vem!\n\n[Refrão]\nO J faz ja, je, ji, jo, ju!\nJa, je, ji, jo, ju!\nO J faz ja, je, ji, jo, ju,\nde jacaré!\n\n[Verso 2]\nJa-ne-la, jo-a-ni-nha,\njar-ra e ji-pe também!\nTudo isso começa com J,\nJ de Juca, de jacaré, J!\n\n[Refrão]\nO J faz ja, je, ji, jo, ju!\nJa, je, ji, jo, ju!\nO J faz ja, je, ji, jo, ju,\nde jacaré!\n\n[Final]\nOlha o Juca, o jacaré!\nEle é a letra J!"
+  "letra_cancao": "[Verso 1]\nOlha o Juca, o jacaré!\nEle é a letra J!\nJ, J, J, de jacaré,\nvem cantar com o Juca, vem!\n\n[Refrão]\nO J faz ja, je, ji, jo, ju!\nJa, je, ji, jo, ju!\nO J faz ja, je, ji, jo, ju,\nde jacaré!\n\n[Verso 2]\nJanela, joaninha,\njarra e jipe também!\nTudo isso começa com J,\nJ de Juca, de jacaré, J!\n\n[Refrão]\nO J faz ja, je, ji, jo, ju!\nJa, je, ji, jo, ju!\nO J faz ja, je, ji, jo, ju,\nde jacaré!\n\n[Final]\nOlha o Juca, o jacaré!\nEle é a letra J!",
+  "letra_voz": "[Verso 1]\nOlha o Juca, o jacaré!\nEle é a letra jóta!\njóta, jóta, jóta, de jacaré,\nvem cantar com o Juca, vem!\n\n[Refrão]\nO jóta faz ja, je, ji, jo, ju!\nJa, je, ji, jo, ju!\nO jóta faz ja, je, ji, jo, ju,\nde jacaré!\n\n[Verso 2]\nJanela, joaninha,\njarra e jipe também!\nTudo isso começa com jóta,\njóta de Juca, de jacaré, jóta!\n\n[Refrão]\nO jóta faz ja, je, ji, jo, ju!\nJa, je, ji, jo, ju!\nO jóta faz ja, je, ji, jo, ju,\nde jacaré!\n\n[Final]\nOlha o Juca, o jacaré!\nEle é a letra jóta!"
  },
  {
   "letra": "K",
   "arquivo": "musica_k",
   "duracao": 35,
-  "prompt": "Short gentle acoustic children's jingle in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat. Ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume, no drums, no sudden sounds, soft ending.",
-  "letra_cancao": "[Verso]\nOlha o Kiko, o kiwi!\nEle é a letra K!\nO K veio de longe\ne faz cá, de kiwi!\n\n[Refrão]\nKi-wi, ka-ra-tê,\nK, K, K!\n\n[Final]\nOlha o Kiko, o kiwi!\nEle é a letra K!"
+  "cantor": "menino",
+  "prompt": "Short gentle acoustic children's jingle in Brazilian Portuguese, sung by one cheerful adult male singer with a light, bright, boyish, childlike high voice with very clear diction, one syllable per beat. Ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume, no drums, no sudden sounds, soft ending.",
+  "letra_cancao": "[Verso]\nOlha o Kiko, o kiwi!\nEle é a letra K!\nO K veio de longe\ne faz cá, de kiwi!\n\n[Refrão]\nKiwi, karatê,\nK, K, K!\n\n[Final]\nOlha o Kiko, o kiwi!\nEle é a letra K!",
+  "letra_voz": "[Verso]\nOlha o Kiko, o kiwi!\nEle é a letra cá!\nO cá veio de longe\ne faz cá, de kiwi!\n\n[Refrão]\nKiwi, karatê,\ncá, cá, cá!\n\n[Final]\nOlha o Kiko, o kiwi!\nEle é a letra cá!"
  },
  {
   "letra": "L",
   "arquivo": "musica_l",
   "duracao": 75,
+  "cantor": "feminina",
   "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha o Léo, o leão!\nEle é a letra L!\nL, L, L, de leão,\nvem cantar com o Léo, vem!\n\n[Refrão]\nO L faz la, le, li, lo, lu!\nLa, le, li, lo, lu!\nO L faz la, le, li, lo, lu,\nde leão!\n\n[Verso 2]\nLu-a, li-vro,\nlá-pis e la-ta também!\nTudo isso começa com L,\nL de Léo, de leão, L!\n\n[Refrão]\nO L faz la, le, li, lo, lu!\nLa, le, li, lo, lu!\nO L faz la, le, li, lo, lu,\nde leão!\n\n[Final]\nOlha o Léo, o leão!\nEle é a letra L!"
+  "letra_cancao": "[Verso 1]\nOlha o Léo, o leão!\nEle é a letra L!\nL, L, L, de leão,\nvem cantar com o Léo, vem!\n\n[Refrão]\nO L faz la, le, li, lo, lu!\nLa, le, li, lo, lu!\nO L faz la, le, li, lo, lu,\nde leão!\n\n[Verso 2]\nLua, livro,\nlápis e lata também!\nTudo isso começa com L,\nL de Léo, de leão, L!\n\n[Refrão]\nO L faz la, le, li, lo, lu!\nLa, le, li, lo, lu!\nO L faz la, le, li, lo, lu,\nde leão!\n\n[Final]\nOlha o Léo, o leão!\nEle é a letra L!",
+  "letra_voz": "[Verso 1]\nOlha o Léo, o leão!\nEle é a letra éle!\néle, éle, éle, de leão,\nvem cantar com o Léo, vem!\n\n[Refrão]\nO éle faz la, le, li, lo, lu!\nLa, le, li, lo, lu!\nO éle faz la, le, li, lo, lu,\nde leão!\n\n[Verso 2]\nLua, livro,\nlápis e lata também!\nTudo isso começa com éle,\néle de Léo, de leão, éle!\n\n[Refrão]\nO éle faz la, le, li, lo, lu!\nLa, le, li, lo, lu!\nO éle faz la, le, li, lo, lu,\nde leão!\n\n[Final]\nOlha o Léo, o leão!\nEle é a letra éle!"
  },
  {
   "letra": "M",
   "arquivo": "musica_m",
   "duracao": 75,
-  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha o Miro, o macaco!\nEle é a letra M!\nM, M, M, de macaco,\nvem cantar com o Miro, vem!\n\n[Refrão]\nO M faz ma, me, mi, mo, mu!\nMa, me, mi, mo, mu!\nO M faz ma, me, mi, mo, mu,\nde macaco!\n\n[Verso 2]\nMa-la, me-ni-na, mi-nho-ca,\nme-sa e mo-to também!\nTudo isso começa com M,\nM de Miro, de macaco, M!\n\n[Refrão]\nO M faz ma, me, mi, mo, mu!\nMa, me, mi, mo, mu!\nO M faz ma, me, mi, mo, mu,\nde macaco!\n\n[Final]\nOlha o Miro, o macaco!\nEle é a letra M!"
+  "cantor": "menino",
+  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one cheerful adult male singer with a light, bright, boyish, childlike high voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
+  "letra_cancao": "[Verso 1]\nOlha o Miro, o macaco!\nEle é a letra M!\nM, M, M, de macaco,\nvem cantar com o Miro, vem!\n\n[Refrão]\nO M faz ma, me, mi, mo, mu!\nMa, me, mi, mo, mu!\nO M faz ma, me, mi, mo, mu,\nde macaco!\n\n[Verso 2]\nMala, menina, minhoca,\nmesa e moto também!\nTudo isso começa com M,\nM de Miro, de macaco, M!\n\n[Refrão]\nO M faz ma, me, mi, mo, mu!\nMa, me, mi, mo, mu!\nO M faz ma, me, mi, mo, mu,\nde macaco!\n\n[Final]\nOlha o Miro, o macaco!\nEle é a letra M!",
+  "letra_voz": "[Verso 1]\nOlha o Miro, o macaco!\nEle é a letra ême!\nême, ême, ême, de macaco,\nvem cantar com o Miro, vem!\n\n[Refrão]\nO ême faz ma, me, mi, mo, mu!\nMa, me, mi, mo, mu!\nO ême faz ma, me, mi, mo, mu,\nde macaco!\n\n[Verso 2]\nMala, menina, minhoca,\nmesa e moto também!\nTudo isso começa com ême,\nême de Miro, de macaco, ême!\n\n[Refrão]\nO ême faz ma, me, mi, mo, mu!\nMa, me, mi, mo, mu!\nO ême faz ma, me, mi, mo, mu,\nde macaco!\n\n[Final]\nOlha o Miro, o macaco!\nEle é a letra ême!"
  },
  {
   "letra": "N",
   "arquivo": "musica_n",
   "duracao": 75,
+  "cantor": "feminina",
   "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha o Nino, o narval!\nEle é a letra N!\nN, N, N, de narval,\nvem cantar com o Nino, vem!\n\n[Refrão]\nO N faz na, ne, ni, no, nu!\nNa, ne, ni, no, nu!\nO N faz na, ne, ni, no, nu,\nde narval!\n\n[Verso 2]\nNi-nho, na-vi-o,\nnu-vem e na-riz também!\nTudo isso começa com N,\nN de Nino, de narval, N!\n\n[Refrão]\nO N faz na, ne, ni, no, nu!\nNa, ne, ni, no, nu!\nO N faz na, ne, ni, no, nu,\nde narval!\n\n[Final]\nOlha o Nino, o narval!\nEle é a letra N!"
+  "letra_cancao": "[Verso 1]\nOlha o Nino, o narval!\nEle é a letra N!\nN, N, N, de narval,\nvem cantar com o Nino, vem!\n\n[Refrão]\nO N faz na, ne, ni, no, nu!\nNa, ne, ni, no, nu!\nO N faz na, ne, ni, no, nu,\nde narval!\n\n[Verso 2]\nNinho, navio,\nnuvem e nariz também!\nTudo isso começa com N,\nN de Nino, de narval, N!\n\n[Refrão]\nO N faz na, ne, ni, no, nu!\nNa, ne, ni, no, nu!\nO N faz na, ne, ni, no, nu,\nde narval!\n\n[Final]\nOlha o Nino, o narval!\nEle é a letra N!",
+  "letra_voz": "[Verso 1]\nOlha o Nino, o narvál!\nEle é a letra êne!\nêne, êne, êne, de narvál,\nvem cantar com o Nino, vem!\n\n[Refrão]\nO êne faz na, ne, ni, no, nu!\nNa, ne, ni, no, nu!\nO êne faz na, ne, ni, no, nu,\nde narvál!\n\n[Verso 2]\nNinho, navio,\nnuvem e nariz também!\nTudo isso começa com êne,\nêne de Nino, de narvál, êne!\n\n[Refrão]\nO êne faz na, ne, ni, no, nu!\nNa, ne, ni, no, nu!\nO êne faz na, ne, ni, no, nu,\nde narvál!\n\n[Final]\nOlha o Nino, o narvál!\nEle é a letra êne!"
  },
  {
   "letra": "O",
   "arquivo": "musica_o",
   "duracao": 75,
-  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha a Olívia, a ovelha!\nEla é a letra O!\nO, O, O, de ovelha,\nvem cantar com a Olívia, vem!\n\n[Refrão]\nA letra O faz ô, ô, ô!\nOi, ou, oi, ou!\nA letra O faz ô, ô, ô,\nde ovelha!\n\n[Verso 2]\nO-vo, o-lho\ne ô-ni-bus também!\nTudo isso começa com O,\nO de Olívia, de ovelha, O!\n\n[Refrão]\nA letra O faz ô, ô, ô!\nOi, ou, oi, ou!\nA letra O faz ô, ô, ô,\nde ovelha!\n\n[Final]\nOlha a Olívia, a ovelha!\nEla é a letra O!"
+  "cantor": "menino",
+  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one cheerful adult male singer with a light, bright, boyish, childlike high voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
+  "letra_cancao": "[Verso 1]\nOlha a Olívia, a ovelha!\nEla é a letra O!\nO, O, O, de ovelha,\nvem cantar com a Olívia, vem!\n\n[Refrão]\nA letra O faz ô, ô, ô!\nOi, ou, oi, ou!\nA letra O faz ô, ô, ô,\nde ovelha!\n\n[Verso 2]\nOvo, olho\ne ônibus também!\nTudo isso começa com O,\nO de Olívia, de ovelha, O!\n\n[Refrão]\nA letra O faz ô, ô, ô!\nOi, ou, oi, ou!\nA letra O faz ô, ô, ô,\nde ovelha!\n\n[Final]\nOlha a Olívia, a ovelha!\nEla é a letra O!",
+  "letra_voz": "[Verso 1]\nOlha a Olívia, a ovelha!\nEla é a letra ó!\nó, ó, ó, de ovelha,\nvem cantar com a Olívia, vem!\n\n[Refrão]\nA letra ó faz ô, ô, ô!\nOi, ou, oi, ou!\nA letra ó faz ô, ô, ô,\nde ovelha!\n\n[Verso 2]\nOvo, olho\ne ônibus também!\nTudo isso começa com ó,\nó de Olívia, de ovelha, ó!\n\n[Refrão]\nA letra ó faz ô, ô, ô!\nOi, ou, oi, ou!\nA letra ó faz ô, ô, ô,\nde ovelha!\n\n[Final]\nOlha a Olívia, a ovelha!\nEla é a letra ó!"
  },
  {
   "letra": "P",
   "arquivo": "musica_p",
   "duracao": 75,
+  "cantor": "feminina",
   "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha o Pepeu, o pato!\nEle é a letra P!\nP, P, P, de pato,\nvem cantar com o Pepeu, vem!\n\n[Refrão]\nO P faz pa, pe, pi, po, pu!\nPa, pe, pi, po, pu!\nO P faz pa, pe, pi, po, pu,\nde pato!\n\n[Verso 2]\nPi-pa, pi-po-ca, pa-ne-la,\npe-te-ca e por-co também!\nTudo isso começa com P,\nP de Pepeu, de pato, P!\n\n[Refrão]\nO P faz pa, pe, pi, po, pu!\nPa, pe, pi, po, pu!\nO P faz pa, pe, pi, po, pu,\nde pato!\n\n[Final]\nOlha o Pepeu, o pato!\nEle é a letra P!"
+  "letra_cancao": "[Verso 1]\nOlha o Pepeu, o pato!\nEle é a letra P!\nP, P, P, de pato,\nvem cantar com o Pepeu, vem!\n\n[Refrão]\nO P faz pa, pe, pi, po, pu!\nPa, pe, pi, po, pu!\nO P faz pa, pe, pi, po, pu,\nde pato!\n\n[Verso 2]\nPipa, pipoca, panela,\npeteca e porco também!\nTudo isso começa com P,\nP de Pepeu, de pato, P!\n\n[Refrão]\nO P faz pa, pe, pi, po, pu!\nPa, pe, pi, po, pu!\nO P faz pa, pe, pi, po, pu,\nde pato!\n\n[Final]\nOlha o Pepeu, o pato!\nEle é a letra P!",
+  "letra_voz": "[Verso 1]\nOlha o Pepeu, o pato!\nEle é a letra pê!\npê, pê, pê, de pato,\nvem cantar com o Pepeu, vem!\n\n[Refrão]\nO pê faz pa, pe, pi, po, pu!\nPa, pe, pi, po, pu!\nO pê faz pa, pe, pi, po, pu,\nde pato!\n\n[Verso 2]\nPipa, pipoca, panela,\npeteca e porco também!\nTudo isso começa com pê,\npê de Pepeu, de pato, pê!\n\n[Refrão]\nO pê faz pa, pe, pi, po, pu!\nPa, pe, pi, po, pu!\nO pê faz pa, pe, pi, po, pu,\nde pato!\n\n[Final]\nOlha o Pepeu, o pato!\nEle é a letra pê!"
  },
  {
   "letra": "Q",
   "arquivo": "musica_q",
   "duracao": 75,
-  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha o Quico, o quati!\nEle é a letra Q!\nQ, Q, Q, de quati,\nvem cantar com o Quico, vem!\n\n[Refrão]\nO Q anda com o U: qua, que, qui!\nQua, que, qui!\nO Q anda com o U: qua, que, qui,\nde quati!\n\n[Verso 2]\nQuei-jo\ne qua-dro também!\nTudo isso começa com Q,\nQ de Quico, de quati, Q!\n\n[Refrão]\nO Q anda com o U: qua, que, qui!\nQua, que, qui!\nO Q anda com o U: qua, que, qui,\nde quati!\n\n[Final]\nOlha o Quico, o quati!\nEle é a letra Q!"
+  "cantor": "menino",
+  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one cheerful adult male singer with a light, bright, boyish, childlike high voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
+  "letra_cancao": "[Verso 1]\nOlha o Quico, o quati!\nEle é a letra Q!\nQ, Q, Q, de quati,\nvem cantar com o Quico, vem!\n\n[Refrão]\nO Q anda com o U: qua, que, qui!\nQua, que, qui!\nO Q anda com o U: qua, que, qui,\nde quati!\n\n[Verso 2]\nQueijo\ne quadro também!\nTudo isso começa com Q,\nQ de Quico, de quati, Q!\n\n[Refrão]\nO Q anda com o U: qua, que, qui!\nQua, que, qui!\nO Q anda com o U: qua, que, qui,\nde quati!\n\n[Final]\nOlha o Quico, o quati!\nEle é a letra Q!",
+  "letra_voz": "[Verso 1]\nOlha o Quico, o quatí!\nEle é a letra quê!\nquê, quê, quê, de quatí,\nvem cantar com o Quico, vem!\n\n[Refrão]\nO quê anda com o ú: qua, que, qui!\nQua, que, qui!\nO quê anda com o ú: qua, que, qui,\nde quatí!\n\n[Verso 2]\nQueijo\ne quadro também!\nTudo isso começa com quê,\nquê de Quico, de quatí, quê!\n\n[Refrão]\nO quê anda com o ú: qua, que, qui!\nQua, que, qui!\nO quê anda com o ú: qua, que, qui,\nde quatí!\n\n[Final]\nOlha o Quico, o quatí!\nEle é a letra quê!"
  },
  {
   "letra": "R",
   "arquivo": "musica_r",
   "duracao": 75,
+  "cantor": "feminina",
   "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha a Rita, a raposa!\nEla é a letra R!\nR, R, R, de raposa,\nvem cantar com a Rita, vem!\n\n[Refrão]\nO R faz ra, re, ri, ro, ru!\nRa, re, ri, ro, ru!\nO R faz ra, re, ri, ro, ru,\nde raposa!\n\n[Verso 2]\nRa-to, ro-sa,\nro-da e rei também!\nTudo isso começa com R,\nR de Rita, de raposa, R!\n\n[Refrão]\nO R faz ra, re, ri, ro, ru!\nRa, re, ri, ro, ru!\nO R faz ra, re, ri, ro, ru,\nde raposa!\n\n[Final]\nOlha a Rita, a raposa!\nEla é a letra R!"
+  "letra_cancao": "[Verso 1]\nOlha a Rita, a raposa!\nEla é a letra R!\nR, R, R, de raposa,\nvem cantar com a Rita, vem!\n\n[Refrão]\nO R faz ra, re, ri, ro, ru!\nRa, re, ri, ro, ru!\nO R faz ra, re, ri, ro, ru,\nde raposa!\n\n[Verso 2]\nRato, rosa,\nroda e rei também!\nTudo isso começa com R,\nR de Rita, de raposa, R!\n\n[Refrão]\nO R faz ra, re, ri, ro, ru!\nRa, re, ri, ro, ru!\nO R faz ra, re, ri, ro, ru,\nde raposa!\n\n[Final]\nOlha a Rita, a raposa!\nEla é a letra R!",
+  "letra_voz": "[Verso 1]\nOlha a Rita, a raposa!\nEla é a letra érrê!\nérrê, érrê, érrê, de raposa,\nvem cantar com a Rita, vem!\n\n[Refrão]\nO érrê faz ra, re, ri, ro, ru!\nRa, re, ri, ro, ru!\nO érrê faz ra, re, ri, ro, ru,\nde raposa!\n\n[Verso 2]\nRato, rosa,\nroda e rei também!\nTudo isso começa com érrê,\nérrê de Rita, de raposa, érrê!\n\n[Refrão]\nO érrê faz ra, re, ri, ro, ru!\nRa, re, ri, ro, ru!\nO érrê faz ra, re, ri, ro, ru,\nde raposa!\n\n[Final]\nOlha a Rita, a raposa!\nEla é a letra érrê!"
  },
  {
   "letra": "S",
   "arquivo": "musica_s",
   "duracao": 75,
-  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha o Sami, o sapo!\nEle é a letra S!\nS, S, S, de sapo,\nvem cantar com o Sami, vem!\n\n[Refrão]\nO S faz sa, se, si, so, su!\nSa, se, si, so, su!\nO S faz sa, se, si, so, su,\nde sapo!\n\n[Verso 2]\nSa-pa-to, sor-ve-te, sol,\nsai-a e su-co também!\nTudo isso começa com S,\nS de Sami, de sapo, S!\n\n[Refrão]\nO S faz sa, se, si, so, su!\nSa, se, si, so, su!\nO S faz sa, se, si, so, su,\nde sapo!\n\n[Final]\nOlha o Sami, o sapo!\nEle é a letra S!"
+  "cantor": "menino",
+  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one cheerful adult male singer with a light, bright, boyish, childlike high voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
+  "letra_cancao": "[Verso 1]\nOlha o Sami, o sapo!\nEle é a letra S!\nS, S, S, de sapo,\nvem cantar com o Sami, vem!\n\n[Refrão]\nO S faz sa, se, si, so, su!\nSa, se, si, so, su!\nO S faz sa, se, si, so, su,\nde sapo!\n\n[Verso 2]\nSapato, sorvete, sol,\nsaia e suco também!\nTudo isso começa com S,\nS de Sami, de sapo, S!\n\n[Refrão]\nO S faz sa, se, si, so, su!\nSa, se, si, so, su!\nO S faz sa, se, si, so, su,\nde sapo!\n\n[Final]\nOlha o Sami, o sapo!\nEle é a letra S!",
+  "letra_voz": "[Verso 1]\nOlha o Sami, o sapo!\nEle é a letra ésse!\nésse, ésse, ésse, de sapo,\nvem cantar com o Sami, vem!\n\n[Refrão]\nO ésse faz sa, se, si, so, su!\nSa, se, si, so, su!\nO ésse faz sa, se, si, so, su,\nde sapo!\n\n[Verso 2]\nSapato, sorvete, sol,\nsaia e suco também!\nTudo isso começa com ésse,\nésse de Sami, de sapo, ésse!\n\n[Refrão]\nO ésse faz sa, se, si, so, su!\nSa, se, si, so, su!\nO ésse faz sa, se, si, so, su,\nde sapo!\n\n[Final]\nOlha o Sami, o sapo!\nEle é a letra ésse!"
  },
  {
   "letra": "T",
   "arquivo": "musica_t",
   "duracao": 75,
+  "cantor": "feminina",
   "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha o Tito, o tatu!\nEle é a letra T!\nT, T, T, de tatu,\nvem cantar com o Tito, vem!\n\n[Refrão]\nO T faz ta, te, ti, to, tu!\nTa, te, ti, to, tu!\nO T faz ta, te, ti, to, tu,\nde tatu!\n\n[Verso 2]\nTo-ma-te, ta-pe-te,\nte-sou-ra e trem também!\nTudo isso começa com T,\nT de Tito, de tatu, T!\n\n[Refrão]\nO T faz ta, te, ti, to, tu!\nTa, te, ti, to, tu!\nO T faz ta, te, ti, to, tu,\nde tatu!\n\n[Final]\nOlha o Tito, o tatu!\nEle é a letra T!"
+  "letra_cancao": "[Verso 1]\nOlha o Tito, o tatu!\nEle é a letra T!\nT, T, T, de tatu,\nvem cantar com o Tito, vem!\n\n[Refrão]\nO T faz ta, te, ti, to, tu!\nTa, te, ti, to, tu!\nO T faz ta, te, ti, to, tu,\nde tatu!\n\n[Verso 2]\nTomate, tapete,\ntesoura e trem também!\nTudo isso começa com T,\nT de Tito, de tatu, T!\n\n[Refrão]\nO T faz ta, te, ti, to, tu!\nTa, te, ti, to, tu!\nO T faz ta, te, ti, to, tu,\nde tatu!\n\n[Final]\nOlha o Tito, o tatu!\nEle é a letra T!",
+  "letra_voz": "[Verso 1]\nOlha o Tito, o tatu!\nEle é a letra tê!\ntê, tê, tê, de tatu,\nvem cantar com o Tito, vem!\n\n[Refrão]\nO tê faz ta, te, ti, to, tu!\nTa, te, ti, to, tu!\nO tê faz ta, te, ti, to, tu,\nde tatu!\n\n[Verso 2]\nTomate, tapete,\ntesoura e trêm também!\nTudo isso começa com tê,\ntê de Tito, de tatu, tê!\n\n[Refrão]\nO tê faz ta, te, ti, to, tu!\nTa, te, ti, to, tu!\nO tê faz ta, te, ti, to, tu,\nde tatu!\n\n[Final]\nOlha o Tito, o tatu!\nEle é a letra tê!"
  },
  {
   "letra": "U",
   "arquivo": "musica_u",
   "duracao": 75,
-  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha o Uli, o urso!\nEle é a letra U!\nU, U, U, de urso,\nvem cantar com o Uli, vem!\n\n[Refrão]\nA letra U faz u, u, u!\nUi, ua, ui, ua!\nA letra U faz u, u, u,\nde urso!\n\n[Verso 2]\nU-va, u-nha\ne um-bi-go também!\nTudo isso começa com U,\nU de Uli, de urso, U!\n\n[Refrão]\nA letra U faz u, u, u!\nUi, ua, ui, ua!\nA letra U faz u, u, u,\nde urso!\n\n[Final]\nOlha o Uli, o urso!\nEle é a letra U!"
+  "cantor": "menino",
+  "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one cheerful adult male singer with a light, bright, boyish, childlike high voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
+  "letra_cancao": "[Verso 1]\nOlha o Uli, o urso!\nEle é a letra U!\nU, U, U, de urso,\nvem cantar com o Uli, vem!\n\n[Refrão]\nA letra U faz u, u, u!\nUi, ua, ui, ua!\nA letra U faz u, u, u,\nde urso!\n\n[Verso 2]\nUva, unha\ne umbigo também!\nTudo isso começa com U,\nU de Uli, de urso, U!\n\n[Refrão]\nA letra U faz u, u, u!\nUi, ua, ui, ua!\nA letra U faz u, u, u,\nde urso!\n\n[Final]\nOlha o Uli, o urso!\nEle é a letra U!",
+  "letra_voz": "[Verso 1]\nOlha o Uli, o urso!\nEle é a letra ú!\nú, ú, ú, de urso,\nvem cantar com o Uli, vem!\n\n[Refrão]\nA letra ú faz u, u, u!\nUi, ua, ui, ua!\nA letra ú faz u, u, u,\nde urso!\n\n[Verso 2]\nUva, unha\ne umbigo também!\nTudo isso começa com ú,\nú de Uli, de urso, ú!\n\n[Refrão]\nA letra ú faz u, u, u!\nUi, ua, ui, ua!\nA letra ú faz u, u, u,\nde urso!\n\n[Final]\nOlha o Uli, o urso!\nEle é a letra ú!"
  },
  {
   "letra": "V",
   "arquivo": "musica_v",
   "duracao": 75,
+  "cantor": "feminina",
   "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha a Valu, a vaca!\nEla é a letra V!\nV, V, V, de vaca,\nvem cantar com a Valu, vem!\n\n[Refrão]\nO V faz va, ve, vi, vo, vu!\nVa, ve, vi, vo, vu!\nO V faz va, ve, vi, vo, vu,\nde vaca!\n\n[Verso 2]\nVe-la, va-so\ne vi-o-lão também!\nTudo isso começa com V,\nV de Valu, de vaca, V!\n\n[Refrão]\nO V faz va, ve, vi, vo, vu!\nVa, ve, vi, vo, vu!\nO V faz va, ve, vi, vo, vu,\nde vaca!\n\n[Final]\nOlha a Valu, a vaca!\nEla é a letra V!"
+  "letra_cancao": "[Verso 1]\nOlha a Valu, a vaca!\nEla é a letra V!\nV, V, V, de vaca,\nvem cantar com a Valu, vem!\n\n[Refrão]\nO V faz va, ve, vi, vo, vu!\nVa, ve, vi, vo, vu!\nO V faz va, ve, vi, vo, vu,\nde vaca!\n\n[Verso 2]\nVela, vaso\ne violão também!\nTudo isso começa com V,\nV de Valu, de vaca, V!\n\n[Refrão]\nO V faz va, ve, vi, vo, vu!\nVa, ve, vi, vo, vu!\nO V faz va, ve, vi, vo, vu,\nde vaca!\n\n[Final]\nOlha a Valu, a vaca!\nEla é a letra V!",
+  "letra_voz": "[Verso 1]\nOlha a Valu, a vaca!\nEla é a letra vê!\nvê, vê, vê, de vaca,\nvem cantar com a Valu, vem!\n\n[Refrão]\nO vê faz va, ve, vi, vo, vu!\nVa, ve, vi, vo, vu!\nO vê faz va, ve, vi, vo, vu,\nde vaca!\n\n[Verso 2]\nVela, vaso\ne violão também!\nTudo isso começa com vê,\nvê de Valu, de vaca, vê!\n\n[Refrão]\nO vê faz va, ve, vi, vo, vu!\nVa, ve, vi, vo, vu!\nO vê faz va, ve, vi, vo, vu,\nde vaca!\n\n[Final]\nOlha a Valu, a vaca!\nEla é a letra vê!"
  },
  {
   "letra": "W",
   "arquivo": "musica_w",
   "duracao": 35,
-  "prompt": "Short gentle acoustic children's jingle in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat. Ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume, no drums, no sudden sounds, soft ending.",
-  "letra_cancao": "[Verso]\nOlha o Wil, o wombat!\nEle é a letra W!\nO W veio de longe\ne faz u, de wombat!\n\n[Refrão]\nWom-bat, wom-bat,\nW, W, W!\n\n[Final]\nOlha o Wil, o wombat!\nEle é a letra W!"
+  "cantor": "menino",
+  "prompt": "Short gentle acoustic children's jingle in Brazilian Portuguese, sung by one cheerful adult male singer with a light, bright, boyish, childlike high voice with very clear diction, one syllable per beat. Ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume, no drums, no sudden sounds, soft ending.",
+  "letra_cancao": "[Verso]\nOlha o Wil, o wombat!\nEle é a letra W!\nO W veio de longe\ne faz u, de wombat!\n\n[Refrão]\nWombat, wombat,\nW, W, W!\n\n[Final]\nOlha o Wil, o wombat!\nEle é a letra W!",
+  "letra_voz": "[Verso]\nOlha o Wil, o wombat!\nEle é a letra dáblio!\nO dáblio veio de longe\ne faz u, de wombat!\n\n[Refrão]\nWombat, wombat,\ndáblio, dáblio, dáblio!\n\n[Final]\nOlha o Wil, o wombat!\nEle é a letra dáblio!"
  },
  {
   "letra": "X",
   "arquivo": "musica_x",
   "duracao": 75,
+  "cantor": "feminina",
   "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha o Xuxu, o xexéu!\nEle é a letra X!\nX, X, X, de xexéu,\nvem cantar com o Xuxu, vem!\n\n[Refrão]\nO X faz xa, xe, xi, xo, xu!\nXa, xe, xi, xo, xu!\nO X faz xa, xe, xi, xo, xu,\nde xexéu!\n\n[Verso 2]\nXí-ca-ra\ne xam-pu também!\nTudo isso começa com X,\nX de Xuxu, de xexéu, X!\n\n[Refrão]\nO X faz xa, xe, xi, xo, xu!\nXa, xe, xi, xo, xu!\nO X faz xa, xe, xi, xo, xu,\nde xexéu!\n\n[Final]\nOlha o Xuxu, o xexéu!\nEle é a letra X!"
+  "letra_cancao": "[Verso 1]\nOlha o Xuxu, o xexéu!\nEle é a letra X!\nX, X, X, de xexéu,\nvem cantar com o Xuxu, vem!\n\n[Refrão]\nO X faz xa, xe, xi, xo, xu!\nXa, xe, xi, xo, xu!\nO X faz xa, xe, xi, xo, xu,\nde xexéu!\n\n[Verso 2]\nXícara\ne xampu também!\nTudo isso começa com X,\nX de Xuxu, de xexéu, X!\n\n[Refrão]\nO X faz xa, xe, xi, xo, xu!\nXa, xe, xi, xo, xu!\nO X faz xa, xe, xi, xo, xu,\nde xexéu!\n\n[Final]\nOlha o Xuxu, o xexéu!\nEle é a letra X!",
+  "letra_voz": "[Verso 1]\nOlha o Xuxu, o xexéu!\nEle é a letra xis!\nxis, xis, xis, de xexéu,\nvem cantar com o Xuxu, vem!\n\n[Refrão]\nO xis faz xa, xe, xi, xo, xu!\nXa, xe, xi, xo, xu!\nO xis faz xa, xe, xi, xo, xu,\nde xexéu!\n\n[Verso 2]\nXícara\ne xampu também!\nTudo isso começa com xis,\nxis de Xuxu, de xexéu, xis!\n\n[Refrão]\nO xis faz xa, xe, xi, xo, xu!\nXa, xe, xi, xo, xu!\nO xis faz xa, xe, xi, xo, xu,\nde xexéu!\n\n[Final]\nOlha o Xuxu, o xexéu!\nEle é a letra xis!"
  },
  {
   "letra": "Y",
   "arquivo": "musica_y",
   "duracao": 35,
-  "prompt": "Short gentle acoustic children's jingle in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat. Ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume, no drums, no sudden sounds, soft ending.",
-  "letra_cancao": "[Verso]\nOlha a Yuki, a yak!\nEla é a letra Y!\nO Y veio de longe\ne faz i, de yak!\n\n[Refrão]\nYak, yak, yak,\nY, Y, Y!\n\n[Final]\nOlha a Yuki, a yak!\nEla é a letra Y!"
+  "cantor": "menino",
+  "prompt": "Short gentle acoustic children's jingle in Brazilian Portuguese, sung by one cheerful adult male singer with a light, bright, boyish, childlike high voice with very clear diction, one syllable per beat. Ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume, no drums, no sudden sounds, soft ending.",
+  "letra_cancao": "[Verso]\nOlha a Yuki, a yak!\nEla é a letra Y!\nO Y veio de longe\ne faz i, de yak!\n\n[Refrão]\nYak, yak, yak,\nY, Y, Y!\n\n[Final]\nOlha a Yuki, a yak!\nEla é a letra Y!",
+  "letra_voz": "[Verso]\nOlha a Yuki, a yak!\nEla é a letra ipsôlom!\nO ipsôlom veio de longe\ne faz i, de yak!\n\n[Refrão]\nYak, yak, yak,\nipsôlom, ipsôlom, ipsôlom!\n\n[Final]\nOlha a Yuki, a yak!\nEla é a letra ipsôlom!"
  },
  {
   "letra": "Z",
   "arquivo": "musica_z",
   "duracao": 75,
+  "cantor": "feminina",
   "prompt": "Gentle acoustic children's song in Brazilian Portuguese, sung by one warm, clear, friendly young female voice with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.",
-  "letra_cancao": "[Verso 1]\nOlha a Zazá, a zebra!\nEla é a letra Z!\nZ, Z, Z, de zebra,\nvem cantar com a Zazá, vem!\n\n[Refrão]\nO Z faz za, ze, zi, zo, zu!\nZa, ze, zi, zo, zu!\nO Z faz za, ze, zi, zo, zu,\nde zebra!\n\n[Verso 2]\nZí-per\ne ze-bra também!\nTudo isso começa com Z,\nZ de Zazá, de zebra, Z!\n\n[Refrão]\nO Z faz za, ze, zi, zo, zu!\nZa, ze, zi, zo, zu!\nO Z faz za, ze, zi, zo, zu,\nde zebra!\n\n[Final]\nOlha a Zazá, a zebra!\nEla é a letra Z!"
+  "letra_cancao": "[Verso 1]\nOlha a Zazá, a zebra!\nEla é a letra Z!\nZ, Z, Z, de zebra,\nvem cantar com a Zazá, vem!\n\n[Refrão]\nO Z faz za, ze, zi, zo, zu!\nZa, ze, zi, zo, zu!\nO Z faz za, ze, zi, zo, zu,\nde zebra!\n\n[Verso 2]\nZíper\ne zebra também!\nTudo isso começa com Z,\nZ de Zazá, de zebra, Z!\n\n[Refrão]\nO Z faz za, ze, zi, zo, zu!\nZa, ze, zi, zo, zu!\nO Z faz za, ze, zi, zo, zu,\nde zebra!\n\n[Final]\nOlha a Zazá, a zebra!\nEla é a letra Z!",
+  "letra_voz": "[Verso 1]\nOlha a Zazá, a zebra!\nEla é a letra zê!\nzê, zê, zê, de zebra,\nvem cantar com a Zazá, vem!\n\n[Refrão]\nO zê faz za, ze, zi, zo, zu!\nZa, ze, zi, zo, zu!\nO zê faz za, ze, zi, zo, zu,\nde zebra!\n\n[Verso 2]\nZíper\ne zebra também!\nTudo isso começa com zê,\nzê de Zazá, de zebra, zê!\n\n[Refrão]\nO zê faz za, ze, zi, zo, zu!\nZa, ze, zi, zo, zu!\nO zê faz za, ze, zi, zo, zu,\nde zebra!\n\n[Final]\nOlha a Zazá, a zebra!\nEla é a letra zê!"
  }
 ]
