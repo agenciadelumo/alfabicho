@@ -23,7 +23,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DADOS = os.path.join(RAIZ, "Assets", "_Project", "Resources", "Data")
 
 sys.path.insert(0, os.path.join(RAIZ, "Tools"))
-from gerar_lista_voz import NOMES_LETRAS, VOZ_PALAVRA  # noqa: E402  (grafias aprovadas na revisão da voz)
+from gerar_lista_voz import NOMES_LETRAS, VOZ_PALAVRA, tonica_isolada  # noqa: E402  (grafias aprovadas na revisão da voz)
 
 # Quem canta (pedido da Delumo, 24/12/2026): alterna a voz feminina do piloto com uma voz masculina
 # de adulto com timbre de menino. A canção segue na 3ª pessoa: quem canta não é o bicho.
@@ -32,13 +32,39 @@ CANTORES = {
     "menino": "one cheerful adult male singer with a light, bright, boyish, childlike high voice",
 }
 
-PROMPT = ("Gentle acoustic children's song in Brazilian Portuguese, sung by {cantor} "
-          "with very clear diction, one syllable per beat and the stressed syllable on the strong "
-          "beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady "
-          "volume all the way through, no drums, no sudden sounds, soft gentle ending.")
-PROMPT_JINGLE = ("Short gentle acoustic children's jingle in Brazilian Portuguese, sung by {cantor} "
-                 "with very clear diction, one syllable per beat. Ukulele, soft shaker and "
-                 "glockenspiel, about 92 BPM, calm and cheerful, steady volume, no drums, no sudden sounds, soft ending.")
+# Um arranjo por letra (pedido da Delumo, 24/12/2026: com a mesma base, as 26 ficavam iguais).
+# Só ritmo, instrumentos e andamento; o clima calmo e o volume estável valem para todas.
+ARRANJOS = {
+    "A": "Light baiao, accordion, triangle, soft zabumba, 100 BPM, major key",
+    "B": "Rocking sea-lullaby waltz in 3/4, harp, celesta, warm strings, 88 BPM",
+    "C": "Bouncy country hoedown, banjo, fiddle, upright bass, hand claps, 108 BPM",
+    "D": "Playful stomping march, tuba, bassoon, clarinet, wood block, 96 BPM",
+    "E": "Slow swaying reggae, offbeat guitar, round bass, melodica, 80 BPM",
+    "F": "Sunny surf pop, clean twangy guitar, hand claps, light organ, 112 BPM",
+    "G": "Sneaky swing jazz, walking double bass, brushes, vibraphone, muted trumpet, 100 BPM",
+    "H": "Soft bossa nova, nylon guitar, brushed percussion, flute, 84 BPM",
+    "I": "Island calypso, steel pan, marimba, congas, 104 BPM",
+    "J": "Funky jungle groove, bongos, slinky bass, wah guitar, kalimba, 98 BPM",
+    "K": "Light highland folk reel, tin whistle, bodhran, acoustic guitar, 108 BPM",
+    "L": "Warm african-style choir groove, kalimba, djembe, balafon, 96 BPM",
+    "M": "Cheerful samba, cavaquinho, pandeiro, soft tamborim, 104 BPM",
+    "N": "Sparkling winter music-box pop, celesta, bells, soft synth pads, 90 BPM",
+    "O": "Cosy pastoral folk, recorder, mandolin, acoustic guitar, 86 BPM",
+    "P": "Old-time carnival marchinha, clarinet, trombone, tuba, snare with brushes, 108 BPM",
+    "Q": "Lively xote, accordion, triangle, fiddle, 92 BPM",
+    "R": "Acoustic string swing jazz, crisp rhythm guitars, violin, 110 BPM",
+    "S": "Hopping ska, offbeat piano, short soft brass, round bass, 112 BPM",
+    "T": "Ciranda circle dance, hand drum, ganza shaker, viola caipira, 90 BPM",
+    "U": "Gentle doo-wop, finger snaps, piano triplets, humming backing voices, 82 BPM",
+    "V": "Brazilian countryside moda, viola caipira duet, accordion, 88 BPM",
+    "W": "Easygoing campfire folk, harmonica, acoustic guitar, foot taps, 96 BPM",
+    "X": "Playful 8-bit chiptune pop, soft synth bleeps, light electronic beat, 108 BPM",
+    "Y": "Calm mountain folk, bamboo flute, plucked dulcimer, soft bells, 84 BPM",
+    "Z": "Bright pop-rock for kids, clean electric guitar, tambourine, light drums, 106 BPM",
+}
+PROMPT = ("{arranjo}. {tipo} in Brazilian Portuguese, sung by {cantor} with very clear diction, one syllable per "
+          "beat, stressed syllable on the strong beat. Catchy original melody, vocals clearly in front, cheerful "
+          "and gentle, steady volume, no sudden sounds, soft ending.")
 
 VOGAIS = {  # como a vogal é cantada (igual ao som da letra no jogo)
     "A": "a, a, a", "E": "é, é, é", "I": "i, i, i", "O": "ô, ô, ô", "U": "u, u, u",
@@ -58,9 +84,14 @@ def carregar():
     return letras, {p["id"]: p for p in pal}
 
 
+# Só para o canto: na 1ª rodada a transcrição ouviu "iaia", "ixolom", "vombat" e "ioyo".
+NOME_CANTADO = {"J": "jota", "Y": "ípsilon"}
+CANTO_PALAVRA = {"quati": "quatí", "narval": "narvál", "wombat": "uómbat", "ioiô": "iôiô"}
+
+
 def para_cantar(texto, L):
     """Letra que vai para o gerador: nome da letra por extenso e grafias aprovadas na revisão da voz."""
-    nome = NOMES_LETRAS[L].lower()
+    nome = NOME_CANTADO.get(L, NOMES_LETRAS[L].lower())
     linhas = []
     for t in texto.split("\n"):
         if not t.startswith("["):
@@ -69,8 +100,12 @@ def para_cantar(texto, L):
             t = t.replace("com o U:", "com o ú:")
             if L == "H":
                 t = re.sub("ha, he, hi, ho, hu", "á, ê, í, ó, ú", t, flags=re.I)
-            for a, b in {**VOZ_PALAVRA, "quati": "quatí", "narval": "narvál"}.items():
-                t = re.sub(rf"\b{a}\b", b, t)
+            for a, b in {**VOZ_PALAVRA, **CANTO_PALAVRA}.items():
+                t = re.sub(rf"\b{a}\b", b, t, flags=re.I)
+            # família de sílabas com acento, como na voz aprovada do jogo: "dá, dê, dí, dô, dú"
+            if L not in VOGAIS and L != "H":
+                t = re.sub(r"(?:(?<=faz )|(?<=ú: )|^)[a-zç]{2,3}(?:, [a-zç]{2,3})+(?=[!,]?$)",
+                           lambda m: ", ".join(tonica_isolada(x) for x in m.group(0).split(", ")), t, flags=re.I)
             t = t[:1].upper() + t[1:] if t[:1] and linhas and linhas[-1].startswith("[") else t
         linhas.append(t)
     return "\n".join(linhas)
@@ -148,7 +183,7 @@ def main():
               "**É rascunho:** uma pessoa da Delumo revisa, ajusta e assina cada letra antes de gerar "
               "(autoria humana, Lei 9.610/98, art. 11). Cantadas por um narrador ou narradora, sempre na 3ª pessoa "
               "(só a Pipoca fala). Modelo: ElevenLabs Music v2.5, `lyrics_type: custom`.\n")
-    md.append(f"Estilo (igual para todas): {PROMPT.format(cantor='<cantor>')}\n\n"
+    md.append(f"Estilo (o arranjo muda a cada letra): {PROMPT.format(arranjo='<arranjo>', tipo='<tipo>', cantor='<cantor>')}\n\n"
               f"Cantor, alternando a cada letra: {CANTORES}. O texto enviado ao gerador (`letra_voz` no JSON) "
               "traz o nome da letra por extenso.\n")
     md.append("Pontos para a revisão humana: no C, o \"ca, co, cu\" é o mesmo do jogo, mas a linha que repetia a "
@@ -158,13 +193,14 @@ def main():
     for i, l in enumerate(sorted(letras, key=lambda x: x["letra"])):
         texto, dur = letra_musica(l, pal)
         cantor = "menino" if i % 2 == 0 else "feminina"
-        base = PROMPT_JINGLE if dur < 60 else PROMPT
+        tipo = "Short children's jingle" if dur < 60 else "Children's song"
+        prompt = PROMPT.format(arranjo=ARRANJOS[l["letra"]], tipo=tipo, cantor=CANTORES[cantor])
         saida.append({
             "letra": l["letra"], "arquivo": f"musica_{l['letra'].lower()}",
-            "duracao": dur, "cantor": cantor, "prompt": base.format(cantor=CANTORES[cantor]),
+            "duracao": dur, "cantor": cantor, "prompt": prompt,
             "letra_cancao": texto, "letra_voz": para_cantar(texto, l["letra"]),
         })
-        md.append(f"## {l['letra']}: {l['nome']} ({dur} s, voz {cantor})\n\n```\n{texto}\n```\n")
+        md.append(f"## {l['letra']}: {l['nome']} ({dur} s, voz {cantor})\n\nArranjo: {ARRANJOS[l['letra']]}.\n\n```\n{texto}\n```\n")
     json.dump(saida, open(os.path.join(RAIZ, "Tools", "musicas", "letras_musicas.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     open(os.path.join(RAIZ, "Docs", "Musicas_das_letras.md"), "w", encoding="utf-8").write("\n".join(md))

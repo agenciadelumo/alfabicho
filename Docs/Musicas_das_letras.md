@@ -2,13 +2,15 @@
 
 Gerado por `Tools/musicas/gerar_letras_musicas.py` a partir do banco de palavras do jogo. **É rascunho:** uma pessoa da Delumo revisa, ajusta e assina cada letra antes de gerar (autoria humana, Lei 9.610/98, art. 11). Cantadas por um narrador ou narradora, sempre na 3ª pessoa (só a Pipoca fala). Modelo: ElevenLabs Music v2.5, `lyrics_type: custom`.
 
-Estilo (igual para todas): Gentle acoustic children's song in Brazilian Portuguese, sung by <cantor> with very clear diction, one syllable per beat and the stressed syllable on the strong beat. Acoustic guitar, ukulele, soft shaker and glockenspiel, about 92 BPM, calm and cheerful, steady volume all the way through, no drums, no sudden sounds, soft gentle ending.
+Estilo (o arranjo muda a cada letra): <arranjo>. <tipo> in Brazilian Portuguese, sung by <cantor> with very clear diction, one syllable per beat, stressed syllable on the strong beat. Catchy original melody, vocals clearly in front, cheerful and gentle, steady volume, no sudden sounds, soft ending.
 
 Cantor, alternando a cada letra: {'feminina': 'one warm, clear, friendly young female voice', 'menino': 'one cheerful adult male singer with a light, bright, boyish, childlike high voice'}. O texto enviado ao gerador (`letra_voz` no JSON) traz o nome da letra por extenso.
 
 Pontos para a revisão humana: no C, o "ca, co, cu" é o mesmo do jogo, mas a linha que repetia a família sozinha virou palavras; no H, a cantora não pode aspirar o "ha" (o H é mudo); no K, W e Y, o nome da letra repetido ("cá", "dáblio", "ípsilon"); e o "B, B, B, de baleia" (nome da letra em série) apontado na PROPOSTA_v2.
 
 ## A: Aninha (75 s, voz menino)
+
+Arranjo: Light baiao, accordion, triangle, soft zabumba, 100 BPM, major key.
 
 ```
 [Verso 1]
@@ -42,6 +44,8 @@ Ela é a letra A!
 
 ## B: Bia (75 s, voz feminina)
 
+Arranjo: Rocking sea-lullaby waltz in 3/4, harp, celesta, warm strings, 88 BPM.
+
 ```
 [Verso 1]
 Olha a Bia, a baleia!
@@ -73,6 +77,8 @@ Ela é a letra B!
 ```
 
 ## C: Cacá (75 s, voz menino)
+
+Arranjo: Bouncy country hoedown, banjo, fiddle, upright bass, hand claps, 108 BPM.
 
 ```
 [Verso 1]
@@ -106,6 +112,8 @@ Ele é a letra C!
 
 ## D: Dino (75 s, voz feminina)
 
+Arranjo: Playful stomping march, tuba, bassoon, clarinet, wood block, 96 BPM.
+
 ```
 [Verso 1]
 Olha o Dino, o dinossauro!
@@ -137,6 +145,8 @@ Ele é a letra D!
 ```
 
 ## E: Edu (75 s, voz menino)
+
+Arranjo: Slow swaying reggae, offbeat guitar, round bass, melodica, 80 BPM.
 
 ```
 [Verso 1]
@@ -170,6 +180,8 @@ Ele é a letra E!
 
 ## F: Fifi (75 s, voz feminina)
 
+Arranjo: Sunny surf pop, clean twangy guitar, hand claps, light organ, 112 BPM.
+
 ```
 [Verso 1]
 Olha a Fifi, a foca!
@@ -201,6 +213,8 @@ Ela é a letra F!
 ```
 
 ## G: Gugu (75 s, voz menino)
+
+Arranjo: Sneaky swing jazz, walking double bass, brushes, vibraphone, muted trumpet, 100 BPM.
 
 ```
 [Verso 1]
@@ -234,6 +248,8 @@ Ele é a letra G!
 
 ## H: Hugo (75 s, voz feminina)
 
+Arranjo: Soft bossa nova, nylon guitar, brushed percussion, flute, 84 BPM.
+
 ```
 [Verso 1]
 Olha o Hugo, o hipopótamo!
@@ -265,6 +281,8 @@ Ele é a letra H!
 ```
 
 ## I: Iara (75 s, voz menino)
+
+Arranjo: Island calypso, steel pan, marimba, congas, 104 BPM.
 
 ```
 [Verso 1]
@@ -298,6 +316,8 @@ Ela é a letra I!
 
 ## J: Juca (75 s, voz feminina)
 
+Arranjo: Funky jungle groove, bongos, slinky bass, wah guitar, kalimba, 98 BPM.
+
 ```
 [Verso 1]
 Olha o Juca, o jacaré!
@@ -330,6 +350,8 @@ Ele é a letra J!
 
 ## K: Kiko (35 s, voz menino)
 
+Arranjo: Light highland folk reel, tin whistle, bodhran, acoustic guitar, 108 BPM.
+
 ```
 [Verso]
 Olha o Kiko, o kiwi!
@@ -347,6 +369,8 @@ Ele é a letra K!
 ```
 
 ## L: Léo (75 s, voz feminina)
+
+Arranjo: Warm african-style choir groove, kalimba, djembe, balafon, 96 BPM.
 
 ```
 [Verso 1]
@@ -380,6 +404,8 @@ Ele é a letra L!
 
 ## M: Miro (75 s, voz menino)
 
+Arranjo: Cheerful samba, cavaquinho, pandeiro, soft tamborim, 104 BPM.
+
 ```
 [Verso 1]
 Olha o Miro, o macaco!
@@ -411,6 +437,8 @@ Ele é a letra M!
 ```
 
 ## N: Nino (75 s, voz feminina)
+
+Arranjo: Sparkling winter music-box pop, celesta, bells, soft synth pads, 90 BPM.
 
 ```
 [Verso 1]
@@ -444,6 +472,8 @@ Ele é a letra N!
 
 ## O: Olívia (75 s, voz menino)
 
+Arranjo: Cosy pastoral folk, recorder, mandolin, acoustic guitar, 86 BPM.
+
 ```
 [Verso 1]
 Olha a Olívia, a ovelha!
@@ -475,6 +505,8 @@ Ela é a letra O!
 ```
 
 ## P: Pepeu (75 s, voz feminina)
+
+Arranjo: Old-time carnival marchinha, clarinet, trombone, tuba, snare with brushes, 108 BPM.
 
 ```
 [Verso 1]
@@ -508,6 +540,8 @@ Ele é a letra P!
 
 ## Q: Quico (75 s, voz menino)
 
+Arranjo: Lively xote, accordion, triangle, fiddle, 92 BPM.
+
 ```
 [Verso 1]
 Olha o Quico, o quati!
@@ -539,6 +573,8 @@ Ele é a letra Q!
 ```
 
 ## R: Rita (75 s, voz feminina)
+
+Arranjo: Acoustic string swing jazz, crisp rhythm guitars, violin, 110 BPM.
 
 ```
 [Verso 1]
@@ -572,6 +608,8 @@ Ela é a letra R!
 
 ## S: Sami (75 s, voz menino)
 
+Arranjo: Hopping ska, offbeat piano, short soft brass, round bass, 112 BPM.
+
 ```
 [Verso 1]
 Olha o Sami, o sapo!
@@ -603,6 +641,8 @@ Ele é a letra S!
 ```
 
 ## T: Tito (75 s, voz feminina)
+
+Arranjo: Ciranda circle dance, hand drum, ganza shaker, viola caipira, 90 BPM.
 
 ```
 [Verso 1]
@@ -636,6 +676,8 @@ Ele é a letra T!
 
 ## U: Uli (75 s, voz menino)
 
+Arranjo: Gentle doo-wop, finger snaps, piano triplets, humming backing voices, 82 BPM.
+
 ```
 [Verso 1]
 Olha o Uli, o urso!
@@ -667,6 +709,8 @@ Ele é a letra U!
 ```
 
 ## V: Valu (75 s, voz feminina)
+
+Arranjo: Brazilian countryside moda, viola caipira duet, accordion, 88 BPM.
 
 ```
 [Verso 1]
@@ -700,6 +744,8 @@ Ela é a letra V!
 
 ## W: Wil (35 s, voz menino)
 
+Arranjo: Easygoing campfire folk, harmonica, acoustic guitar, foot taps, 96 BPM.
+
 ```
 [Verso]
 Olha o Wil, o wombat!
@@ -717,6 +763,8 @@ Ele é a letra W!
 ```
 
 ## X: Xuxu (75 s, voz feminina)
+
+Arranjo: Playful 8-bit chiptune pop, soft synth bleeps, light electronic beat, 108 BPM.
 
 ```
 [Verso 1]
@@ -750,6 +798,8 @@ Ele é a letra X!
 
 ## Y: Yuki (35 s, voz menino)
 
+Arranjo: Calm mountain folk, bamboo flute, plucked dulcimer, soft bells, 84 BPM.
+
 ```
 [Verso]
 Olha a Yuki, a yak!
@@ -767,6 +817,8 @@ Ela é a letra Y!
 ```
 
 ## Z: Zazá (75 s, voz feminina)
+
+Arranjo: Bright pop-rock for kids, clean electric guitar, tambourine, light drums, 106 BPM.
 
 ```
 [Verso 1]
