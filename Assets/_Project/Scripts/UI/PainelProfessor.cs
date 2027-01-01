@@ -109,7 +109,7 @@ namespace JogoDasSilabas
                 var b = UIKit.Botao(tela, nome, tam, Cores.Creme, acao, rotulo);
                 ((RectTransform)b.transform).Posicionar(new Vector2(1f, 1f), tam, new Vector2(-230 - Interprete.Reserva, -36 - linha * 62));
             }
-            Por(0, "CriarExemplos", faltaramExemplos > 0 ? $"Não couberam {faltaramExemplos}: o limite é 6 crianças" : "Teste: criar perfis de exemplo", () =>
+            Por(0, "CriarExemplos", faltaramExemplos > 0 && Perfis.Lista().Count >= Perfis.Maximo ? $"Não couberam {faltaramExemplos}: o limite é 6 crianças" : "Teste: criar perfis de exemplo", () =>
             {
                 PerfisDeExemplo.Criar();
                 faltaramExemplos = PerfisDeExemplo.Faltam;

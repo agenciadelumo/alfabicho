@@ -186,7 +186,8 @@ namespace JogoDasSilabas
         {
             while (Som.I.Falando) yield return null;
             if (resolvido || ocupado) yield break; // já acertou: não corta a comemoração
-            yield return Som.I.FalarEEsperar(p.audio, p.texto);
+            // só a voz: o sinal de "tente de novo" é bem mais comprido que a fala e continua até o fim
+            yield return Som.I.FalarEEsperar(p.audio, p.texto, sinalizar: false);
             if (!dica || resolvido || ocupado) yield break;
             int i = figuras.FindIndex(x => x.name == "Figura_" + atual.palavra.id);
             if (i >= 0) Anim.Pulsar(figuras[i], 0.08f, 6f);

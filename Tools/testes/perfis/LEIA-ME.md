@@ -11,7 +11,7 @@ inventado, nunca de criança real.
 ## Como copiar um perfil
 
 **No Editor do Unity:** o menu Alfabicho → Criar perfil de A a Z cria o perfil e escreve o texto dele no
-Console. Para outro perfil, o texto fica em `PlayerPrefs.GetString("crianca_" + id)`.
+Console. Só serve de exemplo perfil de versão anterior (`versaoTrilha` menor que a de hoje). Para outro perfil, o texto fica em `PlayerPrefs.GetString("crianca_" + id)`.
 
 **No navegador:** o jogo guarda os perfis no próprio navegador (IndexedDB). Com o jogo aberto, cole no
 console do navegador a linha abaixo e procure `crianca_` no texto que aparecer. Ela ainda não foi testada:

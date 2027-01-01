@@ -1206,8 +1206,10 @@ namespace JogoDasSilabas
             Perfis.Salvar();
             trilhaPasso = -1;
             int i = Dominio.IndiceTrilha(l);
-            // a primeira que falta depois desta; se não houver, antes desta (as letras podem ser feitas fora de ordem)
-            var proxima = Dominio.Trilha.Skip(i + 1).Concat(Dominio.Trilha.Take(i)).FirstOrDefault(x => !Dominio.TrilhaFeita(x));
+            // a primeira que falta depois desta; se não houver, antes desta (as letras podem ser feitas fora de ordem).
+            // Com "uma letra por aula", primeiro as que já estão abertas
+            var faltam = Dominio.Trilha.Skip(i + 1).Concat(Dominio.Trilha.Take(i)).Where(x => !Dominio.TrilhaFeita(x)).ToList();
+            var proxima = faltam.FirstOrDefault(Dominio.Liberada) ?? faltam.FirstOrDefault();
             bool fimDoAlfabeto = Dominio.Trilha.All(Dominio.TrilhaFeita);
             bool espera = proxima != null && !Dominio.Liberada(proxima);
             TrocarTela(tela =>

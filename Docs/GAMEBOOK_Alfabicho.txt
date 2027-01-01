@@ -59,7 +59,7 @@ CAPÍTULO 1 - FICHA TÉCNICA
   Voz             ElevenLabs Eleven v4, voz Nandinha (981 áudios)
   Arte            3D de pelúcia, Nano Banana 3 no ElevenLabs; 104 figuras de palavras, 8 cenários
   Libras          VLibras (avatar Guga), 231 vídeos de sinais
-  Código          13994 linhas de C#
+  Código          14012 linhas de C#
   Site            alfabicho.com.br (Vercel); jogo em alfabicho.com.br/jogar
   Repositório     github.com/agenciadelumo/alfabicho (branch main)
   Privacidade     Sem conta, sem anúncios, sem compras; dados só no aparelho (LGPD)

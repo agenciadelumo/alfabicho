@@ -318,7 +318,13 @@ namespace JogoDasSilabas
 
         public void OnPointerDown(PointerEventData e)
         {
-            if (dedo != Nenhum && e.pointerId != dedo) return;
+            if (dedo != Nenhum)
+            {
+                if (e.pointerId != dedo && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(dedo)) return;
+                // o arrasto se perdeu (o mouse mexeu junto com o dedo e tomou o lugar dele): a peça volta e vale o toque novo
+                dedo = Nenhum;
+                if (ativo) Voltar();
+            }
             arrastou = false;
             if (!Anim.Ocupado(rt, "mover") && !Anim.Ocupado(rt, "tremer")) repouso = rt.anchoredPosition;
         }
@@ -366,7 +372,12 @@ namespace JogoDasSilabas
             if (Orfa()) return;
             Anim.Escala(rt, Vector3.one, 0.12f);
             // o dedo só escorregou um pouquinho: valeu como toque
-            if (aoTocar != null && longe < rt.rect.width * rt.lossyScale.x * 0.25f) aoTocar(this);
+            if (aoTocar != null && longe < rt.rect.width * rt.lossyScale.x * 0.25f)
+            {
+                if (Time.unscaledTime - ultimoToque < 0.25f) { Voltar(); return; } // toque duplo vale um
+                ultimoToque = Time.unscaledTime;
+                aoTocar(this);
+            }
             else aoSoltar?.Invoke(this, e.position);
         }
 

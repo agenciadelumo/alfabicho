@@ -103,6 +103,7 @@ namespace JogoDasSilabas.Testes
                 var lei = Novo().Leitura(); ConferirLeitura(c, dia, lei, onde); c.Leitura(lei);
                 var dit = Novo().Ditado(); ConferirDitado(c, dia, dit, onde); c.Ditado(dit); c.ditadas.Add(dia);
                 if (c.Surda || c.Livre) c.Maos(dia);
+                if (c.Livre) Exigir(Novo().MaosSoletram(_ => true).All(r => r.palavra.Inicial == dia), "Mãos: mudou o jeito de antes", () => onde(""));
                 ConferirMemoria(dia, Novo().Memoria(4), onde);
                 var rol = Novo().Roleta(); ConferirSilabas(c, dia, rol.rodadas, "Roleta", onde, rol.fatias); c.Silabas(rol.rodadas);
                 var mon = Novo().Montar(); ConferirSilabas(c, dia, mon, "Monte", onde); c.Silabas(mon);
@@ -147,6 +148,7 @@ namespace JogoDasSilabas.Testes
                 if (r.palavrasErradas.Count < 3)
                     Exigir(r.palavrasErradas.All(p => Dados.Conteudo.Letra(r.letra).parecidasSom.IndexOf(p.Inicial) < 0), "Caça-som: letra parecida cedo demais", q);
                 if (i > 0 && dia != 'Y' && dia != 'W') Exigir(rs[i - 1].palavra != r.palavra, "Caça-som: mesma figura duas vezes seguidas", q);
+                if (i == 5) Exigir(c.P((c.Surda ? "forma:" : "som:") + r.letra) < 0.7f, "Caça-som: rodada a mais com letra que já está firme", q);
                 Exigir(!"HKWY".Contains(r.letra) || !r.revisao, "Caça-som: revisão de som com H, K, W ou Y", q);
             }
         }
@@ -206,7 +208,7 @@ namespace JogoDasSilabas.Testes
                 Exigir(r.palavrasErradas.Count == c.Opcoes(Motor.Palavra) - 1, "Leitura: número de opções", q);
                 if (r.palavrasErradas.Count == 1 && r.letra == dia)
                     Exigir(!Verdade.Letras(r.palavrasErradas[0].texto).Contains(dia), "Leitura: com 2 opções, a errada tem a letra do dia", q);
-                if (c.Livre && "HKQWXYZ".IndexOf(dia) < 0)
+                if (c.Livre)
                     Exigir(Verdade.Limpo(p.texto).ToUpperInvariant()[0] == dia || Verdade.Letras(p.texto).All(l => Vista(c, l, dia)), "Leitura: mudou o jeito de antes", q);
                 if (r.ajuda != Ajuda.Nenhuma || c.Livre) continue;
                 Exigir(p.grupo == 1 || (p.grupo <= 3 && c.Grupos23), "Leitura sem ajuda: grupo fechado", q);
@@ -215,7 +217,7 @@ namespace JogoDasSilabas.Testes
             }
             if ("HKWY".IndexOf(dia) < 0 && !c.Livre)
                 Exigir(rs.Take(3).All(r => Verdade.Letras(r.palavra.texto).Contains(dia)) || "ZX".IndexOf(dia) >= 0, "Leitura: 3 das 4 rodadas com a letra do dia", () => onde(string.Join(",", rs.Select(r => r.palavra.id))));
-            Exigir(rs.Select(r => r.palavra).Distinct().Count() == rs.Count, "Leitura: palavra repetida", () => onde(string.Join(",", rs.Select(r => r.palavra.id))));
+            Exigir(c.Livre || rs.Select(r => r.palavra).Distinct().Count() == rs.Count, "Leitura: palavra repetida", () => onde(string.Join(",", rs.Select(r => r.palavra.id))));
         }
 
         static void ConferirDitado(CriancaSimulada c, char dia, List<RodadaPlano> rs, Func<string, string> onde)
@@ -225,7 +227,7 @@ namespace JogoDasSilabas.Testes
             {
                 var p = r.palavra;
                 string q() => onde($"{r.degrau} {p.id} [{r.item}] {r.certa} contra {string.Join(",", r.erradas)}");
-                Exigir(!c.Livre || r.degrau == Degrau.Palavra, "Ditado: mudou o jeito de antes", q);
+                Exigir(!c.Livre || (r.degrau == Degrau.Palavra && ("EHKWZ".IndexOf(dia) >= 0 || p.Inicial == dia || Verdade.Letras(p.texto).All(l => Vista(c, l, dia)))), "Ditado: mudou o jeito de antes", q);
                 // primeira vez no Ditado desta letra: a vaga é no começo da palavra, se houver palavra curta que comece com ela
                 if (r == rs[0] && r.degrau == Degrau.Letra && dia != 'E' && !c.ditadas.Contains(dia)
                     && Dados.Conteudo.Palavras.Any(x => x.texto.Length <= 6 && Verdade.Limpo(x.texto).ToUpperInvariant()[0] == dia && !Verdade.Especial(x.silabas, 0) && x.texto[0] < 128))
@@ -271,12 +273,15 @@ namespace JogoDasSilabas.Testes
         static void ConferirSilabas(CriancaSimulada c, char dia, List<RodadaPlano> rs, string nome, Func<string, string> onde, List<string> fatias = null)
         {
             Exigir(rs.Count >= 2 && rs.Count <= 5, nome + ": de 2 a 5 rodadas", () => onde(rs.Count.ToString()));
+            if (c.Livre)
+                Exigir(rs.Count == 5 && ((dia == 'Y' && (nome == "Monte" || nome == "Complete")) || rs.Any(r => Verdade.Letras(r.palavra.texto).Contains(dia))),
+                    nome + ": mudou o jeito de antes", () => onde(string.Join(",", rs.Select(r => r.palavra.id))));
             for (int i = 0; i < rs.Count; i++)
             {
                 var r = rs[i];
                 string q() => onde($"{string.Join("-", r.palavra.silabas)} [{r.item}] contra {string.Join(",", r.erradas)} prontas {string.Join("", r.prontas.Select(x => x ? 1 : 0))} {r.ajuda}");
                 Exigir(r.certa == r.palavra.silabas[r.item] && !r.prontas[r.item], nome + ": a sílaba pedida", q);
-                Exigir(r.palavra.Quantas >= 2, nome + ": palavra de uma sílaba", q);
+                Exigir(r.palavra.Quantas >= 2 || (c.Livre && (nome == "Roleta" || nome == "Pega-sílaba")), nome + ": palavra de uma sílaba", q);
                 if (i > 0) Exigir(rs[i - 1].palavra != r.palavra, nome + ": mesma palavra duas vezes seguidas", q);
                 if (nome == "Complete" && r.conta) Exigir(r.palavra.silabas.Count(s => s == r.certa) == 1, nome + ": a sílaba pedida está escrita ao lado", q);
                 if (r.conta && c.Opcoes(Motor.Silaba) < 4) Exigir(!r.erradas.Any(x => Verdade.Vizinhas(x, r.certa)), nome + ": consoante vizinha cedo demais", q);

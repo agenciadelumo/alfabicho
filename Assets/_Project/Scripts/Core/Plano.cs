@@ -292,10 +292,10 @@ namespace JogoDasSilabas
             var usadas = new HashSet<Palavra>();
             if (Regra.Livre)
             {
-                // jeito de antes: lê 4 palavras, de preferência só com letras que ela já viu; se faltar, as que começam com a letra
-                foreach (var p in PorPreferencia(dados.Palavras.Where(p => p.Tem(dia) || Regra.Pronta(p)))
-                             .OrderBy(p => Regra.Pronta(p) ? (p.Tem(dia) ? 0 : 1) : p.Inicial == dia ? 2 : 3)
-                             .Concat(PorPreferencia(dados.Palavras.Where(p => !p.Tem(dia) && !Regra.Pronta(p)))).Take(total))
+                // jeito de antes: lê 4 palavras, de preferência só com letras que ela já viu; se faltar, as que começam com a
+                // letra, repetindo quando são poucas (o Y só tem YAK)
+                foreach (var p in Ciclo(PorPreferencia(dados.Palavras.Where(p => p.Inicial == dia || Regra.Pronta(p)))
+                             .OrderBy(p => Regra.Pronta(p) ? (p.Tem(dia) ? 0 : 1) : 2).Take(total).ToList(), total))
                 {
                     e.Usar(p.id);
                     res.Add(new RodadaPlano { letra = dia, palavra = p, ajuda = Ajuda.Nenhuma, palavrasErradas = PalavrasErradas(p, dia, e.Opcoes(Motor.Palavra) - 1) });
@@ -524,7 +524,7 @@ namespace JogoDasSilabas
         List<RodadaPlano> JogoDeSilabas(Modo modo)
         {
             var res = new List<RodadaPlano>();
-            foreach (var (p, i) in EscolherSilabas(false, modo == Modo.Completar))
+            foreach (var (p, i) in EscolherSilabas(false, modo == Modo.Completar, modo == Modo.PegaSilaba))
             {
                 var r = NovaRodada(p, i);
                 // as sílabas que a criança ainda não estudou já vêm no lugar (e as iguais andam juntas: CA-NE-CA)
@@ -580,16 +580,18 @@ namespace JogoDasSilabas
         /// <summary>
         /// 5 palavras com uma sílaba que pode ser pedida: 4 com a letra do dia e o resto de revisão.
         /// H, K, W e Y: 3 palavras (o H e o Y só de revisão). No jeito de antes, as da letra primeiro em todas.
-        /// <paramref name="umBuraco"/>: as outras sílabas ficam escritas na tela.
+        /// <paramref name="umBuraco"/>: as outras sílabas ficam escritas na tela. <paramref name="umaServe"/>: no jeito de
+        /// antes, a Roleta e o Pega-sílaba aceitam palavra de uma sílaba (YAK é a única do Y).
         /// </summary>
-        List<(Palavra p, int i)> EscolherSilabas(bool soPrimeira, bool umBuraco = false)
+        List<(Palavra p, int i)> EscolherSilabas(bool soPrimeira, bool umBuraco = false, bool umaServe = false)
         {
             int total = letra.perguntaPelaLetra && !Regra.Livre ? 3 : 5;
             int daLetra = Regra.Livre ? total : dia == 'H' || dia == 'Y' ? 0 : letra.visitante ? 1 : 4;
             var res = new List<(Palavra p, int i)>();
             var usadas = new HashSet<Palavra>();
             var sons = new HashSet<string>();
-            var todas = PorPreferencia(dados.Palavras.Where(p => p.Quantas >= 2)).ToList();
+            int minimo = umaServe && Regra.Livre ? 1 : 2;
+            var todas = PorPreferencia(dados.Palavras.Where(p => p.Quantas >= minimo)).ToList();
 
             void Colher(int ate, bool comALetra, bool repetirSom)
             {
@@ -691,7 +693,7 @@ namespace JogoDasSilabas
                 plano.rodadas.Add(r);
                 if (!plano.fatias.Contains(p.silabas[i])) plano.fatias.Add(p.silabas[i]);
             }
-            foreach (var (p, i) in EscolherSilabas(true)) Por(p, i, false);
+            foreach (var (p, i) in EscolherSilabas(true, umaServe: true)) Por(p, i, false);
             if (plano.rodadas.Count < 2) foreach (var (p, i) in SilabasComModelo(true, plano.rodadas)) Por(p, i, true);
             foreach (var s in Embaralhar(dados.SilabasSimples.Where(x => modelo ? x.Length == 2 : Regra.PodeMostrarComoErrada(x))))
                 if (plano.fatias.Count < 6 && plano.fatias.All(f => Texto.Som(f) != Texto.Som(s))) plano.fatias.Add(s);

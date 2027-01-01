@@ -73,8 +73,10 @@ namespace JogoDasSilabas
             var c = Novo("Teste A a Z", "Z");
             if (c == null) return null;
             foreach (var l in Dominio.Trilha) Feita(c, l, 0.95f);
-            c.vogais = 1;
             Ganhos(c, 26);
+            // como um perfil da versão anterior: é a conversão dele que se confere
+            c.avisoRegra = false;
+            c.versaoTrilha = 1;
             Perfis.Salvar(c);
             return c;
         }
