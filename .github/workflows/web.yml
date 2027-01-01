@@ -28,6 +28,7 @@ on:
       - 'site/**'
       - '.github/workflows/web.yml'
       - 'Tools/marcar_teste.py'
+      - 'Tools/testes/**'
   workflow_dispatch:
 
 # uma publicação por ramo de cada vez: o teste não derruba a publicação do jogo de verdade
@@ -45,8 +46,13 @@ env:
   VERCEL_PROJECT_ID: ${{ github.ref == 'refs/heads/main' && 'prj_HTuRoBHcpUa41caqwde8ZiSQXrti' || 'prj_9swlaB1Ey5zYV3WgcmnrA3X2uvKs' }}
 
 jobs:
+  # as regras do jogo, testadas sem Unity: se falhar, não compila nem publica
+  testes:
+    uses: ./.github/workflows/testes.yml
+
   web:
     name: Compilar WebGL e publicar
+    needs: testes
     runs-on: ubuntu-latest
     timeout-minutes: 150
     environment: ${{ github.ref == 'refs/heads/main' && 'producao' || 'teste' }}

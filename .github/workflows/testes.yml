@@ -1,0 +1,31 @@
+# Testa as regras do jogo sem abrir o Unity: uma criança de mentira percorre as 26 letras, e nenhuma
+# rodada pode cobrar o que ainda não foi ensinado. Leva uns 2 minutos.
+# Roda em todo ramo de trabalho e, na main e no teste, antes de compilar e publicar (web.yml).
+name: Testar as regras
+
+on:
+  push:
+    branches-ignore: [main, teste]
+    paths:
+      - 'Assets/_Project/Scripts/**'
+      - 'Assets/_Project/Resources/Data/**'
+      - 'Tools/testes/**'
+      - '.github/workflows/testes.yml'
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: As 26 letras
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet run --project Tools/testes -c Release -- tabela | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash

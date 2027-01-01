@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Teste do núcleo do jogo fora do Unity: dotnet run -c Release (com o caminho de Tools/testes).
+       LangVersion 9 para não aceitar o que o Unity recusa. Se alguém usar UnityEngine no núcleo, isto não compila. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>testes</AssemblyName>
+    <RootNamespace>JogoDasSilabas.Testes</RootNamespace>
+    <NoWarn>CS0649</NoWarn>
+    <Jogo>../../Assets/_Project/Scripts</Jogo>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="$(Jogo)/Data/Palavra.cs" />
+    <Compile Include="$(Jogo)/Data/Texto.cs" />
+    <Compile Include="$(Jogo)/Core/Tipos.cs" />
+    <Compile Include="$(Jogo)/Core/Motor.cs" />
+    <Compile Include="$(Jogo)/Core/Regra.cs" />
+    <Compile Include="$(Jogo)/Core/Plano.cs" />
+    <Compile Include="$(Jogo)/Core/Missao.cs" />
+  </ItemGroup>
+</Project>

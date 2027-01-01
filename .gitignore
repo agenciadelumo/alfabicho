@@ -21,3 +21,8 @@ __pycache__/
 Art/_Fontes/videos/
 Art/_Fontes/musicas/
 entrega/
+
+# teste automático do núcleo (sem Unity)
+!Tools/testes/testes.csproj
+Tools/testes/bin/
+Tools/testes/obj/
