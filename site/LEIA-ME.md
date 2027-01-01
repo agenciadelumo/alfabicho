@@ -19,6 +19,26 @@ que mexa em `Assets/`, `Packages/`, `ProjectSettings/` ou `site/`, o Actions:
 2. copia a compilação para `site/jogar/` (no lugar da página "em breve");
 3. publica `site/` em produção na Vercel (`alfabicho.com.br`).
 
+## Endereço de teste
+A versão de teste é para a Delumo e os professores experimentarem antes. Fica em outro projeto da Vercel
+(`alfabicho-teste`), sem login, com outro endereço (o final é `.vercel.app`).
+- `git push` no ramo `teste` compila e publica **só** no endereço de teste. `alfabicho.com.br` não muda.
+- Só o ramo `main` publica em `alfabicho.com.br`. "Run workflow" em qualquer outro ramo vai para o teste, e o passo
+  "Trava do endereço" para tudo se o projeto estiver errado.
+- `Tools/marcar_teste.py` põe o aviso "Versão de teste · código …" no pé das páginas (não recebe toque) e pede aos
+  buscadores para não mostrar o endereço.
+- O projeto de teste não tem banco, então o contador de visitas não aparece nem soma ali.
+- O progresso das crianças fica no aparelho, por endereço: o que se joga no teste não passa para o jogo de verdade.
+
+Recomendado, para a chave do jogo de verdade não servir em outro ramo (a Delumo faz; as chaves nunca vão por conversa):
+1. Na Vercel (vercel.com/account/tokens), criar duas chaves novas: uma para produção e uma para teste.
+2. No GitHub → Settings → Environments → `producao`: em *Deployment branches*, deixar só `main`; em
+   *Environment secrets*, criar `VERCEL_TOKEN` com a chave de produção.
+3. No ambiente `teste`, criar `VERCEL_TOKEN` com a chave de teste.
+4. Apagar o `VERCEL_TOKEN` antigo em Settings → Secrets and variables → Actions e, na Vercel, a chave antiga.
+
+Enquanto isso não for feito, os dois endereços usam a mesma chave do repositório, como antes.
+
 As publicações automáticas da Vercel pelo Git estão desligadas (`"git": {"deploymentEnabled": false}` no `vercel.json`),
 para um push não trocar o jogo pela página "em breve". Para publicar de novo sem mudar nada:
 GitHub → **Actions → Publicar site e jogo → Run workflow**.
