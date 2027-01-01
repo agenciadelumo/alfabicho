@@ -18,11 +18,13 @@ namespace JogoDasSilabas
         readonly float[] amostras = new float[256];
         float duck = 1f;
         float fatorMusica = 1f; // Modo Calmo: a música de fundo some (ou fica baixa) devagar, sem corte brusco
+        float fimFila;        // duas falas seguidas (o som do K): "falando" até o fim da segunda
+        Coroutine fila;
         float fimVozSimulada; // quando o áudio da voz ainda não existe, simulamos a duração pelo texto
 
         /// <summary>0..1 — intensidade atual da voz (para a boca da Pipoca).</summary>
         public float NivelVoz { get; private set; }
-        public bool Falando => voz.isPlaying || Time.unscaledTime < fimVozSimulada;
+        public bool Falando => voz.isPlaying || Time.unscaledTime < fimVozSimulada || Time.unscaledTime < fimFila;
 
         public static Som Criar()
         {
@@ -134,6 +136,7 @@ namespace JogoDasSilabas
         public float Falar(string caminho, string textoReserva = null, bool sinalizar = true)
         {
             // sinalizar = false: a própria tela já mostra o sinal em tamanho grande (não duplica no canto)
+            PararFila();
             float sinal = sinalizar && Interprete.I != null ? Interprete.I.AoFalar(caminho, textoReserva) : 0f;
             return Mathf.Max(sinal, Voz(caminho, textoReserva));
         }
@@ -156,6 +159,7 @@ namespace JogoDasSilabas
 
         public void Calar()
         {
+            PararFila();
             voz.Stop();
             fimVozSimulada = 0f;
             Interprete.I?.Parar();
@@ -168,11 +172,41 @@ namespace JogoDasSilabas
             yield return new WaitForSecondsRealtime(d + folga);
         }
 
-        /// <summary>Som da letra, variando a palavra de exemplo (ver <see cref="Letra.SomDaVez"/>).</summary>
+        void PararFila()
+        {
+            if (fila != null) StopCoroutine(fila);
+            fila = null;
+            fimFila = 0f;
+        }
+
+        /// <summary>
+        /// Som da letra, variando a palavra de exemplo (ver <see cref="Letra.SomDaVez"/>). Toda tela que fala o som
+        /// da letra passa por aqui. Com <see cref="Letra.somPulado"/> (o K, até a fala ser regravada: KIWI não começa
+        /// com "cá"), toca o nome da letra e depois a palavra do bichinho.
+        /// </summary>
         public float FalarSomDaLetra(Letra l)
         {
+            var bicho = l.somPulado ? Banco.Palavra(l.animal) : null;
+            if (bicho != null)
+            {
+                const float pausa = 0.35f;
+                float nome = Falar(l.audioNome, l.letra) + pausa;
+                var c = Clip(bicho.audio);
+                float total = nome + (c != null ? c.length : 0.8f);
+                fila = StartCoroutine(Depois(nome, bicho));
+                fimFila = Time.unscaledTime + total;
+                return total;
+            }
             var (audio, texto) = l.SomDaVez();
             return Falar(audio, texto);
+        }
+
+        /// <summary>A segunda fala toca sem sinal novo, para as mãos do intérprete não correrem.</summary>
+        IEnumerator Depois(float espera, Palavra p)
+        {
+            yield return new WaitForSecondsRealtime(espera);
+            fila = null;
+            Voz(p.audio, p.texto);
         }
 
         public IEnumerator FalarSomDaLetraEEsperar(Letra l, float folga = 0.15f)

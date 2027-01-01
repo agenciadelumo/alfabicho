@@ -153,6 +153,18 @@ namespace JogoDasSilabas
             return v.rectTransform;
         }
 
+        /// <summary>
+        /// Escreve a resposta bem clarinha dentro da vaga: a criança põe a peça igual (Ajuda.Modelo). Não conta no motor.
+        /// </summary>
+        protected static void MostrarModelo(RectTransform vaga, string texto)
+        {
+            var antigo = vaga.Find("Interrogacao");
+            if (antigo != null) Destroy(antigo.gameObject);
+            var t = UIKit.Texto(vaga, texto, vaga.sizeDelta.y * 0.5f, new Color(Cores.Contorno.r, Cores.Contorno.g, Cores.Contorno.b, 0.38f));
+            t.name = "Modelo";
+            t.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
+        }
+
         /// <summary>Encaixa a peça na vaga: voa até lá, fica no lugar da vaga e toca o som de encaixe.</summary>
         protected IEnumerator Encaixar(RectTransform peca, RectTransform vaga)
         {

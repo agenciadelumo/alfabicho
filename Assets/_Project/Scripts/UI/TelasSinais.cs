@@ -44,7 +44,7 @@ namespace JogoDasSilabas
             {
                 atual = p;
                 var l = Alfabeto.Get(Alfabeto.Inicial(p));
-                palavra.text = l != null ? AtividadeBase.Destacar(p.texto, l) : p.texto.ToUpperInvariant();
+                MarcaLetra.Escrever(palavra, p.texto, l);
                 Anim.Pulo(palavra.rectTransform, 0.5f);
                 // o sinal grande aqui; a voz sem repetir o sinal no canto
                 if (sinal.Tocar(Libras.IdPalavra(p)) <= 0f) sinal.Soletrar(p.texto);

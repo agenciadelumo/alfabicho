@@ -104,20 +104,6 @@ namespace JogoDasSilabas
             while (Anim.Ocupado(this, "comemorar")) yield return null;
         }
 
-        RectTransform CartaPalavra(Palavra p, Vector2 pos, float largura, System.Action<RectTransform> tocar)
-        {
-            var placa = Pele.Painel(area, "Palavra_" + p.id, new Vector2(largura, 150), false);
-            var rt = placa.rectTransform;
-            rt.Posicionar(new Vector2(0.5f, 0.5f), rt.sizeDelta, pos);
-            var t = UIKit.Texto(rt, p.texto.ToUpperInvariant(), 72, Color.white, TextAlignmentOptions.Center, 0.18f);
-            t.enableAutoSizing = true;
-            t.fontSizeMin = 36;
-            t.fontSizeMax = 72;
-            t.characterSpacing = 4;
-            placa.gameObject.AddComponent<Toque>().acao = () => tocar(rt);
-            return rt;
-        }
-
         void Sinalizar()
         {
             if (tela != null && atual != null) tela.Tocar(Libras.IdPalavra(atual));
@@ -134,7 +120,7 @@ namespace JogoDasSilabas
             }
             else
             {
-                RotuloPalavra(rt, Destacar(atual.texto, letra), 54, new Vector2(0, -54));
+                RotuloPalavra(rt, atual.texto, letra, 54, new Vector2(0, -54));
             }
             float d = tela != null ? tela.Tocar(Libras.IdPalavra(atual)) : 0f;
             // a voz (para a criança ouvinte e a família) sem repetir o sinal no canto; espera a mão terminar

@@ -131,7 +131,7 @@ namespace JogoDasSilabas
                 });
                 var rt0 = (RectTransform)carta.transform;
                 Anim.Pop(rt0, 0.4f, i * 0.12f);
-                RotuloPalavra(rt0, Destacar(p.texto, letra), 58, new Vector2(0, -62));
+                RotuloPalavra(rt0, p.texto, letra, 58, new Vector2(0, -62));
                 cartas.Add(rt0);
             }
             float espera = 0f, limite = EsperaDica(7f);

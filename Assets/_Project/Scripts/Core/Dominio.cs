@@ -49,26 +49,74 @@ namespace JogoDasSilabas
         {
             if (primeira)
             {
-                var h = Hab(habilidade);
-                h.p = Motor.Atualizar(h.p, certo, opcoes);
-                int hoje = Perfis.Hoje;
-                if (certo)
-                {
-                    h.acertos++;
-                    h.primeiras++;
-                    if (h.p >= Motor.Firme) h.caixa = Mathf.Min(h.caixa + 1, 5);
-                    else h.caixa = Mathf.Max(h.caixa, 1);
-                    h.proxima = hoje + IntervaloLeitner[h.caixa];
-                }
-                else
-                {
-                    h.erros++;
-                    h.caixa = 1;
-                    h.proxima = hoje; // volta logo para revisão
-                }
+                Mover(habilidade, certo, opcoes);
                 AjusteDe(C, tipo ?? Motor.TipoDe(habilidade)).Registrar(certo);
             }
             if (!certo) Troca(habilidade, escolhido);
+        }
+
+        /// <summary>Move o domínio e a caixa de revisão, sem mexer na dificuldade.</summary>
+        static void Mover(string habilidade, bool certo, int opcoes)
+        {
+            var h = Hab(habilidade);
+            h.p = Motor.Atualizar(h.p, certo, opcoes);
+            int hoje = Perfis.Hoje;
+            if (certo)
+            {
+                h.acertos++;
+                h.primeiras++;
+                if (h.p >= Motor.Firme) h.caixa = Mathf.Min(h.caixa + 1, 5);
+                else h.caixa = Mathf.Max(h.caixa, 1);
+                h.proxima = hoje + IntervaloLeitner[h.caixa];
+            }
+            else
+            {
+                h.erros++;
+                h.caixa = 1;
+                h.proxima = hoje; // volta logo para revisão
+            }
+        }
+
+        /// <summary>A habilidade de uma pergunta sobre a letra: H, K, W e Y são perguntados pela forma; as outras, pelo som.</summary>
+        public static string SomOuForma(Letra l) => l.pergunta == "letra" ? Forma(l) : Som(l);
+
+        /// <summary>
+        /// Junta-junta: acertou de primeira a vogal que faltava, e isso também prova o som dela.
+        /// Não mexe na dificuldade do Caça-som. Criança surda: nada a provar por som.
+        /// </summary>
+        public static void ProvaDeSom(Letra vogal, int opcoes)
+        {
+            if (vogal != null && !EhSurda(C)) Mover(Som(vogal), true, opcoes);
+        }
+
+        // ------------------------------------------------------------------ o que não é troca de letra
+
+        /// <summary>
+        /// Traçado, num registro só dele: traço torto é da mão, não é "não conhece a letra".
+        /// Traço firme também conta a favor da forma da letra (quem chama registra com Responder).
+        /// </summary>
+        public static void Traco(Letra l, bool firme)
+        {
+            var h = Hab("traco:" + l.letra);
+            h.p = Motor.Atualizar(h.p, firme, 3);
+            if (firme) h.acertos++;
+            else h.erros++;
+        }
+
+        /// <summary>Painel: o traçado desta letra ainda precisa de apoio?</summary>
+        public static bool TracadoPedeApoio(Crianca c, Letra l)
+        {
+            var h = c.habilidades.FirstOrDefault(x => x.id == "traco:" + l.letra);
+            return h != null && h.erros > 0 && h.p < Motor.Firme;
+        }
+
+        /// <summary>Ditado, palavra inteira: pôs a vogal do pedacinho da vez antes da hora. Não é troca de letra.</summary>
+        public static void AdiantouVogal() => C.adiantou++;
+
+        /// <summary>Ditado, palavra inteira: montou a palavra com as peças, sem erro.</summary>
+        public static void Montou(Palavra p)
+        {
+            if (!C.montadas.Contains(p.id)) C.montadas.Add(p.id);
         }
 
         /// <summary>Anota que a criança trocou a certa por esta outra ("Trocas mais frequentes" do Painel). Não mexe no domínio.</summary>
@@ -436,5 +484,10 @@ namespace JogoDasSilabas
         }
 
         public static bool Comecou(Crianca c, Letra l) => c.letras.Any(x => x.letra == l.letra && x.estrelas.Sum() > 0);
+
+        // MIGRACAO: apagar quando as brincadeiras usarem o Plano
+        public static int Opcoes => OpcoesDe(Motor.Som);
+        public static List<Letra> Distratoras(Letra alvo, int n) => Alfabeto.Letras.Where(l => l != alvo).Take(n).ToList();
+        public static List<Palavra> Decodificaveis(Letra l = null, int max = 99) => Banco.Palavras.Where(p => p.texto.Length <= max && (l == null || p.Tem(l.C))).ToList();
     }
 }

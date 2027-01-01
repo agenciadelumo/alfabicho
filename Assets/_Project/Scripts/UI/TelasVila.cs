@@ -851,10 +851,10 @@ namespace JogoDasSilabas
             var reg = Alfabeto.Regiao(l.regiao);
             var est = Dominio.Estado(l);
             var passos = Dominio.Passos(l);
-            int feitos = est.trilha ? passos.Count : Mathf.Clamp(est.passo, 0, passos.Count);
+            int feitos = passos.Count(p => Dominio.PassoFeito(est, p));
             int proximo = trilhaLetra == l && trilhaPasso >= 0 && trilhaPasso < passos.Count
                 ? trilhaPasso
-                : (est.trilha ? 0 : Mathf.Min(feitos, passos.Count - 1));
+                : (est.trilha ? 0 : Mathf.Min(Dominio.ProximoPasso(est, passos), passos.Count - 1));
             trilhaLetra = l;
             trilhaPasso = proximo;
             agendaPasso = -1;
@@ -879,8 +879,7 @@ namespace JogoDasSilabas
                 tile.gameObject.AddComponent<Toque>().acao = () =>
                 {
                     Anim.Pulo(tile, 0.6f);
-                    var (somAudio, somTexto) = l.SomDaVez();
-                    Anim.Rodar(vivo, "falar", Falar(vivo, somAudio, somTexto));
+                    Anim.Rodar(vivo, "falar", FalarSom(vivo, l));
                 };
 
                 // os passos da etapa
@@ -918,7 +917,7 @@ namespace JogoDasSilabas
                         glifo = info.glifo;
                         estrelas = est.estrelas[(int)p.atividade];
                     }
-                    bool feito = i < feitos, agora = i == proximo, aberto = feito || agora;
+                    bool feito = Dominio.PassoFeito(est, p), agora = i == proximo, aberto = feito || agora;
                     int linha = i < porLinha ? 0 : 1;
                     int naLinha = linha == 0 ? Mathf.Min(porLinha, passos.Count) : passos.Count - porLinha;
                     int col = linha == 0 ? i : i - porLinha;
@@ -1020,7 +1019,6 @@ namespace JogoDasSilabas
         {
             var passos = Dominio.Passos(l);
             var est = Dominio.Estado(l);
-            int feitos = est.trilha ? passos.Count : Mathf.Clamp(est.passo, 0, passos.Count);
             var reg = Alfabeto.Regiao(l.regiao);
             Cenario.I?.Definir(reg?.cenario, 0.35f);
             TrocarTela(tela =>
@@ -1058,7 +1056,7 @@ namespace JogoDasSilabas
                 const float passoX = 92f;
                 for (int i = 0; i < passos.Count; i++)
                 {
-                    bool feito = i < feitos && i != idx, agora = i == idx;
+                    bool feito = i != idx && Dominio.PassoFeito(est, passos[i]), agora = i == idx;
                     var cor = DadosPasso(passos[i]).cor;
                     float lado = agora ? 104f : 80f;
                     var bola = UIKit.Imagem(tela, "Passo_" + i, Formas.Circulo, agora ? cor : feito ? new Color(cor.r, cor.g, cor.b, 0.55f) : new Color(0.72f, 0.69f, 0.65f, 0.8f));
@@ -1151,8 +1149,9 @@ namespace JogoDasSilabas
             var passos = Dominio.Passos(l);
             var est = Dominio.Estado(l);
             bool eraJogo = trilhaPasso >= 0 && trilhaPasso < passos.Count && passos[trilhaPasso].jogo;
-            trilhaPasso++;
-            if (!est.trilha) est.passo = Mathf.Max(est.passo, trilhaPasso);
+            // etapa em andamento: o próximo é o primeiro sem estrela. Etapa já terminada: só segue a fila
+            trilhaPasso = est.trilha ? trilhaPasso + 1 : Dominio.ProximoPasso(est, passos);
+            if (!est.trilha) est.passo = Mathf.Max(est.passo, trilhaPasso); // a versão anterior do jogo ainda lê este número
             Perfis.Salvar();
             if (trilhaPasso >= passos.Count) { FimDaEtapa(l); return; }
             // das brincadeiras da casa para os jogos de sílabas: a Pipoca avisa
@@ -1261,7 +1260,7 @@ namespace JogoDasSilabas
                     Modo.Memoria => tela.gameObject.AddComponent<ModoMemoria>(),
                     _ => tela.gameObject.AddComponent<ModoRoleta>(),
                 };
-                m.palavrasDaTrilha = Banco.Palavras.Where(p => Alfabeto.LetrasDe(p).Contains(l.C) && Banco.Imagem(p) != null).ToList();
+                m.letra = l;
                 BotaoVoltar(tela, () => MostrarCasa(l));
                 BotaoOuvir(tela, m.RepetirAudio);
                 var etapa = UIKit.Texto(tela, $"Trilha da letra {l.letra}", 40, Color.white, TextAlignmentOptions.Center, 0.2f);
@@ -1314,11 +1313,16 @@ namespace JogoDasSilabas
             // já saiu da casa (tocou numa brincadeira logo de cara): não fala por cima da atividade
             if (vivo == null || trocando) yield break;
             if (est.estrelas.Sum() == 0) yield return Falar(vivo, l.audioApresentacao, l.apresentacao);
-            else
-            {
-                var (somAudio, somTexto) = l.SomDaVez();
-                yield return Falar(vivo, somAudio, somTexto);
-            }
+            else yield return FalarSom(vivo, l);
+        }
+
+        /// <summary>O som da letra, pelo mesmo caminho das brincadeiras (o K pula a fala errada).</summary>
+        IEnumerator FalarSom(Vivo vivo, Letra l)
+        {
+            vivo.falando = true;
+            if (!Calmo.MenosMovimento) Anim.Pulo((RectTransform)vivo.transform, 0.4f);
+            yield return Som.I.FalarSomDaLetraEEsperar(l);
+            if (vivo != null) vivo.falando = false;
         }
 
         // ================================================================== Atividade

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -120,34 +121,53 @@ namespace JogoDasSilabas
 
         /// <summary>
         /// Nome da palavra numa plaquinha creme, embaixo da figura: legível sobre o cenário 3D
-        /// (texto escuro direto sobre o chão de pedras some). <paramref name="rico"/> já vem de <see cref="Destacar"/>.
+        /// (texto escuro direto sobre o chão de pedras some). A letra vem com um fundo claro, como marca-texto.
         /// </summary>
-        public static TextMeshProUGUI RotuloPalavra(RectTransform pai, string rico, float tamanho, Vector2 deslocamento, string nome = "Rotulo")
+        public static TextMeshProUGUI RotuloPalavra(RectTransform pai, string palavra, Letra l, float tamanho, Vector2 deslocamento, string nome = "Rotulo")
         {
             var placa = UIKit.Imagem(pai, nome, Formas.Arredondado, Cores.Creme, true);
             placa.raycastTarget = false;
             var sombra = placa.gameObject.AddComponent<Shadow>();
             sombra.effectColor = new Color(0, 0, 0, 0.22f);
             sombra.effectDistance = new Vector2(0, -5);
-            var t = UIKit.Texto(placa.rectTransform, rico, tamanho, Cores.Contorno);
+            string texto = palavra.ToUpperInvariant();
+            var t = UIKit.Texto(placa.rectTransform, texto, tamanho, Cores.Contorno);
             t.textWrappingMode = TextWrappingModes.NoWrap;
-            float largura = t.GetPreferredValues(rico).x + tamanho * 0.9f;
+            float largura = t.GetPreferredValues(texto).x + tamanho * 0.9f;
             placa.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(largura, tamanho * 1.45f), deslocamento);
+            MarcaLetra.Escrever(t, palavra, l);
             return t;
         }
 
-        /// <summary>Texto com a letra destacada na cor do bichinho: "<b>M</b>acaco".</summary>
-        public static string Destacar(string palavra, Letra l, bool maiusculas = true)
+        /// <summary>Cartão com a palavra escrita, que responde ao toque (Leitura mágica e Qual é o sinal?).</summary>
+        protected RectTransform CartaPalavra(Palavra p, Vector2 pos, float largura, Action<RectTransform> tocar)
         {
-            // um pouco mais escura que a cor do bicho, para contrastar com o fundo claro
-            var hex = ColorUtility.ToHtmlStringRGB(Cores.Escurecer(l.Cor, 0.82f));
-            var sb = new System.Text.StringBuilder();
-            foreach (var ch in maiusculas ? palavra.ToUpperInvariant() : palavra)
+            var placa = Pele.Painel(area, "Palavra_" + p.id, new Vector2(largura, 150), false);
+            var rt = placa.rectTransform;
+            rt.Posicionar(new Vector2(0.5f, 0.5f), rt.sizeDelta, pos);
+            var t = UIKit.Texto(rt, p.texto.ToUpperInvariant(), 72, Color.white, TextAlignmentOptions.Center, 0.18f);
+            t.enableAutoSizing = true;
+            t.fontSizeMin = 30;
+            t.fontSizeMax = 72;
+            t.characterSpacing = 4;
+            placa.gameObject.AddComponent<Toque>().acao = () => tocar(rt);
+            return rt;
+        }
+
+        /// <summary>Larguras dos cartões de palavra, encolhidas juntas se a fileira não couber na área (celular, intérprete ligado).</summary>
+        protected List<float> LargurasCartas(IList<Palavra> ps, float espaco)
+        {
+            var res = new List<float>();
+            float soma = 0f;
+            foreach (var p in ps)
             {
-                bool eh = char.ToUpperInvariant(Alfabeto.Normalizar(ch.ToString())[0]) == l.C;
-                sb.Append(eh ? $"<color=#{hex}>{ch}</color>" : ch.ToString());
+                float l = Mathf.Max(260f, 90f + p.texto.Length * 46f);
+                res.Add(l);
+                soma += l;
             }
-            return sb.ToString();
+            float cabe = (area.rect.width > 400f ? area.rect.width : 1500f) - 40f - espaco * (ps.Count - 1);
+            if (soma > cabe) for (int i = 0; i < res.Count; i++) res[i] *= cabe / soma;
+            return res;
         }
     }
 

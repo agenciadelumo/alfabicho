@@ -268,7 +268,7 @@ namespace JogoDasSilabas
             }
             else
             {
-                RotuloPalavra(rt, Destacar(atual.texto, letra), 54, new Vector2(0, -54));
+                RotuloPalavra(rt, atual.texto, letra, 54, new Vector2(0, -54));
             }
             // depois de soletrar, o sinal da palavra (quando existe): datilologia → sinal → palavra escrita
             float d = tela != null && Libras.Tem(Libras.IdPalavra(atual)) ? tela.Tocar(Libras.IdPalavra(atual)) : 0f;
