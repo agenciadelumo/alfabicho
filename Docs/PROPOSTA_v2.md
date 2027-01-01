@@ -15,6 +15,8 @@ Este documento junta três coisas: a pesquisa feita por área, com as fontes de 
 > 8. **[Decidido] Libras:** VLibras ou outro sistema online gratuito, se houver um melhor. A pesquisa não achou opção gratuita melhor que permita uso comercial: os dicionários com pessoas sinalizando (INES, Signbank da UFSC, V-LIBRASIL, Spread the Sign) não têm licença clara para jogo vendido, e Hand Talk, Rybená e Giulia são pagos e traduzem por IA. Fica o VLibras com glosas fixas. Próximos passos: pedir por escrito à equipe do VLibras (UFPB) a autorização para usar os vídeos num jogo vendido, e usar INES e Signbank só para conferir sinais. A glosa de "karatê" pode usar o sinal CARATÊ, que existe no VLibras (hoje é soletrada).
 > 9. **Modelos:** o MAGI-2 não existe no ElevenLabs, então os vídeos continuam no HappyWan. O Eleven v4 entra só para refazer uma fala ruim, se ficar melhor.
 
+> **Atualização de 31/12/2026: novo planejamento.** A Delumo autorizou um plano novo, que muda a pedagogia, o motor adaptativo e as atividades. Onde este documento diz que essas três coisas "não mudam", vale a "Regra da volta 1" do `CLAUDE.md`: só se cobra o que já foi ensinado. As 26 músicas ficam para o final do projeto, cada uma com composição própria. O roteiro para testar a fase 1 está em `Docs/Roteiro_de_teste_fase_1.md`.
+
 **Como ler as marcas:** **[Feito]** já está no jogo ou nos pilotos · **[Decidido]** não volta à discussão · **[A fazer]** decidido, falta executar · **[Recomendado]** proposta da pesquisa, aguarda sua aprovação · **[A decidir]** depende de uma das "Perguntas em aberto".
 
 ## Resumo em 10 linhas
