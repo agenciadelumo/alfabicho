@@ -60,7 +60,7 @@ namespace JogoDasSilabas
         public int missoes;
         public int missaoDia = -1;
         public int opcoes = 2;            // até a versão 1 da trilha: dificuldade única. Sem uso; fica para poder voltar atrás
-        public string sondagem = "";      // nível de escrita estimado na sondagem inicial
+        public string sondagem = "";      // nível de escrita da sondagem antiga. Sem uso; fica para poder voltar atrás
         public int lingua;                // Lingua: 0 português, 1 criança surda (Libras + português escrito), 2 aprender Libras
         public bool calmo;                // Modo Calmo (só "sim/não": nunca guardamos diagnóstico)
         public ConfigCalmo cfgCalmo = new ConfigCalmo(); // ajustes finos do Modo Calmo (Painel do professor)

@@ -25,7 +25,7 @@ namespace JogoDasSilabas
         {
             Perfis.Atual.vogais = viu ? 1 : 2; // pulou: não volta sozinha; o adulto marca em "Já conhece"
             Perfis.Salvar();
-            seguir();
+            if (!trocando) seguir(); // tocou em Voltar no mesmo instante: já está indo para a Vila
         }
 
         void MostrarAgendaVogais(Letra depois, Action seguir)

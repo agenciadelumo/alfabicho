@@ -82,24 +82,6 @@ namespace JogoDasSilabas
         }
 
         public static Sprite Imagem(Palavra p) => string.IsNullOrEmpty(p?.imagem) ? null : Arte.Carregar(p.imagem);
-
-        /// <summary>Sílabas parecidas com a correta (mesma consoante ou mesma vogal) para servirem de distrator.</summary>
-        public static List<string> Distratores(string correta, int quantas, ICollection<string> evitar = null)
-        {
-            var candidatas = D.silabas.Where(s => s != correta && (evitar == null || !evitar.Contains(s))).ToList();
-            char c0 = correta[0];
-            char v = correta[correta.Length - 1];
-            var parecidas = candidatas.Where(s => s[0] == c0 || s[s.Length - 1] == v).ToList();
-            Sorteio.Embaralhar(parecidas);
-            var res = parecidas.Take(quantas).ToList();
-            if (res.Count < quantas)
-            {
-                var resto = candidatas.Except(res).ToList();
-                Sorteio.Embaralhar(resto);
-                res.AddRange(resto.Take(quantas - res.Count));
-            }
-            return res;
-        }
     }
 
     public static class Sorteio

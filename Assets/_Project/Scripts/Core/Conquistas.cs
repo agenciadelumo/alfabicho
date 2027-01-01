@@ -28,7 +28,7 @@ namespace JogoDasSilabas
                     new Medalha { id = "primeira_amizade", nome = "Primeira amizade", descricao = "Fez amizade com a primeira letra", icone = "coracao",
                         conquistou = c => c.letras.Any(l => l.amiga) },
                     new Medalha { id = "primeira_palavra", nome = "Primeira palavra", descricao = "Leu a primeira palavra sozinho", icone = "album",
-                        conquistou = c => c.palavrasLidas >= 1 },
+                        conquistou = c => c.lidasSozinho.Count >= 1 }, // sem voz e sem modelo
                     new Medalha { id = "dez_palavras", nome = "Leitor", descricao = "Leu 10 palavras", icone = "album",
                         conquistou = c => c.palavrasLidas >= 10 },
                     new Medalha { id = "cinquenta_palavras", nome = "Super leitor", descricao = "Leu 50 palavras", icone = "trofeu",

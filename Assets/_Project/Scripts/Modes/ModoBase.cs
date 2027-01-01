@@ -248,50 +248,6 @@ namespace JogoDasSilabas
 
         // ---------- utilidades comuns ----------
 
-        /// <summary>Na trilha da Pipoca: palavras com a letra da etapa (o jogo usa estas antes das do nível).</summary>
-        [System.NonSerialized] public List<Palavra> palavrasDaTrilha;
-
-        /// <summary>Palavras para o jogo: as da letra da trilha (se houver) e depois as do nível.</summary>
-        protected List<Palavra> Pool(int minSilabas = 1)
-        {
-            var lista = new List<Palavra>();
-            if (palavrasDaTrilha != null) lista.AddRange(palavrasDaTrilha.Where(p => p.Quantas >= minSilabas));
-            return lista;
-        }
-
-        protected List<Palavra> Sortear(int quantas, int minSilabas = 1)
-        {
-            var daTrilha = Pool(minSilabas);
-            if (daTrilha.Count >= quantas) return Sorteio.Alguns(daTrilha, quantas);
-            var lista = Banco.DoNivel(nivel, minSilabas);
-            if (lista.Count < quantas)
-            {
-                // completa com palavras de níveis anteriores
-                for (int n = nivel - 1; n >= 1 && lista.Count < quantas; n--) lista.AddRange(Banco.DoNivel(n, minSilabas));
-            }
-            if (daTrilha.Count > 0)
-            {
-                // poucas palavras com a letra: todas entram, e o resto vem do nível
-                var resto = Sorteio.Alguns(lista.Except(daTrilha).ToList(), quantas - daTrilha.Count);
-                return daTrilha.Concat(resto).ToList();
-            }
-            return Sorteio.Alguns(lista, quantas);
-        }
-
-        /// <summary>Chave do som da sílaba: duas sílabas com a mesma chave soam (quase) iguais.</summary>
-        protected static string SomSilaba(string s) => Texto.Som(s);
-
-        /// <summary>Distratores de sílaba sem repetir o som da certa, das sílabas da palavra nem entre si.</summary>
-        protected static List<string> DistratoresSilaba(string correta, int quantas, ICollection<string> evitar = null)
-        {
-            var sons = new HashSet<string> { SomSilaba(correta) };
-            if (evitar != null) foreach (var e in evitar) sons.Add(SomSilaba(e));
-            var res = new List<string>();
-            foreach (var d in Banco.Distratores(correta, quantas + 12, evitar))
-                if (res.Count < quantas && sons.Add(SomSilaba(d))) res.Add(d);
-            return res;
-        }
-
         protected Image Figura(Palavra p, Transform pai, Vector2 ancora, float tamanho, Vector2 deslocamento = default)
         {
             var cartao = UIKit.Imagem(pai, "Figura_" + p.id, Formas.Arredondado, Color.white, true);

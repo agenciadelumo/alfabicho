@@ -6,9 +6,9 @@ using UnityEngine;
 namespace JogoDasSilabas
 {
     /// <summary>
-    /// Sondagem inicial (opcional, ~2 min): 3 vogais, 3 consoantes, 1 sílaba e 1 palavra.
-    /// Estima o nível de escrita (Ferreiro &amp; Teberosky) e libera direto o que a criança já sabe.
+    /// Sondagem (opcional, ~2 min, aberta pelo adulto na tela "Já conhece"): as 5 vogais, 3 consoantes, 1 sílaba e 1 palavra.
     /// Sem "erro": qualquer resposta recebe um retorno neutro e segue.
+    /// Não grava nada: no fim o adulto vê o que a criança reconheceu e decide se usa.
     /// </summary>
     public class Sondagem : ModoBase
     {
@@ -18,6 +18,7 @@ namespace JogoDasSilabas
         class Questao
         {
             public int grupo;          // 0 vogal, 1 consoante, 2 sílaba, 3 palavra
+            public Letra letra;        // a letra perguntada (vogal e consoante)
             public string audio, texto;
             public List<string> opcoes;
             public string certa;
@@ -27,6 +28,7 @@ namespace JogoDasSilabas
 
         readonly List<Questao> questoes = new List<Questao>();
         readonly int[] acertos = new int[4];
+        readonly List<Letra> certas = new List<Letra>();
         string resposta;
         Questao atual;
 
@@ -38,13 +40,13 @@ namespace JogoDasSilabas
 
         void CriarQuestoes()
         {
-            var vogais = Sorteio.Alguns(new[] { 'A', 'E', 'I', 'O', 'U' }, 3);
-            foreach (var v in vogais)
+            foreach (var v in Sorteio.Alguns("AEIOU", 5))
             {
                 var l = Alfabeto.Get(v);
+                if (l == null) continue;
                 var op = new List<string> { l.letra };
                 op.AddRange(Sorteio.Alguns("AEIOU".Where(c => c != v).Select(c => c.ToString()), 2));
-                questoes.Add(new Questao { grupo = 0, audio = l.audioSom, texto = l.som, opcoes = op, certa = l.letra });
+                questoes.Add(new Questao { grupo = 0, letra = l, audio = l.audioSom, texto = l.som, opcoes = op, certa = l.letra });
             }
             foreach (var c in Sorteio.Alguns(new[] { 'M', 'P', 'B', 'L', 'T', 'F', 'S' }, 3))
             {
@@ -55,7 +57,7 @@ namespace JogoDasSilabas
                     if (d.Contains(c)) op.Add(d.Replace(c.ToString(), ""));
                 foreach (var x in Sorteio.Alguns("MPBLTFSDNV".Where(x => !op.Contains(x.ToString())), 2)) if (op.Count < 3) op.Add(x.ToString());
                 op = op.Take(3).ToList();
-                questoes.Add(new Questao { grupo = 1, audio = l.audioSom, texto = l.som, opcoes = op, certa = l.letra });
+                questoes.Add(new Questao { grupo = 1, letra = l, audio = l.audioSom, texto = l.som, opcoes = op, certa = l.letra });
             }
             var m = Alfabeto.Get(Sorteio.Um(new[] { 'M', 'P', 'B' }));
             if (m != null && m.TemFamilia)
@@ -66,7 +68,7 @@ namespace JogoDasSilabas
                 foreach (var outra in new[] { "M", "P", "B", "D", "T" }.Where(x => x != m.letra).Take(2)) op.Add((outra + s.Substring(1)).ToUpperInvariant());
                 questoes.Add(new Questao { grupo = 2, audio = m.audioFamilia[i], texto = s, opcoes = op, certa = s.ToUpperInvariant() });
             }
-            var curtas = Banco.Palavras.Where(p => p.Quantas == 2 && p.texto.Length == 4 && Banco.Imagem(p) != null).ToList();
+            var curtas = Banco.Palavras.Where(p => p.grupo == 1 && p.Quantas == 2 && p.texto.Length == 4 && Banco.Imagem(p) != null).ToList();
             if (curtas.Count >= 3)
             {
                 var p = Sorteio.Um(curtas);
@@ -117,7 +119,11 @@ namespace JogoDasSilabas
                 ((RectTransform)ouvir.transform).Posicionar(new Vector2(0.5f, 0.85f), new Vector2(170, 170));
                 yield return Som.I.FalarEEsperar(q.audio, q.texto);
                 while (resposta == null) yield return null;
-                if (resposta == q.certa) acertos[q.grupo]++;
+                if (resposta == q.certa)
+                {
+                    acertos[q.grupo]++;
+                    if (q.letra != null) certas.Add(q.letra);
+                }
             }
             Som.I.Efeito("encaixe", 0f);
             Pipoca.Comemorar();
@@ -129,37 +135,57 @@ namespace JogoDasSilabas
             if (atual != null && atual.audio != null) Som.I.Falar(atual.audio, atual.texto);
         }
 
-        /// <summary>Grava o nível estimado e libera o que a criança já domina.</summary>
-        public string Aplicar()
-        {
-            var c = Perfis.Atual;
-            bool vogais = acertos[0] >= 3;
-            bool consoantes = acertos[1] >= 2;
-            bool silaba = acertos[2] >= 1;
-            bool palavra = acertos[3] >= 1;
-            string nivel = !vogais ? "Pré-silábico"
-                : !consoantes ? "Silábico"
-                : !(silaba && palavra) ? "Silábico-alfabético"
-                : "Alfabético";
-            c.sondagem = nivel;
+        // ---------------- resultado, para o adulto
 
-            if (vogais)
-            {
-                foreach (var l in Alfabeto.Letras.Where(x => x.vogal))
-                {
-                    var e = Dominio.Estado(l);
-                    e.liberada = e.amiga = true;
-                    e.estrelas[(int)Atividade.Conhecer] = Mathf.Max(e.estrelas[(int)Atividade.Conhecer], 1);
-                    Dominio.Hab(Dominio.Som(l)).p = 0.9f;
-                    Dominio.Hab(Dominio.Forma(l)).p = 0.9f;
-                }
-            }
-            if (vogais && consoantes)
-                foreach (var l in Alfabeto.Letras.Where(x => x.regiao == "bosque" || x.regiao == "rio")) Dominio.Estado(l).liberada = true;
-            if (vogais && consoantes && silaba && palavra)
-                foreach (var l in Alfabeto.Letras) Dominio.Estado(l).liberada = true;
-            Perfis.Salvar();
-            return nivel;
+        /// <summary>As letras que a criança reconheceu (só o botão "Usar" marca estas como conhecidas).</summary>
+        public List<Letra> Certas => certas;
+
+        /// <summary>O que ela fez, em palavras: "Reconheceu 5 vogais e 2 de 3 consoantes. Leu a sílaba. Leu a palavra."</summary>
+        public string Resultado()
+        {
+            int Total(int grupo) => questoes.Count(q => q.grupo == grupo);
+            string Quantas(int grupo, string nome) => acertos[grupo] == Total(grupo) ? $"{Total(grupo)} {nome}" : $"{acertos[grupo]} de {Total(grupo)} {nome}";
+            string Leu(int grupo, string o_que) => Total(grupo) == 0 ? "" : acertos[grupo] > 0 ? $" Leu {o_que}." : $" Ainda não leu {o_que}.";
+            return $"Reconheceu {Quantas(0, "vogais")} e {Quantas(1, "consoantes")}." + Leu(2, "a sílaba") + Leu(3, "a palavra");
+        }
+
+        // ---------------- a criança da sondagem pode não ser a que está jogando
+
+        bool emprestada, deOutra;
+        Lingua? linguaAntes;
+        bool? calmoAntes;
+
+        /// <summary>
+        /// A tela usa a língua e o Modo Calmo desta criança, pelo mesmo "experimentar" da criação de perfil, que não grava nada.
+        /// Perfis.Atual não muda: escolher outra criança mexeria nos dias seguidos e no tempo de uso das duas.
+        /// </summary>
+        public void UsarCrianca(Crianca c)
+        {
+            linguaAntes = Libras.Previa;
+            calmoAntes = global::JogoDasSilabas.Calmo.Previa;
+            emprestada = true;
+            deOutra = c != Perfis.AtualSeHouver;
+            Libras.Experimentar(deOutra ? (Lingua?)c.lingua : null);
+            global::JogoDasSilabas.Calmo.Experimentar(deOutra ? (bool?)c.calmo : null);
+        }
+
+        /// <summary>Volta a língua e o Modo Calmo de antes. Chamado ao sair; pode repetir sem efeito.</summary>
+        public void DevolverCrianca()
+        {
+            if (!emprestada) return;
+            emprestada = false;
+            Libras.Previa = linguaAntes;
+            global::JogoDasSilabas.Calmo.Previa = calmoAntes;
+            if (Interprete.I != null) Interprete.I.Atualizar();
+            global::JogoDasSilabas.Calmo.Avisar();
+            if (deOutra) Perfis.RecomecarContagem(); // este tempo não é de uso da criança que está jogando
+        }
+
+        // qualquer saída desta tela devolve
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+            DevolverCrianca();
         }
     }
 }

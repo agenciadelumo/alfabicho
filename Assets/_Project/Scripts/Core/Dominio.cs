@@ -350,16 +350,7 @@ namespace JogoDasSilabas
         public static int TotalAmigas => Alfabeto.Letras.Count(Amiga);
 
         /// <summary>Domínio médio da letra (0..1) para o anel em volta do bichinho e o mapa de calor.</summary>
-        public static float DominioLetra(Letra l)
-        {
-            var e = C.letras.FirstOrDefault(x => x.letra == l.letra);
-            if (e == null) return 0f;
-            float est = e.estrelas.Sum() / (3f * Atividades(l).Count); // letras sem Junta-junta (K, W, Y) também chegam a 100%
-            // H, K, W e Y só são perguntados pela forma; criança surda, pela forma e pela mão
-            float outra = EhSurda(C) ? P("mao:" + l.letra) : l.pergunta == "letra" ? P(Forma(l)) : P(Som(l));
-            float bkt = (outra + P(Forma(l))) / 2f;
-            return Mathf.Clamp01(e.amiga ? Mathf.Max(0.5f, (est + bkt) / 2f) : (est + bkt) / 2f);
-        }
+        public static float DominioLetra(Letra l) => DominioLetra(C, l);
 
         public static bool Disponivel(Letra l, Atividade a)
         {
@@ -454,45 +445,102 @@ namespace JogoDasSilabas
 
         // ------------------------------------------------------------------ painel do professor
 
-        /// <summary>Nível de escrita estimado (Ferreiro &amp; Teberosky) a partir do domínio.</summary>
-        public static string NivelEscrita(Crianca c)
+        /// <summary>
+        /// A letra está firme? É a conta da própria regra. Criança surda no jeito de antes da regra: ali toda letra
+        /// vista vale como firme, então o Painel mede pela forma e pela mão.
+        /// </summary>
+        public static bool Conhece(Crianca c, Regra regra, Letra l) =>
+            regra.Livre ? Vista(c, l.C) && HabilidadesDaLetra(c, l).All(id => HabDe(c, id)?.p >= Motor.Firme) : regra.Firme(l.C);
+
+        static Habilidade HabDe(Crianca c, string id) => c.habilidades.FirstOrDefault(x => x.id == id);
+
+        /// <summary>O que deixa a letra firme para esta criança: forma e som; surda, forma e mão; H, K, W e Y, só a forma.</summary>
+        static List<string> HabilidadesDaLetra(Crianca c, Letra l)
         {
-            float Media(string prefixo)
-            {
-                var hs = c.habilidades.Where(h => h.id.StartsWith(prefixo)).ToList();
-                return hs.Count == 0 ? 0f : hs.Average(h => h.p);
-            }
-            int palavrasDominadas = c.habilidades.Count(h => h.id.StartsWith("palavra:") && h.p >= Dominada);
-            int silabasDominadas = c.habilidades.Count(h => h.id.StartsWith("silaba:") && h.p >= Dominada);
-            int sonsDominados = c.habilidades.Count(h => h.id.StartsWith("som:") && h.p >= Dominada);
-            string estimado;
-            if (palavrasDominadas >= 8 && Media("palavra:") >= 0.7f) estimado = "Alfabético";
-            else if (silabasDominadas >= 6 || palavrasDominadas >= 3) estimado = "Silábico-alfabético";
-            else if (sonsDominados >= 5) estimado = "Silábico";
-            else estimado = "Pré-silábico";
-            return string.IsNullOrEmpty(c.sondagem) || c.habilidades.Count > 30 ? estimado : c.sondagem;
+            var ids = new List<string> { Forma(l) };
+            if (EhSurda(c)) ids.Add("mao:" + l.letra);
+            else if (l.pergunta != "letra") ids.Add(Som(l));
+            return ids;
         }
 
+        public static bool JaConhece(Crianca c, Letra l) => c.letras.Any(e => e.letra == l.letra && e.jaConhece);
+
+        /// <summary>
+        /// "Já conhece" (Painel e Sondagem): a letra passa a valer como vista e firme. Não dá estrela, semente nem amizade.
+        /// O que havia antes fica guardado para a marca poder ser desfeita. Recebe a criança porque o Painel pode mostrar
+        /// outra, e não a que está jogando. Quem chama salva o perfil.
+        /// </summary>
+        public static void MarcarConhecida(Crianca c, Letra l)
+        {
+            var e = c.letras.FirstOrDefault(x => x.letra == l.letra);
+            if (e == null) c.letras.Add(e = new EstadoLetra { letra = l.letra });
+            if (!e.jaConhece) e.antesDeMarcar = "";
+            e.jaConhece = true;
+            foreach (var id in HabilidadesDaLetra(c, l))
+            {
+                var h = HabDe(c, id);
+                // marcar de novo (a Sondagem numa letra já marcada) não troca o que foi guardado na primeira vez
+                if (!e.antesDeMarcar.Split(';').Any(x => x.Split('|')[0] == id))
+                    e.antesDeMarcar += (e.antesDeMarcar == "" ? "" : ";") + (h == null ? id : string.Join("|", id, h.p.ToString("R", Invariante), h.caixa, h.proxima));
+                if (h == null) c.habilidades.Add(h = new Habilidade { id = id });
+                h.p = Mathf.Max(h.p, Motor.JaConhece);
+                // a caixa de quem acabou de firmar a letra: a revisão vem daqui a 2 dias, e não hoje
+                if (h.caixa >= 2) continue;
+                h.caixa = 2;
+                h.proxima = Perfis.Hoje + IntervaloLeitner[2];
+            }
+        }
+
+        /// <summary>
+        /// Desfaz a marca: cada habilidade volta ao valor guardado. A que não existia some; se a criança jogou com ela
+        /// depois da marca, fica o que ela fez, no máximo no teto. Quem chama salva o perfil.
+        /// </summary>
+        public static void DesmarcarConhecida(Crianca c, Letra l)
+        {
+            var e = c.letras.FirstOrDefault(x => x.letra == l.letra);
+            if (e == null || !e.jaConhece) return;
+            e.jaConhece = false;
+            foreach (var guardada in e.antesDeMarcar.Split(';'))
+            {
+                var v = guardada.Split('|');
+                var h = HabDe(c, v[0]);
+                if (h == null) continue;
+                if (v.Length == 4)
+                {
+                    h.p = float.Parse(v[1], Invariante);
+                    h.caixa = int.Parse(v[2], Invariante);
+                    h.proxima = int.Parse(v[3], Invariante);
+                }
+                else if (h.acertos + h.erros == 0) c.habilidades.Remove(h);
+                else
+                {
+                    h.p = Mathf.Min(h.p, Motor.Teto);
+                    if (h.caixa <= 1) continue;
+                    h.caixa = 1; // abaixo de firme, a caixa é a primeira
+                    h.proxima = Mathf.Min(h.proxima, Perfis.Hoje + IntervaloLeitner[1]);
+                }
+            }
+            e.antesDeMarcar = "";
+        }
+
+        static readonly System.Globalization.CultureInfo Invariante = System.Globalization.CultureInfo.InvariantCulture;
+
+        /// <summary>As trocas de letra e de sílaba mais frequentes. Palavra trocada por palavra (Mãos, Sinal) não entra.</summary>
         public static List<Confusao> PrincipaisConfusoes(Crianca c, int n = 3) =>
-            c.confusoes.OrderByDescending(x => x.vezes).Take(n).ToList();
+            c.confusoes.Where(x => Banco.Palavra(x.escolhido) == null && Banco.Palavra(x.alvo) == null).OrderByDescending(x => x.vezes).Take(n).ToList();
 
         public static float DominioLetra(Crianca c, Letra l)
         {
-            var antes = Perfis.Atual;
-            if (antes == c) return DominioLetra(l);
             var e = c.letras.FirstOrDefault(x => x.letra == l.letra);
             if (e == null) return 0f;
-            float est = e.estrelas.Sum() / (3f * Atividades(l).Count); // letras sem Junta-junta (K, W, Y) também chegam a 100%
-            float Pc(string id) => c.habilidades.FirstOrDefault(x => x.id == id)?.p ?? 0f;
-            float bkt = (Pc(Som(l)) + Pc(Forma(l))) / 2f;
-            return Mathf.Clamp01(e.amiga ? Mathf.Max(0.5f, (est + bkt) / 2f) : (est + bkt) / 2f);
+            float est = Mathf.Min(1f, e.estrelas.Sum() / (3f * Atividades(l).Count)); // letras sem Junta-junta (K, W, Y) também chegam a 100%
+            // as provas de cada letra: forma e som; surda, forma e mão; H, K, W e Y, só a forma
+            float prova = HabilidadesDaLetra(c, l).Average(id => HabDe(c, id)?.p ?? 0f);
+            // o adulto marcou "Já conhece": as estrelas ainda não dizem nada sobre ela
+            float v = e.jaConhece ? Mathf.Max(prova, (est + prova) / 2f) : (est + prova) / 2f;
+            return Mathf.Clamp01(e.amiga ? Mathf.Max(0.5f, v) : v);
         }
 
         public static bool Comecou(Crianca c, Letra l) => c.letras.Any(x => x.letra == l.letra && x.estrelas.Sum() > 0);
-
-        // MIGRACAO: apagar quando as brincadeiras usarem o Plano
-        public static int Opcoes => OpcoesDe(Motor.Som);
-        public static List<Letra> Distratoras(Letra alvo, int n) => Alfabeto.Letras.Where(l => l != alvo).Take(n).ToList();
-        public static List<Palavra> Decodificaveis(Letra l = null, int max = 99) => Banco.Palavras.Where(p => p.texto.Length <= max && (l == null || p.Tem(l.C))).ToList();
     }
 }

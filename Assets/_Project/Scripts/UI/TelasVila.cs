@@ -609,34 +609,34 @@ namespace JogoDasSilabas
         }
 
         // ================================================================== Sondagem
-        void IniciarSondagem()
+        /// <summary>Aberta pelo adulto na tela "Já conhece", para qualquer criança do aparelho. Sair no meio não grava nada.</summary>
+        void IniciarSondagem(Crianca c)
         {
-            Som.I.TocarMusica("trilha_jogo");
             Cenario.I?.Definir("Cenarios/praca", 0.4f);
             TrocarTela(tela =>
             {
+                var s = tela.gameObject.AddComponent<Sondagem>();
+                s.UsarCrianca(c); // primeiro: a área de jogo e a música dependem da língua e do Modo Calmo dela
+                Som.I.TocarMusica("trilha_jogo");
                 PosicionarPipoca(new Vector2(0.09f, 0.02f), 0.7f);
                 var area = AreaDeJogo(tela);
-                var s = tela.gameObject.AddComponent<Sondagem>();
-                BotaoVoltar(tela, () => MostrarVila());
-                BotaoOuvir(tela, s.RepetirAudio);
-                s.Montar(this, area, CriarBarraProgresso(tela), _ =>
+                BotaoVoltar(tela, () =>
                 {
-                    s.Aplicar();
-                    StartCoroutine(FimSondagem(tela));
+                    s.DevolverCrianca();
+                    MostrarJaConhece(c);
                 });
+                BotaoOuvir(tela, s.RepetirAudio);
+                s.Montar(this, area, CriarBarraProgresso(tela), _ => StartCoroutine(FimSondagem(tela, c, s)));
             });
         }
 
-        IEnumerator FimSondagem(RectTransform tela)
+        IEnumerator FimSondagem(RectTransform tela, Crianca c, Sondagem s)
         {
             Efeitos.Confete(40);
             yield return Pipoca.Dizer("sondagem_fim", Pipoca.Comemorando);
-            // tocou em Voltar durante a fala: já está na Vila (as medalhas aparecem na próxima conquista)
+            // tocou em Voltar durante a fala: já saiu, sem usar o resultado
             if (tela == null || tela != telaAtual) yield break;
-            var novas = Conquistas.Verificar();
-            Perfis.Salvar(); // as medalhas novas não podem se perder se o app fechar
-            MostrarVila(null, novas);
+            MostrarResultadoSondagem(c, s);
         }
 
         // ================================================================== Vila (mapa)
