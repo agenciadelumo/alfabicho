@@ -352,7 +352,9 @@ namespace JogoDasSilabas
             var e = C.letras.FirstOrDefault(x => x.letra == l.letra);
             if (e == null) return 0f;
             float est = e.estrelas.Sum() / (3f * Atividades(l).Count); // letras sem Junta-junta (K, W, Y) também chegam a 100%
-            float bkt = (P(Som(l)) + P(Forma(l))) / 2f;
+            // H, K, W e Y só são perguntados pela forma; criança surda, pela forma e pela mão
+            float outra = EhSurda(C) ? P("mao:" + l.letra) : l.pergunta == "letra" ? P(Forma(l)) : P(Som(l));
+            float bkt = (outra + P(Forma(l))) / 2f;
             return Mathf.Clamp01(e.amiga ? Mathf.Max(0.5f, (est + bkt) / 2f) : (est + bkt) / 2f);
         }
 
