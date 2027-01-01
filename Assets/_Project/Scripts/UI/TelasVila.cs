@@ -412,7 +412,7 @@ namespace JogoDasSilabas
                 string escolhido = null;
                 var bichos = GradeBichos(painel.transform, new Vector2(0f, 232f), null, true, l => escolhido = l.letra);
 
-                var campo = CampoTexto(painel.transform, "Seu nome ou apelido", new Vector2(0.5f, 0.5f), new Vector2(760, 120));
+                var campo = CampoTexto(painel.transform, "Só o primeiro nome ou um apelido", new Vector2(0.5f, 0.5f), new Vector2(760, 120));
                 ((RectTransform)campo.transform).anchoredPosition = new Vector2(-170, -40);
                 var pronto = UIKit.Botao(painel.transform, "Pronto", new Vector2(330, 130), Cores.Acerto, () =>
                 {
@@ -587,6 +587,10 @@ namespace JogoDasSilabas
             area.gameObject.AddComponent<RectMask2D>();
             var placeholder = UIKit.Texto(area, dica, 46, new Color(Cores.Contorno.r, Cores.Contorno.g, Cores.Contorno.b, 0.4f), TextAlignmentOptions.Left);
             placeholder.fontStyle = FontStyles.Italic;
+            placeholder.textWrappingMode = TextWrappingModes.NoWrap; // dica comprida: a letra diminui até caber numa linha
+            placeholder.enableAutoSizing = true;
+            placeholder.fontSizeMin = 30;
+            placeholder.fontSizeMax = 46;
             var texto = UIKit.Texto(area, "", 50, Cores.Contorno, TextAlignmentOptions.Left);
             texto.textWrappingMode = TextWrappingModes.NoWrap;
             // o campo é montado desativado: o OnEnable do TMP_InputField precisa já ver o texto e a área
@@ -860,6 +864,8 @@ namespace JogoDasSilabas
             agendaPasso = -1;
             // primeira vez num lugar da cidade: o vídeo da região abre a etapa
             if (reg != null && VideoAntes(Cinema.Fase(reg.id), () => MostrarCasa(l))) return;
+            // antes da primeira letra, as cinco vogais (uma vez só; dá para pular)
+            if (VogaisAntes(l, () => MostrarCasa(l))) return;
             Som.I.TocarMusica("tema_menu");
             Cenario.I?.Definir(reg?.cenario, 0.2f);
             TrocarTela(tela =>
@@ -1086,6 +1092,11 @@ namespace JogoDasSilabas
         void CartaoAgenda(RectTransform tela, string rotulo, Dominio.Passo p, Vector2 ancora, Vector2 deslocamento, bool agora)
         {
             var d = DadosPasso(p);
+            CartaoAgenda(tela, rotulo, d.nome, d.cor, fundo => FiguraDoPasso(fundo, p, 180f), ancora, deslocamento, agora);
+        }
+
+        void CartaoAgenda(RectTransform tela, string rotulo, string legenda, Color cor, Action<Transform> figura, Vector2 ancora, Vector2 deslocamento, bool agora)
+        {
             var cartao = Pele.Painel(tela, rotulo, new Vector2(440, 470)).rectTransform;
             cartao.Posicionar(ancora, cartao.sizeDelta, deslocamento);
             if (!agora)
@@ -1095,12 +1106,12 @@ namespace JogoDasSilabas
             }
             var rot = UIKit.Texto(cartao, rotulo, 50, agora ? Cores.Coral : Cores.Contorno);
             rot.rectTransform.Posicionar(new Vector2(0.5f, 1f), new Vector2(400, 70), new Vector2(0, -60));
-            var fundo = UIKit.Imagem(cartao, "Fundo", Formas.Arredondado, d.cor, true);
+            var fundo = UIKit.Imagem(cartao, "Fundo", Formas.Arredondado, cor, true);
             fundo.preserveAspect = false;
             fundo.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(250, 250), new Vector2(0, -5));
             fundo.raycastTarget = false;
-            FiguraDoPasso(fundo.transform, p, 180f);
-            var nome = UIKit.Texto(cartao, d.nome, 40, Cores.Contorno);
+            figura(fundo.transform);
+            var nome = UIKit.Texto(cartao, legenda, 40, Cores.Contorno);
             nome.rectTransform.Posicionar(new Vector2(0.5f, 0f), new Vector2(400, 70), new Vector2(0, 62));
             nome.enableAutoSizing = true;
             nome.fontSizeMin = 24;
@@ -1617,6 +1628,7 @@ namespace JogoDasSilabas
         // ================================================================== Missão do Dia
         void IniciarMissao()
         {
+            if (VogaisAntes(null, IniciarMissao)) return;
             missao = Dominio.Missao();
             missaoIndice = -1;
             Cenario.I?.Definir("Cenarios/mapa_vila", 0.45f);

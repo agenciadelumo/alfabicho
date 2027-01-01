@@ -77,8 +77,11 @@ namespace JogoDasSilabas
             }
         }
 
-        /// <summary>A habilidade de uma pergunta sobre a letra: H, K, W e Y são perguntados pela forma; as outras, pelo som.</summary>
-        public static string SomOuForma(Letra l) => l.pergunta == "letra" ? Forma(l) : Som(l);
+        /// <summary>
+        /// A habilidade de uma pergunta sobre a letra: pelo som; em H, K, W e Y, pela forma. Criança surda na regra nova:
+        /// sempre pela forma (ver <see cref="Regra.PelaForma"/>).
+        /// </summary>
+        public static string SomOuForma(Letra l) => l.pergunta == "letra" || (EhSurda(C) && C.regraSurda) ? Forma(l) : Som(l);
 
         /// <summary>
         /// Junta-junta: acertou de primeira a vogal que faltava, e isso também prova o som dela.

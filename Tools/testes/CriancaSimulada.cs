@@ -51,7 +51,8 @@ namespace JogoDasSilabas.Testes
             trocas[k] = Trocas(k.Item1, k.Item2) + 1;
         }
 
-        static bool SoForma(char c) => "HKWY".IndexOf(c) >= 0;
+        /// <summary>H, K, W e Y; e, na criança surda com a regra nova, todas as letras.</summary>
+        bool PelaForma(char c) => "HKWY".IndexOf(c) >= 0 || (Surda && !Livre);
 
         // --- o que cada brincadeira registra ---
 
@@ -76,7 +77,7 @@ namespace JogoDasSilabas.Testes
         public void CacaSom(List<RodadaPlano> rs)
         {
             foreach (var r in rs)
-                if (!Responder((SoForma(r.letra) ? "forma:" : "som:") + r.letra, r.palavrasErradas.Count + 1))
+                if (!Responder((PelaForma(r.letra) ? "forma:" : "som:") + r.letra, r.palavrasErradas.Count + 1))
                     Trocou(r.letra, r.palavrasErradas.Select(p => p.Inicial.ToString()).ToList());
         }
 
@@ -90,13 +91,13 @@ namespace JogoDasSilabas.Testes
             foreach (var r in rs.Where(r => r.conta))
             {
                 int n = r.erradas.Count + 1;
-                if (r.pedeConsoante) { Responder("som:" + r.letra, n); continue; }
+                if (r.pedeConsoante) { Responder((PelaForma(r.letra) ? "forma:" : "som:") + r.letra, n); continue; }
                 string silaba = Dados.Conteudo.Letra(r.letra).familia[r.item];
                 if (Responder("silaba:" + silaba, n)) SomDaVogal(Texto.Simples(r.certa[0]), n);
             }
         }
 
-        void SomDaVogal(char v, int n) => dominio["som:" + v] = Motor.Atualizar(dominio.TryGetValue("som:" + v, out var p) ? p : Motor.Inicial, true, n);
+        void SomDaVogal(char v, int n) { if (!Surda) dominio["som:" + v] = Motor.Atualizar(dominio.TryGetValue("som:" + v, out var p) ? p : Motor.Inicial, true, n); }
 
         public void Leitura(List<RodadaPlano> rs)
         {
@@ -112,7 +113,7 @@ namespace JogoDasSilabas.Testes
             foreach (var r in rs)
             {
                 int n = r.erradas.Count + 1;
-                if (r.degrau == Degrau.Letra) Responder((SoForma(r.letra) ? "forma:" : "som:") + r.letra, n, Motor.Escrita);
+                if (r.degrau == Degrau.Letra) Responder((PelaForma(r.letra) ? "forma:" : "som:") + r.letra, n, Motor.Escrita);
                 else if (r.degrau == Degrau.Silaba) Responder("silaba:" + Texto.Normalizar(r.certa), n, Motor.Escrita);
                 else Responder("palavra:" + r.palavra.id, r.palavra.texto.Length + r.erradas.Count, Motor.Escrita);
             }

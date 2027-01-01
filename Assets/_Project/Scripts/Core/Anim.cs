@@ -179,11 +179,16 @@ namespace JogoDasSilabas
         {
             // calmo: um "não" lento e pequeno (cerca de 3 vaivéns por segundo), sem sacudir
             bool suave = Calmo.MenosMovimento;
+            // já está balançando: recomeçar do meio tiraria a peça um pouco do lugar a cada toque
+            if (Ocupado(rt, "tremer")) return null;
             return Rodar(rt, "tremer", TremerRotina(rt, suave ? Mathf.Min(amplitude, 6f) : amplitude, suave ? dur * 1.5f : dur, suave ? 18f : 50f));
         }
 
         static IEnumerator TremerRotina(RectTransform rt, float amp, float dur, float freq)
         {
+            // peça errada que foi arrastada: primeiro volta ao lugar, depois balança (senão pararia perto da vaga)
+            while (rt != null && Ocupado(rt, "mover")) yield return null;
+            if (rt == null) yield break;
             var ini = rt.anchoredPosition;
             float t = 0f;
             while (t < dur && rt != null)

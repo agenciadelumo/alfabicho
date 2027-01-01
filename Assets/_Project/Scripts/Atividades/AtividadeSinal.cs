@@ -8,44 +8,32 @@ namespace JogoDasSilabas
 {
     /// <summary>
     /// 8. Qual é o sinal? (só nas versões em Libras). O avatar faz o sinal de uma palavra da letra.
-    ///  • Criança surda: escolhe a palavra ESCRITA (Libras L1 → português escrito L2; os distratores
-    ///    começam com a mesma letra, para obrigar a ler a palavra toda). Ao acertar aparece a figura.
+    ///  • Criança surda: escolhe a palavra ESCRITA (Libras L1 → português escrito L2; quando ela já vai bem,
+    ///    entram palavras com a mesma letra, para obrigar a ler a palavra toda). Ao acertar aparece a figura.
     ///  • Criança ouvinte aprendendo Libras: escolhe a FIGURA; ao acertar ouve e vê a palavra escrita.
     /// </summary>
     public class AtividadeSinal : AtividadeBase
     {
         public override Atividade Tipo => Atividade.Sinal;
         protected override string FalaInstrucao => "instr_sinal";
-        protected override int Rodadas => 4;
-        List<Palavra> palavras;
+        protected override int Rodadas => rodadas.Count;
+        List<RodadaPlano> rodadas = new List<RodadaPlano>();
         Palavra atual;
         PainelSinal tela;
 
         protected override IEnumerator Instrucao()
         {
+            if (rodadas.Count == 0) yield break; // nenhuma palavra da letra com sinal: termina sem perguntar nada
             yield return Pipoca.Dizer(FalaInstrucao, Pipoca.Apontando);
         }
 
         static bool TemSinal(Palavra p) => Libras.Tem(Libras.IdPalavra(p)) && Banco.Imagem(p) != null;
 
-        protected override void Preparar()
-        {
-            var pool = letra.Palavras().Where(TemSinal).ToList();
-            if (pool.Count == 0) pool = Banco.Palavras.Where(TemSinal).ToList();
-            palavras = new List<Palavra>();
-            while (palavras.Count < Rodadas && pool.Count > 0)
-            {
-                var lote = Sorteio.Alguns(pool, pool.Count);
-                if (lote.Count > 1 && palavras.Count > 0 && lote[0] == palavras[palavras.Count - 1]) (lote[0], lote[1]) = (lote[1], lote[0]);
-                palavras.AddRange(lote.Take(Rodadas - palavras.Count));
-            }
-        }
+        protected override void Preparar() => rodadas = Plano.Sinal(TemSinal);
 
         protected override IEnumerator Rodada(int indice)
         {
-            if (palavras.Count == 0) yield break;
-            atual = palavras[indice % palavras.Count];
-            int n = Dominio.Opcoes;
+            atual = rodadas[indice].palavra;
             bool escrita = Libras.Surdo;
 
             tela = PainelSinal.Criar(area, "Sinal", 360);
@@ -55,19 +43,13 @@ namespace JogoDasSilabas
             alvoToque.color = new Color(1, 1, 1, 0);
             Anim.Pop(tela.transform, 0.4f);
 
-            // opções: a certa + parecidas (mesma inicial primeiro, depois tamanho parecido)
-            var candidatas = Banco.Palavras.Where(p => p != atual && Banco.Imagem(p) != null && p.imagem != atual.imagem && p.texto != atual.texto)
-                .OrderByDescending(p => (Alfabeto.Inicial(p) == Alfabeto.Inicial(atual) ? 3 : 0)
-                                        + (Mathf.Abs(p.texto.Length - atual.texto.Length) <= 1 ? 1 : 0)
-                                        + Random.Range(0f, 2.5f))
-                .Take(n - 1).ToList();
-            var opcoes = new List<Palavra>(candidatas) { atual };
+            var opcoes = new List<Palavra>(rodadas[indice].palavrasErradas) { atual };
             Sorteio.Embaralhar(opcoes);
 
             bool certo = false;
             RectTransform cartaCerta = null;
             float tam = escrita ? 0f : (opcoes.Count >= 4 ? 260 : 300);
-            var larguras = opcoes.Select(p => escrita ? Mathf.Max(260f, 90f + p.texto.Length * 46f) : tam).ToList();
+            var larguras = escrita ? LargurasCartas(opcoes, 40) : opcoes.Select(_ => tam).ToList();
             var xs = PosicoesEmLinha(larguras, escrita ? 40 : 56);
             for (int i = 0; i < opcoes.Count; i++)
             {
@@ -78,7 +60,7 @@ namespace JogoDasSilabas
                     if (p == atual)
                     {
                         certo = true;
-                        Responder("sinal:" + atual.id, errosNaRodada == 0, opcoes.Count);
+                        Responder("sinal:" + atual.id, true, opcoes.Count);
                         Anim.Rodar(this, "comemorar", Comemorar(rt, escrita));
                     }
                     else

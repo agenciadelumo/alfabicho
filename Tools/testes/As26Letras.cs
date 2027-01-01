@@ -174,8 +174,12 @@ namespace JogoDasSilabas.Testes
                 Exigir(r.erradas.Count >= 1 && !r.erradas.Contains(r.certa), "Junta-junta: opção errada", q);
                 Exigir(r.erradas.Distinct().Count() == r.erradas.Count, "Junta-junta: opção repetida", q);
                 if (!r.conta) { Exigir(r.ajuda == Ajuda.Modelo, "Junta-junta: sem contar e sem modelo", q); continue; }
+                if (c.Livre)
+                {
+                    Exigir(!r.pedeConsoante && r.letra == dia, "Junta-junta: mudou o jeito de antes", q);
+                    continue;
+                }
                 Exigir(r.letra != 'H', "Junta-junta: pergunta o som do H", q);
-                if (c.Livre) continue;
                 if (r.pedeConsoante)
                 {
                     Exigir(r.erradas.All(x => Vista(c, x[0], dia)), "Junta-junta: consoante errada que ela não viu", q);

@@ -319,10 +319,17 @@ namespace JogoDasSilabas
             if (!ativo) return;
             arrastou = true;
             canvas = GetComponentInParent<Canvas>().rootCanvas;
-            paiOriginal = rt.parent;
-            posOriginal = rt.anchoredPosition;
-            posMundoOriginal = rt.position;
-            indiceOriginal = rt.GetSiblingIndex();
+            // pegou de novo enquanto ela voltava ou balançava: o lugar dela continua sendo o de antes
+            bool voltando = paiOriginal != null && (Anim.Ocupado(rt, "mover") || Anim.Ocupado(rt, "tremer"));
+            Anim.Parar(rt, "mover");
+            Anim.Parar(rt, "tremer");
+            if (!voltando)
+            {
+                paiOriginal = rt.parent;
+                posOriginal = rt.anchoredPosition;
+                posMundoOriginal = rt.position;
+                indiceOriginal = rt.GetSiblingIndex();
+            }
             rt.SetParent(canvas.transform, true);
             rt.SetAsLastSibling();
             // Modo Calmo: a peça cresce só um pouquinho ao ser pega e sem som

@@ -171,6 +171,8 @@ namespace JogoDasSilabas
             var a = peca.GetComponent<Arrastavel>();
             if (a != null) a.ativo = false;
             emVoo.Add(peca);
+            Anim.Parar(peca, "mover");  // ainda voltava ou balançava de um erro:
+            Anim.Parar(peca, "tremer"); // isso a levaria de volta no meio do voo
             peca.SetParent(Jogo.I.CamadaEfeitos, true);
             yield return Anim.MoverPara(peca, vaga, 0.28f, Ease.OutCubic);
             Som.I.Efeito("encaixe");

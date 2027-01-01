@@ -9,26 +9,24 @@ namespace JogoDasSilabas
 {
     /// <summary>
     /// 4. Estoura-letra (reconhecimento visual): balões sobem com letras maiúsculas e minúsculas;
-    /// estoura só os da letra do bichinho. Os balões "errados" usam as letras que a criança confunde.
+    /// estoura só os da letra da rodada. As rodadas vêm do <see cref="Plano"/>: 3 da letra da casa e, se houver,
+    /// 1 de uma letra que ficou fraca; as letras dos balões "errados" mudam a cada rodada.
     /// </summary>
     public class AtividadeEstoura : AtividadeBase
     {
         public override Atividade Tipo => Atividade.Estoura;
         protected override string FalaInstrucao => "instr_estoura";
-        protected override int Rodadas => 3;
+        protected override int Rodadas => rodadas.Count;
         const int PorOnda = 4;
         const int MaxNaTelaCalmo = 3; // calmo: no máximo 3 balões subindo ao mesmo tempo
 
         int faltam;
         readonly List<BalaoLetra> baloes = new List<BalaoLetra>();
-        List<Letra> distratoras;
+        List<RodadaPlano> rodadas = new List<RodadaPlano>();
+        Letra daRodada; // a letra da rodada: a da casa ou uma de revisão
+        List<Letra> erradas;
 
-        // "I" maiúsculo e "l" minúsculo são o mesmo risco na fonte: um não serve de balão "errado" para o outro
-        protected override void Preparar()
-        {
-            distratoras = Dominio.Distratoras(letra, 4).FindAll(d => !((d.C == 'I' && letra.C == 'L') || (d.C == 'L' && letra.C == 'I')));
-            if (distratoras.Count > 3) distratoras.RemoveRange(3, distratoras.Count - 3);
-        }
+        protected override void Preparar() => rodadas = Plano.Estoura();
 
         protected override int CalcularEstrelas()
         {
@@ -41,14 +39,17 @@ namespace JogoDasSilabas
         {
             faltam = PorOnda;
             baloes.Clear();
+            daRodada = Alfabeto.Get(rodadas[indice].letra);
+            erradas = rodadas[indice].erradas.ConvertAll(x => Alfabeto.Get(x[0]));
+            if (daRodada != letra) yield return LetraNova(daRodada);
 
             // modelo da letra no canto: "estoure M m"
-            var modelo = Tile(area, letra.letra + " " + letra.minuscula, letra.ordem, 150);
+            var modelo = Tile(area, daRodada.letra + " " + daRodada.minuscula, daRodada.ordem, 150);
             modelo.anchorMin = modelo.anchorMax = new Vector2(0f, 1f);
             modelo.anchoredPosition = new Vector2(modelo.sizeDelta.x / 2f + 10f, -90f);
-            modelo.gameObject.AddComponent<Toque>().acao = () => StartCoroutine(FalarSom());
+            modelo.gameObject.AddComponent<Toque>().acao = RepetirAudio;
 
-            if (indice > 0) yield return FalarSom();
+            if (indice > 0 && daRodada == letra) yield return FalarSom();
             float proximo = 0f;
             int criados = 0;
             while (faltam > 0)
@@ -66,6 +67,19 @@ namespace JogoDasSilabas
             }
             foreach (var b in baloes) if (b != null) b.Estourar(false);
             yield return Acertou();
+        }
+
+        /// <summary>Mudou a letra: o bichinho e a letra aparecem grandes no meio, com a fala dela, antes dos balões.</summary>
+        IEnumerator LetraNova(Letra l)
+        {
+            var raiz = UIKit.Novo("LetraNova", area).Esticar();
+            Bicho(raiz, l, new Vector2(0.5f, 0.5f), 360, new Vector2(-210, 0)).falando = true;
+            var tile = Tile(raiz, l.letra + " " + l.minuscula, l.ordem, 240);
+            tile.Posicionar(new Vector2(0.5f, 0.5f), tile.sizeDelta, new Vector2(200, 0));
+            Anim.Pop(raiz, 0.4f);
+            yield return Som.I.FalarSomDaLetraEEsperar(l);
+            yield return Anim.Fade(raiz.gameObject.AddComponent<CanvasGroup>(), 0f, 0.3f);
+            Destroy(raiz.gameObject);
         }
 
         /// <summary>
@@ -92,7 +106,7 @@ namespace JogoDasSilabas
 
         void CriarBalao(bool alvo)
         {
-            var l = alvo ? letra : Sorteio.Um(distratoras);
+            var l = alvo || erradas.Count == 0 ? daRodada : Sorteio.Um(erradas);
             bool maiuscula = UnityEngine.Random.value < 0.5f;
             string txt = maiuscula ? l.letra : l.minuscula;
             float w = area.rect.width > 400 ? area.rect.width : 1500f;
@@ -114,16 +128,17 @@ namespace JogoDasSilabas
             var t = UIKit.Texto(corpo.transform, txt, 118, Color.white, TMPro.TextAlignmentOptions.Center, 0.22f);
 
             var b = rt.gameObject.AddComponent<BalaoLetra>();
-            b.daLetra = l == letra;
+            b.daLetra = l == daRodada;
             // calmo (menos movimento): sobem bem devagar, 50-70 px/s
             if (global::JogoDasSilabas.Calmo.MenosMovimento) b.velocidade = UnityEngine.Random.Range(50f, 70f);
             else b.velocidade = Calmo(1f) > 1f ? UnityEngine.Random.Range(80f, 115f) : UnityEngine.Random.Range(120f, 175f);
             b.altura = area.rect.height > 300 ? area.rect.height : 900f;
             b.aoTocar = balao =>
             {
-                if (l == letra)
+                // só o primeiro toque da rodada conta no motor (o Responder cuida disso); os outros errados só viram troca
+                Responder(Dominio.Forma(daRodada), balao.daLetra, erradas.Count + 1, balao.daLetra ? null : l.letra);
+                if (balao.daLetra)
                 {
-                    Responder(Dominio.Forma(letra), true, 4);
                     Som.I.Efeito("silaba_pega", 0.1f);
                     // calmo: o estouro é só um fade, sem estrelinhas voando
                     if (!global::JogoDasSilabas.Calmo.MenosMovimento && !global::JogoDasSilabas.Calmo.ComemoracaoSimples)
@@ -131,16 +146,12 @@ namespace JogoDasSilabas
                     balao.Estourar(true);
                     faltam--;
                 }
-                else
-                {
-                    Responder(Dominio.Forma(letra), false, 4, l.letra);
-                    ErrouRapido(balao.Rt);
-                }
+                else ErrouRapido(balao.Rt);
             };
             baloes.Add(b);
         }
 
-        public override void RepetirAudio() => StartCoroutine(FalarSom());
+        public override void RepetirAudio() => StartCoroutine(Som.I.FalarSomDaLetraEEsperar(daRodada ?? letra));
     }
 
     /// <summary>Balão que sobe balançando; some lá no alto.</summary>
@@ -148,7 +159,7 @@ namespace JogoDasSilabas
     {
         public float velocidade = 140f;
         public float altura = 900f;
-        public bool daLetra; // balão da letra do bichinho (o Modo Calmo usa para não lotar a tela só de "errados")
+        public bool daLetra; // balão da letra da rodada (o Modo Calmo usa para não lotar a tela só de "errados")
         public Action<BalaoLetra> aoTocar;
         float t, x0;
         bool estourado;

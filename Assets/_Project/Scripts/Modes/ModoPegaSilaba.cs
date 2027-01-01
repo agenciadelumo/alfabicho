@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,20 +9,25 @@ namespace JogoDasSilabas
     /// <summary>
     /// Modo 3 — Pega-sílaba (estilo "acerte a toupeira"): sílabas saem dos buracos;
     /// a criança pega só as que formam a palavra da figura. No modo calmo elas ficam mais tempo.
+    /// As sílabas que ela ainda não estudou já vêm no lugar. O Plano escolhe a palavra e as sílabas erradas.
     /// </summary>
     public class ModoPegaSilaba : ModoBase
     {
         const float TamVaga = 130f;
-        List<Palavra> palavras;
+        List<RodadaPlano> rodadas = new List<RodadaPlano>();
+        RodadaPlano rodada;
         Palavra atual;
         bool resolvido, dica;
-        readonly List<RectTransform> vagas = new List<RectTransform>();
+        readonly List<RectTransform> vagas = new List<RectTransform>(); // null = a sílaba já veio no lugar
         readonly List<bool> preenchida = new List<bool>();
         readonly List<Buraco> buracos = new List<Buraco>();
 
-        protected override string FalaInstrucao => "instr_toupeira";
+        /// <summary>"Pegue as sílabas..." (no plural) só serve se faltar mais de uma em todas as rodadas.</summary>
+        protected override string FalaInstrucao => rodadas.Any(r => r.prontas.Count(p => !p) == 1) ? "instr_completar" : "instr_toupeira";
 
-        protected override void Preparar() => palavras = Sortear(Rodadas, 1);
+        protected override int Rodadas => rodadas.Count;
+
+        protected override void Preparar() => rodadas = Plano.PegaSilaba();
 
         class Buraco
         {
@@ -33,7 +39,8 @@ namespace JogoDasSilabas
 
         protected override IEnumerator Rodada(int indice)
         {
-            atual = palavras[indice];
+            rodada = rodadas[indice];
+            atual = rodada.palavra;
             resolvido = dica = false;
             vagas.Clear();
             preenchida.Clear();
@@ -52,8 +59,17 @@ namespace JogoDasSilabas
             var xs = PosicoesEmLinha(larg, 14f);
             for (int i = 0; i < atual.Quantas; i++)
             {
+                preenchida.Add(rodada.prontas[i]);
+                if (rodada.prontas[i])
+                {
+                    // já encaixada: entra parada, sem brilho
+                    var pronta = UIKit.CartaoSilaba(linha, atual.silabas[i], Cores.DaSilaba(i), TamVaga);
+                    pronta.Posicionar(new Vector2(0.5f, 0.5f), pronta.sizeDelta, new Vector2(xs[i], 0));
+                    vagas.Add(null);
+                    continue;
+                }
                 vagas.Add(Vaga(linha, new Vector2(larg[i], TamVaga), new Vector2(xs[i], 0), false));
-                preenchida.Add(false);
+                if (rodada.ajuda == Ajuda.Modelo) MostrarModelo(vagas[i], atual.silabas[i]);
             }
 
             // 6 buracos: 2 fileiras de 3
@@ -103,29 +119,46 @@ namespace JogoDasSilabas
             while (!resolvido)
             {
                 var livres = buracos.FindAll(x => !x.ocupado);
-                if (livres.Count > 0)
+                string silaba = livres.Count > 0 ? EscolherSilaba() : null;
+                if (silaba != null)
                 {
                     var b = Sorteio.Um(livres);
-                    b.rotina = StartCoroutine(Aparecer(b, EscolherSilaba()));
+                    b.rotina = StartCoroutine(Aparecer(b, silaba));
                 }
                 yield return new WaitForSecondsRealtime(Calmo(dica ? 1.3f : 0.95f) * Random.Range(0.8f, 1.2f));
             }
         }
 
+        /// <summary>As sílabas da palavra que ainda faltam.</summary>
+        List<string> Faltam() => atual.silabas.Where((s, i) => !preenchida[i]).ToList();
+
+        /// <summary>Uma sílaba que falta ou uma das erradas do plano (nunca outra). Null = tudo o que podia sair já está na tela.</summary>
         string EscolherSilaba()
         {
-            var faltam = new List<string>();
-            for (int i = 0; i < atual.Quantas; i++) if (!preenchida[i]) faltam.Add(atual.silabas[i]);
+            var faltam = Faltam();
+            if (faltam.Count == 0) return null; // a última ainda está voando para a vaga
             // não repetir o que já está na tela
             var naTela = new HashSet<string>();
             foreach (var b in buracos) if (b.ocupado) naTela.Add(b.silaba);
             var certas = faltam.FindAll(s => !naTela.Contains(s));
+            // sem nenhuma errada permitida: a certa aparece em mais de um buraco
+            if (rodada.erradas.Count == 0) return Sorteio.Um(certas.Count > 0 ? certas : faltam);
+            var erradas = rodada.erradas.FindAll(s => !naTela.Contains(s));
             float chance = dica ? 0.75f : 0.5f;
-            if (certas.Count > 0 && Random.value < chance) return Sorteio.Um(certas);
-            // sem sílabas que soam como as da palavra ("ka" em "casa"): pegá-las não pode contar como erro
-            var d = DistratoresSilaba(atual.silabas[Sorteio.Entre(0, atual.Quantas)], 3, atual.silabas);
-            d.RemoveAll(naTela.Contains);
-            return d.Count > 0 ? d[0] : Sorteio.Um(atual.silabas);
+            if (certas.Count > 0 && (erradas.Count == 0 || Random.value < chance)) return Sorteio.Um(certas);
+            return erradas.Count > 0 ? Sorteio.Um(erradas) : null;
+        }
+
+        /// <summary>
+        /// Só a sílaba pedida vai para o motor, e enquanto ela falta: vale o primeiro toque nela ou numa errada.
+        /// Pegar outra sílaba da palavra está certo, mas não diz nada sobre a pedida.
+        /// </summary>
+        void Anotar(string silaba)
+        {
+            var faltam = Faltam();
+            bool errada = rodada.erradas.Contains(silaba);
+            if (!rodada.conta || !faltam.Contains(rodada.certa) || (silaba != rodada.certa && !errada)) return;
+            Responder(Dominio.Silaba(rodada.certa), !errada, faltam.Distinct().Count() + rodada.erradas.Count, silaba);
         }
 
         IEnumerator Aparecer(Buraco b, string silaba)
@@ -152,7 +185,7 @@ namespace JogoDasSilabas
             botao.somAoTocar = false;
             botao.aoTocar = () =>
             {
-                if (pego || resolvido) return;
+                if (pego || !preenchida.Contains(false)) return; // palavra completa: o resto não é mais pergunta
                 pego = true;
                 StartCoroutine(Pegar(b, silaba));
             };
@@ -176,6 +209,7 @@ namespace JogoDasSilabas
         IEnumerator Pegar(Buraco b, string silaba)
         {
             var bicho = b.bicho;
+            Anotar(silaba);
             int pos = -1;
             for (int i = 0; i < atual.Quantas; i++)
                 if (!preenchida[i] && atual.silabas[i] == silaba) { pos = i; break; }

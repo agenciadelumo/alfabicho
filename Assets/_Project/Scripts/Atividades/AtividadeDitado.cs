@@ -7,78 +7,92 @@ using UnityEngine;
 namespace JogoDasSilabas
 {
     /// <summary>
-    /// 7. Ditado (codificação): ouve a palavra e monta, letra por letra.
-    /// Peças sobrando vêm das letras que a criança confunde. Errou uma letra? A Pipoca repete a palavra.
+    /// 7. Ditado (codificação), em degraus que o Plano escolhe: a letra que falta, a sílaba que falta e, com as
+    /// letras firmes, a palavra inteira, letra por letra. O que não é pedido já vem escrito.
+    /// A figura e a voz aparecem sempre. Errou? A Pipoca repete.
     /// </summary>
     public class AtividadeDitado : AtividadeBase
     {
         public override Atividade Tipo => Atividade.Ditado;
-        protected override string FalaInstrucao => "instr_ditado";
-        protected override int Rodadas => 3;
-        const float Tam = 150f;
+        protected override string FalaInstrucao => rodada.degrau switch
+        {
+            Degrau.Letra => "instr_ditado_letra",
+            Degrau.Silaba => "instr_completar",
+            _ => "instr_ditado", // a criança surda recebe a versão "_surdo" (Banco.Fala)
+        };
+        protected override int Rodadas => rodadas?.Count ?? 3;
+        const float Tam = 150f, Espaco = 18f, EspacoPecas = 26f;
 
-        List<Palavra> palavras;
+        List<RodadaPlano> rodadas;
+        RodadaPlano rodada;
         Palavra atual;
-        string alvo;
-        int proxima;
-        bool resolvido, ocupado;
+        string dita;           // última fala de formato: só fala de novo quando o degrau muda
+        List<string> pedacos;  // a palavra escrita em pedaços: letras, ou sílabas no degrau da sílaba
+        int proxima, opcoes;
+        bool resolvido = true; // true também enquanto não há pergunta na tela
+        bool ocupado, semErro;
         readonly List<RectTransform> vagas = new List<RectTransform>();
+        readonly List<int> lugares = new List<int>(); // de cada vaga: qual pedaço da palavra falta ali
         readonly List<Arrastavel> pecas = new List<Arrastavel>();
 
-        protected override IEnumerator Instrucao()
-        {
-            yield return Pipoca.Dizer(FalaInstrucao, Pipoca.Apontando);
-        }
+        /// <summary>A instrução muda com o degrau: quem fala é a própria Rodada.</summary>
+        protected override IEnumerator Instrucao() { yield break; }
 
-        protected override void Preparar()
-        {
-            var pool = Dominio.Decodificaveis(letra, 6).Where(p => Banco.Imagem(p) != null).ToList();
-            if (pool.Count < Rodadas) pool.AddRange(letra.Palavras().Where(p => p.texto.Length <= 6).Except(pool));
-            if (pool.Count < Rodadas) pool.AddRange(letra.Palavras().Except(pool));
-            palavras = pool.OrderBy(p => p.texto.Length + Random.Range(0f, 2f)).Take(Rodadas).ToList();
-            while (palavras.Count < Rodadas) palavras.Add(Sorteio.Um(pool));
-        }
+        protected override void Preparar() => rodadas = Plano.Ditado();
 
         protected override IEnumerator Rodada(int indice)
         {
-            atual = palavras[indice];
-            alvo = atual.texto.ToUpperInvariant();
+            rodada = rodadas[indice];
+            atual = rodada.palavra;
+            if (FalaInstrucao != dita)
+            {
+                dita = FalaInstrucao;
+                yield return Pipoca.Dizer(dita, Pipoca.Apontando);
+            }
+
             proxima = 0;
             resolvido = ocupado = false;
+            semErro = true;
             vagas.Clear();
+            lugares.Clear();
             pecas.Clear();
 
             var fig = Figura(atual, area, new Vector2(0.5f, 0.8f), 230);
             fig.gameObject.AddComponent<Toque>().acao = RepetirAudio;
             Anim.Pop(fig.transform, 0.35f);
 
-            // vagas, uma por letra
-            float tv = Mathf.Min(Tam, 1450f / alvo.Length - 18f);
-            var xs = PosicoesEmLinha(alvo.Select(_ => tv).ToList(), 18);
-            for (int i = 0; i < alvo.Length; i++)
-                vagas.Add(Vaga(area, new Vector2(tv, tv), new Vector2(xs[i], 20), false));
-            foreach (var v in vagas) v.anchorMin = v.anchorMax = new Vector2(0.5f, 0.5f);
-
-            // peças: as letras da palavra + algumas que confundem
-            var letras = alvo.Select(c => c.ToString()).ToList();
-            int extras = Dominio.Opcoes - 1;
-            foreach (var l in Dominio.Distratoras(Alfabeto.Get(Alfabeto.Normalizar(alvo.Substring(0, 1))[0]) ?? letra, 6))
+            // a palavra: uma vaga em cada pedaço que falta; o resto já vem escrito, no lugar
+            bool porSilaba = rodada.degrau == Degrau.Silaba;
+            pedacos = (porSilaba ? atual.silabas : atual.texto.Select(c => c.ToString())).Select(t => t.ToUpperInvariant()).ToList();
+            float tv = TamanhoQueCabe(pedacos, Tam, Espaco, 40f);
+            var larguras = pedacos.Select(t => LarguraTile(t, tv)).ToList();
+            var xs = PosicoesEmLinha(larguras, Espaco);
+            for (int i = 0; i < pedacos.Count; i++)
             {
-                if (extras <= 0) break;
-                // "A" sobrando numa palavra com "Ã" (ou "O" com "Ô"...) seria uma opção quase igual à certa
-                if (letras.Any(x => Alfabeto.Normalizar(x).ToUpperInvariant() == l.letra)) continue;
-                letras.Add(l.letra);
-                extras--;
+                var pos = new Vector2(xs[i], 20);
+                if (Falta(i))
+                {
+                    vagas.Add(Vaga(area, new Vector2(larguras[i], tv), pos, rodada.degrau != Degrau.Palavra));
+                    lugares.Add(i);
+                    continue;
+                }
+                var pronta = Tile(area, pedacos[i], porSilaba ? i : Plano.SilabaDaPosicao(atual, i, out _), tv);
+                pronta.Posicionar(new Vector2(0.5f, 0.5f), pronta.sizeDelta, pos);
+                Anim.Pop(pronta, 0.3f, i * 0.04f);
             }
-            Sorteio.Embaralhar(letras);
-            float tp = Mathf.Min(Tam, 1500f / letras.Count - 26f);
-            var xp = PosicoesEmLinha(letras.Select(_ => tp).ToList(), 26);
-            for (int i = 0; i < letras.Count; i++)
+
+            // peças: o que falta + as erradas do plano. Nunca maiores que a vaga, para não cobrir as vizinhas
+            var textos = lugares.Select(i => pedacos[i]).Concat(rodada.erradas.Select(t => t.ToUpperInvariant())).ToList();
+            Sorteio.Embaralhar(textos);
+            opcoes = textos.Count;
+            float tp = TamanhoQueCabe(textos, tv, EspacoPecas, 120f);
+            var xp = PosicoesEmLinha(textos.Select(t => LarguraTile(t, tp)).ToList(), EspacoPecas);
+            for (int i = 0; i < textos.Count; i++)
             {
-                var c = Tile(area, letras[i], i, tp);
+                var c = Tile(area, textos[i], i, tp);
                 c.Posicionar(new Vector2(0.5f, 0.12f), c.sizeDelta, new Vector2(xp[i], 0));
                 var a = c.gameObject.AddComponent<Arrastavel>();
-                a.dado = letras[i];
+                a.dado = textos[i];
                 a.aoTocar = Tentar;
                 a.aoSoltar = (peca, ponto) =>
                 {
@@ -90,44 +104,125 @@ namespace JogoDasSilabas
             }
 
             yield return Som.I.FalarEEsperar(atual.audio, atual.texto);
-            while (!resolvido) yield return null;
+            while (!resolvido && vagas.Count > 0) yield return null;
         }
 
-        string Esperada => alvo.Substring(proxima, 1);
+        /// <summary>Este pedaço da palavra é pedido? (na palavra inteira, o acento pode já vir posto)</summary>
+        bool Falta(int i) => rodada.degrau == Degrau.Palavra ? rodada.prontas == null || !rodada.prontas[i] : i == rodada.item;
+
+        /// <summary>O tamanho das peças para a fileira caber na área, que encolhe com o intérprete de Libras ligado.</summary>
+        float TamanhoQueCabe(List<string> textos, float maximo, float espaco, float margem)
+        {
+            float cabe = (area.rect.width > 400f ? area.rect.width : 1500f) - margem - espaco * (textos.Count - 1);
+            return Mathf.Min(maximo, cabe / textos.Sum(t => LarguraTile(t, 1f)));
+        }
+
+        string Esperada => pedacos[lugares[proxima]];
+
+        /// <summary>A peça serve nesta vaga? Peça sem acento também serve no lugar da letra com acento.</summary>
+        static bool Serve(string peca, string vaga) =>
+            peca == vaga || (!peca.Any(Texto.TemAcento) && Texto.Normalizar(peca) == Texto.Normalizar(vaga));
 
         void Tentar(Arrastavel a)
         {
-            if (resolvido || ocupado || proxima >= alvo.Length)
+            if (resolvido || ocupado || proxima >= vagas.Count)
             {
                 a.Voltar(); // solta durante o encaixe de outra peça: não pode ficar largada fora do lugar
                 return;
             }
             var rt = (RectTransform)a.transform;
-            var esperada = Esperada;
-            var l = Alfabeto.Get(Alfabeto.Normalizar(esperada)[0]);
-            if ((string)a.dado == esperada)
+            string esperada = Esperada, posta = (string)a.dado;
+            if (Serve(posta, esperada))
             {
                 ocupado = true;
-                if (l != null) Responder(Dominio.Som(l), true, pecas.Count);
+                if (posta != esperada) PorAcento(a, esperada);
+                if (rodada.degrau != Degrau.Palavra) Anotar(true);
                 StartCoroutine(Certo(a, rt));
+                return;
             }
-            else
+            semErro = false;
+            if (rodada.degrau == Degrau.Palavra)
             {
-                if (l != null) Responder(Dominio.Som(l), false, pecas.Count, Alfabeto.Normalizar((string)a.dado).ToUpperInvariant());
-                a.Voltar();
-                if (Errou(rt))
+                Anotar(false); // só o primeiro erro da palavra conta
+                AnotarTroca(posta, esperada);
+            }
+            else Anotar(false, rodada.degrau == Degrau.Silaba ? posta.ToLowerInvariant() : posta);
+            a.Voltar();
+            if (Errou(rt)) Dica(esperada);
+        }
+
+        /// <summary>Registra a resposta. Letra e sílaba: cada tentativa. Palavra inteira: um registro só, da palavra.</summary>
+        void Anotar(bool certo, string escolhida = null)
+        {
+            if (!rodada.conta) return;
+            string hab = rodada.degrau switch
+            {
+                Degrau.Letra => Dominio.SomOuForma(Alfabeto.Get(rodada.letra) ?? letra),
+                Degrau.Silaba => Dominio.Silaba(rodada.certa),
+                _ => Dominio.PalavraId(atual),
+            };
+            Responder(hab, certo, opcoes, escolhida, "", Motor.Escrita);
+        }
+
+        /// <summary>
+        /// Palavra inteira: nem todo erro é troca de letra. Pôr o O antes do B, em BOLA, é adiantar a vogal do
+        /// pedacinho. Troca é a letra parecida com a certa (N no lugar do M, em MENINA) ou uma que não é da palavra.
+        /// </summary>
+        void AnotarTroca(string posta, string esperada)
+        {
+            char p = Texto.Simples(posta[0]), certa = Texto.Simples(esperada[0]);
+            if (!rodada.conta || p == certa) return; // à com a: só o acento
+            int s = Plano.SilabaDaPosicao(atual, lugares[proxima], out int naSilaba);
+            if (Texto.Vogal(p) && atual.silabas[s].Skip(naSilaba + 1).Any(c => Texto.Simples(c) == p))
+            {
+                Dominio.AdiantouVogal();
+                return;
+            }
+            var l = Alfabeto.Get(certa);
+            bool parecida = l != null && ((l.parecidasSom ?? "") + (l.parecidasForma ?? "")).IndexOf(p) >= 0;
+            if (parecida || !atual.Tem(p)) Dominio.Troca("som:" + certa, p.ToString());
+        }
+
+        /// <summary>
+        /// Pôs o A no lugar do Á: a peça ganha o acento, e a peça que tinha o acento fica com o A. Sem a troca,
+        /// a palavra sairia errada e sobraria uma peça que não serve em nenhuma vaga.
+        /// </summary>
+        void PorAcento(Arrastavel a, string esperada)
+        {
+            var outra = pecas.FirstOrDefault(p => p != a && (string)p.dado == esperada);
+            if (outra != null) Escrever(outra, (string)a.dado);
+            Escrever(a, esperada);
+        }
+
+        static void Escrever(Arrastavel a, string texto)
+        {
+            a.dado = texto;
+            var t = a.GetComponentInChildren<TextMeshProUGUI>();
+            if (t != null) t.text = texto;
+        }
+
+        /// <summary>Hora da dica: a certa se destaca e a Pipoca repete (na palavra inteira, só o pedacinho da vez).</summary>
+        void Dica(string esperada)
+        {
+            var certa = pecas.FirstOrDefault(p => (string)p.dado == esperada);
+            if (certa != null) Anim.Pulsar(certa.transform, 0.08f, 5f);
+            if (Libras.Ativo)
+            {
+                // ponte Libras → português: o intérprete mostra a mão da letra que falta
+                Som.I.Falar(atual.audio, atual.texto, false);
+                Interprete.I?.Soletrar(esperada);
+                return;
+            }
+            if (rodada.degrau == Degrau.Palavra)
+            {
+                int s = Plano.SilabaDaPosicao(atual, lugares[proxima], out _);
+                if (atual.audioSilabas != null && s < atual.audioSilabas.Length)
                 {
-                    var certa = pecas.FirstOrDefault(p => (string)p.dado == esperada);
-                    if (certa != null) Anim.Pulsar(certa.transform, 0.08f, 5f);
-                    if (Libras.Ativo)
-                    {
-                        // ponte Libras → português: o intérprete mostra a mão da letra que falta
-                        Som.I.Falar(atual.audio, atual.texto, false);
-                        Interprete.I?.Soletrar(esperada);
-                    }
-                    else Som.I.Falar(atual.audio, atual.texto);
+                    Som.I.Falar(atual.audioSilabas[s], atual.silabas[s]);
+                    return;
                 }
             }
+            Som.I.Falar(atual.audio, atual.texto);
         }
 
         IEnumerator Certo(Arrastavel a, RectTransform rt)
@@ -137,18 +232,25 @@ namespace JogoDasSilabas
             yield return Encaixar(rt, vagas[proxima]);
             proxima++;
             errosNaRodada = 0;
-            if (proxima < alvo.Length)
+            if (proxima < vagas.Count)
             {
                 ocupado = false;
                 yield break;
             }
 
-            Responder(Dominio.PalavraId(atual), true, 2);
+            if (rodada.degrau == Degrau.Palavra && semErro)
+            {
+                Anotar(true);
+                Dominio.Montou(atual);
+            }
             yield return Som.I.FalarEEsperar(atual.audio, atual.texto);
             yield return Acertou();
             resolvido = true;
         }
 
-        public override void RepetirAudio() => Som.I.Falar(atual?.audio, atual?.texto);
+        public override void RepetirAudio()
+        {
+            if (!resolvido && !ocupado) Som.I.Falar(atual.audio, atual.texto);
+        }
     }
 }

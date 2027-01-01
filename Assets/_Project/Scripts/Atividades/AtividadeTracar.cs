@@ -49,7 +49,10 @@ namespace JogoDasSilabas
             tr.aoTerminar = () => terminou = true;
 
             while (!terminou) yield return null;
-            Responder(Dominio.Forma(letra), errosNaRodada <= 3, 3);
+            // traço torto é da mão, não é "não conhece a letra": vai só para o registro do traçado
+            bool firme = errosNaRodada <= 3;
+            Dominio.Traco(letra, firme);
+            if (firme) Responder(Dominio.Forma(letra), true, 3);
             bicho.falando = true;
             // espera o som da letra: a fala da Pipoca no Acertou cortaria o áudio logo no começo
             yield return Som.I.FalarSomDaLetraEEsperar(letra);

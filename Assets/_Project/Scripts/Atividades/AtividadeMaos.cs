@@ -13,18 +13,20 @@ namespace JogoDasSilabas
     ///  Rodada 1: a mão aparece → qual é a letra?
     ///  Rodada 2: a letra aparece → qual é a mão?
     ///  Rodadas 3 e 4: as mãos soletram uma palavra da letra → qual é? (surdo: palavra escrita;
-    ///  ouvinte: figura). Os distratores têm letras com mãos parecidas quando possível.
+    ///  ouvinte: figura), só com letras já vistas. Faltou palavra: a rodada vira uma das duas primeiras.
+    /// As mãos parecidas só entram como opção errada quando a criança já vai bem (ver <see cref="Plano"/>).
     /// </summary>
     public class AtividadeMaos : AtividadeBase
     {
         public override Atividade Tipo => Atividade.Maos;
         protected override string FalaInstrucao => "instr_maos";
-        protected override int Rodadas => 4;
+        protected override int Rodadas => rodadas.Count;
+        const int Total = 4;
 
         // mãos que as crianças confundem no alfabeto manual (formas parecidas)
         static readonly string[] Parecidas = { "AES", "BC", "DFT", "GQ", "HKP", "IJY", "MN", "RUV", "OC", "LX" };
 
-        List<Palavra> palavras;
+        readonly List<System.Func<IEnumerator>> rodadas = new List<System.Func<IEnumerator>>();
         Palavra atual;
         PainelSinal tela;
 
@@ -35,28 +37,28 @@ namespace JogoDasSilabas
 
         protected override void Preparar()
         {
-            var pool = letra.Palavras().Where(p => p.texto.Length <= 7 && Banco.Imagem(p) != null && Libras.Letras(p.texto).All(c => Libras.Mao(c) != null)).ToList();
-            palavras = Sorteio.Alguns(pool, Mathf.Min(2, pool.Count));
+            rodadas.Add(MaoParaLetra);
+            rodadas.Add(LetraParaMao);
+            foreach (var r in Plano.MaosSoletram(p => Libras.Letras(p.texto).All(TemMao))) rodadas.Add(() => PalavraSoletrada(r));
+            // faltou palavra só com letras já vistas: volta para mão → letra e letra → mão
+            while (rodadas.Count < Total) rodadas.Add(rodadas[rodadas.Count - 2]);
         }
 
-        List<char> Distratoras(int quantas)
+        static bool TemMao(char c) => Libras.Mao(c) != null;
+
+        /// <summary>A letra da casa e as erradas desta rodada, misturadas.</summary>
+        List<char> Opcoes()
         {
-            var res = new List<char>();
-            foreach (var g in Parecidas.Where(g => g.IndexOf(letra.C) >= 0))
-                foreach (var c in g)
-                    if (c != letra.C && !res.Contains(c) && Libras.Mao(c) != null) res.Add(c);
+            var parecidas = string.Concat(Parecidas.Where(g => g.IndexOf(letra.C) >= 0));
+            var res = Plano.MaosErradas(parecidas, TemMao).Select(x => x[0]).ToList();
+            res.Add(letra.C);
             Sorteio.Embaralhar(res);
-            foreach (var l in Dominio.Distratoras(letra, 8))
-                if (l.C != letra.C && !res.Contains(l.C) && Libras.Mao(l.C) != null) res.Add(l.C);
-            return res.Take(quantas).ToList();
+            return res;
         }
 
         protected override IEnumerator Rodada(int indice)
         {
-            int tipo = indice < 2 || palavras.Count == 0 ? indice % 2 : 2;
-            if (tipo == 0) yield return MaoParaLetra();
-            else if (tipo == 1) yield return LetraParaMao();
-            else yield return PalavraSoletrada(palavras[(indice - 2) % palavras.Count]);
+            yield return rodadas[indice]();
         }
 
         // ---------------- mão → letra ----------------
@@ -81,9 +83,7 @@ namespace JogoDasSilabas
                 StartCoroutine(RepetirSinal(sinal, Libras.IdLetra(letra.C), () => certo));
             }
 
-            var letras = Distratoras(Dominio.Opcoes - 1);
-            letras.Add(letra.C);
-            Sorteio.Embaralhar(letras);
+            var letras = Opcoes();
             var xs = PosicoesEmLinha(letras.Select(_ => 200f).ToList(), 60);
             RectTransform certa = null;
             for (int i = 0; i < letras.Count; i++)
@@ -99,7 +99,7 @@ namespace JogoDasSilabas
                     if (c == letra.C)
                     {
                         certo = true;
-                        Responder("mao:" + letra.letra, errosNaRodada == 0, letras.Count);
+                        Responder("mao:" + letra.letra, true, letras.Count);
                         Anim.Rodar(this, "comemorar", Comemorar(tile, letra.audioNome, letra.letra));
                     }
                     else
@@ -133,9 +133,7 @@ namespace JogoDasSilabas
             tileAlvo.Posicionar(new Vector2(0.5f, 0.76f), tileAlvo.sizeDelta);
             Anim.Pop(tileAlvo, 0.4f);
 
-            var letras = Distratoras(Dominio.Opcoes - 1);
-            letras.Add(letra.C);
-            Sorteio.Embaralhar(letras);
+            var letras = Opcoes();
             float tam = letras.Count >= 4 ? 260 : 300;
             var xs = PosicoesEmLinha(letras.Select(_ => tam).ToList(), 50);
             bool certo = false;
@@ -159,7 +157,7 @@ namespace JogoDasSilabas
                     if (c == letra.C)
                     {
                         certo = true;
-                        Responder("mao:" + letra.letra, errosNaRodada == 0, letras.Count);
+                        Responder("mao:" + letra.letra, true, letras.Count);
                         Anim.Rodar(this, "comemorar", Comemorar(rt, letra.audioNome, letra.letra));
                     }
                     else
@@ -178,9 +176,9 @@ namespace JogoDasSilabas
         }
 
         // ---------------- palavra soletrada → palavra/figura ----------------
-        IEnumerator PalavraSoletrada(Palavra p)
+        IEnumerator PalavraSoletrada(RodadaPlano r)
         {
-            atual = p;
+            var p = atual = r.palavra;
             bool escrita = Libras.Surdo;
             tela = PainelSinal.Criar(area, "Soletrar", 340);
             ((RectTransform)tela.transform).Posicionar(new Vector2(0.5f, 0.74f), new Vector2(340, 340));
@@ -189,15 +187,10 @@ namespace JogoDasSilabas
             var alvo = tela.gameObject.AddComponent<Image>();
             alvo.color = new Color(1, 1, 1, 0);
 
-            var candidatas = Banco.Palavras.Where(o => o != p && Banco.Imagem(o) != null && o.imagem != p.imagem && o.texto != p.texto)
-                .OrderByDescending(o => (Alfabeto.Inicial(o) == Alfabeto.Inicial(p) ? 3 : 0)
-                                        + (Mathf.Abs(o.texto.Length - p.texto.Length) <= 1 ? 1 : 0)
-                                        + Random.Range(0f, 2.5f))
-                .Take(Dominio.Opcoes - 1).ToList();
-            var opcoes = new List<Palavra>(candidatas) { p };
+            var opcoes = new List<Palavra>(r.palavrasErradas) { p };
             Sorteio.Embaralhar(opcoes);
             float tam = opcoes.Count >= 4 ? 250 : 290;
-            var larguras = opcoes.Select(o => escrita ? Mathf.Max(260f, 90f + o.texto.Length * 46f) : tam).ToList();
+            var larguras = escrita ? LargurasCartas(opcoes, 40) : opcoes.Select(_ => tam).ToList();
             var xs = PosicoesEmLinha(larguras, escrita ? 40 : 56);
             bool certo = false;
             RectTransform certa = null;
@@ -211,7 +204,7 @@ namespace JogoDasSilabas
                     if (o == p)
                     {
                         certo = true;
-                        Responder("mao:" + letra.letra, errosNaRodada == 0, opcoes.Count);
+                        Responder("mao:" + letra.letra, true, opcoes.Count);
                         Anim.Rodar(this, "comemorar", ComemorarPalavra(rt, escrita));
                     }
                     else

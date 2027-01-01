@@ -11,6 +11,7 @@ namespace JogoDasSilabas
     /// </summary>
     public class ModoMemoria : ModoBase
     {
+        List<Palavra> palavras;
         int pares;
         int achados;
         int comparando; // comparações (com a comemoração) ainda em andamento
@@ -37,12 +38,16 @@ namespace JogoDasSilabas
             return 1;
         }
 
+        /// <summary>Palavras com a letra do dia. Não registra no motor: o jogo mede memória, não leitura.</summary>
+        protected override void Preparar()
+        {
+            palavras = Plano.Memoria(nivel <= 1 ? 4 : 6);
+            pares = palavras.Count; // banco com menos palavras: senão a rodada nunca termina
+        }
+
         protected override IEnumerator Rodada(int indice)
         {
-            pares = nivel <= 1 ? 4 : 6;
             achados = 0;
-            var palavras = Sortear(pares);
-            pares = palavras.Count; // banco com menos palavras: senão a rodada nunca termina
             barra.Configurar(pares);
             var cartas = new List<Carta>();
             foreach (var p in palavras)

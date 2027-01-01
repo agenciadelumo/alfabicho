@@ -9,48 +9,35 @@ namespace JogoDasSilabas
     /// <summary>
     /// Modo 5 — Roleta silábica: a criança gira a roleta, ouve a sílaba sorteada
     /// e escolhe a figura cuja palavra COMEÇA com ela (consciência silábica inicial).
+    /// O plano decide as rodadas e as fatias (4 a 6): só sílabas que a criança já pode ler.
     /// </summary>
     public class ModoRoleta : ModoBase
     {
-        const int Fatias = 6;
-        List<Palavra> palavras;
-        List<string> fatias;
+        PlanoRoleta roleta;
         RectTransform roda, ponteiro;
         Botao botaoGirar;
-        Palavra atual;
+        RodadaPlano atual;
         bool girou, resolvido, ocupado;
         readonly List<RectTransform> figuras = new List<RectTransform>();
 
         protected override string FalaInstrucao => "instr_roleta";
+        protected override int Rodadas => roleta.rodadas.Count;
 
-        protected override void Preparar()
+        /// <summary>A sílaba da vez, na voz da palavra dela (sem o arquivo, Som calcula o tempo pelo texto).</summary>
+        string AudioSilaba
         {
-            // palavras com primeira sílaba diferente entre si (no som: "la" e "lá" contam como iguais)
-            var pool = Pool();
-            Sorteio.Embaralhar(pool);
-            var doNivel = Banco.DoNivel(nivel).Except(pool).ToList();
-            Sorteio.Embaralhar(doNivel);
-            pool.AddRange(doNivel); // as palavras com a letra da trilha (se houver) vêm primeiro
-            for (int n = nivel - 1; n >= 1 && pool.Select(p => SomSilaba(p.silabas[0])).Distinct().Count() < Rodadas; n--) pool.AddRange(Banco.DoNivel(n));
-            palavras = new List<Palavra>();
-            var usadas = new HashSet<string>();
-            foreach (var p in pool)
+            get
             {
-                if (usadas.Add(SomSilaba(p.silabas[0]))) palavras.Add(p);
-                if (palavras.Count == Rodadas) break;
+                var a = atual.palavra.audioSilabas;
+                return a != null && atual.item < a.Length ? a[atual.item] : null;
             }
-            fatias = palavras.Select(p => p.silabas[0]).ToList();
-            foreach (var d in DistratoresSilaba(fatias[0], Fatias, fatias))
-            {
-                if (fatias.Count >= Fatias) break;
-                fatias.Add(d);
-            }
-            Sorteio.Embaralhar(fatias);
         }
+
+        protected override void Preparar() => roleta = Plano.Roleta();
 
         protected override IEnumerator Rodada(int indice)
         {
-            atual = palavras[indice];
+            atual = roleta.rodadas[indice];
             girou = resolvido = ocupado = false;
             figuras.Clear();
             MontarRoda();
@@ -59,17 +46,15 @@ namespace JogoDasSilabas
             yield return new WaitUntil(() => girou);
 
             // figuras: 1 certa + 2 que começam com outra sílaba
-            // distratoras que começam com o mesmo som também estariam certas ("ca" × karatê, "la" × lápis, "so" × sorvete)
-            var som = SomSilaba(atual.silabas[0]);
-            var outras = Banco.Palavras.Where(p => p != atual && !SomSilaba(p.silabas[0]).StartsWith(som) && Banco.Imagem(p) != null).ToList();
-            var opcoes = Sorteio.Alguns(outras, 2);
-            opcoes.Add(atual);
+            var opcoes = atual.palavrasErradas.Append(atual.palavra).ToList();
             Sorteio.Embaralhar(opcoes);
             for (int i = 0; i < opcoes.Count; i++)
             {
                 var p = opcoes[i];
                 var f = Figura(p, area, new Vector2(0.8f, 0.82f - 0.33f * i), 250).rectTransform;
                 figuras.Add(f);
+                // modelo: com o nome escrito embaixo da figura, dá para achar a sílaba comparando com a roda
+                if (atual.ajuda == Ajuda.Modelo) AtividadeBase.RotuloPalavra(f, p.texto, Alfabeto.Get(atual.letra), 44, Vector2.zero, "Nome");
                 var b = f.gameObject.AddComponent<Botao>();
                 b.somAoTocar = false;
                 b.aoTocar = () => Escolher(p, f);
@@ -92,22 +77,27 @@ namespace JogoDasSilabas
             aro.rectTransform.Esticar(-14);
 
             roda = UIKit.Novo("Roda", base_).Esticar();
-            for (int i = 0; i < Fatias; i++)
+            int n = roleta.fatias.Count;
+            for (int i = 0; i < n; i++)
             {
-                var f = UIKit.Imagem(roda, "Fatia" + i, Formas.Circulo, Cores.DaSilaba(i % Cores.Silaba.Length));
+                // são 5 cores: a 6ª fatia encosta na 1ª e não pode repetir a cor dela (pareceriam uma fatia só)
+                int cor = i == n - 1 && n % Cores.Silaba.Length == 1 ? 2 : i;
+                var f = UIKit.Imagem(roda, "Fatia" + i, Formas.Circulo, Cores.DaSilaba(cor));
                 f.type = Image.Type.Filled;
                 f.fillMethod = Image.FillMethod.Radial360;
                 f.fillOrigin = (int)Image.Origin360.Top;
                 f.fillClockwise = true;
-                f.fillAmount = 1f / Fatias;
+                f.fillAmount = 1f / n;
                 f.rectTransform.Esticar();
-                f.rectTransform.localEulerAngles = new Vector3(0, 0, -i * 360f / Fatias);
+                f.rectTransform.localEulerAngles = new Vector3(0, 0, -i * 360f / n);
                 f.raycastTarget = false;
 
-                float ang = (i + 0.5f) * 360f / Fatias * Mathf.Deg2Rad;
-                var t = UIKit.Texto(roda, fatias[i], 72, Color.white, TMPro.TextAlignmentOptions.Center, 0.25f);
+                float ang = (i + 0.5f) * 360f / n * Mathf.Deg2Rad;
+                // modelo: em maiúsculas, com as mesmas letras do nome escrito embaixo das figuras
+                string texto = atual.ajuda == Ajuda.Modelo ? roleta.fatias[i].ToUpperInvariant() : roleta.fatias[i];
+                var t = UIKit.Texto(roda, texto, 72, Color.white, TMPro.TextAlignmentOptions.Center, 0.25f);
                 t.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(200, 100), new Vector2(Mathf.Sin(ang), Mathf.Cos(ang)) * 205f);
-                t.rectTransform.localEulerAngles = new Vector3(0, 0, -(i + 0.5f) * 360f / Fatias);
+                t.rectTransform.localEulerAngles = new Vector3(0, 0, -(i + 0.5f) * 360f / n);
                 t.name = "Rotulo" + i;
             }
 
@@ -136,13 +126,14 @@ namespace JogoDasSilabas
 
         IEnumerator GirarRotina()
         {
-            int alvo = fatias.IndexOf(atual.silabas[0]);
-            float centro = (alvo + 0.5f) * 360f / Fatias;
+            int alvo = roleta.fatias.IndexOf(atual.certa);
+            float fatia = 360f / roleta.fatias.Count;
+            float centro = (alvo + 0.5f) * fatia;
             float atualZ = roda.localEulerAngles.z;
             // calmo: gira pouco e devagar, sem tranco no começo nem no fim (1 volta + o caminho até a fatia:
             // cerca de 1,5 volta em 2 s); a fatia sorteada é a mesma
             bool calmo = global::JogoDasSilabas.Calmo.MenosMovimento;
-            float final = atualZ - Mathf.Repeat(atualZ, 360f) + 360f * (calmo ? 1f : 4f) + centro + Random.Range(-18f, 18f);
+            float final = atualZ - Mathf.Repeat(atualZ, 360f) + 360f * (calmo ? 1f : 4f) + centro + Random.Range(-0.3f, 0.3f) * fatia;
             Som.I.Efeito("roleta_girando", 0f);
             if (calmo) yield return Anim.Girar(roda, final, 2f, Ease.InOutSine);
             else yield return Anim.Girar(roda, final, 3.2f, Ease.OutCubic);
@@ -154,7 +145,7 @@ namespace JogoDasSilabas
                 Anim.Pulo(ponteiro, 0.8f);
             }
             yield return new WaitForSecondsRealtime(0.3f);
-            yield return Som.I.FalarEEsperar(atual.audioSilabas[0], atual.silabas[0]);
+            yield return Som.I.FalarEEsperar(AudioSilaba, atual.certa);
             ocupado = false;
             girou = true;
         }
@@ -162,7 +153,10 @@ namespace JogoDasSilabas
         void Escolher(Palavra p, RectTransform f)
         {
             if (!girou || resolvido || ocupado) return;
-            if (p == atual)
+            bool certo = p == atual.palavra;
+            // errou: anota a sílaba da figura tocada ("Trocas mais frequentes" do Painel)
+            if (atual.conta) Responder(Dominio.Silaba(atual.certa), certo, figuras.Count, certo ? null : p.silabas[0].ToLowerInvariant());
+            if (certo)
             {
                 ocupado = true;
                 StartCoroutine(Certo(f));
@@ -180,7 +174,7 @@ namespace JogoDasSilabas
             foreach (var x in figuras) if (x != f) Anim.Escala(x, Vector3.one * 0.8f, 0.2f);
             Anim.Pulo(f);
             yield return Acertou(f);
-            yield return Soletrar(atual);
+            yield return Soletrar(atual.palavra);
             resolvido = true;
         }
 
@@ -188,15 +182,15 @@ namespace JogoDasSilabas
         {
             yield return new WaitForSecondsRealtime(1.5f);
             if (resolvido || ocupado) yield break; // já acertou: não corta a comemoração
-            int i = figuras.FindIndex(x => x.name == "Figura_" + atual.id);
+            int i = figuras.FindIndex(x => x.name == "Figura_" + atual.palavra.id);
             if (i >= 0) Anim.Pulsar(figuras[i], 0.08f, 6f);
-            Som.I.Falar(atual.audioSilabas[0], atual.silabas[0]);
+            Som.I.Falar(AudioSilaba, atual.certa);
         }
 
         public override void RepetirAudio()
         {
             if (atual == null) return;
-            if (girou) Som.I.Falar(atual.audioSilabas[0], atual.silabas[0]);
+            if (girou) Som.I.Falar(AudioSilaba, atual.certa);
             else Pipoca.DizerSemEsperar(FalaInstrucao, Pipoca.Apontando);
         }
     }

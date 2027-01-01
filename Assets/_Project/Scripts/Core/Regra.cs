@@ -99,6 +99,12 @@ namespace JogoDasSilabas
         /// <summary>H não tem som; K, W e Y são visitantes: nelas só se cobra reconhecer a letra.</summary>
         public bool SoForma(char c) => dados.Letra(c)?.perguntaPelaLetra ?? false;
 
+        /// <summary>
+        /// A resposta prova a forma da letra, não o som: letras perguntadas pela forma e, na regra nova,
+        /// a criança surda em todas as letras (ela não tem prova por som).
+        /// </summary>
+        public bool PelaForma(char c) => SoForma(c) || (e.Surda && !Livre);
+
         /// <summary>O menor domínio que a letra precisa ter: forma e som (ou forma e mão, na criança surda).</summary>
         public float Dominio(char c)
         {

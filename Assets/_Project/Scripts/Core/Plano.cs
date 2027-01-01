@@ -107,7 +107,7 @@ namespace JogoDasSilabas
             return new RodadaPlano
             {
                 letra = c, revisao = c != dia, palavra = p, certa = c.ToString(),
-                palavrasErradas = FigurasErradas(c, p, e.Opcoes(Regra.SoForma(c) ? Motor.Forma : Motor.Som) - 1),
+                palavrasErradas = FigurasErradas(c, p, e.Opcoes(Regra.PelaForma(c) ? Motor.Forma : Motor.Som) - 1),
             };
         }
 
@@ -187,10 +187,13 @@ namespace JogoDasSilabas
         {
             var res = new List<RodadaPlano>();
             var falta = new List<RodadaPlano>();
+            const int total = 4;
+            // jeito de antes: só a família da letra, e quem falta é sempre a vogal
+            if (Regra.Livre)
+                return Embaralhar(Enumerable.Range(0, letra.familia.Length)).Take(total).Select(i => PedirVogal(letra, i)).ToList();
             if (!letra.perguntaPelaLetra)
                 foreach (int i in Embaralhar(Enumerable.Range(0, letra.familia.Length)))
                     (PodePedirVogal(letra, i) ? res : falta).Add(PodePedirVogal(letra, i) ? PedirVogal(letra, i) : PedirConsoante(letra, i));
-            const int total = 4;
             if (res.Count > total) res = res.Take(total).ToList();
             res.AddRange(falta.Take(total - res.Count));
 
@@ -254,8 +257,9 @@ namespace JogoDasSilabas
                 if ("CKQ".IndexOf(x) >= 0 && "CKQ".IndexOf(l.letra) >= 0) return true;
                 return Texto.SoamIguais(dados.Letra(x).peca + resto, silaba);
             }
-            bool quatro = e.Opcoes(Motor.Som) >= Ajuste.Maximo;
-            var erradas = LetrasErradas(l.letra, e.Opcoes(Motor.Som) - 1, l.parecidasSom, quatro, x => Igual(x) || (!l.vogal && Texto.Vogal(x)), true);
+            int opcoes = e.Opcoes(Regra.PelaForma(l.letra) ? Motor.Forma : Motor.Som);
+            bool quatro = opcoes >= Ajuste.Maximo;
+            var erradas = LetrasErradas(l.letra, opcoes - 1, l.parecidasSom, quatro, x => Igual(x) || (!l.vogal && Texto.Vogal(x)), true);
             bool conta = erradas.Count > 0 && !modelo && !l.vogal;
             // ainda não viu outra consoante: uma peça qualquer, bem diferente, e a resposta não conta
             if (erradas.Count == 0) erradas = LetrasErradas(l.letra, 1, l.parecidasSom, false, x => Igual(x) || Texto.Vogal(x));

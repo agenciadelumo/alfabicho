@@ -6,12 +6,14 @@ namespace JogoDasSilabas
 {
     /// <summary>
     /// Modo 1 — Complete a palavra: a figura aparece, falta uma sílaba na palavra.
-    /// A criança toca (ou arrasta) a sílaba certa entre 3–4 opções.
+    /// A criança toca (ou arrasta) a sílaba certa entre 2 e 4 opções. O Plano escolhe a palavra, a sílaba que falta
+    /// (sempre uma que ela já pode ler) e as peças erradas.
     /// </summary>
     public class ModoCompletar : ModoBase
     {
         const float Tam = 170f;
-        List<Palavra> palavras;
+        List<RodadaPlano> rodadas = new List<RodadaPlano>();
+        RodadaPlano rodada;
         Palavra atual;
         int falta;
         bool resolvido, ocupado;
@@ -20,12 +22,15 @@ namespace JogoDasSilabas
 
         protected override string FalaInstrucao => "instr_completar";
 
-        protected override void Preparar() => palavras = Sortear(Rodadas, 2);
+        protected override int Rodadas => rodadas.Count;
+
+        protected override void Preparar() => rodadas = Plano.Completar();
 
         protected override IEnumerator Rodada(int indice)
         {
-            atual = palavras[indice];
-            falta = Random.Range(0, atual.Quantas);
+            rodada = rodadas[indice];
+            atual = rodada.palavra;
+            falta = rodada.item;
             resolvido = ocupado = false;
             opcoes.Clear();
 
@@ -46,6 +51,7 @@ namespace JogoDasSilabas
                 if (i == falta)
                 {
                     vaga = Vaga(linha, new Vector2(larguras[i], Tam), new Vector2(xs[i], 0));
+                    if (rodada.ajuda == Ajuda.Modelo) MostrarModelo(vaga, rodada.certa);
                     // calmo: a vaga fica parada (o contorno tracejado e o "?" já mostram onde falta)
                     if (!global::JogoDasSilabas.Calmo.MenosMovimento) Anim.Pulsar(vaga, 0.04f, 3f);
                 }
@@ -58,9 +64,8 @@ namespace JogoDasSilabas
             }
 
             // opções (mesma cor da vaga, para a cor não entregar a resposta)
-            string certa = atual.silabas[falta];
-            var textos = new List<string> { certa };
-            textos.AddRange(DistratoresSilaba(certa, nivel >= 3 ? 3 : 2, atual.silabas)); // sem "ka" para "ca", "pó" para "po"...
+            var textos = new List<string> { rodada.certa };
+            textos.AddRange(rodada.erradas);
             Sorteio.Embaralhar(textos);
             var lOp = new List<float>();
             foreach (var t in textos) lOp.Add(LarguraCartao(t, Tam));
@@ -95,7 +100,9 @@ namespace JogoDasSilabas
                 return;
             }
             var rt = (RectTransform)a.transform;
-            if ((string)a.dado == atual.silabas[falta])
+            bool certo = (string)a.dado == rodada.certa;
+            if (rodada.conta) Responder(Dominio.Silaba(rodada.certa), certo, opcoes.Count, (string)a.dado);
+            if (certo)
             {
                 ocupado = true;
                 StartCoroutine(Certo(rt));
@@ -121,7 +128,7 @@ namespace JogoDasSilabas
         void Dica()
         {
             foreach (var o in opcoes)
-                if ((string)o.dado == atual.silabas[falta]) Anim.Pulsar(o.transform, 0.1f, 6f);
+                if ((string)o.dado == rodada.certa) Anim.Pulsar(o.transform, 0.1f, 6f);
             StartCoroutine(DicaFala());
         }
 
