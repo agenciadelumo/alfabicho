@@ -527,7 +527,7 @@ Medalhas
   Primeira palavra     Leu a primeira palavra sozinho
   Leitor               Leu 10 palavras
   Super leitor         Leu 50 palavras
-  Mão de artista       Traçou 10 letras
+  Mão de artista       Traçou letras 10 vezes
   Missão cumprida      Completou uma Missão do Dia
   Volta sempre         Brincou 3 dias seguidos
   Jardineiro           Juntou 100 sementes

@@ -53,6 +53,15 @@ Os perfis prontos ficam na Área do professor: "Teste: criar perfis de exemplo".
 - [ ] Criança com letras firmes: a palavra vem escrita, sem voz. Se tocar no alto-falante antes de responder, não conta como lida sem ajuda.
 - [ ] Ditado: começa com uma letra faltando, depois uma sílaba e só então a palavra inteira.
 
+### Toque e comemorações
+- [ ] Tocar numa peça com o dedo escorregando um pouco: vale como toque. Tocar duas vezes rápido numa peça errada conta um erro só.
+- [ ] Arrastar uma peça com um dedo e encostar outro nela: a peça segue só o primeiro dedo.
+- [ ] Notebook com tela de toque: arrastar com o dedo e mexer o mouse ao mesmo tempo. A peça não fica presa no meio da tela.
+- [ ] Ganhar medalha ou amigo novo: os botões esperam a comemoração, que não cai por cima da próxima brincadeira.
+- [ ] Modo Calmo: o "Depois" da agenda é mesmo o passo que abre em seguida, também depois de repetir um passo.
+- [ ] Roleta com Libras: depois de uma figura errada, o sinal de "tente de novo" vai até o fim.
+- [ ] "Uma letra por aula", repetindo uma letra já feita: no fim, a Pipoca chama para a letra que está aberta.
+
 ### Painel do professor
 - [ ] "Já conhece…": marcar e desmarcar uma letra, sair e voltar. A marca continua. Estrelas não mudam.
 - [ ] Sondagem: "Não usar" e Voltar não marcam nada. "Usar" marca só as letras acertadas.
