@@ -172,7 +172,11 @@ namespace JogoDasSilabas
                 var cgVelho = telaAtual.GetComponent<CanvasGroup>();
                 cgVelho.blocksRaycasts = false;
                 yield return Anim.Fade(cgVelho, 0f, 0.2f);
+                telaAtual.gameObject.SetActive(false); // para já as rotinas da tela velha
                 Destroy(telaAtual.gameObject);
+                // uma fala da tela velha pode ter começado durante o fade: sem isto o balão ficaria preso
+                Som.I.Calar();
+                Pipoca.Calar();
             }
             telaAtual = UIKit.Novo("Tela", camadaTelas).Esticar();
             var cg = telaAtual.gameObject.AddComponent<CanvasGroup>();

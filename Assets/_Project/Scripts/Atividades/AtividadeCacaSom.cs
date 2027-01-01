@@ -51,7 +51,7 @@ namespace JogoDasSilabas
             Sorteio.Embaralhar(opcoes);
             // pergunta pela letra: sem o nome escrito não dá para saber com que letra a figura começa
             // (criança surda sem a regra nova: continua como antes)
-            bool nomes = PelaLetra(l) && !Plano.Regra.Livre;
+            bool nomes = (PelaLetra(l) || Libras.Surdo) && !Plano.Regra.Livre;
 
             float tam = opcoes.Count >= 4 ? 300 : 360;
             var pos = PosicoesEmLinha(opcoes.Select(_ => tam).ToList(), 60);

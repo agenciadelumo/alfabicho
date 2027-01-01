@@ -36,6 +36,8 @@ namespace JogoDasSilabas
             {
                 if (lista.Count >= Itens) break;
                 if (!RevisaoDe(dados, h, out var letra, out var atividade) || letra == atual) continue;
+                // o som guardado de uma letra que hoje é perguntada pela forma: a brincadeira não mexe nele e ele venceria sempre
+                if (h.StartsWith("som:", StringComparison.Ordinal) && regra.PelaForma(letra)) continue;
                 if (!estado.Vista(letra) || !liberada(letra) || !brincadeiras(letra).Contains(atividade)) continue;
                 if (!lista.Contains((letra, atividade))) lista.Add((letra, atividade));
             }

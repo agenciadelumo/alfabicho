@@ -117,7 +117,7 @@ namespace JogoDasSilabas
         IEnumerator TocarFiguras()
         {
             var tocadas = new HashSet<Palavra>();
-            var pos = PosicoesEmLinha(figuras.Select(_ => 360f).ToList(), 70); // W/Y/K/H/Z têm menos de 3 figuras: centraliza
+            var pos = PosicoesEmLinha(figuras.Select(_ => 360f).ToList(), figuras.Count < 3 ? 120 : 70); // W/Y/K/H/Z têm menos de 3 figuras: centraliza e abre espaço para os nomes compridos do H
             var cartas = new List<RectTransform>();
             for (int i = 0; i < figuras.Count; i++)
             {

@@ -76,7 +76,7 @@ namespace JogoDasSilabas
             for (int i = 0; i < 6; i++)
             {
                 float x = 0.2f + 0.3f * (i % 3);
-                float y = i < 3 ? 0.4f : 0.06f;
+                float y = i < 3 ? 0.4f : 0.13f;
                 buracos.Add(CriarBuraco(new Vector2(x, y)));
             }
 

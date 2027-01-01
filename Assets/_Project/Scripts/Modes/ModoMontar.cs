@@ -195,8 +195,10 @@ namespace JogoDasSilabas
 
         IEnumerator DicaFala()
         {
+            int i = proxima;
             yield return new WaitForSecondsRealtime(1.6f);
-            if (!resolvido && !ocupado && proxima < atual.Quantas) Som.I.Falar(atual.audioSilabas[proxima], atual.silabas[proxima]);
+            // já acertou e está na vaga seguinte: não entrega a sílaba que ela ainda nem tentou
+            if (!resolvido && !ocupado && proxima == i && i < atual.Quantas) Som.I.Falar(atual.audioSilabas[i], atual.silabas[i]);
         }
 
         public override void RepetirAudio()

@@ -119,11 +119,12 @@ namespace JogoDasSilabas.Testes
         class Ficha : IEstado
         {
             public string vistas = "", firmes = "";
-            public bool grupos, livre;
+            public bool grupos, livre, surda;
             public bool Vista(char c) => vistas.IndexOf(c) >= 0;
             public bool Amiga(char c) => Vista(c);
+            public bool JaDitou(char c) => false;
             public float P(string h) => firmes.IndexOf(h[h.Length - 1]) >= 0 ? 0.8f : 0.5f;
-            public bool Surda => false;
+            public bool Surda => surda;
             public bool Livre => livre;
             public bool Grupos23 => grupos;
             public bool LeuSozinha(string p) => false;
@@ -177,6 +178,15 @@ namespace JogoDasSilabas.Testes
                     Conferir(m.All(x => x.letra == atual || vistas.IndexOf(x.letra) >= 0), $"Missão ({nome}): pede letra que ela não viu");
                     Conferir(m.Skip(4).All(x => x.letra == atual || (x.atividade != Atividade.Ditado) || firmes.IndexOf(x.letra) >= 0), $"Missão ({nome}): Ditado de letra que não está firme");
                 }
+            // o som guardado de antes não prende a Missão quando a letra agora é perguntada pela forma
+            for (int i = 0; i < 200; i++)
+            {
+                var so = new List<string> { "som:A", "som:B", "som:H" };
+                List<(char letra, Atividade atividade)> M(bool surda, List<string> venc) => Missao.Montar(Dados.Conteudo, new Ficha { vistas = "ABCDEFGH", firmes = "", surda = surda }, 'I', _ => todas, _ => 0, venc, _ => true, rng);
+                Conferir(M(false, so).Contains(('A', Atividade.CacaSom)), "Missão: ouvinte revisa o som do A");
+                int vezes = Enumerable.Range(0, 8).Count(_ => { var m = M(true, so); return m.Contains(('A', Atividade.CacaSom)) && m.Contains(('B', Atividade.CacaSom)); });
+                Conferir(vezes < 8, "Missão: surda com a regra nova presa no som do A e do B");
+            }
         }
 
         /// <summary>dotnet run ... mostrar D: as rodadas de uma letra, para ler com os professores.</summary>

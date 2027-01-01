@@ -72,13 +72,20 @@ def main():
         ff("-i", str(ref), "-frames:v", "1", "-vf", f"{RECORTE},scale={LADO * 2}:{LADO * 2}:flags=lanczos",
            str(RAIZ / "Assets/_Project/Resources/Libras/avatar.png"))
 
+    # grava só os sinais novos? os que já estavam na lista (e ainda têm vídeo) continuam nela
+    destino = RAIZ / "Assets/_Project/Resources/Data/libras.json"
+    if destino.exists():
+        juntos = {c["id"]: c for c in json.loads(destino.read_text(encoding="utf-8"))["clipes"]}
+        juntos.update({c["id"]: c for c in clipes})
+        clipes = [juntos[k] for k in sorted(juntos) if (VIDEOS / f"{k}.mp4").exists()]
+
     manifesto = {
         "versao": 1,
         "avatar": avatar,
         "origem": "Suíte VLibras (UFPB / Governo Federal), LGPL-3.0 — https://github.com/spbgovbr-vlibras",
         "clipes": clipes,
     }
-    (RAIZ / "Assets/_Project/Resources/Data/libras.json").write_text(
+    destino.write_text(
         json.dumps(manifesto, ensure_ascii=False, indent=1), encoding="utf-8")
     tam = sum(f.stat().st_size for f in VIDEOS.glob("*.mp4")) / 1e6
     print(f"{len(clipes)} sinais · {tam:.1f} MB em StreamingAssets/Libras")

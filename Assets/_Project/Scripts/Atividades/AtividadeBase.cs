@@ -150,8 +150,16 @@ namespace JogoDasSilabas
             t.fontSizeMin = 30;
             t.fontSizeMax = 72;
             t.characterSpacing = 4;
+            MargemDaCarta(t);
             placa.gameObject.AddComponent<Toque>().acao = () => tocar(rt);
             return rt;
+        }
+
+        /// <summary>A palavra não passa por cima da borda do cartão quando ele encolhe.</summary>
+        protected static void MargemDaCarta(TextMeshProUGUI t)
+        {
+            t.rectTransform.offsetMin = new Vector2(24, 0);
+            t.rectTransform.offsetMax = new Vector2(-24, 0);
         }
 
         /// <summary>Larguras dos cartões de palavra, encolhidas juntas se a fileira não couber na área (celular, intérprete ligado).</summary>
@@ -176,10 +184,13 @@ namespace JogoDasSilabas
     {
         public Action acao;
         public bool ativo = true;
+        float ultimo = -1f;
 
         public void OnPointerClick(PointerEventData e)
         {
-            if (ativo) acao?.Invoke();
+            if (!ativo || Time.unscaledTime - ultimo < 0.25f) return; // toque duplo vale um
+            ultimo = Time.unscaledTime;
+            acao?.Invoke();
         }
     }
 

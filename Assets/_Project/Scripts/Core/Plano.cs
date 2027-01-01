@@ -79,6 +79,7 @@ namespace JogoDasSilabas
             var res = new List<RodadaPlano>();
             bool pelaLetra = letra.perguntaPelaLetra;
             var proprias = Proprias(dia);
+            if (Regra.Livre) return Ciclo(proprias, 5).Select(p => RodadaSom(dia, p)).ToList(); // jeito de antes: só a letra do dia
             int total = pelaLetra ? 4 : 5;
             int daLetra = pelaLetra ? Math.Min(2, proprias.Count) : Math.Min(total, proprias.Count * 2);
             foreach (var p in Ciclo(proprias, daLetra)) res.Add(RodadaSom(dia, p));
@@ -89,7 +90,8 @@ namespace JogoDasSilabas
                 res.Add(RodadaSom(dia, p));
             if (!pelaLetra)
             {
-                char fraca = Regra.LetraFraca(c => !Regra.SoForma(c) && res.All(r => r.letra != c));
+                char fraca = Regra.LetraFraca(c => !Regra.SoForma(c) && res.All(r => r.letra != c)
+                    && e.P((Regra.PelaForma(c) ? "forma:" : "som:") + c) < Motor.Firme); // só a que esta brincadeira pode firmar
                 if (fraca != '\0') AdicionarSom(res, fraca);
             }
             return res;
@@ -148,13 +150,18 @@ namespace JogoDasSilabas
         public List<RodadaPlano> Estoura()
         {
             var letras = new List<char> { dia, dia, dia };
-            char fraca = Regra.LetraFraca();
+            char fraca = Regra.LetraFraca(c => e.P("forma:" + c) < Motor.Firme); // a fraca só no som ou na mão não melhora aqui
             if (fraca != '\0') letras.Add(fraca);
-            return letras.Select(c => new RodadaPlano
+            return letras.Select(c =>
             {
-                letra = c, revisao = c != dia, certa = c.ToString(),
-                erradas = LetrasErradas(c, Math.Max(2, e.Opcoes(Motor.Forma) - 1), dados.Letra(c).parecidasForma,
-                    e.Opcoes(Motor.Forma) >= Ajuste.Maximo, x => (c == 'I' && x == 'L') || (c == 'L' && x == 'I')),
+                // I maiúsculo e l minúsculo são iguais: nunca no mesmo céu, nem os dois como errados
+                char fora = c == 'I' ? 'L' : c == 'L' ? 'I' : "IL"[rng.Next(2)];
+                return new RodadaPlano
+                {
+                    letra = c, revisao = c != dia, certa = c.ToString(),
+                    erradas = LetrasErradas(c, Math.Max(2, e.Opcoes(Motor.Forma) - 1), dados.Letra(c).parecidasForma,
+                        e.Opcoes(Motor.Forma) >= Ajuste.Maximo, x => x == fora),
+                };
             }).ToList();
         }
 
@@ -285,9 +292,9 @@ namespace JogoDasSilabas
             var usadas = new HashSet<Palavra>();
             if (Regra.Livre)
             {
-                // jeito de antes: lê 4 palavras, de preferência só com letras que ela já viu
+                // jeito de antes: lê 4 palavras, de preferência só com letras que ela já viu; se faltar, as que começam com a letra
                 foreach (var p in PorPreferencia(dados.Palavras.Where(p => p.Tem(dia) || Regra.Pronta(p)))
-                             .OrderBy(p => Regra.Pronta(p) ? (p.Tem(dia) ? 0 : 1) : 2)
+                             .OrderBy(p => Regra.Pronta(p) ? (p.Tem(dia) ? 0 : 1) : p.Inicial == dia ? 2 : 3)
                              .Concat(PorPreferencia(dados.Palavras.Where(p => !p.Tem(dia) && !Regra.Pronta(p)))).Take(total))
                 {
                     e.Usar(p.id);
@@ -389,8 +396,8 @@ namespace JogoDasSilabas
             {
                 // jeito de antes: monta 3 palavras inteiras de até 6 letras
                 foreach (var p in PorPreferencia(dados.Palavras.Where(p => p.Tem(dia) && p.texto.Length <= MaxLetrasNoDitado))
-                             .OrderBy(p => Regra.Pronta(p) ? 0 : 1).Take(3)) Por(MontarPalavra(p));
-                while (res.Count < 3) Por(DitadoLetra(usadas) ?? DitadoLetra(new HashSet<Palavra>()));
+                             .OrderBy(p => Regra.Pronta(p) ? 0 : p.Inicial == dia ? 1 : 2).Take(3)) Por(MontarPalavra(p));
+                while (res.Count > 0 && res.Count < 3) Por(MontarPalavra(res[res.Count - 1].palavra)); // W e Y têm poucas: repete
                 return res;
             }
             Por(DitadoLetra(usadas));
@@ -409,7 +416,7 @@ namespace JogoDasSilabas
 
         RodadaPlano DitadoLetra(HashSet<Palavra> usadas)
         {
-            bool volta = e.Amiga(dia);
+            bool volta = e.JaDitou(dia);
             Palavra melhor = null;
             int pos = -1, nota = int.MaxValue;
             foreach (var p in PorPreferencia(dados.Palavras.Where(p => !usadas.Contains(p) && p.Tem(dia))))
@@ -447,8 +454,8 @@ namespace JogoDasSilabas
             foreach (var p in PorPreferencia(dados.Palavras.Where(p => !usadas.Contains(p) && p.Quantas >= 2)).OrderBy(p => p.texto.Length > 7 ? 1 : 0))
             {
                 int i = SilabaPedida(p, comALetra);
-                if (i < 0) continue;
-                var erradas = SilabasErradas(p, i, e.Opcoes(Motor.Escrita) - 1);
+                if (i < 0 || Repete(p, i)) continue;
+                var erradas = SilabasErradas(p, i, e.Opcoes(Motor.Escrita) - 1, ultimo: e.Opcoes(Motor.Escrita) >= Ajuste.Maximo);
                 if (erradas.Count == 0) continue;
                 return new RodadaPlano
                 {
@@ -517,7 +524,7 @@ namespace JogoDasSilabas
         List<RodadaPlano> JogoDeSilabas(Modo modo)
         {
             var res = new List<RodadaPlano>();
-            foreach (var (p, i) in EscolherSilabas(false))
+            foreach (var (p, i) in EscolherSilabas(false, modo == Modo.Completar))
             {
                 var r = NovaRodada(p, i);
                 // as sílabas que a criança ainda não estudou já vêm no lugar (e as iguais andam juntas: CA-NE-CA)
@@ -526,7 +533,7 @@ namespace JogoDasSilabas
                 int quantas = modo == Modo.Completar ? opcoes - 1
                     : modo == Modo.Montar ? (faltam <= 1 ? opcoes - 1 : opcoes - 2)
                     : opcoes; // Pega-sílaba: mais variedade nos buracos
-                r.erradas = SilabasErradas(p, i, quantas);
+                r.erradas = SilabasErradas(p, i, quantas, ultimo: opcoes >= Ajuste.Maximo);
                 // sem nenhuma peça errada permitida, a criança põe a peça igual ao modelo
                 if (r.erradas.Count == 0 && quantas > 0) res.Add(ComModelo(p, i));
                 else res.Add(r);
@@ -572,12 +579,13 @@ namespace JogoDasSilabas
 
         /// <summary>
         /// 5 palavras com uma sílaba que pode ser pedida: 4 com a letra do dia e o resto de revisão.
-        /// H, K, W e Y: 3 palavras (o H e o Y só de revisão).
+        /// H, K, W e Y: 3 palavras (o H e o Y só de revisão). No jeito de antes, as da letra primeiro em todas.
+        /// <paramref name="umBuraco"/>: as outras sílabas ficam escritas na tela.
         /// </summary>
-        List<(Palavra p, int i)> EscolherSilabas(bool soPrimeira)
+        List<(Palavra p, int i)> EscolherSilabas(bool soPrimeira, bool umBuraco = false)
         {
-            int total = letra.perguntaPelaLetra ? 3 : 5;
-            int daLetra = dia == 'H' || dia == 'Y' ? 0 : letra.visitante ? 1 : 4;
+            int total = letra.perguntaPelaLetra && !Regra.Livre ? 3 : 5;
+            int daLetra = Regra.Livre ? total : dia == 'H' || dia == 'Y' ? 0 : letra.visitante ? 1 : 4;
             var res = new List<(Palavra p, int i)>();
             var usadas = new HashSet<Palavra>();
             var sons = new HashSet<string>();
@@ -590,7 +598,7 @@ namespace JogoDasSilabas
                     if (res.Count >= ate) return;
                     if (usadas.Contains(p)) continue;
                     int i = soPrimeira ? (Regra.PodePedir(p, 0) && Contem(p, 0, dia) == comALetra ? 0 : -1) : SilabaPedida(p, comALetra);
-                    if (i < 0 || (soPrimeira && p.ambigua && !repetirSom)) continue;
+                    if (i < 0 || (umBuraco && Repete(p, i)) || (soPrimeira && p.ambigua && !repetirSom)) continue;
                     if (soPrimeira && !repetirSom && sons.Contains(Texto.Som(p.silabas[i]))) continue;
                     usadas.Add(p);
                     sons.Add(Texto.Som(p.silabas[i]));
@@ -599,7 +607,7 @@ namespace JogoDasSilabas
             }
             if (daLetra > 0) Colher(daLetra, true, false);
             Colher(total, false, false);
-            if (dia != 'H' && dia != 'Y') Colher(total, true, false);
+            if (Regra.Livre || (dia != 'H' && dia != 'Y')) Colher(total, true, false);
             if (soPrimeira) { Colher(total, true, true); Colher(total, false, true); }
             // pouca coisa vista: repete palavra (nunca duas vezes seguidas)
             int n = res.Count;
@@ -610,6 +618,9 @@ namespace JogoDasSilabas
 
         static bool Contem(Palavra p, int silaba, char c) => Array.IndexOf(p.LetrasDaSilaba(silaba), c) >= 0;
 
+        /// <summary>CA-NE-CA, BA-NA-NA: com a outra igual escrita na tela, a criança só copiaria.</summary>
+        static bool Repete(Palavra p, int i) => p.silabas.Count(s => s == p.silabas[i]) > 1;
+
         /// <summary>A sílaba a pedir nesta palavra: com (ou sem) a letra do dia, de preferência sem repetir na palavra.</summary>
         int SilabaPedida(Palavra p, bool comALetra)
         {
@@ -617,7 +628,7 @@ namespace JogoDasSilabas
             for (int i = 0; i < p.Quantas; i++)
             {
                 if (!Regra.PodePedir(p, i) || Contem(p, i, dia) != comALetra) continue;
-                int n = (p.silabas.Count(s => s == p.silabas[i]) > 1 ? 4 : 0)     // BA-NA-NA: o NA à vista entregaria a resposta
+                int n = (Repete(p, i) ? 4 : 0)     // BA-NA-NA: o NA à vista entregaria a resposta
                         + (p.silabas[i].Length > 2 ? 2 : p.silabas[i].Length < 2 ? 1 : 0);
                 if (n < nota) { nota = n; melhor = i; }
             }
@@ -629,10 +640,10 @@ namespace JogoDasSilabas
 
         /// <summary>
         /// Peças erradas de sílaba, num lugar só. 2 opções: outra consoante e outra vogal. 3: entra a mesma consoante com
-        /// outra vogal. 4: entra a consoante vizinha com a mesma vogal. Só letras já apresentadas, e nunca uma sílaba que
-        /// soe como a certa ou como outra da palavra.
+        /// outra vogal. 4 (<paramref name="ultimo"/> nível): entra a consoante vizinha com a mesma vogal. Só letras já
+        /// apresentadas, e nunca uma sílaba que soe como a certa ou como outra da palavra.
         /// </summary>
-        public List<string> SilabasErradas(Palavra p, int i, int quantas, bool modelo = false)
+        public List<string> SilabasErradas(Palavra p, int i, int quantas, bool modelo = false, bool ultimo = false)
         {
             if (quantas <= 0) return new List<string>();
             string certa = Texto.Normalizar(p.silabas[i]);
@@ -646,12 +657,12 @@ namespace JogoDasSilabas
                 && (dados.Letra(char.ToUpperInvariant(c))?.parecidasSom ?? "").IndexOf(char.ToUpperInvariant(s[0])) >= 0;
             var res = new List<string>();
             void Mais(IEnumerable<string> fonte, int ate) => Juntar(res, fonte, Math.Min(ate, quantas), s => Texto.Som(s));
-            if (quantas >= 3)
+            if (quantas >= 3 && ultimo)
             {
                 Mais(servem.Where(Vizinha), 1);
                 Mais(servem.Where(MesmaConsoante), 3);
             }
-            else if (quantas == 2) Mais(servem.Where(MesmaConsoante), 1);
+            else if (quantas >= 2) Mais(servem.Where(MesmaConsoante), 1);
             var longe = servem.Where(s => s[0] != c && !Parecida(s)).ToList();
             Mais(longe.Where(s => s[s.Length - 1] != v && s.Length == Math.Min(2, certa.Length)), quantas);
             Mais(longe, quantas);
@@ -717,7 +728,7 @@ namespace JogoDasSilabas
         /// <summary>Mãos que falam: até 2 palavras para as mãos soletrarem, só com letras já apresentadas.</summary>
         public List<RodadaPlano> MaosSoletram(Func<Palavra, bool> temMaos)
         {
-            return PorPreferencia(dados.Palavras.Where(p => p.Tem(dia) && p.texto.Length <= 7 && temMaos(p) && p.Letras.All(Regra.Apresentada)))
+            return PorPreferencia(dados.Palavras.Where(p => (Regra.Livre ? p.Inicial == dia : p.Tem(dia)) && p.texto.Length <= 7 && temMaos(p) && p.Letras.All(Regra.Apresentada)))
                 .Take(2).Select(p => new RodadaPlano
                 {
                     letra = dia, palavra = p, palavrasErradas = PalavrasErradas(p, dia, e.Opcoes(Motor.Mao) - 1),

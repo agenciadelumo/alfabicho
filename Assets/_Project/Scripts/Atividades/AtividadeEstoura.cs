@@ -163,6 +163,7 @@ namespace JogoDasSilabas
         public Action<BalaoLetra> aoTocar;
         float t, x0;
         bool estourado;
+        float ultimoToque = -1f;
 
         public RectTransform Rt => (RectTransform)transform;
         public bool Estourado => estourado;
@@ -187,7 +188,9 @@ namespace JogoDasSilabas
 
         public void OnPointerDown(PointerEventData e)
         {
-            if (!estourado) aoTocar?.Invoke(this);
+            if (estourado || Time.unscaledTime - ultimoToque < 0.25f) return; // toque duplo vale um
+            ultimoToque = Time.unscaledTime;
+            aoTocar?.Invoke(this);
         }
 
         public void Estourar(bool comSom)

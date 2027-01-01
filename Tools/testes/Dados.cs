@@ -66,6 +66,14 @@ namespace JogoDasSilabas.Testes
             return antes != "" && Vogal(antes[antes.Length - 1]) && "rs".IndexOf(s[0]) >= 0 && s.Length > 1 && Vogal(s[1]); // ca-sa, co-ru-ja
         }
 
+        /// <summary>BO e PO, DA e BA, NA e MA: muda só a consoante, para uma vizinha no som.</summary>
+        public static bool Vizinhas(string a, string b)
+        {
+            a = Limpo(a); b = Limpo(b);
+            return a.Length == 2 && a[0] != b[0] && a[1] == b.FirstOrDefault(Vogal)
+                && new[] { "pb", "db", "gc", "nm", "td", "vf" }.Any(par => par.IndexOf(a[0]) >= 0 && par.IndexOf(b[0]) >= 0);
+        }
+
         /// <summary>Pares que soam iguais em alguma região, escritos à mão.</summary>
         static readonly string[][] Iguais =
         {

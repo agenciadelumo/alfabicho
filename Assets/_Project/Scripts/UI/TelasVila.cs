@@ -856,9 +856,9 @@ namespace JogoDasSilabas
             var est = Dominio.Estado(l);
             var passos = Dominio.Passos(l);
             int feitos = passos.Count(p => Dominio.PassoFeito(est, p));
-            int proximo = trilhaLetra == l && trilhaPasso >= 0 && trilhaPasso < passos.Count
-                ? trilhaPasso
-                : (est.trilha ? 0 : Mathf.Min(Dominio.ProximoPasso(est, passos), passos.Count - 1));
+            // etapa em andamento: sempre o primeiro sem estrela, mesmo depois de repetir um passo e voltar
+            int proximo = !est.trilha ? Mathf.Min(Dominio.ProximoPasso(est, passos), passos.Count - 1)
+                : trilhaLetra == l && trilhaPasso >= 0 && trilhaPasso < passos.Count ? trilhaPasso : 0;
             trilhaLetra = l;
             trilhaPasso = proximo;
             agendaPasso = -1;
@@ -968,7 +968,12 @@ namespace JogoDasSilabas
                     Estrelas(rt, estrelas, new Vector2(0.5f, 1f), 34, new Vector2(0, 4));
                 }
 
-                var vamos = UIKit.Botao(painel.transform, "Vamos", new Vector2(360, 140), Cores.Acerto, ExecutarPasso,
+                var vamos = UIKit.Botao(painel.transform, "Vamos", new Vector2(360, 140), Cores.Acerto, () =>
+                    {
+                        // fechou o jogo nas estrelas do último passo: só falta a festa da letra
+                        if (!est.trilha && Dominio.ProximoPasso(est, passos) >= passos.Count) FimDaEtapa(l);
+                        else ExecutarPasso();
+                    },
                     est.trilha ? "De novo!" : feitos > 0 ? "Continuar!" : "Vamos!");
                 ((RectTransform)vamos.transform).Posicionar(new Vector2(0.5f, 0.5f), new Vector2(360, 140), new Vector2(0, -185));
                 StartCoroutine(PulsarDepois(vamos.transform, 1.6f));
@@ -1041,8 +1046,11 @@ namespace JogoDasSilabas
                 var seta = UIKit.Imagem(tela, "Seta", Pele.IcPlay, Color.white);
                 seta.rectTransform.Posicionar(new Vector2(cx, 0.56f), new Vector2(100, 100));
                 seta.raycastTarget = false;
-                if (idx + 1 < passos.Count)
-                    CartaoAgenda(tela, "Depois", passos[idx + 1], new Vector2(cx, 0.56f), new Vector2(300, 0), false);
+                // o mesmo que AvancarTrilha vai abrir: na etapa em andamento, o primeiro sem estrela
+                int depois = est.trilha ? idx + 1
+                    : Enumerable.Range(0, passos.Count).Where(i => i != idx && !Dominio.PassoFeito(est, passos[i])).DefaultIfEmpty(passos.Count).First();
+                if (depois < passos.Count)
+                    CartaoAgenda(tela, "Depois", passos[depois], new Vector2(cx, 0.56f), new Vector2(300, 0), false);
                 else
                 {
                     // último passo: depois vem o fim da letra
@@ -1198,7 +1206,8 @@ namespace JogoDasSilabas
             Perfis.Salvar();
             trilhaPasso = -1;
             int i = Dominio.IndiceTrilha(l);
-            var proxima = i + 1 < Dominio.Trilha.Count ? Dominio.Trilha[i + 1] : null;
+            // a primeira que falta depois desta; se não houver, antes desta (as letras podem ser feitas fora de ordem)
+            var proxima = Dominio.Trilha.Skip(i + 1).Concat(Dominio.Trilha.Take(i)).FirstOrDefault(x => !Dominio.TrilhaFeita(x));
             bool fimDoAlfabeto = Dominio.Trilha.All(Dominio.TrilhaFeita);
             bool espera = proxima != null && !Dominio.Liberada(proxima);
             TrocarTela(tela =>
@@ -1220,6 +1229,7 @@ namespace JogoDasSilabas
                 if (primeiraVez) Pele.Contador(painel, "semente", "+30", new Vector2(0.3f, 0.2f), Vector2.zero);
                 if (!CelebracaoCalma) Efeitos.Confete(90);
 
+                Botao seguir = null;
                 if (proxima != null && !espera)
                 {
                     var prox = UIKit.Imagem(painel, "Proxima", proxima.Sprite);
@@ -1227,7 +1237,7 @@ namespace JogoDasSilabas
                     prox.raycastTarget = false;
                     var t = UIKit.Texto(painel, $"Agora: {proxima.letra}", 46, Cores.Contorno);
                     t.rectTransform.Posicionar(new Vector2(0.72f, 0.3f), new Vector2(420, 70));
-                    var seguir = UIKit.Botao(painel, "Proxima", new Vector2(300, 140), Cores.Acerto, () => MostrarCasa(proxima), "Vamos!");
+                    seguir = UIKit.Botao(painel, "Proxima", new Vector2(300, 140), Cores.Acerto, () => MostrarCasa(proxima), "Vamos!");
                     ((RectTransform)seguir.transform).Posicionar(new Vector2(0.72f, 0.13f), new Vector2(300, 140));
                     StartCoroutine(PulsarDepois(seguir.transform, 2f));
                 }
@@ -1239,17 +1249,29 @@ namespace JogoDasSilabas
                     t.fontSizeMin = 28;
                     t.fontSizeMax = 44;
                 }
-                var mapa = UIKit.Botao(painel, "Mapa", new Vector2(150, 140), Cores.Azul, () => MostrarVila(null, novas), null, Pele.IcMapa);
+                var mapa = UIKit.Botao(painel, "Mapa", new Vector2(150, 140), Cores.Azul, () => MostrarVila(), null, Pele.IcMapa);
                 ((RectTransform)mapa.transform).Posicionar(new Vector2(proxima != null && !espera ? 0.4f : 0.72f, 0.13f), new Vector2(150, 140));
 
-                StartCoroutine(FalaFimDaEtapa(fimDoAlfabeto, espera));
+                StartCoroutine(FalaFimDaEtapa(tela, fimDoAlfabeto, espera, novas, seguir, mapa));
             });
         }
 
-        IEnumerator FalaFimDaEtapa(bool fimDoAlfabeto, bool espera)
+        IEnumerator FalaFimDaEtapa(RectTransform tela, bool fimDoAlfabeto, bool espera, List<Medalha> novas, params Botao[] botoes)
         {
+            // com medalha nova, os botões esperam ela aparecer (senão ela cairia por cima da próxima letra)
+            if (novas.Count > 0) foreach (var b in botoes) if (b != null) b.interativo = false;
             yield return Pipoca.Dizer(fimDoAlfabeto ? "trilha_fim" : "trilha_letra_fim", Pipoca.Comemorando);
-            if (espera) yield return Pipoca.Dizer("trilha_espera", Pipoca.Joinha);
+            if (novas.Count > 0)
+            {
+                if (CelebracaoCalma) yield return GanhosCalmo(null, null, novas);
+                else foreach (var m in novas) yield return MostrarMedalha(m);
+                foreach (var b in botoes) if (b != null) b.interativo = true;
+            }
+            if (espera)
+            {
+                if (tela == null || tela != telaAtual) yield break; // já foi para a Vila
+                yield return Pipoca.Dizer("trilha_espera", Pipoca.Joinha);
+            }
             if (fimDoAlfabeto) yield return TalvezFinal();
         }
 
@@ -1423,12 +1445,15 @@ namespace JogoDasSilabas
                 }, null, Pele.IcPlay);
                 ((RectTransform)seguir.transform).Posicionar(new Vector2(0.7f, 0.12f), new Vector2(220, 170));
 
-                StartCoroutine(Celebrar(linha, estrelas, r, l));
+                StartCoroutine(Celebrar(linha, estrelas, r, l, denovo, seguir));
             });
         }
 
-        IEnumerator Celebrar(RectTransform linha, int estrelas, Dominio.Retorno r, Letra l)
+        IEnumerator Celebrar(RectTransform linha, int estrelas, Dominio.Retorno r, Letra l, params Botao[] botoes)
         {
+            // com amigo novo, festa ou medalha, os botões esperam: senão tudo cairia por cima da próxima brincadeira
+            bool ganhou = r.novaAmizade || r.regiaoCompleta || r.medalhas.Count > 0;
+            foreach (var b in botoes) b.interativo = !ganhou;
             yield return AnimarEstrelas(linha, estrelas, false);
             // Modo Calmo: amizade, festa e medalhas viram um cartão só, parado; o que vem depois é o mesmo
             if (CelebracaoCalma) yield return GanhosCalmo(r.novaAmizade ? l : null, r.regiaoCompleta ? Alfabeto.Regiao(l.regiao) : null, r.medalhas);
@@ -1438,6 +1463,7 @@ namespace JogoDasSilabas
                 if (r.regiaoCompleta) yield return Festa(Alfabeto.Regiao(l.regiao));
                 foreach (var m in r.medalhas) yield return MostrarMedalha(m);
             }
+            foreach (var b in botoes) if (b != null) b.interativo = true;
             yield return TalvezFinal();
         }
 

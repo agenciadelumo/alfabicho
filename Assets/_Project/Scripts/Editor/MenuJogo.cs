@@ -101,6 +101,15 @@ namespace JogoDasSilabas.EditorTools
             Debug.Log("Progresso apagado.");
         }
 
+        /// <summary>Cria o perfil com o alfabeto todo feito e escreve o texto dele no Console (ver Tools/testes/perfis/LEIA-ME.md).</summary>
+        [MenuItem("Alfabicho/Criar perfil de A a Z")]
+        public static void CriarPerfilDeAaZ()
+        {
+            var c = PerfisDeExemplo.DeAaZ();
+            if (c == null) Debug.LogWarning("Já existe o perfil \"Teste A a Z\", ou o aparelho já tem 6 crianças.");
+            else Debug.Log(JsonUtility.ToJson(c, true));
+        }
+
         [MenuItem("Alfabicho/Reimportar arte e sons")]
         public static void Reimportar()
         {

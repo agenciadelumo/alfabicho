@@ -162,7 +162,8 @@ namespace JogoDasSilabas
         /// <summary>A Pipoca fala a palavra; a criança surda vê o sinal grande. Devolve quanto tempo leva.</summary>
         float Ouvir()
         {
-            if (sinal == null) return Som.I.Falar(atual.audio, atual.texto);
+            // antes de responder, só a voz: a legenda do intérprete escreveria a palavra que ela tem de achar
+            if (sinal == null) return Som.I.Falar(atual.audio, atual.texto, resolvido);
             float d = sinal.Tocar(Libras.IdPalavra(atual));
             return d > 0f ? d : sinal.Soletrar(atual.texto);
         }
@@ -179,7 +180,13 @@ namespace JogoDasSilabas
 
         IEnumerator Pedacinhos(bool frase)
         {
-            if (frase) yield return Pipoca.Dizer("dica", Pipoca.Pensando);
+            if (frase)
+            {
+                // sem balão (nem o do erro, que acabou de abrir): ele cobriria a primeira palavra escrita
+                Pipoca.Calar();
+                var f = Banco.Fala("dica");
+                if (f != null) yield return Pipoca.DizerAudio(f.audio, f.texto, Pipoca.Pensando, false);
+            }
             if (sinal != null)
             {
                 sinal.Soletrar(atual.texto); // "letra por letra", com as mãos, no painel grande

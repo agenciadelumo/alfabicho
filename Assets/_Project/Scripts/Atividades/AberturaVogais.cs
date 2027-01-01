@@ -48,7 +48,7 @@ namespace JogoDasSilabas
         void BotaoPular()
         {
             var tam = new Vector2(260, 120);
-            var b = UIKit.Botao(transform, "Pular", tam, Cores.Creme, () => Sair(ViuTudo), "Pular", Pele.IcPlay);
+            var b = UIKit.Botao(transform, "Pular", tam, Cores.Creme, () => Sair(ViuTudo), "Pular"); // sem ícone: com ele a palavra sairia minúscula
             ((RectTransform)b.transform).Posicionar(new Vector2(1f, 0f), tam, new Vector2(-170 - Interprete.Reserva, 85));
         }
 

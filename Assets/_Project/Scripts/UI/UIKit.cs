@@ -301,6 +301,11 @@ namespace JogoDasSilabas
         Vector3 posMundoOriginal;
         int indiceOriginal;
         bool arrastou;
+        const int Nenhum = int.MinValue;
+        int dedo = Nenhum;      // o dedo que está arrastando; os outros não mexem na peça
+        float longe;            // até onde este arrasto foi, em pixels da tela
+        float ultimoToque = -1f;
+        Vector2 repouso;        // o lugar dela antes de balançar
 
         void Awake()
         {
@@ -309,22 +314,30 @@ namespace JogoDasSilabas
 
         public Vector2 PosicaoOriginal => posOriginal;
 
+        void OnDisable() => dedo = Nenhum;
+
         public void OnPointerDown(PointerEventData e)
         {
+            if (dedo != Nenhum && e.pointerId != dedo) return;
             arrastou = false;
+            if (!Anim.Ocupado(rt, "mover") && !Anim.Ocupado(rt, "tremer")) repouso = rt.anchoredPosition;
         }
 
         public void OnBeginDrag(PointerEventData e)
         {
-            if (!ativo) return;
+            if (!ativo || dedo != Nenhum) return;
+            dedo = e.pointerId;
             arrastou = true;
+            longe = 0f;
             canvas = GetComponentInParent<Canvas>().rootCanvas;
             // pegou de novo enquanto ela voltava ou balançava: o lugar dela continua sendo o de antes
             bool voltando = paiOriginal != null && (Anim.Ocupado(rt, "mover") || Anim.Ocupado(rt, "tremer"));
+            bool balancando = Anim.Ocupado(rt, "tremer");
             Anim.Parar(rt, "mover");
             Anim.Parar(rt, "tremer");
             if (!voltando)
             {
+                if (balancando) rt.anchoredPosition = repouso;
                 paiOriginal = rt.parent;
                 posOriginal = rt.anchoredPosition;
                 posMundoOriginal = rt.position;
@@ -339,22 +352,28 @@ namespace JogoDasSilabas
 
         public void OnDrag(PointerEventData e)
         {
-            if (!ativo || !arrastou) return;
+            if (!ativo || !arrastou || e.pointerId != dedo) return;
             if (Orfa()) return;
+            longe = Mathf.Max(longe, (e.position - e.pressPosition).magnitude);
             rt.position += (Vector3)(e.delta);
         }
 
         public void OnEndDrag(PointerEventData e)
         {
+            if (e.pointerId != dedo) return;
+            dedo = Nenhum;
             if (!ativo || !arrastou) return;
             if (Orfa()) return;
             Anim.Escala(rt, Vector3.one, 0.12f);
-            aoSoltar?.Invoke(this, e.position);
+            // o dedo só escorregou um pouquinho: valeu como toque
+            if (aoTocar != null && longe < rt.rect.width * rt.lossyScale.x * 0.25f) aoTocar(this);
+            else aoSoltar?.Invoke(this, e.position);
         }
 
         public void OnPointerClick(PointerEventData e)
         {
-            if (!ativo || arrastou) return;
+            if (!ativo || arrastou || Time.unscaledTime - ultimoToque < 0.25f) return; // toque duplo vale um
+            ultimoToque = Time.unscaledTime;
             aoTocar?.Invoke(this);
         }
 

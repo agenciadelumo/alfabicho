@@ -62,7 +62,7 @@ namespace JogoDasSilabas
                     for (int j = 0; j < letras.Count; j++)
                     {
                         var l = letras[j];
-                        bool comecou = Dominio.Comecou(c, l) || Dominio.JaConhece(c, l); // a marcada pelo adulto também já conta
+                        bool comecou = Dominio.Comecou(c, l) || Dominio.Vista(c, l.C); // a da abertura das vogais e a marcada pelo adulto também já contam
                         float v = Dominio.DominioLetra(c, l);
                         var cor = !comecou ? new Color(0.6f, 0.6f, 0.6f, 0.25f) : CorDominio(v);
                         var q = UIKit.Imagem(painel, "C", Formas.Arredondado, cor, true);
@@ -98,6 +98,8 @@ namespace JogoDasSilabas
             });
         }
 
+        int faltaramExemplos;
+
         /// <summary>Só no endereço de teste e no Editor: atalhos para quem confere o jogo.</summary>
         void BotoesDeTeste(RectTransform tela, Crianca c)
         {
@@ -107,9 +109,10 @@ namespace JogoDasSilabas
                 var b = UIKit.Botao(tela, nome, tam, Cores.Creme, acao, rotulo);
                 ((RectTransform)b.transform).Posicionar(new Vector2(1f, 1f), tam, new Vector2(-230 - Interprete.Reserva, -36 - linha * 62));
             }
-            Por(0, "CriarExemplos", "Teste: criar perfis de exemplo", () =>
+            Por(0, "CriarExemplos", faltaramExemplos > 0 ? $"Não couberam {faltaramExemplos}: o limite é 6 crianças" : "Teste: criar perfis de exemplo", () =>
             {
                 PerfisDeExemplo.Criar();
+                faltaramExemplos = PerfisDeExemplo.Faltam;
                 MostrarPainelProfessor(null);
             });
             if (c != null) Por(1, "MissaoDeNovo", "Teste: abrir a Missão de novo", () =>
@@ -234,6 +237,7 @@ namespace JogoDasSilabas
                 // as 26 letras: a marcada muda de cor e ganha o desenho de certo (cor nunca vem sozinha)
                 var letras = Dominio.Trilha;
                 var pintar = new List<Action>();
+                var doToque = new List<Letra>(); // as que o botão "Marcar todas" acabou de marcar
                 bool Todas() => letras.All(l => Dominio.JaConhece(c, l));
                 void Mudou()
                 {
@@ -250,6 +254,7 @@ namespace JogoDasSilabas
                     {
                         if (Dominio.JaConhece(c, l)) Dominio.DesmarcarConhecida(c, l);
                         else Dominio.MarcarConhecida(c, l);
+                        doToque.Clear();
                         Mudou();
                     }, l.letra);
                     var certo = UIKit.Imagem(b.Conteudo, "Certo", Pele.IcCerto, Color.white);
@@ -263,16 +268,22 @@ namespace JogoDasSilabas
                     });
                 }
 
-                // com todas marcadas o botão desfaz, para um toque sem querer não custar 26
+                // o segundo toque desfaz só o que o primeiro marcou: um toque sem querer não apaga as que já estavam
                 var todas = BotaoEm(painel, "MarcarTodas", new Vector2(-400, -140), new Vector2(420, 96), Cores.Azul, () =>
                 {
-                    bool desmarcar = Todas();
-                    foreach (var l in letras)
-                        if (desmarcar) Dominio.DesmarcarConhecida(c, l);
-                        else if (!Dominio.JaConhece(c, l)) Dominio.MarcarConhecida(c, l);
+                    if (Todas())
+                    {
+                        foreach (var l in doToque.Count > 0 ? doToque : letras) Dominio.DesmarcarConhecida(c, l);
+                        doToque.Clear();
+                    }
+                    else
+                    {
+                        doToque = letras.Where(l => !Dominio.JaConhece(c, l)).ToList();
+                        foreach (var l in doToque) Dominio.MarcarConhecida(c, l);
+                    }
                     Mudou();
                 }, "Marcar todas");
-                pintar.Add(() => todas.face.GetComponentInChildren<TextMeshProUGUI>().text = Todas() ? "Desmarcar todas" : "Marcar todas");
+                pintar.Add(() => todas.face.GetComponentInChildren<TextMeshProUGUI>().text = !Todas() ? "Marcar todas" : doToque.Count > 0 ? "Desfazer" : "Desmarcar todas");
                 ChaveMeia(painel, "Já lê palavras simples", 0.7f, 0.357f, () => c.jaLe, v => { c.jaLe = v; Perfis.Salvar(c); });
                 foreach (var p in pintar) p();
 
@@ -349,7 +360,7 @@ namespace JogoDasSilabas
                     LinhaDasLetras(c, regra),
                     $"Palavras lidas sem ajuda: <b>{c.lidasSozinho.Count}</b>   ·   Certas de primeira: <b>{c.palavrasLidas}</b>",
                     $"Para ler sem ajuda: {grupos}",
-                    $"Palavras montadas com peças: <b>{c.montadas.Count}</b>   ·   Letras traçadas: <b>{c.tracados}</b>",
+                    $"Palavras montadas com peças: <b>{c.montadas.Count}</b>   ·   Vezes que traçou: <b>{c.tracados}</b>",
                 };
                 if (c.adiantou > 0) linhas.Add($"Adiantou a vogal: <b>{c.adiantou} {(c.adiantou == 1 ? "vez" : "vezes")}</b>");
                 linhas.Add("Trocas mais frequentes: <b>" + (trocas.Count == 0 ? "nenhuma ainda"

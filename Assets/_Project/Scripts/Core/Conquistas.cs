@@ -33,7 +33,7 @@ namespace JogoDasSilabas
                         conquistou = c => c.palavrasLidas >= 10 },
                     new Medalha { id = "cinquenta_palavras", nome = "Super leitor", descricao = "Leu 50 palavras", icone = "trofeu",
                         conquistou = c => c.palavrasLidas >= 50 },
-                    new Medalha { id = "tracador", nome = "Mão de artista", descricao = "Traçou 10 letras", icone = "mao",
+                    new Medalha { id = "tracador", nome = "Mão de artista", descricao = "Traçou letras 10 vezes", icone = "mao",
                         conquistou = c => c.tracados >= 10 },
                     new Medalha { id = "missao", nome = "Missão cumprida", descricao = "Completou uma Missão do Dia", icone = "mapa",
                         conquistou = c => c.missoes >= 1 },

@@ -162,7 +162,8 @@ namespace JogoDasSilabas
                 b.frente.GetComponent<Image>().color = Color.Lerp(Color.white, Cores.Acerto, 0.25f);
                 travado = false;
                 yield return Acertou(b.rt);
-                yield return Soletrar(a.palavra);
+                // já virou outra carta: a fala do par anterior passaria por cima da nova
+                if (primeira == null && comparando == 1) yield return Soletrar(a.palavra);
                 comparando--;
             }
             else

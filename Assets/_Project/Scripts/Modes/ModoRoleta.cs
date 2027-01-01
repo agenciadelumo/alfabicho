@@ -163,8 +163,9 @@ namespace JogoDasSilabas
             }
             else
             {
-                Som.I.Falar(p.audio, p.texto);
-                if (Errou(f)) StartCoroutine(Dica());
+                bool dica = Errou(f);
+                if (nomeDaErrada != null) StopCoroutine(nomeDaErrada);
+                nomeDaErrada = StartCoroutine(DepoisDoErro(p, dica));
             }
         }
 
@@ -178,10 +179,15 @@ namespace JogoDasSilabas
             resolvido = true;
         }
 
-        IEnumerator Dica()
+        Coroutine nomeDaErrada;
+
+        /// <summary>Depois do "tente de novo", o nome da figura tocada (para comparar o começo) e, no segundo erro, a dica.</summary>
+        IEnumerator DepoisDoErro(Palavra p, bool dica)
         {
-            yield return new WaitForSecondsRealtime(1.5f);
+            while (Som.I.Falando) yield return null;
             if (resolvido || ocupado) yield break; // já acertou: não corta a comemoração
+            yield return Som.I.FalarEEsperar(p.audio, p.texto);
+            if (!dica || resolvido || ocupado) yield break;
             int i = figuras.FindIndex(x => x.name == "Figura_" + atual.palavra.id);
             if (i >= 0) Anim.Pulsar(figuras[i], 0.08f, 6f);
             Som.I.Falar(AudioSilaba, atual.certa);

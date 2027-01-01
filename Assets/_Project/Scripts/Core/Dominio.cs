@@ -176,7 +176,7 @@ namespace JogoDasSilabas
         {
             readonly Crianca c;
             readonly Dictionary<string, float> p = new Dictionary<string, float>();
-            readonly HashSet<char> vistas = new HashSet<char>(), amigas = new HashSet<char>();
+            readonly HashSet<char> vistas = new HashSet<char>(), amigas = new HashSet<char>(), ditadas = new HashSet<char>();
             readonly HashSet<string> lidas;
 
             public Retrato(Crianca c)
@@ -187,6 +187,7 @@ namespace JogoDasSilabas
                 {
                     if (Dominio.Vista(e)) vistas.Add(e.letra[0]);
                     if (e.amiga) amigas.Add(e.letra[0]);
+                    if (e.estrelas[(int)Atividade.Ditado] > 0) ditadas.Add(e.letra[0]);
                 }
                 lidas = new HashSet<string>(c.lidasSozinho);
                 Grupos23 = Dominio.Grupos23(c);
@@ -197,6 +198,7 @@ namespace JogoDasSilabas
 
             public bool Vista(char letra) => vistas.Contains(letra);
             public bool Amiga(char letra) => amigas.Contains(letra);
+            public bool JaDitou(char letra) => ditadas.Contains(letra);
             public float P(string habilidade) => p.TryGetValue(habilidade, out var v) ? v : 0f;
             public bool Surda => EhSurda(c) && c.regraSurda;
             public bool Livre => EhSurda(c) && !c.regraSurda;
@@ -476,7 +478,11 @@ namespace JogoDasSilabas
             if (e == null) c.letras.Add(e = new EstadoLetra { letra = l.letra });
             if (!e.jaConhece) e.antesDeMarcar = "";
             e.jaConhece = true;
-            foreach (var id in HabilidadesDaLetra(c, l))
+            // forma, som e mão: se o adulto corrigir a língua do perfil depois, a marca continua valendo
+            var daLingua = HabilidadesDaLetra(c, l);
+            var ids = new List<string> { Forma(l), "mao:" + l.letra };
+            if (l.pergunta != "letra") ids.Add(Som(l)); // H, K, W e Y não são perguntados pelo som
+            foreach (var id in ids)
             {
                 var h = HabDe(c, id);
                 // marcar de novo (a Sondagem numa letra já marcada) não troca o que foi guardado na primeira vez
@@ -485,7 +491,7 @@ namespace JogoDasSilabas
                 if (h == null) c.habilidades.Add(h = new Habilidade { id = id });
                 h.p = Mathf.Max(h.p, Motor.JaConhece);
                 // a caixa de quem acabou de firmar a letra: a revisão vem daqui a 2 dias, e não hoje
-                if (h.caixa >= 2) continue;
+                if (h.caixa >= 2 || !daLingua.Contains(id)) continue; // a que esta criança não treina não entra na revisão
                 h.caixa = 2;
                 h.proxima = Perfis.Hoje + IntervaloLeitner[2];
             }
@@ -533,7 +539,13 @@ namespace JogoDasSilabas
         {
             var e = c.letras.FirstOrDefault(x => x.letra == l.letra);
             if (e == null) return 0f;
-            float est = Mathf.Min(1f, e.estrelas.Sum() / (3f * Atividades(l).Count)); // letras sem Junta-junta (K, W, Y) também chegam a 100%
+            // as brincadeiras na língua desta criança, e não na de quem está jogando
+            var previa = Libras.Previa;
+            int quantas;
+            Libras.Previa = (Lingua)c.lingua;
+            try { quantas = Atividades(l).Count; }
+            finally { Libras.Previa = previa; }
+            float est = Mathf.Min(1f, e.estrelas.Sum() / (3f * quantas)); // letras sem Junta-junta (K, W, Y) também chegam a 100%
             // as provas de cada letra: forma e som; surda, forma e mão; H, K, W e Y, só a forma
             float prova = HabilidadesDaLetra(c, l).Average(id => HabDe(c, id)?.p ?? 0f);
             // o adulto marcou "Já conhece": as estrelas ainda não dizem nada sobre ela

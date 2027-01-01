@@ -26,6 +26,8 @@ namespace JogoDasSilabas.Testes
         public bool Livre { get; set; }
         public bool Vista(char c) => vistas.Contains(c);
         public bool Amiga(char c) => amigas.Contains(c);
+        public bool JaDitou(char c) => ditadas.Contains(c);
+        public readonly HashSet<char> ditadas = new HashSet<char>();
         public float P(string h) => dominio.TryGetValue(h, out var p) ? p : 0f;
         public bool Grupos23 => jaLe || lidas.Count(id => Dados.P(id).grupo == 1) >= 6;
         public bool LeuSozinha(string p) => lidas.Contains(p);

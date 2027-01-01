@@ -98,9 +98,10 @@ namespace JogoDasSilabas.Testes
                 c.Tracar(dia);
                 var caca = Novo().CacaSom(); ConferirCaca(c, dia, caca, onde); c.CacaSom(caca);
                 var est = Novo().Estoura(); ConferirEstoura(c, dia, est, onde); c.Estoura(est);
+                if (!c.Surda && !c.Livre) c.Concluir(dia); // como no jogo: a amizade chega na quarta brincadeira, antes do Ditado
                 if (Dados.Conteudo.Letra(dia).familia.Length > 0) { var j = Novo().Junta(); ConferirJunta(c, dia, j, onde); c.Junta(j); }
                 var lei = Novo().Leitura(); ConferirLeitura(c, dia, lei, onde); c.Leitura(lei);
-                var dit = Novo().Ditado(); ConferirDitado(c, dia, dit, onde); c.Ditado(dit);
+                var dit = Novo().Ditado(); ConferirDitado(c, dia, dit, onde); c.Ditado(dit); c.ditadas.Add(dia);
                 if (c.Surda || c.Livre) c.Maos(dia);
                 ConferirMemoria(dia, Novo().Memoria(4), onde);
                 var rol = Novo().Roleta(); ConferirSilabas(c, dia, rol.rodadas, "Roleta", onde, rol.fatias); c.Silabas(rol.rodadas);
@@ -134,6 +135,7 @@ namespace JogoDasSilabas.Testes
                 var r = rs[i];
                 string q() => onde($"{r.letra} de {r.palavra.id} contra {string.Join(",", r.palavrasErradas.Select(p => p.id))}");
                 Exigir(Vista(c, r.letra, dia), "Caça-som: letra que ela não viu", q);
+                Exigir(!c.Livre || (r.letra == dia && rs.Count == 5), "Caça-som: mudou o jeito de antes", q);
                 Exigir(r.palavra.Inicial == r.letra, "Caça-som: a figura certa não começa com a letra", q);
                 Exigir(!Verdade.Especial(r.palavra.silabas, 0), "Caça-som: figura certa com outro som (CH, CE, GI...)", q);
                 Exigir(r.palavrasErradas.Count >= 1, "Caça-som: sem opção errada", q);
@@ -157,7 +159,8 @@ namespace JogoDasSilabas.Testes
                 string q() => onde($"{r.letra} contra {string.Join(",", r.erradas)}");
                 Exigir(Vista(c, r.letra, dia), "Estoura: letra que ela não viu", q);
                 Exigir(r.erradas.Count >= 2 && !r.erradas.Contains(r.letra.ToString()), "Estoura: opções erradas", q);
-                Exigir(!(r.letra == 'I' && r.erradas.Contains("L")) && !(r.letra == 'L' && r.erradas.Contains("I")), "Estoura: I com L", q);
+                Exigir(r.erradas.Concat(new[] { r.letra.ToString() }).Count(x => x == "I" || x == "L") < 2, "Estoura: I com L", q);
+                Exigir(!r.revisao || c.P("forma:" + r.letra) < 0.7f, "Estoura: revisa uma letra que já está firme pela forma", q);
                 if (c.Opcoes(Motor.Forma) < 4)
                     Exigir(r.erradas.All(x => Dados.Conteudo.Letra(r.letra).parecidasForma.IndexOf(x[0]) < 0), "Estoura: letra parecida cedo demais", q);
             }
@@ -203,6 +206,8 @@ namespace JogoDasSilabas.Testes
                 Exigir(r.palavrasErradas.Count == c.Opcoes(Motor.Palavra) - 1, "Leitura: número de opções", q);
                 if (r.palavrasErradas.Count == 1 && r.letra == dia)
                     Exigir(!Verdade.Letras(r.palavrasErradas[0].texto).Contains(dia), "Leitura: com 2 opções, a errada tem a letra do dia", q);
+                if (c.Livre && "HKQWXYZ".IndexOf(dia) < 0)
+                    Exigir(Verdade.Limpo(p.texto).ToUpperInvariant()[0] == dia || Verdade.Letras(p.texto).All(l => Vista(c, l, dia)), "Leitura: mudou o jeito de antes", q);
                 if (r.ajuda != Ajuda.Nenhuma || c.Livre) continue;
                 Exigir(p.grupo == 1 || (p.grupo <= 3 && c.Grupos23), "Leitura sem ajuda: grupo fechado", q);
                 Exigir(Verdade.Letras(p.texto).All(l => Firme(c, l, dia)), "Leitura sem ajuda: letra que não está firme", q);
@@ -220,6 +225,11 @@ namespace JogoDasSilabas.Testes
             {
                 var p = r.palavra;
                 string q() => onde($"{r.degrau} {p.id} [{r.item}] {r.certa} contra {string.Join(",", r.erradas)}");
+                Exigir(!c.Livre || r.degrau == Degrau.Palavra, "Ditado: mudou o jeito de antes", q);
+                // primeira vez no Ditado desta letra: a vaga é no começo da palavra, se houver palavra curta que comece com ela
+                if (r == rs[0] && r.degrau == Degrau.Letra && dia != 'E' && !c.ditadas.Contains(dia)
+                    && Dados.Conteudo.Palavras.Any(x => x.texto.Length <= 6 && Verdade.Limpo(x.texto).ToUpperInvariant()[0] == dia && !Verdade.Especial(x.silabas, 0) && x.texto[0] < 128))
+                    Exigir(r.item == 0, "Ditado: na primeira vez a vaga não está no começo", q);
                 if (r.degrau == Degrau.Letra)
                 {
                     Exigir(Verdade.Limpo(p.texto.Substring(r.item, 1)).ToUpperInvariant()[0] == dia, "Ditado: a vaga não é da letra do dia", q);
@@ -229,6 +239,8 @@ namespace JogoDasSilabas.Testes
                 else if (r.degrau == Degrau.Silaba)
                 {
                     Exigir(p.silabas[r.item] == r.certa, "Ditado: sílaba certa", q);
+                    Exigir(p.silabas.Count(s => s == r.certa) == 1, "Ditado: a sílaba pedida está escrita ao lado", q);
+                    if (c.Opcoes(Motor.Escrita) < 4) Exigir(!r.erradas.Any(x => Verdade.Vizinhas(x, r.certa)), "Ditado: consoante vizinha cedo demais", q);
                     Exigir(Verdade.Letras(r.certa).All(l => Vista(c, l, dia)) && !Verdade.Especial(p.silabas, r.item), "Ditado: sílaba que ela não viu", q);
                     ConferirPecas(c, dia, r, q, "Ditado");
                 }
@@ -266,6 +278,8 @@ namespace JogoDasSilabas.Testes
                 Exigir(r.certa == r.palavra.silabas[r.item] && !r.prontas[r.item], nome + ": a sílaba pedida", q);
                 Exigir(r.palavra.Quantas >= 2, nome + ": palavra de uma sílaba", q);
                 if (i > 0) Exigir(rs[i - 1].palavra != r.palavra, nome + ": mesma palavra duas vezes seguidas", q);
+                if (nome == "Complete" && r.conta) Exigir(r.palavra.silabas.Count(s => s == r.certa) == 1, nome + ": a sílaba pedida está escrita ao lado", q);
+                if (r.conta && c.Opcoes(Motor.Silaba) < 4) Exigir(!r.erradas.Any(x => Verdade.Vizinhas(x, r.certa)), nome + ": consoante vizinha cedo demais", q);
                 if (r.ajuda == Ajuda.Modelo) Exigir(!r.conta, nome + ": modelo que conta no motor", q);
                 else if (!c.Livre)
                     for (int k = 0; k < r.palavra.Quantas; k++)

@@ -11,26 +11,39 @@ namespace JogoDasSilabas
     {
         public static bool Ligado => Application.isEditor || (Application.absoluteURL ?? "").Contains("alfabicho-teste");
 
+        static readonly string[] Nomes = { "Teste novo", "Teste A a L", "Teste antigo", "Teste surda" };
+
+        /// <summary>Quantos dos exemplos não existem neste aparelho.</summary>
+        public static int Faltam => Nomes.Count(n => Perfis.Lista().All(c => c.apelido != n));
+
         /// <summary>Cria as que couberem (até 6 crianças por aparelho). Devolve quantas criou.</summary>
         public static int Criar()
         {
             int n = 0;
-            if (Novo("Teste novo", "B") != null) n++;
+            if (Novo(Nomes[0], "B") != null) n++;
 
             // fez de A a L e acerta tudo: a casa do M já cobra palavras inteiras
-            var c = Novo("Teste A a L", "L");
+            var c = Novo(Nomes[1], "L");
             if (c != null)
             {
                 n++;
                 foreach (var l in Dominio.Trilha.Where(l => l.C <= 'L')) Feita(c, l, 0.95f);
                 c.vogais = 1;
+                // o O e o U vieram da abertura das vogais: vistos e firmes, sem estrela nem amizade
+                foreach (var v in new[] { "O", "U" })
+                {
+                    c.letras.Add(new EstadoLetra { letra = v, apresentada = true });
+                    Saber(c, "forma:" + v, 0.95f);
+                    Saber(c, "som:" + v, 0.95f);
+                }
+                c.lidasSozinho.AddRange(new[] { "bola", "dado", "dedo", "faca", "fada", "foca", "fogo", "gato" });
                 foreach (var t in Motor.Tipos) c.ajustes.Add(new Ajuste { tipo = t, opcoes = Ajuste.Maximo });
                 Ganhos(c, 12);
                 Perfis.Salvar(c);
             }
 
             // já jogava antes da regra nova: passa pela mesma conversão dos perfis antigos
-            c = Novo("Teste antigo", "D");
+            c = Novo(Nomes[2], "D");
             if (c != null)
             {
                 n++;
@@ -42,7 +55,7 @@ namespace JogoDasSilabas
                 Perfis.Salvar(c);
             }
 
-            c = Novo("Teste surda", "C");
+            c = Novo(Nomes[3], "C");
             if (c != null)
             {
                 n++;
@@ -52,6 +65,18 @@ namespace JogoDasSilabas
                 Perfis.Salvar(c);
             }
             return n;
+        }
+
+        /// <summary>Todas as letras feitas, para a conferência dos perfis antigos (menu Alfabicho, no Editor).</summary>
+        public static Crianca DeAaZ()
+        {
+            var c = Novo("Teste A a Z", "Z");
+            if (c == null) return null;
+            foreach (var l in Dominio.Trilha) Feita(c, l, 0.95f);
+            c.vogais = 1;
+            Ganhos(c, 26);
+            Perfis.Salvar(c);
+            return c;
         }
 
         static Crianca Novo(string apelido, string avatar)

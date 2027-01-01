@@ -115,9 +115,10 @@ namespace JogoDasSilabas
                     t.gameObject.AddComponent<Toque>().acao = () => resposta ??= o;
                     Anim.Pop(t, 0.3f, i * 0.08f);
                 }
-                var ouvir = UIKit.Botao(area, "Ouvir", new Vector2(170, 170), Cores.Azul, () => Som.I.Falar(q.audio, q.texto), null, Pele.IcSom, Formas.Circulo);
+                var ouvir = UIKit.Botao(area, "Ouvir", new Vector2(170, 170), Cores.Azul, () => Som.I.Falar(q.audio, q.texto, false), null, Pele.IcSom, Formas.Circulo);
                 ((RectTransform)ouvir.transform).Posicionar(new Vector2(0.5f, 0.85f), new Vector2(170, 170));
-                yield return Som.I.FalarEEsperar(q.audio, q.texto);
+                // sem o intérprete: a mão e a legenda mostrariam a resposta
+                yield return Som.I.FalarEEsperar(q.audio, q.texto, sinalizar: false);
                 while (resposta == null) yield return null;
                 if (resposta == q.certa)
                 {
@@ -132,7 +133,7 @@ namespace JogoDasSilabas
 
         public override void RepetirAudio()
         {
-            if (atual != null && atual.audio != null) Som.I.Falar(atual.audio, atual.texto);
+            if (atual != null && atual.audio != null) Som.I.Falar(atual.audio, atual.texto, false);
         }
 
         // ---------------- resultado, para o adulto
@@ -140,13 +141,15 @@ namespace JogoDasSilabas
         /// <summary>As letras que a criança reconheceu (só o botão "Usar" marca estas como conhecidas).</summary>
         public List<Letra> Certas => certas;
 
-        /// <summary>O que ela fez, em palavras: "Reconheceu 5 vogais e 2 de 3 consoantes. Leu a sílaba. Leu a palavra."</summary>
+        /// <summary>O que ela fez, em palavras: "Reconheceu 5 vogais e 2 de 3 consoantes. Reconheceu a sílaba. Leu a palavra."</summary>
         public string Resultado()
         {
             int Total(int grupo) => questoes.Count(q => q.grupo == grupo);
             string Quantas(int grupo, string nome) => acertos[grupo] == Total(grupo) ? $"{Total(grupo)} {nome}" : $"{acertos[grupo]} de {Total(grupo)} {nome}";
-            string Leu(int grupo, string o_que) => Total(grupo) == 0 ? "" : acertos[grupo] > 0 ? $" Leu {o_que}." : $" Ainda não leu {o_que}.";
-            return $"Reconheceu {Quantas(0, "vogais")} e {Quantas(1, "consoantes")}." + Leu(2, "a sílaba") + Leu(3, "a palavra");
+            string Fez(int grupo, string sim, string nao) => Total(grupo) == 0 ? "" : " " + (acertos[grupo] > 0 ? sim : nao);
+            return $"Reconheceu {Quantas(0, "vogais")} e {Quantas(1, "consoantes")}." 
+                + Fez(2, "Reconheceu a sílaba.", "Ainda não reconheceu a sílaba.") // ela ouviu e achou: não é leitura
+                + Fez(3, "Leu a palavra.", "Ainda não leu a palavra.");
         }
 
         // ---------------- a criança da sondagem pode não ser a que está jogando

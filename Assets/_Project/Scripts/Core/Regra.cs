@@ -51,6 +51,8 @@ namespace JogoDasSilabas
         bool Vista(char letra);
         /// <summary>Já é amiga: a criança está voltando a esta letra.</summary>
         bool Amiga(char letra);
+        /// <summary>Já terminou o Ditado desta letra alguma vez (a amizade vem antes do primeiro Ditado).</summary>
+        bool JaDitou(char letra);
         /// <summary>Domínio de uma habilidade: "som:M", "forma:M", "mao:M", "silaba:ma", "palavra:mapa".</summary>
         float P(string habilidade);
         /// <summary>Criança surda com a regra nova ligada: o sinal e a mão entram no lugar da voz.</summary>

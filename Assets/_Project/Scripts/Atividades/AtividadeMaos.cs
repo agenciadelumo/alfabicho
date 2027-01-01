@@ -226,6 +226,7 @@ namespace JogoDasSilabas
                     t.enableAutoSizing = true;
                     t.fontSizeMin = 36;
                     t.fontSizeMax = 72;
+                    MargemDaCarta(t);
                     var c = carta;
                     placa.gameObject.AddComponent<Toque>().acao = () => tocar(c);
                 }

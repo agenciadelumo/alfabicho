@@ -140,11 +140,14 @@ namespace JogoDasSilabas
                 StartCoroutine(Certo(a, rt));
                 return;
             }
-            semErro = false;
             if (rodada.degrau == Degrau.Palavra)
             {
-                Anotar(false); // só o primeiro erro da palavra conta
-                AnotarTroca(posta, esperada);
+                // adiantar a vogal do pedacinho não é erro da palavra
+                if (!SoAdiantou(posta, esperada))
+                {
+                    semErro = false;
+                    Anotar(false); // só o primeiro erro da palavra conta
+                }
             }
             else Anotar(false, rodada.degrau == Degrau.Silaba ? posta.ToLowerInvariant() : posta);
             a.Voltar();
@@ -167,20 +170,22 @@ namespace JogoDasSilabas
         /// <summary>
         /// Palavra inteira: nem todo erro é troca de letra. Pôr o O antes do B, em BOLA, é adiantar a vogal do
         /// pedacinho. Troca é a letra parecida com a certa (N no lugar do M, em MENINA) ou uma que não é da palavra.
+        /// Anota o que foi e devolve verdadeiro se só adiantou a vogal.
         /// </summary>
-        void AnotarTroca(string posta, string esperada)
+        bool SoAdiantou(string posta, string esperada)
         {
             char p = Texto.Simples(posta[0]), certa = Texto.Simples(esperada[0]);
-            if (!rodada.conta || p == certa) return; // à com a: só o acento
+            if (!rodada.conta || p == certa) return false; // à com a: só o acento
             int s = Plano.SilabaDaPosicao(atual, lugares[proxima], out int naSilaba);
             if (Texto.Vogal(p) && atual.silabas[s].Skip(naSilaba + 1).Any(c => Texto.Simples(c) == p))
             {
                 Dominio.AdiantouVogal();
-                return;
+                return true;
             }
             var l = Alfabeto.Get(certa);
             bool parecida = l != null && ((l.parecidasSom ?? "") + (l.parecidasForma ?? "")).IndexOf(p) >= 0;
             if (parecida || !atual.Tem(p)) Dominio.Troca("som:" + certa, p.ToString());
+            return false;
         }
 
         /// <summary>
