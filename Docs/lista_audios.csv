@@ -289,6 +289,10 @@ fala_trilha_jogos,fala,Agora vamos brincar com as sílabas!
 fala_trilha_letra_fim,fala,Parabéns! Você terminou esta letra da trilha!
 fala_trilha_espera,fala,"Muito bem por hoje! Na próxima aula, a gente continua a trilha."
 fala_trilha_fim,fala,"Uau! Você percorreu o alfabeto inteiro, do A até o Z!"
+fala_instr_leitura_ouvir,fala,Escute e toque na palavra certa!
+fala_instr_ditado_letra,fala,Qual letra está faltando? Toque na letra certa!
+fala_vogais_inicio,fala,Vamos conhecer as cinco vogais? Toque em cada bichinho!
+fala_vogais_fim,fala,Muito bem! Toda palavra tem vogal!
 fala_erro_2_surdo,fala,"Hmm, olhe outra vez."
 fala_dica_surdo,fala,"Olhe bem a palavra, letra por letra."
 fala_ouca_surdo,fala,Veja:

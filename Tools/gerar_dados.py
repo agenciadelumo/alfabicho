@@ -207,6 +207,11 @@ FALAS = [
     ("trilha_letra_fim", "Parabéns! Você terminou esta letra da trilha!"),
     ("trilha_espera", "Muito bem por hoje! Na próxima aula, a gente continua a trilha."),
     ("trilha_fim", "Uau! Você percorreu o alfabeto inteiro, do A até o Z!"),
+    # ---- volta 1: só se cobra o que já foi ensinado (voz ainda não gravada: aparece só o balão) ----
+    ("instr_leitura_ouvir", "Escute e toque na palavra certa!"),
+    ("instr_ditado_letra", "Qual letra está faltando? Toque na letra certa!"),
+    ("vogais_inicio", "Vamos conhecer as cinco vogais? Toque em cada bichinho!"),
+    ("vogais_fim", "Muito bem! Toda palavra tem vogal!"),
     # ---- versões em Libras ----
     # "_surdo": versão visual de uma fala, usada quando a criança é surda (Banco.Fala escolhe sozinho)
     ("erro_2_surdo", "Hmm, olhe outra vez."),

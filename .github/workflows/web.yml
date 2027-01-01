@@ -98,6 +98,10 @@ jobs:
       # anterior, o Unity 6.6 era morto (Killed, código 137) ao abrir o projeto,
       # 2 s depois de começar. Sem cache a compilação leva uns 13 min e funciona.
 
+      # no jogo de verdade, fala sem voz ou sem Libras para a publicação; no teste, só avisa
+      - name: Conferir voz e Libras
+        run: python3 Tools/conferir_midia.py ${{ github.ref != 'refs/heads/main' && '--so-avisar' || '' }}
+
       - name: Compilar com Unity
         uses: game-ci/unity-builder@v4
         env:

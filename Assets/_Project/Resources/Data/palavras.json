@@ -3843,6 +3843,26 @@
       "audio": "Voz/fala_trilha_fim"
     },
     {
+      "id": "instr_leitura_ouvir",
+      "texto": "Escute e toque na palavra certa!",
+      "audio": "Voz/fala_instr_leitura_ouvir"
+    },
+    {
+      "id": "instr_ditado_letra",
+      "texto": "Qual letra está faltando? Toque na letra certa!",
+      "audio": "Voz/fala_instr_ditado_letra"
+    },
+    {
+      "id": "vogais_inicio",
+      "texto": "Vamos conhecer as cinco vogais? Toque em cada bichinho!",
+      "audio": "Voz/fala_vogais_inicio"
+    },
+    {
+      "id": "vogais_fim",
+      "texto": "Muito bem! Toda palavra tem vogal!",
+      "audio": "Voz/fala_vogais_fim"
+    },
+    {
       "id": "erro_2_surdo",
       "texto": "Hmm, olhe outra vez.",
       "audio": "Voz/fala_erro_2_surdo"
