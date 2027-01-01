@@ -3,7 +3,7 @@
                             Cada letra é um amigo!
 
                   GAMEBOOK - DESCRITIVO COMPLETO DO PROJETO
-                         Delumo  ·  dezembro de 2026
+                         Delumo  ·  janeiro de 2027
 ******************************************************************************
 
 Este documento reúne, em texto puro, tudo o que define o Alfabicho: a ideia, a
@@ -59,7 +59,7 @@ CAPÍTULO 1 - FICHA TÉCNICA
   Voz             ElevenLabs Eleven v4, voz Nandinha (981 áudios)
   Arte            3D de pelúcia, Nano Banana 3 no ElevenLabs; 104 figuras de palavras, 8 cenários
   Libras          VLibras (avatar Guga), 231 vídeos de sinais
-  Código          11104 linhas de C#
+  Código          12865 linhas de C#
   Site            alfabicho.com.br (Vercel); jogo em alfabicho.com.br/jogar
   Repositório     github.com/agenciadelumo/alfabicho (branch main)
   Privacidade     Sem conta, sem anúncios, sem compras; dados só no aparelho (LGPD)
@@ -82,7 +82,7 @@ A promessa para cada público
   - Família: alfabetização de verdade (som, traçado, sílaba, palavra), sem
     anúncios, sem compras e sem coleta de dados.
   - Professor: um painel com o domínio de cada letra por criança, as trocas
-    mais comuns (b/d, p/b, f/v) e o nível de escrita estimado.
+    mais comuns (b/d, p/b, f/v) e o que ela já leu sem ajuda.
   - Criança surda: Libras como primeira língua, com intérprete na tela, e o
     português escrito como segunda língua.
 
@@ -286,7 +286,7 @@ Telas
     Álbum, Ilha e Opções.
   - Casa da Letra (etapa da trilha): o bicho em destaque, a Pipoca no canto
     conduzindo, e os passos da etapa em ordem.
-  - Missão do Dia: sessão de 5 a 8 atividades montada pelo motor adaptativo.
+  - Missão do Dia: 6 brincadeiras montadas pelo motor adaptativo.
   - Álbum da Bicharada: figurinhas das amizades (som ao tocar), medalhas e a
     aba Meus sinais.
   - Ilha das Sílabas: os 5 modos do jogo de sílabas, em 4 níveis.
@@ -351,8 +351,8 @@ CAPÍTULO 7 - A CASA DA LETRA: AS ATIVIDADES
   3  Caça-som        consciência fonêmica  "Qual começa com o som do M?": escolhe a figura
   4  Estoura-letra   reconhecimento        estoura só os balões com a letra do bicho
   5  Junta-junta     síntese               consoante + vogal = sílaba (M + A = MA)
-  6  Leitura mágica  fluência              lê uma palavra e escolhe a figura
-  7  Ditado          codificação           ouve a palavra e monta com as letras
+  6  Leitura mágica  decodificação         ouve e acha a palavra; depois, lê sozinha
+  7  Ditado          codificação           completa letra, depois sílaba, depois palavra
 
   CONHECER
     A Pipoca apresenta o bichinho ("Olha só! Esta é a Aninha, a abelha!
@@ -368,24 +368,28 @@ CAPÍTULO 7 - A CASA DA LETRA: AS ATIVIDADES
   CAÇA-SOM
     Escolher entre figuras a que começa com o som da letra. Na versão
     Libras vira Caça-letra: a pista é a letra escrita e a mão, sempre à
-    vista; ao errar, aparece o nome escrito da figura tocada.
+    vista; ao errar, aparece o nome escrito da figura tocada. Em H, K, W e
+    Y a pergunta é pela letra ("Qual figura começa com esta letra?"), com o
+    nome escrito embaixo de cada figura, porque nelas o som engana.
 
   ESTOURA-LETRA
     Balões sobem com letras maiúsculas e minúsculas; estourar só os da
     letra do bicho. Os distratores vêm dos pares de confusão.
 
   JUNTA-JUNTA
-    Os bichos se dão as mãos: M + A = MA, e a sílaba é falada. Para
-    vogais, as famílias de encontros (ai, au...).
+    Os bichos se dão as mãos: M + A = MA, e a sílaba é falada. Numa das
+    rodadas a vogal já está no lugar e falta a consoante. No Q, a peça já
+    vem pronta: QU. Para vogais, as famílias de encontros (ai, au...).
 
   LEITURA MÁGICA
-    Só usa palavras decodificáveis: todas as letras já são amigas da
-    criança.
+    Dois formatos. Ouve e acha: a Pipoca fala a palavra e a criança toca na
+    palavra escrita. Lê sozinha: vê a palavra escrita e toca na figura. O
+    segundo só aparece quando todas as letras da palavra estão firmes.
 
   DITADO
-    Ouve (ou vê sinalizada) a palavra e monta com as letras. Na versão
-    Libras, depois de dois erros o intérprete mostra a mão da letra que
-    falta.
+    Ouve (ou vê sinalizada) a palavra e completa em três degraus: falta uma
+    letra, falta uma sílaba, e por fim a palavra inteira. Na versão Libras,
+    depois de dois erros o intérprete mostra a mão da letra que falta.
 
 
 Regra de amizade
@@ -404,10 +408,18 @@ Brincadeiras extras das versões em Libras (contam para a amizade)
     figura. As letras com movimento (H, J, K, X, Z, Ç) aparecem em vídeo em
     loop.
 
-Sondagem inicial (opcional, cerca de 2 minutos)
------------------------------------------------
-Estima o nível de escrita de Ferreiro e Teberosky e libera direto as letras
-que a criança já domina.
+Abertura "As cinco vogais"
+--------------------------
+Uma vez só, antes da primeira letra: a criança toca nos bichinhos A, E, I, O e
+U, ouve o som de cada um e responde 5 perguntas curtas. Dá para pular. Com as
+vogais conhecidas, já na casa do B dá para montar BO e BA com sentido.
+
+"Já conhece" e sondagem (opcionais, no Painel do Professor)
+-----------------------------------------------------------
+O adulto marca as letras que a criança já conhece, ou faz com ela uma sondagem
+de cerca de 2 minutos. O resultado são fatos ("Reconheceu 5 vogais. Leu a
+sílaba."), nunca um nível de escrita. Não dá estrelas: só muda o que o jogo
+pede sem ajuda.
 
 ==============================================================================
 CAPÍTULO 8 - A ILHA DAS SÍLABAS
@@ -447,35 +459,54 @@ Progressão: nível 1 (CV, 2 sílabas) -> 2 (CV, 3 sílabas) -> 3 (NH, LH, CH) -
 CAPÍTULO 9 - MOTOR ADAPTATIVO
 ==============================================================================
 
+  A REGRA DA VOLTA 1: SÓ SE COBRA O QUE JÁ FOI ENSINADO
+    Uma palavra só é pedida sem ajuda quando todas as letras dela estão
+    firmes (domínio de 0,70 para cima, cerca de 3 acertos de primeira) e
+    nenhuma sílaba pedida tem grafia especial (CE, GE, Ç, LH, NH, CH, RR,
+    SS, S e R entre vogais). Enquanto isso, ela vem com voz ou com modelo
+    (a resposta clarinha no lugar). Vale em todas as brincadeiras e nos 5
+    jogos de sílabas da trilha.
+
+  GRUPOS DE PALAVRAS
+    Grupo 1, simples (bola, gato); grupos 2 e 3, maiores; grupo 4, com
+    grafia especial. Os grupos 2 e 3 abrem depois de 6 palavras simples
+    lidas sem ajuda, ou quando o adulto marca "Já lê palavras simples". O
+    grupo 4 sempre vem com apoio na volta 1. Lista no anexo B.
+
   MODELO DE DOMÍNIO (BAYESIAN KNOWLEDGE TRACING)
     Cada habilidade tem uma probabilidade de domínio: som:M, forma:M,
-    silaba:ma, palavra:mapa. Cada resposta atualiza a probabilidade
-    levando em conta a chance de chutar e de errar sem querer. Parâmetros:
-    P inicial 0,15; P de aprender 0,15; P de descuido 0,10; dominada a
-    partir de 0,85. Uma resposta certa mas muito lenta conta menos.
+    silaba:ma, palavra:mapa. Só a primeira tentativa de cada pergunta
+    atualiza a probabilidade, levando em conta a chance de chutar e de
+    errar sem querer. Parâmetros: P inicial 0,15; P de aprender 0,15; P de
+    descuido 0,10; firme a partir de 0,70; dominada a partir de 0,85.
+    Responder devagar não conta contra. Traço torto também não.
 
   REVISÃO ESPAÇADA (CAIXAS DE LEITNER)
     Um item dominado volta para revisão depois de 1, 2, 4, 8 e 16 dias. Um
     erro devolve o item para a caixa 1.
 
   DIFICULDADE DINÂMICA
-    Mantém a criança perto de 80% de acerto: o número de opções (2 -> 3 ->
-    4) e a semelhança dos distratores sobem ou descem conforme os acertos
-    recentes.
+    Mantém a criança perto de 80% de acerto: o número de opções vai de 2 a
+    4, separado por tipo de habilidade. Ir bem nos balões não deixa a
+    leitura mais difícil.
 
-  PARES DE CONFUSÃO
-    O motor registra as trocas e gera atividades de contraste. Pares
-    clássicos já previstos: B/D, P/B, P/Q, D/T, F/V, M/N, S/Z, C/G, J/G,
-    X/C, U/V, E/A, O/U, L/R.
-
-  PALAVRAS DECODIFICÁVEIS
-    Leitura e Ditado só usam palavras cujas letras a criança já conhece; a
-    lista cresce a cada amizade.
+  TROCAS MAIS FREQUENTES
+    O motor anota as trocas da criança (B/D, P/B, F/V...). Letras muito
+    parecidas só aparecem juntas quando ela já vai bem. Letras que soam
+    igual (C, K e Q; J e G de gira) nunca são opção errada uma da outra.
 
   MISSÃO DO DIA
-    5 a 8 atividades: cerca de 60% da letra atual, 30% de revisões
-    vencidas e 10% de desafio misturado.
+    6 brincadeiras, só com letras que a criança já viu: parte da letra
+    atual e parte das revisões vencidas.
 
+  QUEM JÁ JOGAVA
+    Estrelas, amigos, sementes e medalhas continuam iguais. O domínio
+    recomeça no máximo em 0,60, e um acerto novo já o leva de volta a
+    firme. O perfil anterior fica guardado no aparelho.
+
+  CRIANÇA SURDA
+    Fica no jeito anterior até uma pessoa surda fluente aprovar a regra
+    nova. O adulto pode ligar no Painel ("Regra nova para criança surda").
 
 ==============================================================================
 CAPÍTULO 10 - GAMIFICAÇÃO E RECOMPENSAS
@@ -582,8 +613,9 @@ CAPÍTULO 12 - PERFIS, PAINEL DO PROFESSOR E PRIVACIDADE
 
   - Até 6 perfis por aparelho, só com o nome e a versão do jogo.
   - Painel do Professor (segurar 3 segundos): mapa de calor de domínio por
-    letra e por criança, pares de confusão, tempo de uso, nível de escrita
-    estimado e versão de cada criança.
+    letra e por criança, trocas mais frequentes, tempo de uso, palavras
+    lidas sem ajuda, traçados que pedem apoio e versão de cada criança. Ali
+    também ficam "Já conhece", a sondagem e o Modo Calmo.
   - Tudo fica salvo no aparelho (PlayerPrefs em JSON). Nenhum dado da criança
     é enviado para a internet; não há conta, anúncios nem compras (LGPD).
   - Contador de visitas (21/12/2026, pedido da Delumo): no navegador, o site e
@@ -766,27 +798,33 @@ CAPÍTULO 17 - TÉCNICA: UNITY E ARQUITETURA
 Organização do código (Assets/_Project/Scripts)
 -----------------------------------------------
   Core
-    Jogo (entrada e telas), Perfis (até 6 crianças), Dominio (BKT,
-    Leitner, pares de confusão, Missão do Dia), Conquistas (medalhas),
+    Jogo (entrada e telas), Perfis (até 6 crianças), Motor (as contas do
+    domínio), Regra (o que já pode ser pedido), Plano (as rodadas de cada
+    brincadeira), Missao, Dominio (liga os quatro ao perfil da criança),
+    Conquistas (medalhas),
     Progresso, Libras (versões e sinais), Cinema (vídeos), Anim
     (animações)
   Data
     Banco (palavras) e Alfabeto (letras e regiões)
   Atividades
     Conhecer, Traçar, Caça-som, Estoura, Junta, Leitura, Ditado, Sinal,
-    Mãos e a Sondagem
+    Mãos, a AberturaVogais e a Sondagem
   Modes
     os 5 modos da Ilha: Completar, Montar, Pega-sílaba, Memória e Roleta
   UI
     UIKit, Pele (kit 9-slice), Formas, Cenario, Telas, TelasVila,
-    TelasSinais, TelasCreditos, Interprete, PainelProfessor
+    TelasVogais, TelasSinais, TelasCreditos, Interprete, MarcaLetra,
+    PainelProfessor
   Mascot
     Pipoca (poses e animação)
   Audio
     Som (voz, música, efeitos e ponte com o intérprete)
   Editor
     MenuJogo (preparar projeto, criar cena), ImportadorDeAssets, BuildWeb
-    (compilação WebGL automática)
+    (compilação WebGL automática), ConferirPerfis (perfis antigos)
+
+  Motor, Regra, Plano, Missao, Palavra, Texto e Tipos não usam nada do
+  Unity. Por isso o GitHub testa as regras em 1 a 2 minutos (Tools/testes).
 
 Estrutura do repositório
 ------------------------
@@ -818,6 +856,11 @@ CAPÍTULO 18 - FERRAMENTAS E PIPELINES DE CONTEÚDO
   ------------------------------------  -------------------------------------------------
   Tools/gerar_dados.py                  gera palavras.json a partir da lista editável
   Tools/gerar_letras.py                 gera letras.json (bichos, falas, traçados)
+  Tools/testes                          joga as 26 letras com crianças simuladas
+  Tools/testes/perfis                   perfis antigos que precisam abrir sem perdas
+  Tools/conferir_midia.py               toda fala tem voz e Libras?
+  Tools/marcar_teste.py                 aviso e bloqueio de busca na versão de teste
+  Tools/atualizar_gamebook.py           refaz os anexos B e C deste documento
   Tools/gerar_lista_voz.py              lista de todos os áudios a gravar
   Tools/montar_voz.py, recortar_voz.py  monta e recorta os áudios da ElevenLabs
   Tools/recortar_sprites.py             recorta as folhas de arte em sprites
@@ -843,6 +886,7 @@ CAPÍTULO 19 - PUBLICAÇÃO NA INTERNET
   Jogo no navegador    alfabicho.com.br/jogar (página "em breve" até a 1ª compilação)
   Compilação           GitHub Actions (GameCI) compila o WebGL a cada push
   Publicação           o Actions publica site + jogo em produção na Vercel
+  Endereço de teste    projeto "alfabicho-teste" na Vercel, só para o ramo teste
   Domínios             alfabicho.com.br (principal) e www (redireciona)
   Banco de dados       Neon: adiado (não usado nesta fase)
   Contador de visitas  site/api/visita.js com Upstash Redis (plano grátis); total no rodapé e detalhes em /visitas/
@@ -862,6 +906,11 @@ de robô. Banco: alfabicho-visitas (Upstash for Redis, Free), criado em
 
 Como funciona a publicação
 --------------------------
+Antes de compilar, o GitHub testa as regras (26 letras, em várias ordens e com
+vários tipos de criança), confere se toda fala tem voz e Libras e abre os
+perfis antigos de exemplo. Se algo falhar, nada é publicado. Só a main publica
+em alfabicho.com.br; o ramo teste publica no endereço de teste.
+
 A cada push na main que mexa em Assets, Packages, ProjectSettings ou site, o
 workflow "Publicar site e jogo" (1) compila o Unity para WebGL com
 BuildWeb.Build, (2) copia o resultado para site/jogar e (3) publica site/ em
@@ -926,15 +975,22 @@ Pronto
   - Contador de visitas com estado no site e no jogo (21/12/2026), com banco
     Upstash ligado e filtro de robôs.
 
+Volta 1 (em preparo, ainda fora do jogo no ar)
+----------------------------------------------
+  - Programada no ramo fase-1: a regra "só se cobra o que já foi ensinado", a
+    abertura das vogais, "Já conhece", a sondagem opcional e o Painel novo.
+  - Para ir ao ar faltam: a prova no endereço de teste, as respostas dos
+    professores, a voz e a Libras das 4 falas novas e o sim da Delumo.
+  - Cópia da versão anterior: ramo backup/antes-do-novo-plano.
+
 Pendente
 --------
   - Testar o jogo no navegador (alfabicho.com.br/jogar), no computador e no
     celular.
   - Validação dos sinais por surdo fluente ou intérprete de Libras (TILS) e,
     depois, vídeo com tradutor-ator surdo (Docs/PROPOSTA_v2.md).
-  - Músicas das 26 letras: a Delumo escolhe uma das 4 versões do piloto do B
-    (Art/_Fontes/musicas/B) e aprova as letras e o custo; depois, as outras 25
-    (créditos do ElevenLabs).
+  - Músicas das 26 letras: só no fim do projeto, cada uma com composição
+    própria, feita letra a letra com a Delumo (decidido em 31/12/2026).
   - Enviar o pedido de aprovação ao ElevenLabs (produto para crianças):
     rascunho pronto no Gmail e em Docs/Pedido_aprovacao_ElevenLabs.md.
   - Teste de nomeação das figuras com crianças; renomear o quati (Quico soa
@@ -1146,133 +1202,135 @@ ANEXO B - BANCO DE PALAVRAS
 ==============================================================================
 
 120 palavras. Nível 0 = palavras das letras; níveis 1 a 4 = Ilha das Sílabas.
+Grupo = quando a palavra pode ser pedida sem ajuda (capítulo 9): grupo 1, 31
+palavras; grupo 2, 15 palavras; grupo 3, 37 palavras; grupo 4, 37 palavras.
 
 Por categoria: animal 37, objeto 27, natureza 11, comida 10, transporte 8,
 brinquedo 7, corpo 5, roupa 5, lugar 4, personagem 2, pessoa 2, esporte 1,
 fantasia 1.
 
-  Palavra      Sílabas          Nível  Categoria
-  -----------  ---------------  -----  ----------
-  anel         a-nel            0      objeto
-  baleia       ba-lei-a         0      animal
-  bota         bo-ta            0      roupa
-  cama         ca-ma            0      objeto
-  cubo         cu-bo            0      brinquedo
-  dinossauro   di-nos-sau-ro    0      animal
-  elefante     e-le-fan-te      0      animal
-  escada       es-ca-da         0      objeto
-  escova       es-co-va         0      objeto
-  fada         fa-da            0      personagem
-  fogo         fo-go            0      natureza
-  gorro        gor-ro           0      roupa
-  gota         go-ta            0      natureza
-  helicóptero  he-li-cóp-te-ro  0      transporte
-  hipopótamo   hi-po-pó-ta-mo   0      animal
-  iglu         i-glu            0      lugar
-  iguana       i-gua-na         0      animal
-  ilha         i-lha            0      lugar
-  ioiô         i-o-iô           0      brinquedo
-  jarra        jar-ra           0      objeto
-  jipe         ji-pe            0      transporte
-  karatê       ka-ra-tê         0      esporte
-  kiwi         ki-wi            0      animal
-  lata         la-ta            0      objeto
-  leão         le-ão            0      animal
-  lápis        lá-pis           0      objeto
-  mapa         ma-pa            0      objeto
-  mesa         me-sa            0      objeto
-  moto         mo-to            0      transporte
-  nariz        na-riz           0      corpo
-  narval       nar-val          0      animal
-  navio        na-vi-o          0      transporte
-  nuvem        nu-vem           0      natureza
-  olho         o-lho            0      corpo
-  ovo          o-vo             0      comida
-  pena         pe-na            0      natureza
-  quadro       qua-dro          0      objeto
-  quati        qua-ti           0      animal
-  queijo       quei-jo          0      comida
-  raposa       ra-po-sa         0      animal
-  rei          rei              0      personagem
-  roda         ro-da            0      objeto
-  rosa         ro-sa            0      natureza
-  saia         sai-a            0      roupa
-  sol          sol              0      natureza
-  suco         su-co            0      comida
-  tapete       ta-pe-te         0      objeto
-  tatu         ta-tu            0      animal
-  tesoura      te-sou-ra        0      objeto
-  umbigo       um-bi-go         0      corpo
-  unha         u-nha            0      corpo
-  urso         ur-so            0      animal
-  vaso         va-so            0      objeto
-  vela         ve-la            0      objeto
-  violão       vi-o-lão         0      objeto
-  wombat       wom-bat          0      animal
-  xampu        xam-pu           0      objeto
-  xexéu        xe-xéu           0      animal
-  xícara       xí-ca-ra         0      objeto
-  yak          yak              0      animal
-  zebra        ze-bra           0      animal
-  zíper        zí-per           0      objeto
-  ímã          í-mã             0      objeto
-  ônibus       ô-ni-bus         0      transporte
-  bola         bo-la            1      brinquedo
-  bolo         bo-lo            1      comida
-  casa         ca-sa            1      lugar
-  dado         da-do            1      brinquedo
-  dedo         de-do            1      corpo
-  faca         fa-ca            1      objeto
-  foca         fo-ca            1      animal
-  gato         ga-to            1      animal
-  lua          lu-a             1      natureza
-  mala         ma-la            1      objeto
-  pato         pa-to            1      animal
-  pipa         pi-pa            1      brinquedo
-  rato         ra-to            1      animal
-  sapo         sa-po            1      animal
-  uva          u-va             1      comida
-  vaca         va-ca            1      animal
-  banana       ba-na-na         2      comida
-  boneca       bo-ne-ca         2      brinquedo
-  camelo       ca-me-lo         2      animal
-  caneca       ca-ne-ca         2      objeto
-  cavalo       ca-va-lo         2      animal
-  coruja       co-ru-ja         2      animal
-  girafa       gi-ra-fa         2      animal
-  jacaré       ja-ca-ré         2      animal
-  janela       ja-ne-la         2      lugar
-  macaco       ma-ca-co         2      animal
-  menina       me-ni-na         2      pessoa
-  panela       pa-ne-la         2      objeto
-  peteca       pe-te-ca         2      brinquedo
-  pipoca       pi-po-ca         2      comida
-  sapato       sa-pa-to         2      roupa
-  tomate       to-ma-te         2      comida
-  abelha       a-be-lha         3      animal
-  aranha       a-ra-nha         3      animal
-  chave        cha-ve           3      objeto
-  chinelo      chi-ne-lo        3      roupa
-  coelho       co-e-lho         3      animal
-  folha        fo-lha           3      natureza
-  galinha      ga-li-nha        3      animal
-  joaninha     jo-a-ni-nha      3      animal
-  minhoca      mi-nho-ca        3      animal
-  ninho        ni-nho           3      natureza
-  ovelha       o-ve-lha         3      animal
-  palhaço      pa-lha-ço        3      pessoa
-  avião        a-vi-ão          4      transporte
-  bicicleta    bi-ci-cle-ta     4      transporte
-  cachorro     ca-chor-ro       4      animal
-  dragão       dra-gão          4      fantasia
-  estrela      es-tre-la        4      natureza
-  flor         flor             4      natureza
-  livro        li-vro           4      objeto
-  porco        por-co           4      animal
-  prato        pra-to           4      objeto
-  pão          pão              4      comida
-  sorvete      sor-ve-te        4      comida
-  trem         trem             4      transporte
+  Palavra      Sílabas          Nível  Grupo  Categoria
+  -----------  ---------------  -----  -----  ----------
+  anel         a-nel            0      3      objeto
+  baleia       ba-lei-a         0      3      animal
+  bota         bo-ta            0      1      roupa
+  cama         ca-ma            0      1      objeto
+  cubo         cu-bo            0      1      brinquedo
+  dinossauro   di-nos-sau-ro    0      4      animal
+  elefante     e-le-fan-te      0      3      animal
+  escada       es-ca-da         0      3      objeto
+  escova       es-co-va         0      3      objeto
+  fada         fa-da            0      1      personagem
+  fogo         fo-go            0      1      natureza
+  gorro        gor-ro           0      4      roupa
+  gota         go-ta            0      1      natureza
+  helicóptero  he-li-cóp-te-ro  0      4      transporte
+  hipopótamo   hi-po-pó-ta-mo   0      4      animal
+  iglu         i-glu            0      3      lugar
+  iguana       i-gua-na         0      3      animal
+  ilha         i-lha            0      4      lugar
+  ioiô         i-o-iô           0      3      brinquedo
+  jarra        jar-ra           0      4      objeto
+  jipe         ji-pe            0      1      transporte
+  karatê       ka-ra-tê         0      4      esporte
+  kiwi         ki-wi            0      4      animal
+  lata         la-ta            0      1      objeto
+  leão         le-ão            0      3      animal
+  lápis        lá-pis           0      3      objeto
+  mapa         ma-pa            0      1      objeto
+  mesa         me-sa            0      4      objeto
+  moto         mo-to            0      1      transporte
+  nariz        na-riz           0      4      corpo
+  narval       nar-val          0      3      animal
+  navio        na-vi-o          0      2      transporte
+  nuvem        nu-vem           0      3      natureza
+  olho         o-lho            0      4      corpo
+  ovo          o-vo             0      1      comida
+  pena         pe-na            0      1      natureza
+  quadro       qua-dro          0      3      objeto
+  quati        qua-ti           0      3      animal
+  queijo       quei-jo          0      3      comida
+  raposa       ra-po-sa         0      4      animal
+  rei          rei              0      3      personagem
+  roda         ro-da            0      1      objeto
+  rosa         ro-sa            0      4      natureza
+  saia         sai-a            0      3      roupa
+  sol          sol              0      3      natureza
+  suco         su-co            0      1      comida
+  tapete       ta-pe-te         0      2      objeto
+  tatu         ta-tu            0      1      animal
+  tesoura      te-sou-ra        0      4      objeto
+  umbigo       um-bi-go         0      3      corpo
+  unha         u-nha            0      4      corpo
+  urso         ur-so            0      3      animal
+  vaso         va-so            0      4      objeto
+  vela         ve-la            0      1      objeto
+  violão       vi-o-lão         0      3      objeto
+  wombat       wom-bat          0      4      animal
+  xampu        xam-pu           0      3      objeto
+  xexéu        xe-xéu           0      3      animal
+  xícara       xí-ca-ra         0      4      objeto
+  yak          yak              0      4      animal
+  zebra        ze-bra           0      3      animal
+  zíper        zí-per           0      3      objeto
+  ímã          í-mã             0      3      objeto
+  ônibus       ô-ni-bus         0      3      transporte
+  bola         bo-la            1      1      brinquedo
+  bolo         bo-lo            1      1      comida
+  casa         ca-sa            1      4      lugar
+  dado         da-do            1      1      brinquedo
+  dedo         de-do            1      1      corpo
+  faca         fa-ca            1      1      objeto
+  foca         fo-ca            1      1      animal
+  gato         ga-to            1      1      animal
+  lua          lu-a             1      1      natureza
+  mala         ma-la            1      1      objeto
+  pato         pa-to            1      1      animal
+  pipa         pi-pa            1      1      brinquedo
+  rato         ra-to            1      1      animal
+  sapo         sa-po            1      1      animal
+  uva          u-va             1      1      comida
+  vaca         va-ca            1      1      animal
+  banana       ba-na-na         2      2      comida
+  boneca       bo-ne-ca         2      2      brinquedo
+  camelo       ca-me-lo         2      2      animal
+  caneca       ca-ne-ca         2      2      objeto
+  cavalo       ca-va-lo         2      2      animal
+  coruja       co-ru-ja         2      4      animal
+  girafa       gi-ra-fa         2      4      animal
+  jacaré       ja-ca-ré         2      4      animal
+  janela       ja-ne-la         2      2      lugar
+  macaco       ma-ca-co         2      2      animal
+  menina       me-ni-na         2      2      pessoa
+  panela       pa-ne-la         2      2      objeto
+  peteca       pe-te-ca         2      2      brinquedo
+  pipoca       pi-po-ca         2      2      comida
+  sapato       sa-pa-to         2      2      roupa
+  tomate       to-ma-te         2      2      comida
+  abelha       a-be-lha         3      4      animal
+  aranha       a-ra-nha         3      4      animal
+  chave        cha-ve           3      4      objeto
+  chinelo      chi-ne-lo        3      4      roupa
+  coelho       co-e-lho         3      4      animal
+  folha        fo-lha           3      4      natureza
+  galinha      ga-li-nha        3      4      animal
+  joaninha     jo-a-ni-nha      3      4      animal
+  minhoca      mi-nho-ca        3      4      animal
+  ninho        ni-nho           3      4      natureza
+  ovelha       o-ve-lha         3      4      animal
+  palhaço      pa-lha-ço        3      4      pessoa
+  avião        a-vi-ão          4      3      transporte
+  bicicleta    bi-ci-cle-ta     4      4      transporte
+  cachorro     ca-chor-ro       4      4      animal
+  dragão       dra-gão          4      3      fantasia
+  estrela      es-tre-la        4      3      natureza
+  flor         flor             4      3      natureza
+  livro        li-vro           4      3      objeto
+  porco        por-co           4      3      animal
+  prato        pra-to           4      3      objeto
+  pão          pão              4      3      comida
+  sorvete      sor-ve-te        4      3      comida
+  trem         trem             4      3      transporte
 
 Sílabas faladas isoladamente (129): a, ba, bat, be, bi, bo, bra, bus, ca, cha,
 chi, chor, ci, cle, co, cu, cóp, da, de, di, do, dra, dro, e, es, fa, fan,
@@ -1341,6 +1399,10 @@ ANEXO C - FALAS DA PIPOCA
   [trilha_espera] Muito bem por hoje! Na próxima aula, a gente continua a
       trilha.
   [trilha_fim] Uau! Você percorreu o alfabeto inteiro, do A até o Z!
+  [instr_leitura_ouvir] Escute e toque na palavra certa!
+  [instr_ditado_letra] Qual letra está faltando? Toque na letra certa!
+  [vogais_inicio] Vamos conhecer as cinco vogais? Toque em cada bichinho!
+  [vogais_fim] Muito bem! Toda palavra tem vogal!
   [erro_2_surdo] Hmm, olhe outra vez.
   [dica_surdo] Olhe bem a palavra, letra por letra.
   [ouca_surdo] Veja:
