@@ -131,6 +131,28 @@ PALAVRAS_POR_LETRA = {
     "Y": ["yak"],
 }
 
+# --------------------------------------------------------------------- regra da volta 1
+# O que cada letra pede de diferente (Core/Regra.cs e Core/Plano.cs):
+# H não tem som, e K, W e Y são visitantes: nelas a pergunta é pela letra ("Qual figura começa com esta letra?").
+PERGUNTA_PELA_LETRA = "HKWY"
+VISITANTES = "KWY"
+PECAS = {"Q": "qu"}  # no Junta-junta, a peça do Q é QU
+# "O K veio de longe! Faz cá, de kiwi!" não serve (KIWI não começa com CÁ). Até gravar a fala nova,
+# o jogo toca o nome da letra e a palavra KIWI. Quando a fala nova existir, tirar o K daqui.
+SOM_PULADO = "K"
+# Letras parecidas: só entram como opção errada quando a criança já acerta bem (4 opções).
+# Vêm do "só no fim" das fichas das 26 letras.
+PARECIDAS_SOM = {
+    "A": "OUI", "B": "PD", "C": "GT", "D": "TB", "E": "AOU", "F": "VS", "G": "CD", "H": "NM", "I": "UOA",
+    "J": "XZ", "K": "GT", "L": "RN", "M": "N", "N": "ML", "O": "AE", "P": "BT", "Q": "G", "R": "LG", "S": "ZFX",
+    "T": "DP", "U": "AE", "V": "F", "W": "L", "X": "SJ", "Y": "A", "Z": "SJ",
+}
+PARECIDAS_FORMA = {
+    "A": "EO", "B": "DP", "C": "OG", "D": "BO", "E": "FC", "F": "ET", "G": "CQ", "H": "NK", "I": "JT",
+    "J": "IU", "K": "HX", "L": "T", "M": "NW", "N": "MH", "O": "CQ", "P": "BQ", "Q": "OG", "R": "PN", "S": "Z",
+    "T": "FL", "U": "VN", "V": "UW", "W": "VM", "X": "KY", "Y": "VX", "Z": "SN",
+}
+
 # --------------------------------------------------------------------- traçado
 # Coordenadas 0..1 (x → direita, y → cima). Cada traço é uma lista de pontos, na
 # direção em que a criança deve traçar (de cima para baixo, da esquerda para a direita).
@@ -228,6 +250,12 @@ def main():
                 "cor": CORES[ordem % len(CORES)],
                 "vogal": L in "AEIOU",
                 "estrangeira": L in "KWY",
+                "pergunta": "letra" if L in PERGUNTA_PELA_LETRA else "som",
+                "visitante": L in VISITANTES,
+                "peca": PECAS.get(L, L.lower()),
+                "somPulado": L in SOM_PULADO,
+                "parecidasSom": PARECIDAS_SOM[L],
+                "parecidasForma": PARECIDAS_FORMA[L],
                 "imagem": f"Letras/{L}",
                 # quem fala é sempre a Pipoca (decidido em 15/12/2026): ela apresenta o bichinho
                 "apresentacao": f"Olha só! {'Esta' if artigo == 'a' else 'Este'} é {artigo} {nome}, {'a' if artigo == 'a' else 'o'} {next(x['texto'] for x in banco['palavras'] if x['id'] == animal) if animal in ids else animal}! {'Ela' if artigo == 'a' else 'Ele'} é a letra {L}!",
@@ -246,7 +274,7 @@ def main():
     if faltando:
         raise SystemExit("Palavras faltando em gerar_dados.py: " + ", ".join(sorted(faltando)))
     dados = {
-        "versao": 1,
+        "versao": 2,
         "regioes": [{"id": rid, "nome": rnome, "letras": rl, "cenario": f"Cenarios/{rid}",
                      "mapa": list(POS_MAPA[rid])} for rid, rnome, rl in REGIOES],
         "ilha": {"nome": "Ilha das Sílabas", "cenario": "Cenarios/ilha", "mapa": list(POS_MAPA["ilha"])},

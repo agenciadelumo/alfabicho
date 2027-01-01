@@ -8,6 +8,7 @@ Saídas:
 """
 import csv
 import json
+import re
 import unicodedata
 from pathlib import Path
 
@@ -226,6 +227,59 @@ def slug(texto: str) -> str:
     return sem_acento.lower().replace(" ", "_").replace("-", "")
 
 
+# ------------------------------------------------------------------ grupos da volta 1
+# Cada palavra tem um grupo, do mais simples ao mais difícil. O jogo só pede para a criança ler
+# sozinha as palavras do grupo aberto para ela (Core/Regra.cs):
+#   1 = duas sílabas simples (BO-LA) · 2 = três ou mais sílabas simples (BO-NE-CA)
+#   3 = sílaba com mais de uma consoante, til ou vogal junta (PLA, SOL, PÃO)
+#   4 = som ou grafia especial e letras visitantes (LH, NH, CH, RR, SS, CE, GI, S e R entre vogais, K, W, Y, H)
+# A folha dos professores manda. Palavra que eles mudarem de grupo entra em EXCECOES_GRUPO, uma por linha,
+# e a contagem de GRUPO_ESPERADO muda junto: se não bater, este gerador para.
+EXCECOES_GRUPO = {"quati": 3}
+GRUPO_ESPERADO = {1: 31, 2: 15, 3: 37, 4: 37}
+
+# Figuras que a criança pode chamar por outro nome (unha = mão, vaso = flor...). O jogo só as usa como
+# resposta do Caça-som e da Roleta quando não há outra palavra da letra.
+FIGURAS_AMBIGUAS = {
+    "cubo", "dedo", "gota", "gorro", "ilha", "jarra", "jipe", "karate", "navio", "sapato", "umbigo", "unha", "vaso",
+}
+
+
+def sem_acento(texto: str) -> str:
+    t = unicodedata.normalize("NFD", texto)
+    return "".join(c for c in t if unicodedata.category(c) != "Mn").lower()
+
+
+def especiais(silabas: list) -> list:
+    """Sim/não por sílaba: a grafia é da volta 3 (CE, CI, GE, GI, Ç, LH, NH, CH, RR, SS, S e R entre vogais).
+    Essa sílaba nunca é pedida na volta 1: aparece pronta."""
+    s = [sem_acento(x) for x in silabas]
+    res = []
+    for i, x in enumerate(s):
+        antes = s[i - 1][-1] if i else ""
+        e = "ç" in silabas[i].lower() or re.search("lh|nh|ch|c[ei]|g[ei]", x) is not None
+        if i and x[0] in "rs" and (antes == x[0] or (antes in "aeiou" and len(x) > 1 and x[1] in "aeiou")):
+            e = True  # goR-Ro, ca-Sa, co-Ru-ja
+        if i + 1 < len(s) and x[-1] in "rs" and s[i + 1][0] == x[-1]:
+            e = True  # goR-ro
+        res.append(e)
+    return res
+
+
+def grupo(texto: str, silabas: list) -> int:
+    t, n = texto.lower(), sem_acento(texto)
+    if slug(texto) in EXCECOES_GRUPO:
+        return EXCECOES_GRUPO[slug(texto)]
+    if (re.search("lh|nh|ch|rr|ss|[kwyh]", n) or "ç" in t or re.search("[aeiou]s[aeiou]", n)
+            or re.search("c[ei]|g[ei]", n) or re.search("[aeiou]r[aeiou]", n)):
+        return 4
+    for s in silabas:
+        x = re.sub("^qu(?=[aeio])", "q", sem_acento(s))
+        if "ã" in t or "õ" in t or not re.fullmatch("[b-df-hj-np-tv-xz]?[aeiou]", x):
+            return 3
+    return 1 if len(silabas) <= 2 else 2
+
+
 def main() -> None:
     palavras = []
     silabas = {}
@@ -248,13 +302,24 @@ def main() -> None:
                 # cada sílaba recortada do áudio de soletrar, na pronúncia da palavra
                 "audioSilabas": [f"Voz/sil_{pid}_{i + 1}" for i in range(len(partes))],
                 "falar": PRONUNCIA[pid].split(),
+                "grupo": grupo(texto, partes),
+                "especial": especiais(partes),
+                "ambigua": pid in FIGURAS_AMBIGUAS,
             })
             assert len(PRONUNCIA[pid].split()) == len(partes), pid
             for s in partes:
                 silabas.setdefault(s, slug(s))
 
+    conta = {g: sum(p["grupo"] == g for p in palavras) for g in GRUPO_ESPERADO}
+    if conta != GRUPO_ESPERADO:
+        raise SystemExit(f"Grupos diferentes da folha aprovada: deu {conta}, esperado {GRUPO_ESPERADO}. "
+                         "Confira a palavra nova (ou EXCECOES_GRUPO) e atualize GRUPO_ESPERADO junto com a folha.")
+    sobrando = FIGURAS_AMBIGUAS - {p["id"] for p in palavras}
+    if sobrando:
+        raise SystemExit("FIGURAS_AMBIGUAS com palavra que não existe: " + ", ".join(sorted(sobrando)))
+
     dados = {
-        "versao": 1,
+        "versao": 2,
         "niveis": [{"nivel": n, "nome": nome} for n, nome in NOMES_NIVEIS.items()],
         "palavras": palavras,
         "silabas": sorted(silabas),  # usadas como distratores
@@ -274,11 +339,11 @@ def main() -> None:
 
     with open(RAIZ / "Docs/lista_imagens.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["arquivo", "nivel", "palavra", "descricao"])
+        w.writerow(["arquivo", "nivel", "palavra", "descricao", "grupo"])
         for nivel, itens in PALAVRAS.items():
             for hifenizada, _, desc in itens:
                 texto = hifenizada.replace("-", "")
-                w.writerow([slug(texto), nivel, texto, desc])
+                w.writerow([slug(texto), nivel, texto, desc, grupo(texto, hifenizada.split("-"))])
 
     print(f"{len(palavras)} palavras (+{len(palavras)} soletradas) · {len(FALAS)} falas "
           f"= {2 * len(palavras) + len(FALAS)} áudios de voz · "

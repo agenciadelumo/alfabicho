@@ -1,121 +1,121 @@
-arquivo,nivel,palavra,descricao
-baleia,0,baleia,bicho B
-dinossauro,0,dinossauro,bicho D
-elefante,0,elefante,bicho E
-hipopotamo,0,hipopótamo,bicho H
-iguana,0,iguana,bicho I
-kiwi,0,kiwi,bicho K
-leao,0,leão,bicho L
-narval,0,narval,bicho N
-quati,0,quati,bicho Q
-raposa,0,raposa,bicho R
-tatu,0,tatu,bicho T
-urso,0,urso,bicho U
-wombat,0,wombat,bicho W
-xexeu,0,xexéu,bicho X
-yak,0,yak,bicho Y
-zebra,0,zebra,bicho Z
-anel,0,anel,ring
-escada,0,escada,ladder
-escova,0,escova,toothbrush
-ilha,0,ilha,island
-ioio,0,ioiô,yo-yo
-iglu,0,iglu,igloo
-ima,0,ímã,magnet
-ovo,0,ovo,egg
-olho,0,olho,eye
-onibus,0,ônibus,bus
-unha,0,unha,nails
-umbigo,0,umbigo,belly button
-mesa,0,mesa,table
-moto,0,moto,motorcycle
-lapis,0,lápis,pencil
-lata,0,lata,tin can
-tapete,0,tapete,rug
-tesoura,0,tesoura,scissors
-fada,0,fada,fairy
-vela,0,vela,candle
-vaso,0,vaso,flower pot
-violao,0,violão,guitar
-navio,0,navio,ship
-nuvem,0,nuvem,cloud
-nariz,0,nariz,nose
-sol,0,sol,sun
-saia,0,saia,skirt
-rosa,0,rosa,rose
-roda,0,roda,wheel
-rei,0,rei,king
-cama,0,cama,bed
-gota,0,gota,water drop
-gorro,0,gorro,beanie
-jarra,0,jarra,jug
-jipe,0,jipe,jeep
-ziper,0,zíper,zipper
-xicara,0,xícara,teacup
-xampu,0,xampu,shampoo
-helicoptero,0,helicóptero,helicopter
-queijo,0,queijo,cheese
-quadro,0,quadro,painting
-karate,0,karatê,karate
-suco,0,suco,juice
-mapa,0,mapa,map
-pena,0,pena,feather
-bota,0,bota,boot
-fogo,0,fogo,campfire
-cubo,0,cubo,cube
-bola,1,bola,a colorful ball
-casa,1,casa,a small cozy house
-dado,1,dado,a dice
-gato,1,gato,a cat
-pato,1,pato,a yellow duck
-sapo,1,sapo,a green frog
-vaca,1,vaca,a cow
-faca,1,faca,a butter knife with rounded tip
-bolo,1,bolo,a birthday cake
-mala,1,mala,a suitcase
-uva,1,uva,a bunch of purple grapes
-dedo,1,dedo,a hand pointing with the index finger
-foca,1,foca,a seal
-rato,1,rato,a mouse
-pipa,1,pipa,a kite
-lua,1,lua,a crescent moon
-boneca,2,boneca,a rag doll
-macaco,2,macaco,a monkey
-sapato,2,sapato,a shoe
-janela,2,janela,an open window
-tomate,2,tomate,a tomato
-cavalo,2,cavalo,a horse
-girafa,2,girafa,a giraffe
-banana,2,banana,a banana
-panela,2,panela,a cooking pot
-peteca,2,peteca,a Brazilian peteca shuttlecock toy with feathers
-caneca,2,caneca,a mug
-coruja,2,coruja,an owl
-camelo,2,camelo,a camel
-jacare,2,jacaré,a caiman alligator
-pipoca,2,pipoca,a bucket of popcorn
-menina,2,menina,a little girl
-galinha,3,galinha,a hen
-minhoca,3,minhoca,an earthworm
-abelha,3,abelha,a bee
-ovelha,3,ovelha,a sheep
-coelho,3,coelho,a rabbit
-chave,3,chave,a key
-chinelo,3,chinelo,a flip-flop sandal
-joaninha,3,joaninha,a ladybug
-aranha,3,aranha,a friendly spider
-palhaco,3,palhaço,a clown
-folha,3,folha,a green leaf
-ninho,3,ninho,a bird nest with eggs
-sorvete,4,sorvete,an ice cream cone
-porco,4,porco,a pig
-prato,4,prato,a plate
-livro,4,livro,a book
-estrela,4,estrela,a star
-flor,4,flor,a flower
-cachorro,4,cachorro,a dog
-aviao,4,avião,an airplane
-dragao,4,dragão,a friendly dragon
-trem,4,trem,a toy train
-pao,4,pão,a loaf of bread
-bicicleta,4,bicicleta,a bicycle
+arquivo,nivel,palavra,descricao,grupo
+baleia,0,baleia,bicho B,3
+dinossauro,0,dinossauro,bicho D,4
+elefante,0,elefante,bicho E,3
+hipopotamo,0,hipopótamo,bicho H,4
+iguana,0,iguana,bicho I,3
+kiwi,0,kiwi,bicho K,4
+leao,0,leão,bicho L,3
+narval,0,narval,bicho N,3
+quati,0,quati,bicho Q,3
+raposa,0,raposa,bicho R,4
+tatu,0,tatu,bicho T,1
+urso,0,urso,bicho U,3
+wombat,0,wombat,bicho W,4
+xexeu,0,xexéu,bicho X,3
+yak,0,yak,bicho Y,4
+zebra,0,zebra,bicho Z,3
+anel,0,anel,ring,3
+escada,0,escada,ladder,3
+escova,0,escova,toothbrush,3
+ilha,0,ilha,island,4
+ioio,0,ioiô,yo-yo,3
+iglu,0,iglu,igloo,3
+ima,0,ímã,magnet,3
+ovo,0,ovo,egg,1
+olho,0,olho,eye,4
+onibus,0,ônibus,bus,3
+unha,0,unha,nails,4
+umbigo,0,umbigo,belly button,3
+mesa,0,mesa,table,4
+moto,0,moto,motorcycle,1
+lapis,0,lápis,pencil,3
+lata,0,lata,tin can,1
+tapete,0,tapete,rug,2
+tesoura,0,tesoura,scissors,4
+fada,0,fada,fairy,1
+vela,0,vela,candle,1
+vaso,0,vaso,flower pot,4
+violao,0,violão,guitar,3
+navio,0,navio,ship,2
+nuvem,0,nuvem,cloud,3
+nariz,0,nariz,nose,4
+sol,0,sol,sun,3
+saia,0,saia,skirt,3
+rosa,0,rosa,rose,4
+roda,0,roda,wheel,1
+rei,0,rei,king,3
+cama,0,cama,bed,1
+gota,0,gota,water drop,1
+gorro,0,gorro,beanie,4
+jarra,0,jarra,jug,4
+jipe,0,jipe,jeep,1
+ziper,0,zíper,zipper,3
+xicara,0,xícara,teacup,4
+xampu,0,xampu,shampoo,3
+helicoptero,0,helicóptero,helicopter,4
+queijo,0,queijo,cheese,3
+quadro,0,quadro,painting,3
+karate,0,karatê,karate,4
+suco,0,suco,juice,1
+mapa,0,mapa,map,1
+pena,0,pena,feather,1
+bota,0,bota,boot,1
+fogo,0,fogo,campfire,1
+cubo,0,cubo,cube,1
+bola,1,bola,a colorful ball,1
+casa,1,casa,a small cozy house,4
+dado,1,dado,a dice,1
+gato,1,gato,a cat,1
+pato,1,pato,a yellow duck,1
+sapo,1,sapo,a green frog,1
+vaca,1,vaca,a cow,1
+faca,1,faca,a butter knife with rounded tip,1
+bolo,1,bolo,a birthday cake,1
+mala,1,mala,a suitcase,1
+uva,1,uva,a bunch of purple grapes,1
+dedo,1,dedo,a hand pointing with the index finger,1
+foca,1,foca,a seal,1
+rato,1,rato,a mouse,1
+pipa,1,pipa,a kite,1
+lua,1,lua,a crescent moon,1
+boneca,2,boneca,a rag doll,2
+macaco,2,macaco,a monkey,2
+sapato,2,sapato,a shoe,2
+janela,2,janela,an open window,2
+tomate,2,tomate,a tomato,2
+cavalo,2,cavalo,a horse,2
+girafa,2,girafa,a giraffe,4
+banana,2,banana,a banana,2
+panela,2,panela,a cooking pot,2
+peteca,2,peteca,a Brazilian peteca shuttlecock toy with feathers,2
+caneca,2,caneca,a mug,2
+coruja,2,coruja,an owl,4
+camelo,2,camelo,a camel,2
+jacare,2,jacaré,a caiman alligator,4
+pipoca,2,pipoca,a bucket of popcorn,2
+menina,2,menina,a little girl,2
+galinha,3,galinha,a hen,4
+minhoca,3,minhoca,an earthworm,4
+abelha,3,abelha,a bee,4
+ovelha,3,ovelha,a sheep,4
+coelho,3,coelho,a rabbit,4
+chave,3,chave,a key,4
+chinelo,3,chinelo,a flip-flop sandal,4
+joaninha,3,joaninha,a ladybug,4
+aranha,3,aranha,a friendly spider,4
+palhaco,3,palhaço,a clown,4
+folha,3,folha,a green leaf,4
+ninho,3,ninho,a bird nest with eggs,4
+sorvete,4,sorvete,an ice cream cone,3
+porco,4,porco,a pig,3
+prato,4,prato,a plate,3
+livro,4,livro,a book,3
+estrela,4,estrela,a star,3
+flor,4,flor,a flower,3
+cachorro,4,cachorro,a dog,4
+aviao,4,avião,an airplane,3
+dragao,4,dragão,a friendly dragon,3
+trem,4,trem,a toy train,3
+pao,4,pão,a loaf of bread,3
+bicicleta,4,bicicleta,a bicycle,4

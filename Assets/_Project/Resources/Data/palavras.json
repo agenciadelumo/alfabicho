@@ -1,5 +1,5 @@
 {
-  "versao": 1,
+  "versao": 2,
   "niveis": [
     {
       "nivel": 1,
@@ -41,7 +41,14 @@
         "ba",
         "lêi",
         "a"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "dinossauro",
@@ -68,7 +75,15 @@
         "nos",
         "sáu",
         "ro"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "elefante",
@@ -95,7 +110,15 @@
         "le",
         "fân",
         "te"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "hipopotamo",
@@ -125,7 +148,16 @@
         "pó",
         "ta",
         "mo"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "iguana",
@@ -149,7 +181,14 @@
         "i",
         "guâ",
         "na"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "kiwi",
@@ -170,7 +209,13 @@
       "falar": [
         "quí",
         "ui"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "leao",
@@ -191,7 +236,13 @@
       "falar": [
         "le",
         "ão"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "narval",
@@ -212,7 +263,13 @@
       "falar": [
         "nar",
         "vál"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "quati",
@@ -233,7 +290,13 @@
       "falar": [
         "qua",
         "tí"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "raposa",
@@ -257,7 +320,14 @@
         "ra",
         "pô",
         "sa"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        false,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "tatu",
@@ -278,7 +348,13 @@
       "falar": [
         "ta",
         "tú"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "urso",
@@ -299,7 +375,13 @@
       "falar": [
         "úr",
         "so"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "wombat",
@@ -320,7 +402,13 @@
       "falar": [
         "uôm",
         "bat"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "xexeu",
@@ -341,7 +429,13 @@
       "falar": [
         "xe",
         "xéu"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "yak",
@@ -359,7 +453,12 @@
       ],
       "falar": [
         "iák"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "zebra",
@@ -380,7 +479,13 @@
       "falar": [
         "zê",
         "bra"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "anel",
@@ -401,7 +506,13 @@
       "falar": [
         "a",
         "nél"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "escada",
@@ -425,7 +536,14 @@
         "es",
         "cá",
         "da"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "escova",
@@ -449,7 +567,14 @@
         "es",
         "cô",
         "va"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "ilha",
@@ -470,7 +595,13 @@
       "falar": [
         "í",
         "lha"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true
+      ],
+      "ambigua": true
     },
     {
       "id": "ioio",
@@ -494,7 +625,14 @@
         "i",
         "o",
         "iô"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "iglu",
@@ -515,7 +653,13 @@
       "falar": [
         "i",
         "glú"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "ima",
@@ -536,7 +680,13 @@
       "falar": [
         "í",
         "mã"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "ovo",
@@ -557,7 +707,13 @@
       "falar": [
         "ô",
         "vo"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "olho",
@@ -578,7 +734,13 @@
       "falar": [
         "ô",
         "lho"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "onibus",
@@ -602,7 +764,14 @@
         "ô",
         "ni",
         "bus"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "unha",
@@ -623,7 +792,13 @@
       "falar": [
         "ú",
         "nha"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true
+      ],
+      "ambigua": true
     },
     {
       "id": "umbigo",
@@ -647,7 +822,14 @@
         "um",
         "bí",
         "go"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": true
     },
     {
       "id": "mesa",
@@ -668,7 +850,13 @@
       "falar": [
         "mê",
         "sa"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "moto",
@@ -689,7 +877,13 @@
       "falar": [
         "mó",
         "to"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "lapis",
@@ -710,7 +904,13 @@
       "falar": [
         "lá",
         "pis"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "lata",
@@ -731,7 +931,13 @@
       "falar": [
         "lá",
         "ta"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "tapete",
@@ -755,7 +961,14 @@
         "ta",
         "pê",
         "te"
-      ]
+      ],
+      "grupo": 2,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "tesoura",
@@ -779,7 +992,14 @@
         "te",
         "sôu",
         "ra"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "fada",
@@ -800,7 +1020,13 @@
       "falar": [
         "fá",
         "da"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "vela",
@@ -821,7 +1047,13 @@
       "falar": [
         "vé",
         "la"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "vaso",
@@ -842,7 +1074,13 @@
       "falar": [
         "vá",
         "so"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true
+      ],
+      "ambigua": true
     },
     {
       "id": "violao",
@@ -866,7 +1104,14 @@
         "vi",
         "o",
         "lão"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "navio",
@@ -890,7 +1135,14 @@
         "na",
         "ví",
         "o"
-      ]
+      ],
+      "grupo": 2,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": true
     },
     {
       "id": "nuvem",
@@ -911,7 +1163,13 @@
       "falar": [
         "nú",
         "vem"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "nariz",
@@ -932,7 +1190,13 @@
       "falar": [
         "na",
         "ríz"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "sol",
@@ -950,7 +1214,12 @@
       ],
       "falar": [
         "sól"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "saia",
@@ -971,7 +1240,13 @@
       "falar": [
         "sái",
         "a"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "rosa",
@@ -992,7 +1267,13 @@
       "falar": [
         "ró",
         "sa"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "roda",
@@ -1013,7 +1294,13 @@
       "falar": [
         "ró",
         "da"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "rei",
@@ -1031,7 +1318,12 @@
       ],
       "falar": [
         "rêi"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "cama",
@@ -1052,7 +1344,13 @@
       "falar": [
         "câ",
         "ma"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "gota",
@@ -1073,7 +1371,13 @@
       "falar": [
         "gô",
         "ta"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": true
     },
     {
       "id": "gorro",
@@ -1094,7 +1398,13 @@
       "falar": [
         "gôr",
         "ro"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        true,
+        true
+      ],
+      "ambigua": true
     },
     {
       "id": "jarra",
@@ -1115,7 +1425,13 @@
       "falar": [
         "jár",
         "ra"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        true,
+        true
+      ],
+      "ambigua": true
     },
     {
       "id": "jipe",
@@ -1136,7 +1452,13 @@
       "falar": [
         "jí",
         "pe"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": true
     },
     {
       "id": "ziper",
@@ -1157,7 +1479,13 @@
       "falar": [
         "zí",
         "per"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "xicara",
@@ -1181,7 +1509,14 @@
         "xí",
         "ca",
         "ra"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        false,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "xampu",
@@ -1202,7 +1537,13 @@
       "falar": [
         "xam",
         "pú"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "helicoptero",
@@ -1232,7 +1573,16 @@
         "cóp",
         "te",
         "ro"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "queijo",
@@ -1253,7 +1603,13 @@
       "falar": [
         "quêi",
         "jo"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "quadro",
@@ -1274,7 +1630,13 @@
       "falar": [
         "quá",
         "dro"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "karate",
@@ -1298,7 +1660,14 @@
         "ca",
         "ra",
         "tê"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true,
+        false
+      ],
+      "ambigua": true
     },
     {
       "id": "suco",
@@ -1319,7 +1688,13 @@
       "falar": [
         "sú",
         "co"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "mapa",
@@ -1340,7 +1715,13 @@
       "falar": [
         "má",
         "pa"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "pena",
@@ -1361,7 +1742,13 @@
       "falar": [
         "pê",
         "na"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "bota",
@@ -1382,7 +1769,13 @@
       "falar": [
         "bó",
         "ta"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "fogo",
@@ -1403,7 +1796,13 @@
       "falar": [
         "fô",
         "go"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "cubo",
@@ -1424,7 +1823,13 @@
       "falar": [
         "cú",
         "bo"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": true
     },
     {
       "id": "bola",
@@ -1445,7 +1850,13 @@
       "falar": [
         "bó",
         "la"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "casa",
@@ -1466,7 +1877,13 @@
       "falar": [
         "cá",
         "sa"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "dado",
@@ -1487,7 +1904,13 @@
       "falar": [
         "dá",
         "do"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "gato",
@@ -1508,7 +1931,13 @@
       "falar": [
         "gá",
         "to"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "pato",
@@ -1529,7 +1958,13 @@
       "falar": [
         "pá",
         "to"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "sapo",
@@ -1550,7 +1985,13 @@
       "falar": [
         "sá",
         "po"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "vaca",
@@ -1571,7 +2012,13 @@
       "falar": [
         "vá",
         "ca"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "faca",
@@ -1592,7 +2039,13 @@
       "falar": [
         "fá",
         "ca"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "bolo",
@@ -1613,7 +2066,13 @@
       "falar": [
         "bô",
         "lo"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "mala",
@@ -1634,7 +2093,13 @@
       "falar": [
         "má",
         "la"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "uva",
@@ -1655,7 +2120,13 @@
       "falar": [
         "ú",
         "va"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "dedo",
@@ -1676,7 +2147,13 @@
       "falar": [
         "dê",
         "do"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": true
     },
     {
       "id": "foca",
@@ -1697,7 +2174,13 @@
       "falar": [
         "fó",
         "ca"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "rato",
@@ -1718,7 +2201,13 @@
       "falar": [
         "rá",
         "to"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "pipa",
@@ -1739,7 +2228,13 @@
       "falar": [
         "pí",
         "pa"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "lua",
@@ -1760,7 +2255,13 @@
       "falar": [
         "lú",
         "a"
-      ]
+      ],
+      "grupo": 1,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "boneca",
@@ -1784,7 +2285,14 @@
         "bo",
         "né",
         "ca"
-      ]
+      ],
+      "grupo": 2,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "macaco",
@@ -1808,7 +2316,14 @@
         "ma",
         "cá",
         "co"
-      ]
+      ],
+      "grupo": 2,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "sapato",
@@ -1832,7 +2347,14 @@
         "sa",
         "pá",
         "to"
-      ]
+      ],
+      "grupo": 2,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": true
     },
     {
       "id": "janela",
@@ -1856,7 +2378,14 @@
         "ja",
         "né",
         "la"
-      ]
+      ],
+      "grupo": 2,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "tomate",
@@ -1880,7 +2409,14 @@
         "to",
         "má",
         "te"
-      ]
+      ],
+      "grupo": 2,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "cavalo",
@@ -1904,7 +2440,14 @@
         "ca",
         "vá",
         "lo"
-      ]
+      ],
+      "grupo": 2,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "girafa",
@@ -1928,7 +2471,14 @@
         "gi",
         "rá",
         "fa"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        true,
+        true,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "banana",
@@ -1952,7 +2502,14 @@
         "ba",
         "nâ",
         "na"
-      ]
+      ],
+      "grupo": 2,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "panela",
@@ -1976,7 +2533,14 @@
         "pa",
         "né",
         "la"
-      ]
+      ],
+      "grupo": 2,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "peteca",
@@ -2000,7 +2564,14 @@
         "pe",
         "té",
         "ca"
-      ]
+      ],
+      "grupo": 2,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "caneca",
@@ -2024,7 +2595,14 @@
         "ca",
         "né",
         "ca"
-      ]
+      ],
+      "grupo": 2,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "coruja",
@@ -2048,7 +2626,14 @@
         "co",
         "rú",
         "ja"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "camelo",
@@ -2072,7 +2657,14 @@
         "ca",
         "mê",
         "lo"
-      ]
+      ],
+      "grupo": 2,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "jacare",
@@ -2096,7 +2688,14 @@
         "ja",
         "ca",
         "ré"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        false,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "pipoca",
@@ -2120,7 +2719,14 @@
         "pi",
         "pó",
         "ca"
-      ]
+      ],
+      "grupo": 2,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "menina",
@@ -2144,7 +2750,14 @@
         "me",
         "ní",
         "na"
-      ]
+      ],
+      "grupo": 2,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "galinha",
@@ -2168,7 +2781,14 @@
         "ga",
         "lí",
         "nha"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        false,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "minhoca",
@@ -2192,7 +2812,14 @@
         "mi",
         "nhó",
         "ca"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "abelha",
@@ -2216,7 +2843,14 @@
         "a",
         "bê",
         "lha"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        false,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "ovelha",
@@ -2240,7 +2874,14 @@
         "o",
         "vê",
         "lha"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        false,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "coelho",
@@ -2264,7 +2905,14 @@
         "co",
         "ê",
         "lho"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        false,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "chave",
@@ -2285,7 +2933,13 @@
       "falar": [
         "chá",
         "ve"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        true,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "chinelo",
@@ -2309,7 +2963,14 @@
         "chi",
         "né",
         "lo"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        true,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "joaninha",
@@ -2336,7 +2997,15 @@
         "a",
         "ní",
         "nha"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "aranha",
@@ -2360,7 +3029,14 @@
         "a",
         "râ",
         "nha"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "palhaco",
@@ -2384,7 +3060,14 @@
         "pa",
         "lhá",
         "ço"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "folha",
@@ -2405,7 +3088,13 @@
       "falar": [
         "fô",
         "lha"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "ninho",
@@ -2426,7 +3115,13 @@
       "falar": [
         "ní",
         "nho"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "sorvete",
@@ -2450,7 +3145,14 @@
         "sor",
         "vê",
         "te"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "porco",
@@ -2471,7 +3173,13 @@
       "falar": [
         "pôr",
         "co"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "prato",
@@ -2492,7 +3200,13 @@
       "falar": [
         "prá",
         "to"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "livro",
@@ -2513,7 +3227,13 @@
       "falar": [
         "lí",
         "vro"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "estrela",
@@ -2537,7 +3257,14 @@
         "es",
         "trê",
         "la"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "flor",
@@ -2555,7 +3282,12 @@
       ],
       "falar": [
         "flôr"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "cachorro",
@@ -2579,7 +3311,14 @@
         "ca",
         "chôr",
         "ro"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true,
+        true
+      ],
+      "ambigua": false
     },
     {
       "id": "aviao",
@@ -2603,7 +3342,14 @@
         "a",
         "vi",
         "ão"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "dragao",
@@ -2624,7 +3370,13 @@
       "falar": [
         "dra",
         "gão"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false,
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "trem",
@@ -2642,7 +3394,12 @@
       ],
       "falar": [
         "trem"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "pao",
@@ -2660,7 +3417,12 @@
       ],
       "falar": [
         "pão"
-      ]
+      ],
+      "grupo": 3,
+      "especial": [
+        false
+      ],
+      "ambigua": false
     },
     {
       "id": "bicicleta",
@@ -2687,7 +3449,15 @@
         "ci",
         "clé",
         "ta"
-      ]
+      ],
+      "grupo": 4,
+      "especial": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "ambigua": false
     }
   ],
   "silabas": [
