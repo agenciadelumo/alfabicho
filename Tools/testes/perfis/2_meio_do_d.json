@@ -1,0 +1,240 @@
+{
+ "id": "ex000002",
+ "apelido": "Lila",
+ "avatar": "A",
+ "criadoDia": 1080,
+ "ultimoDia": 1092,
+ "diasSeguidos": 3,
+ "segundosUso": 5400,
+ "sementes": 185,
+ "palavrasLidas": 9,
+ "tracados": 14,
+ "missoes": 2,
+ "missaoDia": 1091,
+ "opcoes": 3,
+ "sondagem": "",
+ "lingua": 0,
+ "calmo": true,
+ "recentes": [
+  1,
+  1,
+  0,
+  1,
+  1
+ ],
+ "medalhas": [
+  "primeira_amizade",
+  "primeira_palavra"
+ ],
+ "habilidades": [
+  {
+   "id": "som:A",
+   "p": 0.9,
+   "caixa": 3,
+   "proxima": 1094,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:A",
+   "p": 0.92,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:B",
+   "p": 0.91,
+   "caixa": 3,
+   "proxima": 1095,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:B",
+   "p": 0.92,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:C",
+   "p": 0.92,
+   "caixa": 3,
+   "proxima": 1096,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:C",
+   "p": 0.92,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:D",
+   "p": 0.93,
+   "caixa": 3,
+   "proxima": 1097,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:D",
+   "p": 0.92,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "silaba:ba",
+   "p": 0.88,
+   "caixa": 3,
+   "proxima": 1096,
+   "acertos": 4,
+   "erros": 1
+  },
+  {
+   "id": "silaba:ca",
+   "p": 0.42,
+   "caixa": 1,
+   "proxima": 1096,
+   "acertos": 4,
+   "erros": 1
+  },
+  {
+   "id": "palavra:bola",
+   "p": 0.79,
+   "caixa": 2,
+   "proxima": 1096,
+   "acertos": 4,
+   "erros": 1
+  },
+  {
+   "id": "palavra:casa",
+   "p": 0.31,
+   "caixa": 1,
+   "proxima": 1092,
+   "acertos": 1,
+   "erros": 3
+  }
+ ],
+ "confusoes": [
+  {
+   "alvo": "B",
+   "escolhido": "D",
+   "vezes": 4
+  }
+ ],
+ "letras": [
+  {
+   "letra": "A",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "B",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "C",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "D",
+   "estrelas": [
+    3,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "amiga": false,
+   "liberada": false,
+   "trilha": false,
+   "passo": 3,
+   "jogos": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "umaPorAula": false,
+ "aulaAte": 0,
+ "versaoTrilha": 1,
+ "versaoCalmo": 1
+}

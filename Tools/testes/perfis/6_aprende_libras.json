@@ -1,0 +1,109 @@
+{
+ "id": "ex000006",
+ "apelido": "Gui",
+ "avatar": "M",
+ "criadoDia": 1080,
+ "ultimoDia": 1092,
+ "diasSeguidos": 3,
+ "segundosUso": 5400,
+ "sementes": 90,
+ "palavrasLidas": 0,
+ "tracados": 6,
+ "missoes": 0,
+ "missaoDia": -1,
+ "opcoes": 2,
+ "sondagem": "",
+ "lingua": 2,
+ "calmo": false,
+ "recentes": [
+  1,
+  1,
+  0,
+  1,
+  1
+ ],
+ "medalhas": [],
+ "habilidades": [
+  {
+   "id": "som:A",
+   "p": 0.86,
+   "caixa": 3,
+   "proxima": 1096,
+   "acertos": 4,
+   "erros": 1
+  },
+  {
+   "id": "mao:A",
+   "p": 0.72,
+   "caixa": 2,
+   "proxima": 1096,
+   "acertos": 4,
+   "erros": 1
+  },
+  {
+   "id": "som:B",
+   "p": 0.5,
+   "caixa": 1,
+   "proxima": 1096,
+   "acertos": 4,
+   "erros": 1
+  }
+ ],
+ "confusoes": [],
+ "letras": [
+  {
+   "letra": "A",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    3,
+    2
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "B",
+   "estrelas": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "amiga": false,
+   "liberada": false,
+   "trilha": false,
+   "passo": 1,
+   "jogos": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "umaPorAula": false,
+ "aulaAte": 0,
+ "versaoTrilha": 1,
+ "versaoCalmo": 1
+}

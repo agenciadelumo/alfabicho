@@ -1,0 +1,97 @@
+{
+ "id": "ex000007",
+ "apelido": "Beto",
+ "avatar": "F",
+ "criadoDia": 1080,
+ "ultimoDia": 1092,
+ "diasSeguidos": 3,
+ "segundosUso": 5400,
+ "sementes": 240,
+ "palavrasLidas": 12,
+ "tracados": 18,
+ "missoes": 3,
+ "missaoDia": -1,
+ "opcoes": 2,
+ "sondagem": "Silábico",
+ "recentes": [
+  1,
+  1,
+  0,
+  1,
+  1
+ ],
+ "medalhas": [
+  "primeira_amizade"
+ ],
+ "habilidades": [
+  {
+   "id": "som:A",
+   "p": 0.91,
+   "caixa": 4,
+   "proxima": 1096,
+   "acertos": 4,
+   "erros": 1
+  },
+  {
+   "id": "som:M",
+   "p": 0.83,
+   "caixa": 3,
+   "proxima": 1096,
+   "acertos": 4,
+   "erros": 1
+  },
+  {
+   "id": "forma:P",
+   "p": 0.3,
+   "caixa": 1,
+   "proxima": 1096,
+   "acertos": 4,
+   "erros": 1
+  }
+ ],
+ "confusoes": [],
+ "letras": [
+  {
+   "letra": "A",
+   "estrelas": [
+    3,
+    3,
+    2,
+    3,
+    0,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": true
+  },
+  {
+   "letra": "M",
+   "estrelas": [
+    3,
+    2,
+    3,
+    0,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": true
+  },
+  {
+   "letra": "P",
+   "estrelas": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "amiga": false,
+   "liberada": true
+  }
+ ]
+}

@@ -29,6 +29,7 @@ namespace JogoDasSilabas.EditorTools
         {
             try
             {
+                ConferirPerfis.Conferir(); // perfil antigo que perderia progresso: para aqui
                 GarantirTMP();
                 MenuJogo.ConfigurarProduto();
                 ConfigurarWeb();

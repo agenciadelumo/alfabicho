@@ -1,0 +1,117 @@
+{
+ "id": "ex000005",
+ "apelido": "Duda",
+ "avatar": "C",
+ "criadoDia": 1080,
+ "ultimoDia": 1092,
+ "diasSeguidos": 3,
+ "segundosUso": 5400,
+ "sementes": 150,
+ "palavrasLidas": 6,
+ "tracados": 10,
+ "missoes": 0,
+ "missaoDia": -1,
+ "opcoes": 2,
+ "sondagem": "",
+ "lingua": 1,
+ "calmo": true,
+ "recentes": [
+  1,
+  1,
+  0,
+  1,
+  1
+ ],
+ "medalhas": [],
+ "habilidades": [
+  {
+   "id": "forma:A",
+   "p": 0.94,
+   "caixa": 4,
+   "proxima": 1096,
+   "acertos": 4,
+   "erros": 1
+  },
+  {
+   "id": "mao:A",
+   "p": 0.9,
+   "caixa": 3,
+   "proxima": 1096,
+   "acertos": 4,
+   "erros": 1
+  },
+  {
+   "id": "sinal:abelha",
+   "p": 0.77,
+   "caixa": 2,
+   "proxima": 1096,
+   "acertos": 4,
+   "erros": 1
+  },
+  {
+   "id": "mao:B",
+   "p": 0.35,
+   "caixa": 1,
+   "proxima": 1096,
+   "acertos": 4,
+   "erros": 1
+  }
+ ],
+ "confusoes": [],
+ "letras": [
+  {
+   "letra": "A",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    3,
+    2
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "B",
+   "estrelas": [
+    3,
+    2,
+    2,
+    1,
+    0,
+    0,
+    0,
+    3,
+    2
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": false,
+   "passo": 4,
+   "jogos": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "umaPorAula": false,
+ "aulaAte": 0,
+ "versaoTrilha": 1,
+ "versaoCalmo": 1
+}

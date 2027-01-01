@@ -1,0 +1,1106 @@
+{
+ "id": "ex000004",
+ "apelido": "Nina",
+ "avatar": "Z",
+ "criadoDia": 1080,
+ "ultimoDia": 1092,
+ "diasSeguidos": 3,
+ "segundosUso": 5400,
+ "sementes": 1560,
+ "palavrasLidas": 96,
+ "tracados": 130,
+ "missoes": 14,
+ "missaoDia": -1,
+ "opcoes": 4,
+ "sondagem": "Alfabético",
+ "lingua": 0,
+ "calmo": true,
+ "recentes": [
+  1,
+  1,
+  0,
+  1,
+  1
+ ],
+ "medalhas": [
+  "primeira_amizade",
+  "primeira_palavra",
+  "dez_palavras",
+  "cinquenta_palavras"
+ ],
+ "habilidades": [
+  {
+   "id": "som:A",
+   "p": 0.95,
+   "caixa": 3,
+   "proxima": 1094,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:A",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:B",
+   "p": 0.96,
+   "caixa": 3,
+   "proxima": 1095,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:B",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:C",
+   "p": 0.97,
+   "caixa": 3,
+   "proxima": 1096,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:C",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:D",
+   "p": 0.98,
+   "caixa": 3,
+   "proxima": 1097,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:D",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:E",
+   "p": 0.95,
+   "caixa": 3,
+   "proxima": 1098,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:E",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:F",
+   "p": 0.96,
+   "caixa": 3,
+   "proxima": 1099,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:F",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:G",
+   "p": 0.97,
+   "caixa": 3,
+   "proxima": 1094,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:G",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:H",
+   "p": 0.98,
+   "caixa": 3,
+   "proxima": 1095,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:H",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:I",
+   "p": 0.95,
+   "caixa": 3,
+   "proxima": 1096,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:I",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:J",
+   "p": 0.96,
+   "caixa": 3,
+   "proxima": 1097,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:J",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:K",
+   "p": 0.97,
+   "caixa": 3,
+   "proxima": 1098,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:K",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:L",
+   "p": 0.98,
+   "caixa": 3,
+   "proxima": 1099,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:L",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:M",
+   "p": 0.95,
+   "caixa": 3,
+   "proxima": 1094,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:M",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:N",
+   "p": 0.96,
+   "caixa": 3,
+   "proxima": 1095,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:N",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:O",
+   "p": 0.97,
+   "caixa": 3,
+   "proxima": 1096,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:O",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:P",
+   "p": 0.98,
+   "caixa": 3,
+   "proxima": 1097,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:P",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:Q",
+   "p": 0.95,
+   "caixa": 3,
+   "proxima": 1098,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:Q",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:R",
+   "p": 0.96,
+   "caixa": 3,
+   "proxima": 1099,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:R",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:S",
+   "p": 0.97,
+   "caixa": 3,
+   "proxima": 1094,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:S",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:T",
+   "p": 0.98,
+   "caixa": 3,
+   "proxima": 1095,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:T",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:U",
+   "p": 0.95,
+   "caixa": 3,
+   "proxima": 1096,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:U",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:V",
+   "p": 0.96,
+   "caixa": 3,
+   "proxima": 1097,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:V",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:W",
+   "p": 0.97,
+   "caixa": 3,
+   "proxima": 1098,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:W",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:X",
+   "p": 0.98,
+   "caixa": 3,
+   "proxima": 1099,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:X",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:Y",
+   "p": 0.95,
+   "caixa": 3,
+   "proxima": 1094,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:Y",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  },
+  {
+   "id": "som:Z",
+   "p": 0.96,
+   "caixa": 3,
+   "proxima": 1095,
+   "acertos": 9,
+   "erros": 2
+  },
+  {
+   "id": "forma:Z",
+   "p": 0.97,
+   "caixa": 4,
+   "proxima": 1098,
+   "acertos": 7,
+   "erros": 0
+  }
+ ],
+ "confusoes": [],
+ "letras": [
+  {
+   "letra": "A",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "B",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "C",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "D",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "E",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "F",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "G",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "H",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "I",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "J",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "K",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    0,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "L",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "M",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "N",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "O",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "P",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "Q",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "R",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "S",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "T",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "U",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "V",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "W",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    0,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "X",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "Y",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    0,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "letra": "Z",
+   "estrelas": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    0
+   ],
+   "amiga": true,
+   "liberada": false,
+   "trilha": true,
+   "passo": 12,
+   "jogos": [
+    3,
+    2,
+    3,
+    2,
+    3
+   ]
+  }
+ ],
+ "umaPorAula": true,
+ "aulaAte": 25,
+ "versaoTrilha": 1,
+ "versaoCalmo": 1
+}
