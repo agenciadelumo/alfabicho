@@ -43,22 +43,23 @@ A Pipoca (capivara) é a guia. As letras se espalharam pela vila na véspera da 
 |---|---|---|---|
 | 1 | **Conhecer** | instrução fônica | O bicho se apresenta, mostra a letra maiúscula e a minúscula, faz o som. A criança toca na letra para ouvir. |
 | 2 | **Traçar** | produção escrita | Segue com o dedo o traçado da letra bastão, com pontos-guia, número de cada traço e direção. |
-| 3 | **Caça-som** | consciência fonêmica | "Qual começa com o som do M?": escolher entre figuras. |
+| 3 | **Caça-som** | consciência fonêmica | "Qual começa com o som do M?": escolher entre figuras. Em H, K, W e Y a pergunta é pela letra, com o nome escrito à vista. |
 | 4 | **Estoura-letra** | reconhecimento | Balões com letras sobem; estourar só os da letra do bicho (maiúsculas e minúsculas). |
-| 5 | **Junta-junta** | síntese | Consoante + vogal = sílaba (M + A = MA). Os bichos se dão as mãos e a sílaba é falada. |
-| 6 | **Leitura mágica** | fluência e decodificação | Lê uma palavra **só com letras já aprendidas** e escolhe a figura. |
-| 7 | **Ditado** | escrita (codificação) | Ouve a palavra e monta com as letras. |
+| 5 | **Junta-junta** | síntese | Consoante + vogal = sílaba (M + A = MA). Os bichos se dão as mãos e a sílaba é falada. Numa das rodadas falta a consoante. |
+| 6 | **Leitura mágica** | decodificação | Ouve e acha a palavra escrita. Quando as letras já estão firmes, lê sozinha e escolhe a figura. |
+| 7 | **Ditado** | escrita (codificação) | Em degraus: falta uma letra, depois uma sílaba, depois a palavra inteira. |
 
 Para ganhar a amizade do bicho, a criança precisa de: Conhecer + Traçar + 2 outras atividades com pelo menos 1 estrela cada. A amizade libera a figurinha e a próxima letra.
 
 ## 4. Mecânica inteligente (motor adaptativo)
-- **Modelo de domínio (Bayesian Knowledge Tracing)** para cada habilidade: `som:M`, `forma:M`, `silaba:ma`, `palavra:mapa`. Cada resposta atualiza P(domina), levando em conta a chance de chutar e de errar sem querer. Uma resposta certa mas muito lenta conta menos.
+- **Modelo de domínio (Bayesian Knowledge Tracing)** para cada habilidade: `som:M`, `forma:M`, `silaba:ma`, `palavra:mapa`. Só a primeira tentativa de cada pergunta atualiza P(domina), levando em conta a chance de chutar e de errar sem querer. Responder devagar não conta contra.
 - **Revisão espaçada (caixas de Leitner):** um item dominado volta para revisão depois de 1, 2, 4, 8 e 16 dias. Um item errado volta para a caixa 1.
-- **Dificuldade dinâmica (zona de ~80% de acerto):** o número de opções (2 → 3 → 4) e a semelhança dos distratores sobem ou descem conforme os acertos recentes.
+- **Dificuldade dinâmica (zona de ~80% de acerto):** o número de opções (2 → 3 → 4) sobe ou desce conforme os acertos recentes, separado por tipo de habilidade. Ir bem nos balões não deixa a leitura mais difícil. Letras muito parecidas só aparecem juntas com 4 opções.
 - **Pares de confusão:** o motor registra trocas como b×d, p×b, f×v e m×n e gera atividades de contraste para elas.
-- **Palavras decodificáveis:** a Leitura e o Ditado só usam palavras cujas letras a criança já conhece. A lista cresce sozinha a cada amizade.
-- **Missão do Dia:** sessão de 5 a 8 atividades montada pelo motor. Cerca de 60% da letra atual, 30% de revisões vencidas e 10% de desafio misturado.
-- **Sondagem inicial (2 minutos, opcional):** estima o nível de Ferreiro e Teberosky e libera direto as letras que a criança já domina.
+- **Só se cobra o que já foi ensinado (volta 1):** uma palavra só é pedida sem ajuda quando todas as letras dela estão firmes (P ≥ 0,70) e nenhuma sílaba pedida tem grafia especial (CE, GE, Ç, LH, NH, CH, RR, SS, S e R entre vogais). Senão ela vem com voz ou com modelo. Vale em todas as brincadeiras e nos 5 jogos de sílabas.
+- **Grupos de palavras:** 1 simples; 2 e 3 maiores (abrem com 6 palavras simples lidas sem ajuda ou com a marca do adulto); 4 com grafias especiais, sempre com apoio na volta 1.
+- **Missão do Dia:** 6 brincadeiras montadas pelo motor, só com letras que a criança já viu: parte da letra atual, parte de revisões vencidas.
+- **"Já conhece" e sondagem opcional (Painel do professor):** o adulto marca as letras que a criança já conhece ou faz com ela uma sondagem curta. O jogo mostra só fatos ("Reconheceu 5 vogais. Leu a sílaba."), nunca um nível de escrita. Não dá estrelas; só muda o que é pedido sem ajuda.
 
 ## 5. Gamificação
 - **Estrelas** (1 a 3) por atividade. Nunca zero: toda tentativa é valorizada.
@@ -72,7 +73,7 @@ Para ganhar a amizade do bicho, a criança precisa de: Conhecer + Traçar + 2 ou
 ## 6. Telas
 Perfis → Vila (mapa das regiões, com o anel de domínio de cada letra) → Casa da Letra (bicho + 7 atividades) → Atividade → Resultado. Também: Missão do Dia, Álbum, Ilha das Sílabas, Opções e Painel do Professor.
 
-O **Painel do Professor** (segurar 3 segundos para abrir) mostra o mapa de calor de domínio por letra e por criança, os pares de confusão, o tempo de uso e o nível estimado.
+O **Painel do Professor** (segurar 3 segundos para abrir) mostra o mapa de calor de domínio por letra e por criança, as trocas mais frequentes, o tempo de uso, as palavras lidas sem ajuda e quais letras pedem apoio no traçado.
 
 ## 7. Arte e áudio
 - Arte (Nano Banana 3; as primeiras no Higgsfield, as novas no ElevenLabs): 26 bichos, Pipoca, 104 figuras de palavras, cenários das regiões e um kit de interface (painéis, botões, molduras, ícones). O kit segue o método da skill SpriteCook: conceito da tela → folhas de componentes → recorte e 9-slice.
