@@ -2,15 +2,6 @@ using UnityEngine;
 
 namespace JogoDasSilabas
 {
-    public enum Modo
-    {
-        Completar = 0,
-        Montar = 1,
-        PegaSilaba = 2,
-        Memoria = 3,
-        Roleta = 4,
-    }
-
     /// <summary>
     /// Progresso e opções salvos só no aparelho (PlayerPrefs). Nenhum dado da criança sai do dispositivo (LGPD).
     /// </summary>

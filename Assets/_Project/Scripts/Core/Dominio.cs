@@ -5,22 +5,18 @@ using UnityEngine;
 namespace JogoDasSilabas
 {
     /// <summary>
-    /// Motor adaptativo (GDD v2, seção 4):
-    ///  • Bayesian Knowledge Tracing por habilidade (som:M, forma:M, silaba:ma, palavra:mapa);
+    /// Motor adaptativo (GDD v2, seção 4) ligado ao perfil da criança. As contas ficam em <see cref="Motor"/>, o que
+    /// pode ser pedido em <see cref="Regra"/> e as rodadas em <see cref="Plano"/> (os três sem Unity, com teste automático):
+    ///  • domínio por habilidade (som:M, forma:M, silaba:ma, palavra:mapa), movido só pela primeira tentativa;
     ///  • revisão espaçada em caixas de Leitner (1, 2, 4, 8, 16 dias);
-    ///  • dificuldade dinâmica: 2 a 4 alternativas para manter ~80% de acerto;
-    ///  • pares de confusão (b×d, p×b, f×v, m×n…) viram distratores e revisões;
-    ///  • palavras decodificáveis (só com letras conhecidas) e a Missão do Dia.
+    ///  • dificuldade separada por tipo de habilidade (2 a 4 alternativas);
+    ///  • trocas mais frequentes, que viram opção errada quando a criança já vai bem;
+    ///  • só se cobra o que já foi ensinado, e a Missão do Dia.
     /// </summary>
     public static class Dominio
     {
-        // parâmetros do BKT
-        const float PInicial = 0.15f, PAprende = 0.15f, PDescuido = 0.1f;
-        public const float Dominada = 0.85f;
+        public const float Dominada = Motor.Dominada;
         static readonly int[] IntervaloLeitner = { 0, 1, 2, 4, 8, 16 };
-
-        /// <summary>Pares clássicos de confusão visual ou sonora no português.</summary>
-        static readonly string[] ParesClassicos = { "BD", "PB", "PQ", "DT", "FV", "MN", "SZ", "CG", "JG", "XC", "UV", "EA", "OU", "LR" };
 
         static Crianca C => Perfis.Atual;
 
@@ -31,7 +27,7 @@ namespace JogoDasSilabas
             var h = C.habilidades.FirstOrDefault(x => x.id == id);
             if (h == null)
             {
-                h = new Habilidade { id = id, p = PInicial };
+                h = new Habilidade { id = id, p = Motor.Inicial };
                 C.habilidades.Add(h);
             }
             return h;
@@ -45,56 +41,147 @@ namespace JogoDasSilabas
         public static string PalavraId(Palavra p) => "palavra:" + p.id;
 
         /// <summary>
-        /// Registra uma resposta. opcoes = nº de alternativas (define a chance de chute);
-        /// resposta certa mas muito lenta conta menos; "escolhido" alimenta os pares de confusão.
+        /// Registra uma resposta. Só a primeira tentativa de cada pergunta move o domínio, a revisão e a dificuldade;
+        /// as seguintes só alimentam as trocas. Responder devagar não conta contra.
+        /// opcoes = nº de alternativas (define a chance de chute); tipo = de qual dificuldade (Motor.Som, Motor.Escrita...).
         /// </summary>
-        public static void Registrar(string habilidade, bool certo, int opcoes, float segundos, string escolhido = null)
+        public static void Registrar(string habilidade, bool certo, int opcoes, bool primeira = true, string escolhido = null, string tipo = null)
         {
-            var h = Hab(habilidade);
-            float chute = opcoes > 1 ? 1f / opcoes : 0.05f;
-            float p = h.p;
-            float post = certo
-                ? p * (1 - PDescuido) / (p * (1 - PDescuido) + (1 - p) * chute)
-                : p * PDescuido / (p * PDescuido + (1 - p) * (1 - chute));
-            float novo = post + (1 - post) * PAprende;
-            if (certo && segundos > 10f) novo = Mathf.Lerp(p, novo, 0.5f); // acerto demorado: evidência mais fraca
-            h.p = Mathf.Clamp(novo, 0.01f, 0.99f);
-
-            int hoje = Perfis.Hoje;
-            if (certo)
+            if (primeira)
             {
-                h.acertos++;
-                if (h.p >= 0.7f) h.caixa = Mathf.Min(h.caixa + 1, 5);
-                else h.caixa = Mathf.Max(h.caixa, 1);
-                h.proxima = hoje + IntervaloLeitner[h.caixa];
-            }
-            else
-            {
-                h.erros++;
-                h.caixa = 1;
-                h.proxima = hoje; // volta logo para revisão
-                if (!string.IsNullOrEmpty(escolhido))
+                var h = Hab(habilidade);
+                h.p = Motor.Atualizar(h.p, certo, opcoes);
+                int hoje = Perfis.Hoje;
+                if (certo)
                 {
-                    string alvo = habilidade.Substring(habilidade.IndexOf(':') + 1);
-                    var cf = C.confusoes.FirstOrDefault(x => x.alvo == alvo && x.escolhido == escolhido);
-                    if (cf == null) C.confusoes.Add(cf = new Confusao { alvo = alvo, escolhido = escolhido });
-                    cf.vezes++;
+                    h.acertos++;
+                    h.primeiras++;
+                    if (h.p >= Motor.Firme) h.caixa = Mathf.Min(h.caixa + 1, 5);
+                    else h.caixa = Mathf.Max(h.caixa, 1);
+                    h.proxima = hoje + IntervaloLeitner[h.caixa];
                 }
+                else
+                {
+                    h.erros++;
+                    h.caixa = 1;
+                    h.proxima = hoje; // volta logo para revisão
+                }
+                AjusteDe(C, tipo ?? Motor.TipoDe(habilidade)).Registrar(certo);
             }
-
-            // janela de acertos recentes → dificuldade dinâmica
-            C.recentes.Add(certo ? 1 : 0);
-            if (C.recentes.Count > 12) C.recentes.RemoveAt(0);
-            if (C.recentes.Count >= 6)
-            {
-                float taxa = (float)C.recentes.Sum() / C.recentes.Count;
-                if (taxa > 0.88f && C.opcoes < 4) { C.opcoes++; C.recentes.Clear(); }
-                else if (taxa < 0.65f && C.opcoes > 2) { C.opcoes--; C.recentes.Clear(); }
-            }
+            if (!certo) Troca(habilidade, escolhido);
         }
 
-        /// <summary>Quantas alternativas mostrar agora (2..4).</summary>
-        public static int Opcoes => Mathf.Clamp(C.opcoes, 2, 4);
+        /// <summary>Anota que a criança trocou a certa por esta outra ("Trocas mais frequentes" do Painel). Não mexe no domínio.</summary>
+        public static void Troca(string habilidade, string escolhido)
+        {
+            if (string.IsNullOrEmpty(escolhido)) return;
+            string alvo = habilidade.Substring(habilidade.IndexOf(':') + 1);
+            var cf = C.confusoes.FirstOrDefault(x => x.alvo == alvo && x.escolhido == escolhido);
+            if (cf == null) C.confusoes.Add(cf = new Confusao { alvo = alvo, escolhido = escolhido });
+            cf.vezes++;
+        }
+
+        /// <summary>A dificuldade deste tipo de habilidade (cada um tem a sua).</summary>
+        public static Ajuste AjusteDe(Crianca c, string tipo)
+        {
+            var a = c.ajustes.FirstOrDefault(x => x.tipo == tipo);
+            if (a == null) c.ajustes.Add(a = new Ajuste { tipo = tipo });
+            return a;
+        }
+
+        /// <summary>Quantas alternativas mostrar agora neste tipo de habilidade (2..4).</summary>
+        public static int OpcoesDe(string tipo) => C.ajustes.FirstOrDefault(x => x.tipo == tipo)?.Opcoes ?? Ajuste.Minimo;
+
+        // ------------------------------------------------------------------ o que já foi ensinado
+
+        static Conteudo conteudo;
+        /// <summary>As palavras (com figura) e as letras, no formato do núcleo da regra.</summary>
+        static Conteudo Conteudo => conteudo ??= new Conteudo(Banco.Palavras.Where(p => Banco.Imagem(p) != null), Alfabeto.Letras.Select(l => l.Dados()));
+
+        static readonly System.Random sorteio = new System.Random();
+        static readonly Dictionary<string, int> usos = new Dictionary<string, int>(); // palavras já mostradas nesta sessão
+        static string usosDe;
+
+        /// <summary>A letra já foi apresentada a esta criança? (Conhecer feito, amiga, abertura das vogais ou "Já conhece")</summary>
+        public static bool Vista(Crianca c, char letra)
+        {
+            foreach (var e in c.letras) if (e.letra[0] == letra) return Vista(e);
+            return false;
+        }
+
+        static bool Vista(EstadoLetra e) => e.amiga || e.trilha || e.apresentada || e.jaConhece || e.estrelas[(int)Atividade.Conhecer] > 0;
+
+        /// <summary>Com 6 palavras simples lidas sem ajuda (ou a marca do adulto), entram as palavras dos grupos 2 e 3.</summary>
+        public const int LeiturasParaAbrir = 6;
+
+        public static int LidasDoGrupo1(Crianca c) => c.lidasSozinho.Count(id => Banco.Palavra(id)?.grupo == 1);
+
+        public static bool Grupos23(Crianca c) => c.jaLe || LidasDoGrupo1(c) >= LeiturasParaAbrir;
+
+        static bool EhSurda(Crianca c) => c.lingua == (int)Lingua.Surdo;
+
+        /// <summary>O retrato da criança para a regra, tirado no começo de cada brincadeira.</summary>
+        sealed class Retrato : IEstado
+        {
+            readonly Crianca c;
+            readonly Dictionary<string, float> p = new Dictionary<string, float>();
+            readonly HashSet<char> vistas = new HashSet<char>(), amigas = new HashSet<char>();
+            readonly HashSet<string> lidas;
+
+            public Retrato(Crianca c)
+            {
+                this.c = c;
+                foreach (var h in c.habilidades) p[h.id] = h.p;
+                foreach (var e in c.letras)
+                {
+                    if (Dominio.Vista(e)) vistas.Add(e.letra[0]);
+                    if (e.amiga) amigas.Add(e.letra[0]);
+                }
+                lidas = new HashSet<string>(c.lidasSozinho);
+                Grupos23 = Dominio.Grupos23(c);
+                if (usosDe == c.id) return;
+                usosDe = c.id;
+                usos.Clear();
+            }
+
+            public bool Vista(char letra) => vistas.Contains(letra);
+            public bool Amiga(char letra) => amigas.Contains(letra);
+            public float P(string habilidade) => p.TryGetValue(habilidade, out var v) ? v : 0f;
+            public bool Surda => EhSurda(c) && c.regraSurda;
+            public bool Livre => EhSurda(c) && !c.regraSurda;
+            public bool Grupos23 { get; }
+            public bool LeuSozinha(string palavra) => lidas.Contains(palavra);
+            public int Opcoes(string tipo) => c.ajustes.FirstOrDefault(x => x.tipo == tipo)?.Opcoes ?? Ajuste.Minimo;
+            public int Trocas(char certa, char escolhida) =>
+                c.confusoes.FirstOrDefault(x => x.alvo.Length == 1 && x.alvo[0] == certa && x.escolhido.Length == 1 && x.escolhido[0] == escolhida)?.vezes ?? 0;
+            public int Usos(string palavra) => usos.TryGetValue(palavra, out var n) ? n : 0;
+            public void Usar(string palavra) => usos[palavra] = Usos(palavra) + 1;
+        }
+
+        /// <summary>O plano das rodadas de hoje para a criança que está jogando, na casa desta letra.</summary>
+        public static Plano PlanoDe(Letra l) => new Plano(Conteudo, new Retrato(C), l.C, sorteio);
+
+        /// <summary>A regra vista pelo Painel do professor (sem letra do dia).</summary>
+        public static Regra RegraDe(Crianca c) => new Regra(Conteudo, new Retrato(c), '\0');
+
+        /// <summary>A criança acertou uma palavra de primeira na Leitura. Sozinha = sem voz e sem tocar na placa.</summary>
+        public static void Leu(Palavra p, bool sozinha)
+        {
+            C.palavrasLidas++;
+            if (sozinha && !C.lidasSozinho.Contains(p.id)) C.lidasSozinho.Add(p.id);
+        }
+
+        static readonly char[] Vogais = { 'A', 'E', 'I', 'O', 'U' };
+
+        /// <summary>Falta a abertura "As cinco vogais"? Aparece uma vez só, antes da primeira letra ou da Missão.</summary>
+        public static bool PrecisaVogais(Crianca c)
+        {
+            if (c.vogais != 0 || (EhSurda(c) && !c.regraSurda)) return false;
+            return !Vogais.All(v => c.letras.Any(e => e.letra[0] == v && e.jaConhece));
+        }
+
+        /// <summary>Já viu as cinco vogais: na abertura, faz só as perguntas.</summary>
+        public static bool JaViuAsVogais(Crianca c) => Vogais.All(v => Vista(c, v));
 
         /// <summary>Habilidades com revisão vencida (caixas de Leitner), as mais fracas primeiro.</summary>
         public static List<Habilidade> Vencidas() =>
@@ -144,6 +231,25 @@ namespace JogoDasSilabas
             var lista = Atividades(l).Select(a => new Passo { atividade = a }).ToList();
             lista.AddRange(JogosDaTrilha.Select(m => new Passo { jogo = true, modo = m }));
             return lista;
+        }
+
+        /// <summary>
+        /// Passo feito é passo com estrela: o que a criança fez continua feito mesmo quando a letra ganha uma
+        /// brincadeira nova ou a Libras liga e desliga. Letra que já terminou a etapa tem todos os passos feitos.
+        /// </summary>
+        public static bool PassoFeito(EstadoLetra e, Passo p)
+        {
+            if (e == null) return false;
+            if (e.trilha) return true;
+            return p.jogo ? e.jogos != null && (int)p.modo < e.jogos.Length && e.jogos[(int)p.modo] > 0
+                          : (int)p.atividade < e.estrelas.Length && e.estrelas[(int)p.atividade] > 0;
+        }
+
+        /// <summary>O próximo passo da etapa: o primeiro que ainda não foi feito (ou o total, se não falta nenhum).</summary>
+        public static int ProximoPasso(EstadoLetra e, List<Passo> passos)
+        {
+            int i = passos.FindIndex(p => !PassoFeito(e, p));
+            return i < 0 ? passos.Count : i;
         }
 
         public static bool TrilhaFeita(Letra l) => TrilhaFeita(C, l);
@@ -208,7 +314,7 @@ namespace JogoDasSilabas
             {
                 case Atividade.Tracar: return l.tracos != null && l.tracos.Length > 0;
                 case Atividade.Junta: return l.TemFamilia;
-                case Atividade.Ditado: return l.Palavras().Any(p => p.texto.Length <= 6);
+                case Atividade.Ditado: return l.Palavras().Count > 0;
                 case Atividade.Sinal: return Libras.Ativo && l.Palavras().Count(p => Libras.Tem(Libras.IdPalavra(p))) >= 1;
                 case Atividade.Maos: return Libras.Ativo && Libras.Mao(l.C) != null;
                 default: return true;
@@ -282,115 +388,15 @@ namespace JogoDasSilabas
             return sementes;
         }
 
-        /// <summary>Letras conhecidas: amigas ou já apresentadas (Conhecer feito).</summary>
-        public static HashSet<char> Conhecidas()
-        {
-            var s = new HashSet<char>();
-            foreach (var e in C.letras)
-                if (e.amiga || e.estrelas[(int)Atividade.Conhecer] > 0) s.Add(e.letra[0]);
-            return s;
-        }
-
-        /// <summary>Palavras que dá para ler só com letras conhecidas (+ a letra de agora). Cresce a cada amizade.</summary>
-        public static List<Palavra> Decodificaveis(Letra contendo = null, int maxLetras = 99)
-        {
-            var conhecidas = Conhecidas();
-            if (contendo != null) conhecidas.Add(contendo.C);
-            return Banco.Palavras.Where(p =>
-            {
-                var ls = Alfabeto.LetrasDe(p);
-                return p.texto.Length <= maxLetras && ls.All(conhecidas.Contains) && (contendo == null || ls.Contains(contendo.C));
-            }).ToList();
-        }
-
-        /// <summary>
-        /// Letras para servir de distrator: primeiro as que a criança já confundiu com esta,
-        /// depois os pares clássicos, depois letras conhecidas e por fim quaisquer.
-        /// </summary>
-        public static List<Letra> Distratoras(Letra alvo, int quantas)
-        {
-            var res = new List<Letra>();
-            void Add(char c)
-            {
-                var l = Alfabeto.Get(c);
-                if (l != null && l != alvo && !res.Contains(l) && res.Count < quantas) res.Add(l);
-            }
-            foreach (var cf in C.confusoes.Where(x => x.alvo == alvo.letra).OrderByDescending(x => x.vezes))
-                if (cf.escolhido.Length == 1) Add(cf.escolhido[0]);
-            foreach (var par in ParesClassicos)
-            {
-                if (par[0] == alvo.C) Add(par[1]);
-                else if (par[1] == alvo.C) Add(par[0]);
-            }
-            var conhecidas = Conhecidas().ToList();
-            Sorteio.Embaralhar(conhecidas);
-            foreach (var c in conhecidas) Add(c);
-            var todas = Alfabeto.Letras.Select(l => l.C).ToList();
-            Sorteio.Embaralhar(todas);
-            foreach (var c in todas) Add(c);
-            // não deixa sempre o mesmo par na frente
-            if (res.Count > 1 && Random.value < 0.3f) Sorteio.Embaralhar(res);
-            return res.Take(quantas).ToList();
-        }
-
-        /// <summary>
-        /// Missão do Dia: 6 atividades. ~60% da letra atual, ~30% revisões vencidas, ~10% desafio.
-        /// </summary>
+        /// <summary>Missão do Dia: 6 brincadeiras, só com letras que ela já viu (ver <see cref="JogoDasSilabas.Missao"/>).</summary>
         public static List<(Letra letra, Atividade atividade)> Missao()
         {
-            var lista = new List<(Letra, Atividade)>();
             var atual = LetraAtual();
             var e = Estado(atual);
-
-            // letra atual: primeiro o que falta para a amizade, na ordem do ciclo
-            foreach (var a in Atividades(atual))
-            {
-                if (lista.Count >= 4) break;
-                if (e.estrelas[(int)a] < 2) lista.Add((atual, a));
-            }
-            while (lista.Count < 4)
-                lista.Add((atual, Sorteio.Um(Atividades(atual).Where(a => a != Atividade.Conhecer).ToList())));
-
-            // revisões vencidas
-            foreach (var h in Vencidas())
-            {
-                if (lista.Count >= 6) break;
-                var rev = RevisaoDe(h);
-                // só revisões que dá para jogar (ex.: "silaba:" de letra sem família não vira Junta-junta)
-                if (rev.letra != null && rev.letra != atual && !lista.Contains(rev)
-                    && Liberada(rev.letra) && Disponivel(rev.letra, rev.atividade)) lista.Add(rev);
-            }
-
-            // desafio misturado
-            var amigas = Alfabeto.Letras.Where(Amiga).ToList();
-            while (lista.Count < 6)
-            {
-                if (amigas.Count == 0)
-                {
-                    lista.Add((atual, Sorteio.Um(new[] { Atividade.CacaSom, Atividade.Estoura })));
-                    continue;
-                }
-                var l = Sorteio.Um(amigas);
-                var desafios = new[] { Atividade.Leitura, Atividade.Ditado, Atividade.CacaSom }.Where(a => Disponivel(l, a)).ToList();
-                lista.Add((l, desafios.Count > 0 ? Sorteio.Um(desafios) : Atividade.Leitura));
-            }
-            return lista;
-        }
-
-        static (Letra letra, Atividade atividade) RevisaoDe(Habilidade h)
-        {
-            var partes = h.id.Split(':');
-            if (partes.Length != 2 || partes[1].Length == 0) return (null, Atividade.Conhecer);
-            switch (partes[0])
-            {
-                case "som": return (Alfabeto.Get(partes[1][0]), Atividade.CacaSom);
-                case "forma": return (Alfabeto.Get(partes[1][0]), Atividade.Estoura);
-                case "silaba": return (Alfabeto.Get(partes[1][0]), Atividade.Junta);
-                case "palavra":
-                    var p = Banco.Palavra(partes[1]);
-                    return (p != null ? Alfabeto.Get(Alfabeto.Inicial(p)) : null, Atividade.Leitura);
-            }
-            return (null, Atividade.Conhecer);
+            return JogoDasSilabas.Missao.Montar(Conteudo, new Retrato(C), atual.C,
+                    c => Atividades(Alfabeto.Get(c)), a => e.estrelas[(int)a],
+                    Vencidas().Select(h => h.id), c => Liberada(Alfabeto.Get(c)), sorteio)
+                .Select(x => (Alfabeto.Get(x.letra), x.atividade)).ToList();
         }
 
         // ------------------------------------------------------------------ painel do professor

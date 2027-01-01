@@ -13,23 +13,6 @@ namespace JogoDasSilabas
     }
 
     [Serializable]
-    public class Palavra
-    {
-        public string id;
-        public string texto;
-        public string[] silabas;
-        public int nivel;
-        public string categoria;
-        public string imagem;
-        public string audio;          // palavra inteira
-        public string audioSoletrar;  // "pi · pó · ca... Pipoca!"
-        public string[] audioSilabas; // cada sílaba recortada, na pronúncia desta palavra
-        public string[] falar;        // grafia fonética usada para gerar a voz
-
-        public int Quantas => silabas.Length;
-    }
-
-    [Serializable]
     public class Fala
     {
         public string id;

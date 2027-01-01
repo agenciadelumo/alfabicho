@@ -5,21 +5,6 @@ using UnityEngine;
 
 namespace JogoDasSilabas
 {
-    /// <summary>As brincadeiras da casa de cada letra (GDD v2, seção 3): 7 de português + 2 de Libras.</summary>
-    public enum Atividade
-    {
-        Conhecer = 0,
-        Tracar = 1,
-        CacaSom = 2,
-        Estoura = 3,
-        Junta = 4,
-        Leitura = 5,
-        Ditado = 6,
-        // versões em Libras (só aparecem para crianças com Lingua Surdo ou AprendeLibras)
-        Sinal = 7,   // "Qual é o sinal?": vê o sinal do intérprete e acha a palavra/figura
-        Maos = 8,    // "Mãos que soletram": alfabeto manual (datilologia) ↔ letras e palavras
-    }
-
     [Serializable]
     public class Habilidade
     {
@@ -29,6 +14,7 @@ namespace JogoDasSilabas
         public int proxima;    // dia da próxima revisão
         public int acertos;
         public int erros;
+        public int primeiras;  // acertos de primeira desde a regra nova (Painel do professor)
     }
 
     [Serializable]
@@ -51,6 +37,10 @@ namespace JogoDasSilabas
         public bool trilha;              // terminou a etapa desta letra na trilha
         public int passo;                // próximo passo da etapa (para continuar de onde parou)
         public int[] jogos = new int[5]; // estrelas dos jogos de sílabas desta letra (índice = Modo)
+        // regra da volta 1: só se cobra o que já foi ensinado (Regra)
+        public bool apresentada;         // vogal vista na abertura "As cinco vogais"
+        public bool jaConhece;           // o adulto marcou no Painel que a criança já conhece
+        public string antesDeMarcar = ""; // os valores de antes da marca, para desmarcar devolver exatamente o que era
     }
 
     /// <summary>Tudo de uma criança. Fica só no aparelho (PlayerPrefs), nunca sai dele (LGPD).</summary>
@@ -69,12 +59,12 @@ namespace JogoDasSilabas
         public int tracados;
         public int missoes;
         public int missaoDia = -1;
-        public int opcoes = 2;            // nº de alternativas (2..4), ajustado pelo motor
+        public int opcoes = 2;            // até a versão 1 da trilha: dificuldade única. Sem uso; fica para poder voltar atrás
         public string sondagem = "";      // nível de escrita estimado na sondagem inicial
         public int lingua;                // Lingua: 0 português, 1 criança surda (Libras + português escrito), 2 aprender Libras
         public bool calmo;                // Modo Calmo (só "sim/não": nunca guardamos diagnóstico)
         public ConfigCalmo cfgCalmo = new ConfigCalmo(); // ajustes finos do Modo Calmo (Painel do professor)
-        public List<int> recentes = new List<int>(); // últimos acertos (1) e erros (0)
+        public List<int> recentes = new List<int>(); // idem (hoje cada tipo de habilidade tem o seu, em ajustes)
         public List<string> medalhas = new List<string>();
         public List<Habilidade> habilidades = new List<Habilidade>();
         public List<Confusao> confusoes = new List<Confusao>();
@@ -82,8 +72,17 @@ namespace JogoDasSilabas
         // Trilha: "uma letra por aula" faz a próxima letra esperar o adulto liberar (Painel do professor)
         public bool umaPorAula;
         public int aulaAte;               // índice (na ordem da trilha) da última letra liberada pelo adulto
-        public int versaoTrilha;          // 1 = perfil já convertido para a trilha em ordem alfabética
+        public int versaoTrilha;          // ver Perfis.Converter: 1 = ordem alfabética; 2 = regra "só se cobra o que já foi ensinado"
         public int versaoCalmo;           // 1 = perfil já passou pelo Modo Calmo ligado por padrão (20/12/2026)
+        // regra da volta 1
+        public int vogais;                // abertura "As cinco vogais": 0 não viu, 1 viu, 2 pulou
+        public List<string> lidasSozinho = new List<string>(); // palavras diferentes lidas sem ajuda, de primeira
+        public bool jaLe;                 // o adulto marcou "Já lê palavras simples": abre os grupos 2 e 3
+        public List<Ajuste> ajustes = new List<Ajuste>();      // dificuldade de cada tipo de habilidade
+        public List<string> montadas = new List<string>();     // palavras montadas com peças no Ditado
+        public int adiantou;              // vezes em que pôs a vogal do pedacinho antes da hora, no Ditado
+        public bool regraSurda;           // criança surda: regra nova ligada pelo adulto (desligada até a aprovação de uma pessoa surda)
+        public bool avisoRegra;           // o adulto já leu o aviso "o jeito de medir mudou"
 
         /// <summary>
         /// Bichinho que representa a criança no cartão e na barra de cima: o que ela escolheu ao criar o perfil
@@ -161,6 +160,28 @@ namespace JogoDasSilabas
                 return null;
             }
             if (c == null) return null;
+            if (c.versaoTrilha < VersaoTrilhaAtual && !PlayerPrefs.HasKey(ChaveAntiga(id)))
+            {
+                // guarda o perfil como estava: se a versão nova precisar voltar, o progresso volta junto
+                PlayerPrefs.SetString(ChaveAntiga(id), json);
+                Converter(c);
+                Salvar(c);
+            }
+            else Converter(c);
+            cache[id] = c;
+            return c;
+        }
+
+        public const int VersaoTrilhaAtual = 2;
+
+        static string ChaveAntiga(string id) => "crianca_" + id + "_v1";
+
+        /// <summary>
+        /// Traz um perfil salvo por uma versão anterior para a de hoje. Estrelas, passos, sementes, medalhas,
+        /// amizades e caixas de revisão nunca mudam aqui. Converter duas vezes dá o mesmo resultado.
+        /// </summary>
+        public static void Converter(Crianca c)
+        {
             foreach (var e in c.letras)
             {
                 if (e.estrelas == null || e.estrelas.Length < EstadoLetra.Total) Array.Resize(ref e.estrelas, EstadoLetra.Total);
@@ -172,6 +193,13 @@ namespace JogoDasSilabas
                 foreach (var e in c.letras) if (e.amiga) e.trilha = true;
                 c.versaoTrilha = 1;
             }
+            if (c.versaoTrilha < 2)
+            {
+                // o jeito de medir mudou (só a primeira tentativa conta): ninguém começa acima do teto,
+                // e um acerto novo já leva a letra de volta para firme
+                foreach (var h in c.habilidades) h.p = Mathf.Min(h.p, Motor.Teto);
+                c.versaoTrilha = 2;
+            }
             if (c.versaoCalmo < 1)
             {
                 // Modo Calmo (TEA) ligado por padrão desde 20/12/2026: liga uma vez nas crianças que já existiam
@@ -180,8 +208,6 @@ namespace JogoDasSilabas
                 c.cfgCalmo ??= new ConfigCalmo();
                 c.versaoCalmo = 1;
             }
-            cache[id] = c;
-            return c;
         }
 
         public static Crianca Criar(string apelido, string avatar)
@@ -196,8 +222,9 @@ namespace JogoDasSilabas
                 calmo = Calmo.Previa ?? Calmo.Padrao,
                 criadoDia = Hoje,
                 ultimoDia = -1,
-                versaoTrilha = 1,
+                versaoTrilha = VersaoTrilhaAtual,
                 versaoCalmo = 1,
+                avisoRegra = true, // criança nova: nada mudou para ela
             };
             ids.Add(c.id);
             PlayerPrefs.SetString("perfis", string.Join(",", ids));
@@ -258,6 +285,7 @@ namespace JogoDasSilabas
             ids.Remove(c.id);
             PlayerPrefs.SetString("perfis", string.Join(",", ids));
             PlayerPrefs.DeleteKey("crianca_" + c.id);
+            PlayerPrefs.DeleteKey(ChaveAntiga(c.id));
             // o resto que é guardado por criança: estrelas da Ilha das Sílabas e vídeos já vistos
             for (int m = 0; m < Progresso.ModosPorNivel; m++)
                 for (int n = 1; n <= Banco.TotalNiveis; n++)

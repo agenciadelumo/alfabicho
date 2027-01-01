@@ -27,10 +27,23 @@ namespace JogoDasSilabas
         Action<int> aoTerminar;
         int ultimoAcerto = -1;
         readonly List<RectTransform> emVoo = new List<RectTransform>(); // peças a caminho da vaga (na camada de efeitos)
-        protected float inicioRodada;
+        readonly HashSet<string> jaRespondeu = new HashSet<string>(); // perguntas já respondidas nesta rodada
 
-        /// <summary>Segundos desde o começo da rodada (o motor adaptativo pesa acertos lentos).</summary>
-        protected float SegundosRodada => Time.unscaledTime - inicioRodada;
+        /// <summary>A letra da casa (a letra do dia). Nos jogos de sílabas, quem abre o jogo preenche.</summary>
+        [NonSerialized] public Letra letra;
+        Plano plano;
+        /// <summary>Quem decide as rodadas: qual palavra, o que se pede, quanta ajuda e quais opções erradas.</summary>
+        protected Plano Plano => plano ??= Dominio.PlanoDe(letra ?? Dominio.LetraAtual());
+
+        /// <summary>
+        /// Registra a resposta no motor. Só a primeira tentativa de cada pergunta da rodada conta; "item" separa
+        /// perguntas diferentes da mesma habilidade (ex.: a posição da letra no Ditado).
+        /// </summary>
+        protected void Responder(string habilidade, bool certo, int opcoes, string escolhido = null, string item = "", string tipo = null) =>
+            Dominio.Registrar(habilidade, certo, opcoes, jaRespondeu.Add(habilidade + "|" + item), escolhido, tipo);
+
+        /// <summary>Já respondeu alguma coisa nesta rodada? (certo ou errado)</summary>
+        protected bool JaRespondeu => jaRespondeu.Count > 0;
 
         public void Iniciar(Jogo jogo, Modo modo, int nivel, RectTransform area, BarraProgresso barra, Action<int> aoTerminar)
         {
@@ -63,7 +76,7 @@ namespace JogoDasSilabas
             for (int i = 0; i < Rodadas; i++)
             {
                 errosNaRodada = 0;
-                inicioRodada = Time.unscaledTime;
+                jaRespondeu.Clear();
                 yield return Rodada(i);
                 MarcarProgresso(i + 1);
                 // calmo: mais tempo entre as rodadas e a área some devagar (sem sumiço brusco)
@@ -251,30 +264,8 @@ namespace JogoDasSilabas
             return Sorteio.Alguns(lista, quantas);
         }
 
-        /// <summary>
-        /// Chave do som da sílaba (sem acento; c/k/qu, ç/s, g/j, ch/x, h mudo, y/i, w/u). Duas sílabas com a mesma
-        /// chave soam (quase) iguais: "ca"×"ka", "gi"×"ji", "po"×"pó", "la"×"lá".
-        /// </summary>
-        protected static string SomSilaba(string s)
-        {
-            var t = Alfabeto.Normalizar(s.Replace('ç', 's').Replace('Ç', 's'));
-            var sb = new System.Text.StringBuilder();
-            for (int i = 0; i < t.Length; i++)
-            {
-                char c = t[i], d = i + 1 < t.Length ? t[i + 1] : ' ', e = i + 2 < t.Length ? t[i + 2] : ' ';
-                bool antesEI = d == 'e' || d == 'i';
-                if (c == 'h' && (i == 0 || (t[i - 1] != 'c' && t[i - 1] != 'l' && t[i - 1] != 'n'))) continue; // h mudo
-                if (c == 'c' && d == 'h') { sb.Append('x'); i++; continue; }
-                if ((c == 'q' || c == 'g') && d == 'u' && (e == 'e' || e == 'i')) { sb.Append(c == 'q' ? 'k' : 'g'); i++; continue; }
-                if (c == 'c' || c == 'q') sb.Append(c == 'c' && antesEI ? 's' : 'k');
-                else if (c == 'g' && antesEI) sb.Append('j');
-                else if (c == 'y') sb.Append('i');
-                else if (c == 'w') sb.Append('u');
-                else if (c == 's' && d == 's') { sb.Append('s'); i++; }
-                else sb.Append(c);
-            }
-            return sb.ToString();
-        }
+        /// <summary>Chave do som da sílaba: duas sílabas com a mesma chave soam (quase) iguais.</summary>
+        protected static string SomSilaba(string s) => Texto.Som(s);
 
         /// <summary>Distratores de sílaba sem repetir o som da certa, das sílabas da palavra nem entre si.</summary>
         protected static List<string> DistratoresSilaba(string correta, int quantas, ICollection<string> evitar = null)

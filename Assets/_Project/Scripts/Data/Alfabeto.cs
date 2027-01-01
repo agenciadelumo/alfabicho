@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
-using System.Text;
 using UnityEngine;
 
 namespace JogoDasSilabas
@@ -43,6 +41,13 @@ namespace JogoDasSilabas
         public string[] audioFamilia;
         public string[] palavras;
         public Traco[] tracos;
+        // regra da volta 1 (Regra, Plano)
+        public string pergunta = "som";  // "letra" em H, K, W e Y: a pergunta é pela letra, não pelo som
+        public bool visitante;           // K, W e Y: letras que vieram de longe, com poucas palavras
+        public string peca;              // peça pronta do Junta-junta ("qu" no Q)
+        public bool somPulado;           // a fala do som não serve: toca o nome da letra e a palavra do bicho (K)
+        public string parecidasSom;      // letras de som vizinho: só entram como opção errada com 4 opções
+        public string parecidasForma;    // letras de desenho vizinho: idem
 
         public char C => letra[0];
         public Color Cor => Cores.Hex(cor);
@@ -77,6 +82,14 @@ namespace JogoDasSilabas
             }
             return l;
         }
+
+        /// <summary>O que o núcleo da regra precisa saber desta letra (sem nada do Unity).</summary>
+        public LetraDados Dados() => new LetraDados
+        {
+            letra = C, vogal = vogal, familia = familia ?? new string[0], perguntaPelaLetra = pergunta == "letra",
+            visitante = visitante, peca = string.IsNullOrEmpty(peca) ? minuscula : peca,
+            parecidasSom = parecidasSom ?? "", parecidasForma = parecidasForma ?? "",
+        };
 
         /// <summary>"o Miro, o macaco" / "a Aninha, a abelha".</summary>
         public string NomeCompleto
@@ -150,20 +163,13 @@ namespace JogoDasSilabas
         public static List<Letra> DaRegiao(Regiao r) => r.letras.Select(s => Get(s[0])).Where(l => l != null).ToList();
 
         /// <summary>Tira acentos e cedilha e põe em minúsculas: "Pão" → "pao".</summary>
-        public static string Normalizar(string t)
-        {
-            var d = t.Normalize(NormalizationForm.FormD);
-            var sb = new StringBuilder(d.Length);
-            foreach (var ch in d)
-                if (CharUnicodeInfo.GetUnicodeCategory(ch) != UnicodeCategory.NonSpacingMark) sb.Append(char.ToLowerInvariant(ch));
-            return sb.ToString();
-        }
+        public static string Normalizar(string t) => Texto.Normalizar(t);
 
         /// <summary>Letras (sem acento) usadas numa palavra.</summary>
-        public static HashSet<char> LetrasDe(Palavra p) => new HashSet<char>(Normalizar(p.texto).Where(char.IsLetter).Select(char.ToUpperInvariant));
+        public static HashSet<char> LetrasDe(Palavra p) => new HashSet<char>(p.Letras);
 
         /// <summary>A primeira letra (sem acento) da palavra.</summary>
-        public static char Inicial(Palavra p) => char.ToUpperInvariant(Normalizar(p.texto)[0]);
+        public static char Inicial(Palavra p) => p.Inicial;
 
         /// <summary>Todas as palavras que começam com a letra.</summary>
         public static List<Palavra> ComecamCom(char c) => Banco.Palavras.Where(p => Inicial(p) == char.ToUpperInvariant(c)).ToList();

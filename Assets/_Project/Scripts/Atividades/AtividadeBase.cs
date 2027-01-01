@@ -13,7 +13,6 @@ namespace JogoDasSilabas
     /// </summary>
     public abstract class AtividadeBase : ModoBase
     {
-        protected Letra letra;
         public abstract Atividade Tipo { get; }
 
         public void IniciarAtividade(Jogo jogo, Letra letra, RectTransform area, BarraProgresso barra, Action<int> aoTerminar)
@@ -29,9 +28,6 @@ namespace JogoDasSilabas
         }
 
         protected IEnumerator FalarSom() => Som.I.FalarSomDaLetraEEsperar(letra);
-
-        protected void Responder(string habilidade, bool certo, int opcoes, string escolhido = null) =>
-            Dominio.Registrar(habilidade, certo, opcoes, SegundosRodada, escolhido);
 
         /// <summary>Errou sem a Pipoca falar toda vez (para jogos rápidos, como os balões).</summary>
         protected void ErrouRapido(RectTransform onde)
