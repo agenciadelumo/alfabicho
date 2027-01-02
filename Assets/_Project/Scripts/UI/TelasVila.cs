@@ -130,6 +130,7 @@ namespace JogoDasSilabas
         {
             var b = UIKit.Botao(pai, nome, tam, cor, acao, rotulo, icone);
             ((RectTransform)b.transform).Posicionar(new Vector2(0.5f, 0.5f), tam, pos);
+            foreach (var t in b.GetComponentsInChildren<TMP_Text>()) t.textWrappingMode = TextWrappingModes.NoWrap;
             return b;
         }
 
@@ -140,7 +141,12 @@ namespace JogoDasSilabas
             var caixa = UIKit.Novo("InicioLibras", tela);
             caixa.Posicionar(new Vector2(0.6f, 0.37f), new Vector2(760, 600));
             var titulo = UIKit.Texto(caixa, "Quem vai brincar com Libras?", 56, Color.white, TextAlignmentOptions.Center, 0.2f);
-            titulo.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(900, 80), new Vector2(0, 235));
+            // no tablet o balão da Pipoca vai até perto daqui: o título não passa da largura dos botões
+            titulo.rectTransform.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(720, 80), new Vector2(0, 235));
+            titulo.enableAutoSizing = true;
+            titulo.fontSizeMin = 36;
+            titulo.fontSizeMax = 56;
+            titulo.textWrappingMode = TextWrappingModes.NoWrap;
             var tam = new Vector2(700, 140);
             var lista = new List<Botao>();
             void Escolher(Lingua lg)
