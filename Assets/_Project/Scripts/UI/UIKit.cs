@@ -197,6 +197,7 @@ namespace JogoDasSilabas
                 float lado = Mathf.Clamp(tamanho.x * 0.08f, 10f, 28f);
                 t.rectTransform.offsetMin = new Vector2(ladoALado ? tamanho.y * 0.86f : lado, 8f);
                 t.rectTransform.offsetMax = new Vector2(-lado, -8f);
+                t.lineSpacing = -25; // rótulo de duas linhas: a entrelinha da fonte é alta e empurraria o texto para a costura
                 t.enableAutoSizing = true;
                 t.fontSizeMin = 18;
                 t.fontSizeMax = ladoALado ? Mathf.Min(54f, letra) : letra;

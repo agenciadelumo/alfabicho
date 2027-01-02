@@ -370,13 +370,14 @@ namespace JogoDasSilabas
         }
 
         /// <summary>Chave Sim/Não ocupando meia linha (duas chaves lado a lado).</summary>
-        void ChaveMeia(RectTransform pai, string rotulo, float x, float y, Func<bool> ler, Action<bool> gravar)
+        void ChaveMeia(RectTransform pai, string rotulo, float x, float y, Func<bool> ler, Action<bool> gravar, float letra = 44f)
         {
-            var t = UIKit.Texto(pai, rotulo, 44, Cores.Contorno, TextAlignmentOptions.Right);
-            t.rectTransform.Posicionar(new Vector2(x - 0.085f, y), new Vector2(360, 80));
+            var t = UIKit.Texto(pai, rotulo, letra, Cores.Contorno, TextAlignmentOptions.Right);
+            t.rectTransform.Posicionar(new Vector2(x - 0.085f, y), new Vector2(360, letra < 44f ? 104 : 80));
+            t.lineSpacing = -25;
             t.enableAutoSizing = true;
             t.fontSizeMin = 26;
-            t.fontSizeMax = 44;
+            t.fontSizeMax = letra;
             Botao b = null;
             b = UIKit.Botao(pai, rotulo, new Vector2(170, 90), ler() ? Cores.Acerto : Cores.Cinza, () =>
             {

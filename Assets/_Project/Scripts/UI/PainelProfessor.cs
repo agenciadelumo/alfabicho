@@ -59,6 +59,13 @@ namespace JogoDasSilabas
                     var nome = UIKit.Botao(painel, "Linha_" + c.id, new Vector2(nomeLarg - 20, cel), sel ? Cores.Amarelo : Cores.Creme,
                         () => MostrarPainelProfessor(c), c.apelido);
                     ((RectTransform)nome.transform).Posicionar(new Vector2(0.5f, 0.5f), new Vector2(nomeLarg - 20, cel), new Vector2(x0 + (nomeLarg - 20) / 2f, yy));
+                    foreach (var t in nome.GetComponentsInChildren<TMP_Text>()) // linha baixa: o nome usa a altura toda, para dar para ler no celular
+                    {
+                        t.rectTransform.offsetMin = new Vector2(14, 2);
+                        t.rectTransform.offsetMax = new Vector2(-14, -2);
+                        t.textWrappingMode = TextWrappingModes.NoWrap;
+                        t.fontSizeMax = 32;
+                    }
                     for (int j = 0; j < letras.Count; j++)
                     {
                         var l = letras[j];
@@ -194,15 +201,16 @@ namespace JogoDasSilabas
                 void Mudou() { Perfis.Salvar(c); Calmo.Avisar(); }
                 Chave(painel, "Modo calmo ligado", 0.86f, () => c.calmo, v => Calmo.Definir(c, v));
                 // os ajustes em duas colunas (são 9; uma coluna não cabia)
-                ChaveMeia(painel, "Menos movimento", 0.25f, 0.74f, () => cfg.menosMovimento, v => { cfg.menosMovimento = v; Mudou(); });
-                ChaveMeia(painel, "Sons suaves (sem som de erro)", 0.72f, 0.74f, () => cfg.sonsSuaves, v => { cfg.sonsSuaves = v; Mudou(); });
-                ChaveMeia(painel, "Música de fundo", 0.25f, 0.62f, () => cfg.musicaDeFundo, v => { cfg.musicaDeFundo = v; Mudou(); });
-                ChaveMeia(painel, "Comemoração simples", 0.72f, 0.62f, () => cfg.comemoracaoSimples, v => { cfg.comemoracaoSimples = v; Mudou(); });
-                ChaveMeia(painel, "Perguntar antes dos vídeos", 0.25f, 0.50f, () => cfg.avisarVideos, v => { cfg.avisarVideos = v; Mudou(); });
-                ChaveMeia(painel, "Sem pressa (mais tempo)", 0.72f, 0.50f, () => cfg.semPressa, v => { cfg.semPressa = v; Mudou(); });
-                ChaveMeia(painel, "Dica já no 1º erro", 0.25f, 0.38f, () => cfg.dicaNoPrimeiroErro, v => { cfg.dicaNoPrimeiroErro = v; Mudou(); });
-                ChaveMeia(painel, "Agenda visual (agora e depois)", 0.72f, 0.38f, () => cfg.agendaVisual, v => { cfg.agendaVisual = v; Mudou(); });
-                ChaveMeia(painel, "Cantinho da Calma", 0.25f, 0.26f, () => cfg.cantinho, v => { cfg.cantinho = v; Mudou(); });
+                const float letraChave = 36f; // todos do mesmo tamanho: o rótulo comprido vai em duas linhas
+                ChaveMeia(painel, "Menos movimento", 0.25f, 0.74f, () => cfg.menosMovimento, v => { cfg.menosMovimento = v; Mudou(); }, letraChave);
+                ChaveMeia(painel, "Sons suaves (sem som de erro)", 0.72f, 0.74f, () => cfg.sonsSuaves, v => { cfg.sonsSuaves = v; Mudou(); }, letraChave);
+                ChaveMeia(painel, "Música de fundo", 0.25f, 0.62f, () => cfg.musicaDeFundo, v => { cfg.musicaDeFundo = v; Mudou(); }, letraChave);
+                ChaveMeia(painel, "Comemoração simples", 0.72f, 0.62f, () => cfg.comemoracaoSimples, v => { cfg.comemoracaoSimples = v; Mudou(); }, letraChave);
+                ChaveMeia(painel, "Perguntar antes dos vídeos", 0.25f, 0.50f, () => cfg.avisarVideos, v => { cfg.avisarVideos = v; Mudou(); }, letraChave);
+                ChaveMeia(painel, "Sem pressa (mais tempo)", 0.72f, 0.50f, () => cfg.semPressa, v => { cfg.semPressa = v; Mudou(); }, letraChave);
+                ChaveMeia(painel, "Dica já no 1º erro", 0.25f, 0.38f, () => cfg.dicaNoPrimeiroErro, v => { cfg.dicaNoPrimeiroErro = v; Mudou(); }, letraChave);
+                ChaveMeia(painel, "Agenda visual (agora e depois)", 0.72f, 0.38f, () => cfg.agendaVisual, v => { cfg.agendaVisual = v; Mudou(); }, letraChave);
+                ChaveMeia(painel, "Cantinho da Calma", 0.25f, 0.26f, () => cfg.cantinho, v => { cfg.cantinho = v; Mudou(); }, letraChave);
 
                 var nota = UIKit.Texto(painel,
                     "Ajustes de conforto e acessibilidade, não são tratamento. Combine com a família e a equipe que acompanha a criança. " +
