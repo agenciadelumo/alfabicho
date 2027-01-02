@@ -29,7 +29,7 @@ namespace JogoDasSilabas
 
             // à esquerda: o sinal grande, a palavra escrita e os botões
             var detalhe = UIKit.Novo("Detalhe", painel);
-            detalhe.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(520, 800), new Vector2(-520, 0));
+            detalhe.Posicionar(new Vector2(0.5f, 0.5f), new Vector2(520, 780), new Vector2(-500, 0));
             var sinal = PainelSinal.Criar(detalhe, "Sinal", 400);
             ((RectTransform)sinal.transform).Posicionar(new Vector2(0.5f, 1f), new Vector2(400, 400), new Vector2(0, -230));
             var palavra = UIKit.Texto(detalhe, "Toque numa figura!", 64, Cores.Contorno);
@@ -63,20 +63,20 @@ namespace JogoDasSilabas
             {
                 var p = pagina[i];
                 int linha = i / 4, col = i % 4;
-                var card = Pele.Painel(painel, "Sinal_" + p.id, new Vector2(210, 225), false).rectTransform;
-                card.Posicionar(new Vector2(0.5f, 0.5f), card.sizeDelta, new Vector2(200 + (col - 1.5f) * 230f, 265f - linha * 245f));
+                var card = Pele.Painel(painel, "Sinal_" + p.id, new Vector2(210, 215), false).rectTransform;
+                card.Posicionar(new Vector2(0.5f, 0.5f), card.sizeDelta, new Vector2(200 + (col - 1.5f) * 230f, 280f - linha * 228f));
                 var img = UIKit.Imagem(card, "Figura", Banco.Imagem(p));
-                img.rectTransform.Posicionar(new Vector2(0.5f, 0.62f), new Vector2(150, 150));
+                img.rectTransform.Posicionar(new Vector2(0.5f, 0.6f), new Vector2(124, 124));
                 img.raycastTarget = false;
                 var t = UIKit.Texto(card, p.texto.ToUpperInvariant(), 30, Cores.Contorno);
-                t.rectTransform.Posicionar(new Vector2(0.5f, 0.12f), new Vector2(200, 50));
+                t.rectTransform.Posicionar(new Vector2(0.5f, 0.22f), new Vector2(168, 38));
                 t.enableAutoSizing = true;
                 t.fontSizeMin = 16;
                 t.fontSizeMax = 30;
                 if (Libras.Tem(Libras.IdPalavra(p)))
                 {
                     var ic = UIKit.Imagem(card, "TemSinal", Pele.IcMao, Color.white);
-                    ic.rectTransform.Posicionar(new Vector2(1f, 1f), new Vector2(52, 52), new Vector2(-24, -24));
+                    ic.rectTransform.Posicionar(new Vector2(1f, 1f), new Vector2(48, 48), new Vector2(-24, -24));
                     ic.raycastTarget = false;
                 }
                 card.gameObject.AddComponent<Toque>().acao = () =>

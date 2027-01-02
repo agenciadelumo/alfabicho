@@ -194,17 +194,10 @@ namespace JogoDasSilabas
         static void BotaoGrande(RectTransform pai, string nome, string rotulo, Color cor, Sprite icone, Vector2 ancora, Action acao)
         {
             var tam = new Vector2(400, 180);
-            var b = UIKit.Botao(pai, nome, tam, cor, acao, rotulo);
+            var b = UIKit.Botao(pai, nome, tam, cor, acao, rotulo, icone);
             ((RectTransform)b.transform).Posicionar(ancora, tam);
             var texto = b.Conteudo.GetComponentInChildren<TextMeshProUGUI>();
             if (texto != null) texto.fontSizeMax = 54;
-            if (icone == null) return;
-            if (texto != null) texto.rectTransform.offsetMin = new Vector2(tam.y + 10f, texto.rectTransform.offsetMin.y);
-            var ic = UIKit.Imagem(b.Conteudo, "Icone", icone, Color.white);
-            ic.raycastTarget = false;
-            ic.rectTransform.anchorMin = ic.rectTransform.anchorMax = new Vector2(0f, 0.5f);
-            ic.rectTransform.sizeDelta = new Vector2(tam.y * 0.62f, tam.y * 0.62f);
-            ic.rectTransform.anchoredPosition = new Vector2(tam.y * 0.62f, 0f);
         }
     }
 

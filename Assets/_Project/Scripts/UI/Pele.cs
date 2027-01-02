@@ -139,12 +139,30 @@ namespace JogoDasSilabas
 
         // ---------------- painéis ----------------
 
-        /// <summary>Painel de fundo: moldura de madeira com folhas (grande) ou creme simples.</summary>
+        // quanto a moldura de madeira passa para fora do painel: no desenho, as folhas ficam na margem e a madeira
+        // só acaba uns 75 px para dentro. Assim o tamanho pedido é todo de papel, livre para títulos e botões
+        static readonly Vector2 molduraBaixoEsq = new Vector2(56f, 60f), molduraCimaDir = new Vector2(62f, 56f);
+
+        /// <summary>
+        /// Painel de fundo: moldura de madeira com folhas (grande) ou creme simples.
+        /// <paramref name="tamanho"/> é a área útil: a moldura fica em volta dela.
+        /// </summary>
         public static Image Painel(Transform pai, string nome, Vector2 tamanho, bool moldura = true)
         {
-            var spr = moldura && tamanho.x >= 470 && tamanho.y >= 360 ? Get("painel_moldura") : Get("painel_simples");
+            bool comMoldura = moldura && tamanho.x >= 470 && tamanho.y >= 360 && Get("painel_moldura") != null;
+            var spr = comMoldura ? Get("painel_moldura") : Get("painel_simples");
             Image img;
-            if (spr != null)
+            if (comMoldura)
+            {
+                img = UIKit.Imagem(pai, nome, null, new Color(1f, 1f, 1f, 0f)); // a área útil só segura o toque
+                var borda = UIKit.Imagem(img.transform, "Moldura", spr, Color.white, true);
+                borda.preserveAspect = false;
+                borda.raycastTarget = false;
+                borda.rectTransform.Esticar();
+                borda.rectTransform.offsetMin = -molduraBaixoEsq;
+                borda.rectTransform.offsetMax = molduraCimaDir;
+            }
+            else if (spr != null)
             {
                 img = UIKit.Imagem(pai, nome, spr, Color.white, true);
             }

@@ -173,25 +173,38 @@ namespace JogoDasSilabas
             }
 
             bool claro = Pele.NomeCor(cor) == "creme" || Pele.NomeCor(cor) == "amarelo";
+            bool comTexto = !string.IsNullOrEmpty(rotulo);
+            // ícone e texto juntos: lado a lado no botão comprido, um em cima do outro no quadrado
+            bool ladoALado = comTexto && icone != null && tamanho.x >= tamanho.y * 1.5f;
             if (icone != null)
             {
                 var ic = Imagem(conteudo, "Icone", icone, Color.white);
-                ic.rectTransform.Esticar(Mathf.Min(tamanho.x, tamanho.y) * (pele != null ? 0.22f : 0.2f));
                 ic.raycastTarget = false;
-                if (!string.IsNullOrEmpty(rotulo)) ic.rectTransform.anchorMin = new Vector2(0f, 0.35f);
-            }
-            if (!string.IsNullOrEmpty(rotulo))
-            {
-                var t = Texto(conteudo, rotulo, Mathf.Min(64f, tamanho.y * 0.42f), claro ? Cores.Contorno : Color.white,
-                    TextAlignmentOptions.Center, claro ? 0f : 0.18f);
-                t.rectTransform.Esticar(8);
-                t.enableAutoSizing = true;
-                t.fontSizeMin = 20;
-                t.fontSizeMax = Mathf.Min(64f, tamanho.y * 0.42f);
-                if (icone != null)
+                if (ladoALado) ic.rectTransform.Posicionar(new Vector2(0f, 0.5f), Vector2.one * (tamanho.y * 0.56f), new Vector2(tamanho.y * 0.54f, 0f));
+                else if (comTexto)
                 {
-                    t.rectTransform.anchorMax = new Vector2(1f, 0.4f);
-                    t.fontSizeMax = tamanho.y * 0.16f;
+                    ic.rectTransform.Esticar(tamanho.y * 0.1f);
+                    ic.rectTransform.anchorMin = new Vector2(0f, 0.34f);
+                }
+                else ic.rectTransform.Esticar(Mathf.Min(tamanho.x, tamanho.y) * (pele != null ? 0.22f : 0.2f));
+            }
+            if (comTexto)
+            {
+                float letra = Mathf.Min(64f, tamanho.y * 0.42f);
+                var t = Texto(conteudo, rotulo, letra, claro ? Cores.Contorno : Color.white,
+                    TextAlignmentOptions.Center, claro ? 0f : 0.18f);
+                // o texto para antes da costura da borda do botão (uns 16 px no desenho)
+                float lado = Mathf.Clamp(tamanho.x * 0.08f, 10f, 28f);
+                t.rectTransform.offsetMin = new Vector2(ladoALado ? tamanho.y * 0.86f : lado, 8f);
+                t.rectTransform.offsetMax = new Vector2(-lado, -8f);
+                t.enableAutoSizing = true;
+                t.fontSizeMin = 18;
+                t.fontSizeMax = ladoALado ? Mathf.Min(54f, letra) : letra;
+                if (icone != null && !ladoALado)
+                {
+                    t.rectTransform.anchorMax = new Vector2(1f, 0.42f);
+                    t.rectTransform.offsetMax = new Vector2(-lado, 0f);
+                    t.fontSizeMax = tamanho.y * 0.19f;
                 }
             }
 
