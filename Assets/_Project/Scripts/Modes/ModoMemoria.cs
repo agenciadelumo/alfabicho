@@ -141,7 +141,7 @@ namespace JogoDasSilabas
             c.frente.SetActive(abrir);
             c.verso.SetActive(!abrir);
             yield return Anim.Escala(c.rt, Vector3.one, global::JogoDasSilabas.Calmo.Dur(0.16f), Ease.OutBack);
-            if (abrir) Som.I.Falar(c.palavra.audio, c.palavra.texto);
+            if (abrir) Som.I.Perguntar(c.palavra.audio, c.palavra.texto); // o sinal e a palavra escrita vêm com o par achado
         }
 
         IEnumerator Comparar(Carta a, Carta b)

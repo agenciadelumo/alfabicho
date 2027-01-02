@@ -39,7 +39,7 @@ namespace JogoDasSilabas
             var fig = Figura(atual, area, new Vector2(0.5f, 0.75f), 340);
             var bFig = fig.gameObject.AddComponent<Botao>();
             bFig.somAoTocar = false;
-            bFig.aoTocar = () => StartCoroutine(DizerPalavra(atual, !ocupado));
+            bFig.aoTocar = () => StartCoroutine(DizerPalavra(atual, proxima < atual.Quantas)); // 'ocupado' vale para cada sílaba, não para a palavra pronta
             Anim.Pop(fig.transform, 0.4f);
 
             var linha = UIKit.Novo("Vagas", area);

@@ -73,7 +73,7 @@ Os perfis prontos ficam na Área do professor: "Teste: criar perfis de exemplo".
 - [ ] Os balões sobem devagar, com no máximo 3 na tela.
 
 ### Ouvinte que aprende Libras
-- [ ] Ditado, Junta-junta, Complete, Monte e Pega-sílaba: antes da resposta só a voz, sem palavra escrita no canto. Depois do acerto, o intérprete faz o sinal.
+- [ ] Ditado, Junta-junta, Complete, Monte, Pega-sílaba, Memória e Mãos que falam: antes da resposta só a voz, sem palavra escrita no canto. Depois do acerto, o intérprete faz o sinal.
 
 ### Criança surda
 - [ ] Mãos que falam: o botão Ouvir repete a pergunta e não mostra a mão nem a letra certa.

@@ -171,6 +171,10 @@ namespace JogoDasSilabas
         {
             if (vp != null) vp.Stop();
             PararSoletrar();
+            // volta à figura parada: o vídeo cortado deixaria o avatar congelado no meio do gesto
+            temQuadro = false;
+            if (tela != null) tela.enabled = false;
+            if (parado != null) parado.enabled = true;
         }
 
         void OnDisable()

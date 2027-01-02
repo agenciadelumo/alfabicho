@@ -58,6 +58,8 @@ namespace JogoDasSilabas
 
         protected override IEnumerator Rodada(int indice)
         {
+            // a comemoração deixa no canto a letra da casa, que é também a resposta desta rodada
+            if (indice > 0 && !Libras.Surdo) Interprete.I?.Parar();
             yield return rodadas[indice]();
         }
 
@@ -273,8 +275,17 @@ namespace JogoDasSilabas
 
         public override void RepetirAudio()
         {
-            if (tela != null && atual != null) Soletrar();
-            else Pipoca.DizerSemEsperar(FalaInstrucao, Pipoca.Apontando); // a mão da letra no canto seria a resposta
+            if (tela != null && atual != null)
+            {
+                Soletrar();
+                return;
+            }
+            if (Anim.Ocupado(this, "comemorar")) return;
+            // repete a pergunta (a mão da letra no canto seria a resposta), sem balão: ele cobriria as opções
+            var f = Banco.Fala(FalaInstrucao);
+            if (f == null) return;
+            Pipoca.Calar();
+            StartCoroutine(Pipoca.DizerAudio(f.audio, f.texto, Pipoca.Apontando, false));
         }
     }
 }
