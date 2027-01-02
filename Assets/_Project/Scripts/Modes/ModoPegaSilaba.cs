@@ -175,7 +175,7 @@ namespace JogoDasSilabas
             olhoE.rectTransform.Posicionar(new Vector2(0.36f, 0.78f), new Vector2(18, 24));
             var olhoD = UIKit.Imagem(bicho, "Olho", Formas.Circulo, Cores.Contorno);
             olhoD.rectTransform.Posicionar(new Vector2(0.64f, 0.78f), new Vector2(18, 24));
-            var t = UIKit.Texto(bicho, silaba, 78, Color.white, TMPro.TextAlignmentOptions.Center, 0.25f);
+            var t = UIKit.Texto(bicho, silaba, 78, Cores.Contorno); // branco sobre amarelo quase não se lê
             t.rectTransform.anchorMax = new Vector2(1f, 0.72f);
             b.bicho = bicho;
             bicho.anchoredPosition = new Vector2(0, -200);
