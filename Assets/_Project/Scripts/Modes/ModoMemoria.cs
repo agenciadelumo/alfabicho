@@ -90,6 +90,7 @@ namespace JogoDasSilabas
                 var img = UIKit.Imagem(frente.transform, "Figura", Banco.Imagem(c.palavra));
                 img.rectTransform.Esticar(tam * 0.1f);
                 img.raycastTarget = false;
+                BrocheVazio.Cobrir(img, c.palavra.imagem);
             }
             else
             {

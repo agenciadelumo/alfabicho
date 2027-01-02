@@ -258,6 +258,7 @@ namespace JogoDasSilabas
             var img = UIKit.Imagem(cartao.transform, "Imagem", Banco.Imagem(p));
             img.rectTransform.Esticar(tamanho * 0.08f);
             img.raycastTarget = false;
+            BrocheVazio.Cobrir(img, p.imagem);
             return cartao;
         }
 
