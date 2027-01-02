@@ -32,7 +32,12 @@ namespace JogoDasSilabas
         {
             var i = InfoAtividades.First(x => x.a == a);
             // para a criança surda o Caça-som é de letra (a pista é a letra escrita e a mão, não o som)
-            if (a == Atividade.CacaSom && Libras.Surdo) i.nome = "Caça-letra";
+            if (a == Atividade.CacaSom && Libras.Surdo)
+            {
+                i.nome = "Caça-letra";
+                i.glifo = "A?"; // no lugar do alto-falante
+                i.icone = null;
+            }
             return i;
         }
 

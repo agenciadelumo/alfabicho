@@ -163,7 +163,7 @@ namespace JogoDasSilabas
         }
 
         /// <summary>Cartão com a mão da letra no alfabeto manual (nulo se faltar a figura).</summary>
-        static RectTransform CartaoMao(Transform pai, Sprite mao, Vector2 ancora, float tamanho, Vector2 pos)
+        public static RectTransform CartaoMao(Transform pai, Sprite mao, Vector2 ancora, float tamanho, Vector2 pos)
         {
             if (mao == null) return null;
             var cartao = UIKit.Imagem(pai, "Mao", Formas.Arredondado, Cores.Creme, true);

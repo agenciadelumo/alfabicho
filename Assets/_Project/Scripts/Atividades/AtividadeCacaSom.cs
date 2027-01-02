@@ -103,11 +103,7 @@ namespace JogoDasSilabas
                 var tile = Tile(area, l.letra + l.minuscula, l.ordem, 150);
                 tile.Posicionar(new Vector2(0.5f, 0.86f), tile.sizeDelta, new Vector2(-260, -40));
             }
-            var mao = Libras.Surdo ? Libras.Mao(l.C) : null;
-            if (mao == null) return;
-            var img = UIKit.Imagem(area, "Mao", mao, Color.white);
-            img.rectTransform.Posicionar(new Vector2(0.5f, 0.86f), new Vector2(170, 170), new Vector2(260, -40));
-            img.raycastTarget = false;
+            if (Libras.Surdo) AberturaVogais.CartaoMao(area, Libras.Mao(l.C), new Vector2(0.5f, 0.86f), 190, new Vector2(260, -40));
         }
 
         IEnumerator Sequencia(RectTransform rt, Palavra p, Letra l)
