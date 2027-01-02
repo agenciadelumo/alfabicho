@@ -61,7 +61,7 @@ namespace JogoDasSilabas
             Cenario.I?.Definir("Cenarios/praca", 0.1f);
             TrocarTela(tela =>
             {
-                PosicionarPipoca(new Vector2(0.15f, 0.1f), 1.1f);
+                PosicionarPipoca(new Vector2(0.15f, 0.1f), 1.1f, balaoCima: true);
                 Pipoca.Pose(Pipoca.Acenando);
 
                 // logotipo do Alfabicho (sem a imagem, o nome cai em peças de letra)
@@ -958,6 +958,8 @@ namespace JogoDasSilabas
                     rt.Posicionar(new Vector2(0.5f, 0.5f), tamBotao, pos);
                     Anim.Pop(rt, 0.3f, 0.2f + i * 0.04f);
                     if (agora) StartCoroutine(PulsarDepois(rt, 1f));
+                    // com Libras há mais passos e o botão fica estreito: nome de mais de uma palavra vai em duas linhas
+                    bool duasLinhas = Libras.Ativo && rotulo.Contains(' ');
                     if (figura != null)
                     {
                         var ic = UIKit.Imagem(b.Conteudo, "Figura", figura);
@@ -967,7 +969,7 @@ namespace JogoDasSilabas
                     else if (icone != null)
                     {
                         var ic = UIKit.Imagem(b.Conteudo, "Icone", Pele.Icone(icone, Formas.Estrela), Color.white);
-                        ic.rectTransform.Posicionar(new Vector2(0.5f, 0.62f), new Vector2(90, 90));
+                        ic.rectTransform.Posicionar(new Vector2(0.5f, duasLinhas ? 0.67f : 0.62f), Vector2.one * (duasLinhas ? 78 : 90));
                         ic.raycastTarget = false;
                     }
                     else
@@ -976,8 +978,8 @@ namespace JogoDasSilabas
                         g.rectTransform.Posicionar(new Vector2(0.5f, 0.62f), new Vector2(130, 90));
                     }
                     var n = UIKit.Texto(b.Conteudo, rotulo, 24, Color.white, TextAlignmentOptions.Center, 0.2f);
-                    n.rectTransform.Posicionar(new Vector2(0.5f, 0.19f), new Vector2(tamBotao.x - 30f, 44));
-                    n.textWrappingMode = TextWrappingModes.NoWrap;
+                    n.rectTransform.Posicionar(new Vector2(0.5f, 0.19f), new Vector2(tamBotao.x - 30f, duasLinhas ? 56 : 44), new Vector2(0, duasLinhas ? 5 : 0));
+                    n.textWrappingMode = duasLinhas ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
                     n.enableAutoSizing = true;
                     n.fontSizeMin = 14;
                     n.fontSizeMax = 26;
