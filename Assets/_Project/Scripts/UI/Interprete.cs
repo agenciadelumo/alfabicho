@@ -48,7 +48,7 @@ namespace JogoDasSilabas
             fundo.preserveAspect = false;
             fundo.rectTransform.Esticar();
             fundo.raycastTarget = false;
-            var mascara = UIKit.Novo("Mascara", transform).Esticar(tamanho * 0.03f);
+            var mascara = UIKit.Novo("Mascara", transform).Esticar(Mathf.Max(14f, tamanho * 0.03f)); // o vídeo é quadrado: as pontas não saem do canto arredondado
             mascara.gameObject.AddComponent<RectMask2D>();
 
             var avatar = Resources.Load<Sprite>("Libras/avatar");
@@ -209,6 +209,8 @@ namespace JogoDasSilabas
 
         public const float Largura = 270f;
         const float Video = 246f;
+        const float Legenda = 70f;
+        const float Altura = Video + 24 + Legenda;
 
         PainelSinal sinal;
         RectTransform cartao, bolinha;
@@ -245,8 +247,7 @@ namespace JogoDasSilabas
         {
             cartao = UIKit.Novo("Cartao", transform);
             cartao.anchorMin = cartao.anchorMax = cartao.pivot = new Vector2(1f, 0f);
-            float alt = Video + 24 + 70;
-            cartao.sizeDelta = new Vector2(Largura, alt);
+            cartao.sizeDelta = new Vector2(Largura, Altura);
             cartao.anchoredPosition = new Vector2(-16, 16);
             var fundo = UIKit.Imagem(cartao, "Fundo", Formas.Arredondado, new Color(0.16f, 0.12f, 0.24f, 0.9f), true);
             fundo.preserveAspect = false;
@@ -267,21 +268,21 @@ namespace JogoDasSilabas
             legenda.rectTransform.anchorMin = new Vector2(0f, 0f);
             legenda.rectTransform.anchorMax = new Vector2(1f, 0f);
             legenda.rectTransform.pivot = new Vector2(0.5f, 0f);
-            legenda.rectTransform.sizeDelta = new Vector2(-20, 70);
+            legenda.rectTransform.sizeDelta = new Vector2(-20, Legenda);
             legenda.rectTransform.anchoredPosition = new Vector2(0, 6);
             legenda.enableAutoSizing = true;
-            legenda.fontSizeMin = 16;
+            legenda.fontSizeMin = 18;
             legenda.fontSizeMax = 30;
             legenda.raycastTarget = false;
 
             // fileira de botões em cima do cartão
-            float y = alt + 8 + 31;
+            const float y = 8 + 31;
             var rep = UIKit.Botao(cartao, "Repetir", new Vector2(62, 62), Cores.Azul, Repetir, null, Pele.IcPlay, Formas.Circulo);
-            ((RectTransform)rep.transform).Posicionar(new Vector2(1f, 0f), new Vector2(62, 62), new Vector2(-Largura + 31, y));
+            ((RectTransform)rep.transform).Posicionar(new Vector2(1f, 1f), new Vector2(62, 62), new Vector2(-Largura + 31, y));
             botaoLento = UIKit.Botao(cartao, "Lento", new Vector2(104, 62), Cores.Verde, AlternarLento, "Devagar");
-            ((RectTransform)botaoLento.transform).Posicionar(new Vector2(1f, 0f), new Vector2(104, 62), new Vector2(-Largura + 62 + 8 + 52, y));
+            ((RectTransform)botaoLento.transform).Posicionar(new Vector2(1f, 1f), new Vector2(104, 62), new Vector2(-Largura + 62 + 8 + 52, y));
             var min = UIKit.Botao(cartao, "Esconder", new Vector2(62, 62), Cores.Cinza, () => Minimizar(true), "–", null, Formas.Circulo);
-            ((RectTransform)min.transform).Posicionar(new Vector2(1f, 0f), new Vector2(62, 62), new Vector2(-31, y));
+            ((RectTransform)min.transform).Posicionar(new Vector2(1f, 1f), new Vector2(62, 62), new Vector2(-31, y));
             PintarLento();
 
             var b = UIKit.Botao(transform, "Abrir", new Vector2(116, 116), Cores.Roxo, () => Minimizar(false), null, Pele.IcMao, Formas.Circulo);
@@ -383,7 +384,30 @@ namespace JogoDasSilabas
             if (sinal != null) sinal.Parar();
             ultimoTexto = null;
             ultimoId = null;
-            if (legenda != null) legenda.text = "";
+            if (legenda == null) return;
+            legenda.text = "";
+            AjustarAltura("");
+        }
+
+        /// <summary>Frase comprida: o cartão cresce para cima, senão a legenda sairia por baixo e cobriria o vídeo.</summary>
+        void AjustarAltura(string t)
+        {
+            float extra = 0f;
+            legenda.enableAutoSizing = true;
+            if (t.Length > 50)
+            {
+                const float menor = 18f;
+                legenda.enableAutoSizing = false;
+                legenda.fontSize = menor;
+                extra = Mathf.Ceil(legenda.GetPreferredValues(t, Largura - 20f, 0f).y - Legenda);
+                if (extra <= 0f)
+                {
+                    extra = 0f;
+                    legenda.enableAutoSizing = true; // cabe: usa a maior letra possível
+                }
+            }
+            cartao.sizeDelta = new Vector2(Largura, Altura + extra);
+            legenda.rectTransform.sizeDelta = new Vector2(-20, Legenda + extra);
         }
 
         void PintarLegenda()
@@ -394,6 +418,7 @@ namespace JogoDasSilabas
             if (k < 0 || !ultimoSoletrado)
             {
                 legenda.text = t;
+                AjustarAltura(t);
                 return;
             }
             // destaca a letra que a mão está mostrando
@@ -407,6 +432,7 @@ namespace JogoDasSilabas
                 if (letra) idx++;
             }
             legenda.text = sb.ToString();
+            AjustarAltura(t);
         }
     }
 }

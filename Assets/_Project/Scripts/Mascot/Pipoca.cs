@@ -112,10 +112,10 @@ namespace JogoDasSilabas
             Pose(Acenando);
         }
 
-        /// <summary>Lado do balão: true = à direita da Pipoca, false = à esquerda.</summary>
-        public void BalaoDireita(bool direita)
+        /// <summary>Lado do balão: true = à direita da Pipoca, false = à esquerda. Altura: 0 = nos pés, 0,85 = na cabeça.</summary>
+        public void BalaoDireita(bool direita, float altura = 0.85f)
         {
-            balao.anchorMin = balao.anchorMax = new Vector2(direita ? 1f : 0f, 0.85f);
+            balao.anchorMin = balao.anchorMax = new Vector2(direita ? 1f : 0f, altura);
             balao.pivot = new Vector2(direita ? 0f : 1f, 0.5f);
             balao.anchoredPosition = new Vector2(direita ? -30 : 30, 0);
             // a pontinha do balão aponta sempre para a Pipoca

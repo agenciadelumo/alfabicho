@@ -646,6 +646,7 @@ namespace JogoDasSilabas
             TrocarTela(tela =>
             {
                 PosicionarPipoca(new Vector2(0.06f, 0.01f), 0.62f);
+                Pipoca.BalaoDireita(true, 0.3f); // embaixo da faixa das letras, sem cobrir nenhuma
                 Pipoca.Pose(Pipoca.Apontando);
                 Topo(tela, MostrarPerfis);
 
@@ -964,8 +965,8 @@ namespace JogoDasSilabas
                     rt.Posicionar(new Vector2(0.5f, 0.5f), tamBotao, pos);
                     Anim.Pop(rt, 0.3f, 0.2f + i * 0.04f);
                     if (agora) StartCoroutine(PulsarDepois(rt, 1f));
-                    // com Libras há mais passos e o botão fica estreito: nome de mais de uma palavra vai em duas linhas
-                    bool duasLinhas = Libras.Ativo && rotulo.Contains(' ');
+                    // com Libras há mais passos e o botão fica estreito: nome comprido vai em duas linhas
+                    bool duasLinhas = Libras.Ativo && (rotulo.Contains(' ') || rotulo.Length > 10);
                     if (figura != null)
                     {
                         var ic = UIKit.Imagem(b.Conteudo, "Figura", figura);
@@ -986,6 +987,7 @@ namespace JogoDasSilabas
                     var n = UIKit.Texto(b.Conteudo, rotulo, 24, Color.white, TextAlignmentOptions.Center, 0.2f);
                     n.rectTransform.Posicionar(new Vector2(0.5f, 0.19f), new Vector2(tamBotao.x - 30f, duasLinhas ? 56 : 44), new Vector2(0, duasLinhas ? 5 : 0));
                     n.textWrappingMode = duasLinhas ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
+                    if (duasLinhas) n.lineSpacing = -30f; // linhas juntas, para a letra poder ser maior
                     n.enableAutoSizing = true;
                     n.fontSizeMin = 14;
                     n.fontSizeMax = 26;
