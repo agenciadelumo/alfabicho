@@ -75,7 +75,7 @@ namespace JogoDasSilabas
             var icone = UIKit.Imagem(seguro, "Flor", Pele.Icone("calmo", Formas.Circulo));
             icone.rectTransform.Posicionar(new Vector2(0.5f, 1f), new Vector2(96, 96), new Vector2(-330, -80));
             icone.raycastTarget = false;
-            var titulo = UIKit.Texto(seguro, "Cantinho da Calma", 64, Color.white, TextAlignmentOptions.Center, 0.2f);
+            var titulo = UIKit.Texto(seguro, "Cantinho da Calma", 64, Cores.Contorno);
             titulo.rectTransform.Posicionar(new Vector2(0.5f, 1f), new Vector2(620, 100), new Vector2(40, -80));
 
             // a Pipoca fica quietinha no canto, fazendo companhia
