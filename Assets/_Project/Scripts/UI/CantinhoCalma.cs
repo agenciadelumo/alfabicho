@@ -47,7 +47,8 @@ namespace JogoDasSilabas
             if (aberto != null || Jogo.I == null) return;
             Som.I.Calar();
             Jogo.I.Pipoca.Calar();
-            var raiz = UIKit.Novo("CantinhoCalma", Jogo.I.CamadaEfeitos).Esticar();
+            var raiz = UIKit.Novo("CantinhoCalma", Jogo.I.Raiz).Esticar(); // cobre até o intérprete: o "Pronto!" fica no lugar dele
+            raiz.SetAsLastSibling();
             aberto = raiz.gameObject.AddComponent<CantinhoCalma>();
             aberto.aoFechar = aoFechar;
             aberto.Montar(raiz);

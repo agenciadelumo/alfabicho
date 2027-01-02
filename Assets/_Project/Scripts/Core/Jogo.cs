@@ -133,8 +133,11 @@ namespace JogoDasSilabas
 
             camadaTelas = UIKit.Novo("Telas", seguro).Esticar();
             camadaPipoca = UIKit.Novo("CamadaPipoca", seguro).Esticar();
-            camadaInterprete = UIKit.Novo("CamadaInterprete", seguro).Esticar();
             camadaEfeitos = UIKit.Novo("Efeitos", Raiz).Esticar();
+            // por cima dos efeitos: o véu das comemorações escurecia o intérprete justo quando ele sinalizava o prêmio
+            var seguroInterprete = UIKit.Novo("AreaSeguraInterprete", Raiz).Esticar();
+            seguroInterprete.gameObject.AddComponent<AreaSegura>();
+            camadaInterprete = UIKit.Novo("CamadaInterprete", seguroInterprete).Esticar();
 
             Pipoca = Pipoca.Criar(camadaPipoca);
             Interprete.Criar(camadaInterprete); // avatar de Libras no canto inferior direito (versões em Libras)

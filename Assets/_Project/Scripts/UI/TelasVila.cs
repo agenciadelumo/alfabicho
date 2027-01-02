@@ -331,7 +331,8 @@ namespace JogoDasSilabas
             bicho.rectTransform.Posicionar(new Vector2(0.5f, 0.56f), new Vector2(190, 190));
             bicho.raycastTarget = false;
             var nome = UIKit.Texto(conteudo, c.apelido, 46, Cores.Contorno);
-            nome.rectTransform.Posicionar(new Vector2(0.5f, 0.17f), new Vector2(260, 70));
+            nome.rectTransform.Posicionar(new Vector2(0.5f, 0.17f), new Vector2(226, 70)); // não encosta na costura do cartão
+            nome.textWrappingMode = TextWrappingModes.NoWrap;
             nome.enableAutoSizing = true;
             nome.fontSizeMin = 24;
             nome.fontSizeMax = 46;
