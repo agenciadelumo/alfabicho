@@ -900,12 +900,18 @@ namespace JogoDasSilabas
                 var vivo = AtividadeBase.Bicho(tela, l, new Vector2(0.2f, 0.52f), 460);
                 Anim.Pop(vivo.transform, 0.45f);
                 vivo.aoTocar = () => Anim.Rodar(vivo, "falar", Falar(vivo, l.audioApresentacao, l.apresentacao));
-                var nome = UIKit.Texto(tela, l.NomeCompleto, 50, Color.white, TextAlignmentOptions.Center, 0.22f);
-                nome.rectTransform.Posicionar(new Vector2(0.2f, 0.2f), new Vector2(Libras.Ativo ? 390 : 560, 80));
+                // o nome numa plaquinha creme: branco direto sobre a areia da praia ou o chão de pedras some
+                var placaNome = UIKit.Imagem(tela, "NomeDoBicho", Formas.Arredondado, Cores.Creme, true);
+                placaNome.raycastTarget = false;
+                var nome = UIKit.Texto(placaNome.rectTransform, l.NomeCompleto, 46, Cores.Contorno);
                 nome.textWrappingMode = TextWrappingModes.NoWrap;
-                nome.enableAutoSizing = true;
-                nome.fontSizeMin = 28;
-                nome.fontSizeMax = 50;
+                float cabe = Libras.Ativo ? 390f : 560f, larguraNome = nome.GetPreferredValues(l.NomeCompleto).x;
+                if (larguraNome > cabe - 44f)
+                {
+                    nome.fontSize = 46f * (cabe - 44f) / larguraNome;
+                    larguraNome = cabe - 44f;
+                }
+                placaNome.rectTransform.Posicionar(new Vector2(0.2f, 0.2f), new Vector2(larguraNome + 44f, 68));
                 var tile = AtividadeBase.Tile(tela, l.letra + " " + l.minuscula, l.ordem, 130);
                 tile.Posicionar(new Vector2(0.2f, 0.09f), tile.sizeDelta);
                 tile.gameObject.AddComponent<Toque>().acao = () =>
