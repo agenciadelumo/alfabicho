@@ -113,7 +113,11 @@ namespace JogoDasSilabas
             var rt = UIKit.Novo("Balao_" + txt, area);
             rt.anchorMin = rt.anchorMax = new Vector2(0f, 0f);
             rt.sizeDelta = new Vector2(180, 230);
-            rt.anchoredPosition = new Vector2(UnityEngine.Random.Range(140f, w - 140f), -160f);
+            // calmo (menos movimento): sobem bem devagar, 50-70 px/s
+            float velocidade = global::JogoDasSilabas.Calmo.MenosMovimento ? UnityEngine.Random.Range(50f, 70f)
+                : Calmo(1f) > 1f ? UnityEngine.Random.Range(80f, 115f) : UnityEngine.Random.Range(120f, 175f);
+            float altura = area.rect.height > 300 ? area.rect.height : 900f;
+            rt.anchoredPosition = new Vector2(LugarLivre(w, velocidade, altura), -160f);
 
             var cor = Cores.DaSilaba(UnityEngine.Random.Range(0, 5));
             var fio = UIKit.Imagem(rt, "Fio", Formas.Arredondado, new Color(0.35f, 0.25f, 0.2f, 0.7f), true);
@@ -129,10 +133,8 @@ namespace JogoDasSilabas
 
             var b = rt.gameObject.AddComponent<BalaoLetra>();
             b.daLetra = l == daRodada;
-            // calmo (menos movimento): sobem bem devagar, 50-70 px/s
-            if (global::JogoDasSilabas.Calmo.MenosMovimento) b.velocidade = UnityEngine.Random.Range(50f, 70f);
-            else b.velocidade = Calmo(1f) > 1f ? UnityEngine.Random.Range(80f, 115f) : UnityEngine.Random.Range(120f, 175f);
-            b.altura = area.rect.height > 300 ? area.rect.height : 900f;
+            b.velocidade = velocidade;
+            b.altura = altura;
             b.aoTocar = balao =>
             {
                 // só o primeiro toque da rodada conta no motor (o Responder cuida disso); os outros errados só viram troca
@@ -149,6 +151,29 @@ namespace JogoDasSilabas
                 else ErrouRapido(balao.Rt);
             };
             baloes.Add(b);
+        }
+
+        /// <summary>
+        /// Um balão nunca tapa a letra do outro: sorteia alguns lugares e fica com o mais longe dos balões que o novo
+        /// vai encontrar na subida (o que está logo acima ou o mais lento, que ele alcança antes de sair da tela).
+        /// </summary>
+        float LugarLivre(float largura, float velocidade, float altura)
+        {
+            float melhor = largura / 2f, folga = -1f;
+            for (int i = 0; i < 16 && folga < 235f; i++)
+            {
+                float x = UnityEngine.Random.Range(140f, largura - 140f), menor = float.MaxValue;
+                foreach (var b in baloes)
+                {
+                    if (b == null || b.Estourado) continue;
+                    var p = b.Rt.anchoredPosition;
+                    float distancia = p.y + 160f;
+                    if (velocidade > b.velocidade) distancia -= (velocidade - b.velocidade) * (altura + 260f - p.y) / b.velocidade;
+                    if (distancia < 260f) menor = Mathf.Min(menor, Mathf.Abs(p.x - x));
+                }
+                if (menor > folga) { folga = menor; melhor = x; }
+            }
+            return melhor;
         }
 
         public override void RepetirAudio() => StartCoroutine(Som.I.FalarSomDaLetraEEsperar(daRodada ?? letra));
