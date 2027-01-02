@@ -172,6 +172,23 @@ namespace JogoDasSilabas
             yield return new WaitForSecondsRealtime(d + folga);
         }
 
+        /// <summary>
+        /// Fala que é a própria pergunta (a palavra a completar, a sílaba a formar). A criança surda recebe a pergunta pelo
+        /// sinal. A ouvinte que aprende Libras só ouve: a legenda do intérprete escreveria a resposta. O sinal dela vem
+        /// depois do acerto, com <see cref="Falar"/>.
+        /// </summary>
+        public float Perguntar(string caminho, string textoReserva = null)
+        {
+            if (!Libras.Surdo) Interprete.I?.Parar(); // tira do canto a palavra da rodada anterior
+            return Falar(caminho, textoReserva, Libras.Surdo);
+        }
+
+        /// <summary>Corrotina que pergunta e espera terminar.</summary>
+        public IEnumerator PerguntarEEsperar(string caminho, string textoReserva = null, float folga = 0.15f)
+        {
+            yield return new WaitForSecondsRealtime(Perguntar(caminho, textoReserva) + folga);
+        }
+
         void PararFila()
         {
             if (fila != null) StopCoroutine(fila);

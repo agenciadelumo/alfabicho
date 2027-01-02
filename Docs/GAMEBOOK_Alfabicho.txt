@@ -59,7 +59,7 @@ CAPÍTULO 1 - FICHA TÉCNICA
   Voz             ElevenLabs Eleven v4, voz Nandinha (981 áudios)
   Arte            3D de pelúcia, Nano Banana 3 no ElevenLabs; 104 figuras de palavras, 8 cenários
   Libras          VLibras (avatar Guga), 231 vídeos de sinais
-  Código          14012 linhas de C#
+  Código          14046 linhas de C#
   Site            alfabicho.com.br (Vercel); jogo em alfabicho.com.br/jogar
   Repositório     github.com/agenciadelumo/alfabicho (branch main)
   Privacidade     Sem conta, sem anúncios, sem compras; dados só no aparelho (LGPD)
@@ -559,6 +559,9 @@ O intérprete (canto inferior direito)
   - Legenda em português escrito embaixo: a ponte da Libras para o português.
   - Botões: repetir, devagar (0,6x) e esconder (vira uma bolinha com a mão).
     Tocar no avatar também repete.
+  - O intérprete não entrega a resposta: na versão Aprender Libras, a pergunta
+    vem só pela voz, e o sinal com a legenda vem depois do acerto. Na versão
+    Libras, a criança surda recebe a pergunta pelo sinal.
   - Na versão Libras, quem espera a fala espera também o sinal terminar.
     Quando a tela já mostra um sinal grande, o canto não repete (nunca dois
     avatares ao mesmo tempo).
@@ -886,7 +889,8 @@ CAPÍTULO 19 - PUBLICAÇÃO NA INTERNET
   Jogo no navegador    alfabicho.com.br/jogar (página "em breve" até a 1ª compilação)
   Compilação           GitHub Actions (GameCI) compila o WebGL a cada push
   Publicação           o Actions publica site + jogo em produção na Vercel
-  Endereço de teste    projeto "alfabicho-teste" na Vercel, só para o ramo teste
+  Endereço de teste    projeto "alfabicho-teste" na Vercel; publica o ramo
+                       site-de-teste, que o Actions grava a partir do ramo teste
   Domínios             alfabicho.com.br (principal) e www (redireciona)
   Banco de dados       Neon: adiado (não usado nesta fase)
   Contador de visitas  site/api/visita.js com Upstash Redis (plano grátis); total no rodapé e detalhes em /visitas/

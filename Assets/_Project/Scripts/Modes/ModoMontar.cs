@@ -39,7 +39,7 @@ namespace JogoDasSilabas
             var fig = Figura(atual, area, new Vector2(0.5f, 0.75f), 340);
             var bFig = fig.gameObject.AddComponent<Botao>();
             bFig.somAoTocar = false;
-            bFig.aoTocar = () => StartCoroutine(DizerPalavra(atual));
+            bFig.aoTocar = () => StartCoroutine(DizerPalavra(atual, !ocupado));
             Anim.Pop(fig.transform, 0.4f);
 
             var linha = UIKit.Novo("Vagas", area);
@@ -97,7 +97,7 @@ namespace JogoDasSilabas
             // a largura da linha de vagas precisa existir para o "Perto"
             linha.sizeDelta = new Vector2(xs.Count > 0 ? (xs[xs.Count - 1] - xs[0]) + larg[0] / 2 + larg[larg.Count - 1] / 2 : Tam, Tam);
 
-            yield return Soletrar(atual);
+            yield return Soletrar(atual, true);
             yield return new WaitUntil(() => resolvido);
         }
 
@@ -203,7 +203,7 @@ namespace JogoDasSilabas
 
         public override void RepetirAudio()
         {
-            if (atual != null && !ocupado) StartCoroutine(Soletrar(atual));
+            if (atual != null && !ocupado) StartCoroutine(Soletrar(atual, true));
         }
     }
 }

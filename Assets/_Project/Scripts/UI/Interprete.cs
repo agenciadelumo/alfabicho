@@ -296,6 +296,12 @@ namespace JogoDasSilabas
             bolinha.gameObject.SetActive(min);
         }
 
+        /// <summary>Volta a aparecer se estava escondido (brincadeira em que a pergunta só existe no sinal).</summary>
+        public void Mostrar()
+        {
+            if (Libras.Ativo && Minimizado) Minimizar(false);
+        }
+
         void Minimizar(bool sim)
         {
             Minimizado = sim;
@@ -340,12 +346,12 @@ namespace JogoDasSilabas
             ultimoTexto = texto;
             ultimoSoletrado = false;
             PintarLegenda();
+            bool gravado = Libras.Tem(id);
+            int n = gravado || !soletrarSeFaltar || string.IsNullOrEmpty(texto) ? 0 : Libras.Letras(texto).Count;
+            ultimoSoletrado = n > 0 && n <= 10; // mesmo escondido: ao abrir a bolinha, as mãos repetem
             if (!Visivel) return 0f;
-            if (Libras.Tem(id)) return sinal.Tocar(id);
-            if (!soletrarSeFaltar || string.IsNullOrEmpty(texto)) return 0f;
-            int n = Libras.Letras(texto).Count;
-            if (n == 0 || n > 10) return 0f;
-            ultimoSoletrado = true;
+            if (gravado) return sinal.Tocar(id);
+            if (!ultimoSoletrado) return 0f;
             float d = sinal.Soletrar(texto);
             // criança ouvinte: a voz não precisa esperar a datilologia de cada sílaba
             return Libras.Surdo ? d : 0f;

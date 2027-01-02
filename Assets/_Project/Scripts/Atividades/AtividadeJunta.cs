@@ -31,7 +31,11 @@ namespace JogoDasSilabas
             yield return Pipoca.Dizer(FalaInstrucao, Pipoca.Apontando);
         }
 
-        protected override void Preparar() => rodadas = Plano.Junta();
+        protected override void Preparar()
+        {
+            rodadas = Plano.Junta();
+            if (Libras.Surdo) Interprete.I?.Mostrar(); // não há figura: a sílaba pedida só aparece no sinal
+        }
 
         string Silaba => daRodada.familia[atual.item];
         string Audio => daRodada.audioFamilia != null && atual.item < daRodada.audioFamilia.Length ? daRodada.audioFamilia[atual.item] : null;
@@ -87,7 +91,7 @@ namespace JogoDasSilabas
                 Anim.Pop(c, 0.35f, 0.2f + i * 0.08f);
             }
 
-            yield return Som.I.FalarEEsperar(Audio, Silaba);
+            yield return Som.I.PerguntarEEsperar(Audio, Silaba);
             while (!resolvido) yield return null;
         }
 
@@ -163,8 +167,9 @@ namespace JogoDasSilabas
 
         public override void RepetirAudio()
         {
-            if (atual != null) Som.I.Falar(Audio, Silaba);
-            else Pipoca.DizerSemEsperar(FalaInstrucao, Pipoca.Apontando); // ainda na instrução: não há sílaba da vez
+            if (atual == null) Pipoca.DizerSemEsperar(FalaInstrucao, Pipoca.Apontando); // ainda na instrução: não há sílaba da vez
+            else if (resolvido || ocupado) Som.I.Falar(Audio, Silaba);
+            else Som.I.Perguntar(Audio, Silaba);
         }
     }
 }

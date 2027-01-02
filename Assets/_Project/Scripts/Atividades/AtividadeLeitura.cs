@@ -163,7 +163,11 @@ namespace JogoDasSilabas
         float Ouvir()
         {
             // antes de responder, só a voz: a legenda do intérprete escreveria a palavra que ela tem de achar
-            if (sinal == null) return Som.I.Falar(atual.audio, atual.texto, resolvido);
+            if (sinal == null)
+            {
+                if (!resolvido) Interprete.I?.Parar(); // nem a palavra da rodada anterior, que pode ser uma das erradas de agora
+                return Som.I.Falar(atual.audio, atual.texto, resolvido);
+            }
             float d = sinal.Tocar(Libras.IdPalavra(atual));
             return d > 0f ? d : sinal.Soletrar(atual.texto);
         }

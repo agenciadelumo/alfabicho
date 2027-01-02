@@ -72,7 +72,12 @@ Os perfis prontos ficam na Área do professor: "Teste: criar perfis de exemplo".
 - [ ] Nada pulsa sem parar, não cai confete, e a dica é parada ou pulsa no máximo duas vezes.
 - [ ] Os balões sobem devagar, com no máximo 3 na tela.
 
+### Ouvinte que aprende Libras
+- [ ] Ditado, Junta-junta, Complete, Monte e Pega-sílaba: antes da resposta só a voz, sem palavra escrita no canto. Depois do acerto, o intérprete faz o sinal.
+
 ### Criança surda
+- [ ] Mãos que falam: o botão Ouvir repete a pergunta e não mostra a mão nem a letra certa.
+- [ ] Esconder o intérprete e abrir o Junta-junta: ele volta a aparecer sozinho.
 - [ ] Chave "Regra nova para criança surda" desligada: tudo como no jogo de hoje, sem a abertura das vogais.
 - [ ] Chave ligada, só para a pessoa surda fluente avaliar: nenhuma tela depende de ouvir, e o intérprete não mostra a resposta.
 

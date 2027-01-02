@@ -274,7 +274,7 @@ namespace JogoDasSilabas
         public override void RepetirAudio()
         {
             if (tela != null && atual != null) Soletrar();
-            else Interprete.I?.Soletrar(letra.letra);
+            else Pipoca.DizerSemEsperar(FalaInstrucao, Pipoca.Apontando); // a mão da letra no canto seria a resposta
         }
     }
 }

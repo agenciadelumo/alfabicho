@@ -50,7 +50,7 @@ namespace JogoDasSilabas
             Anim.Pop(fig.transform, 0.4f);
             var bFig = fig.gameObject.AddComponent<Botao>();
             bFig.somAoTocar = false;
-            bFig.aoTocar = () => StartCoroutine(Soletrar(atual));
+            bFig.aoTocar = () => StartCoroutine(Soletrar(atual, !resolvido));
 
             var linha = UIKit.Novo("Vagas", area);
             linha.Posicionar(new Vector2(0.6f, 0.8f), new Vector2(10, TamVaga));
@@ -80,7 +80,7 @@ namespace JogoDasSilabas
                 buracos.Add(CriarBuraco(new Vector2(x, y)));
             }
 
-            yield return Soletrar(atual);
+            yield return Soletrar(atual, true);
             var gerador = StartCoroutine(Gerar());
             yield return new WaitUntil(() => resolvido);
             StopCoroutine(gerador);
@@ -257,7 +257,7 @@ namespace JogoDasSilabas
 
         public override void RepetirAudio()
         {
-            if (atual != null) StartCoroutine(Soletrar(atual));
+            if (atual != null) StartCoroutine(Soletrar(atual, !resolvido));
         }
     }
 }

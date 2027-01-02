@@ -261,14 +261,16 @@ namespace JogoDasSilabas
             return cartao;
         }
 
-        protected IEnumerator Soletrar(Palavra p)
+        /// <summary>A palavra em pedacinhos. <paramref name="pergunta"/>: antes da resposta (ver <see cref="Som.Perguntar"/>).</summary>
+        protected IEnumerator Soletrar(Palavra p, bool pergunta = false)
         {
-            yield return Som.I.FalarEEsperar(p.audioSoletrar, string.Join(" ", p.silabas) + " " + p.texto);
+            string texto = string.Join(" ", p.silabas) + " " + p.texto;
+            yield return pergunta ? Som.I.PerguntarEEsperar(p.audioSoletrar, texto) : Som.I.FalarEEsperar(p.audioSoletrar, texto);
         }
 
-        protected IEnumerator DizerPalavra(Palavra p)
+        protected IEnumerator DizerPalavra(Palavra p, bool pergunta = false)
         {
-            yield return Som.I.FalarEEsperar(p.audio, p.texto);
+            yield return pergunta ? Som.I.PerguntarEEsperar(p.audio, p.texto) : Som.I.FalarEEsperar(p.audio, p.texto);
         }
 
         /// <summary>Tempo para agir: maior no Modo Calmo (2,5×) e na chave "sem pressa" (1,6×).</summary>

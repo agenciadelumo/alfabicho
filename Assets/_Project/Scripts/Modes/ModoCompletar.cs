@@ -37,7 +37,7 @@ namespace JogoDasSilabas
             var fig = Figura(atual, area, new Vector2(0.5f, 0.74f), 360);
             var bFig = fig.gameObject.AddComponent<Botao>();
             bFig.somAoTocar = false;
-            bFig.aoTocar = () => StartCoroutine(DizerPalavra(atual));
+            bFig.aoTocar = () => StartCoroutine(DizerPalavra(atual, !ocupado));
             Anim.Pop(fig.transform, 0.4f);
 
             // palavra com a lacuna
@@ -88,7 +88,7 @@ namespace JogoDasSilabas
                 Anim.Pop(c, 0.35f, 0.3f + 0.1f * i);
             }
 
-            yield return Soletrar(atual);
+            yield return Soletrar(atual, true);
             yield return new WaitUntil(() => resolvido);
         }
 
@@ -140,7 +140,7 @@ namespace JogoDasSilabas
 
         public override void RepetirAudio()
         {
-            if (atual != null && !ocupado) StartCoroutine(Soletrar(atual));
+            if (atual != null && !ocupado) StartCoroutine(Soletrar(atual, true));
         }
     }
 }

@@ -103,7 +103,7 @@ namespace JogoDasSilabas
                 Anim.Pop(c, 0.3f, 0.3f + i * 0.06f);
             }
 
-            yield return Som.I.FalarEEsperar(atual.audio, atual.texto);
+            yield return Som.I.PerguntarEEsperar(atual.audio, atual.texto);
             while (!resolvido && vagas.Count > 0) yield return null;
         }
 
@@ -255,7 +255,7 @@ namespace JogoDasSilabas
 
         public override void RepetirAudio()
         {
-            if (!resolvido && !ocupado) Som.I.Falar(atual.audio, atual.texto);
+            if (!resolvido && !ocupado) Som.I.Perguntar(atual.audio, atual.texto);
         }
     }
 }
