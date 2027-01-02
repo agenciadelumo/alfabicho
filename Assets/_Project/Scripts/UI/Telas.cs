@@ -357,7 +357,8 @@ namespace JogoDasSilabas
                     Pintar();
                     if (rotulo == "Voz") Pipoca.DizerSemEsperar("acerto_1");
                 }, i == 0 ? "0" : null);
-                ((RectTransform)b.transform).Posicionar(new Vector2(0.38f + i * 0.085f, y), new Vector2(90, 90 + i * 6));
+                // bolinhas que crescem um pouco com o volume, sem encostar na linha de cima nem na de baixo
+                ((RectTransform)b.transform).Posicionar(new Vector2(0.38f + i * 0.085f, y), Vector2.one * (78 + i * 3));
                 blocos[i] = b;
             }
             void Pintar()
