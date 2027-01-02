@@ -2,18 +2,19 @@
 # O jogo fica em /jogar/ e o site (pasta site/) na raiz.
 #
 # Dois endereços, em dois projetos da Vercel:
-#   ramo main            → projeto alfabicho       → alfabicho.com.br (o jogo de verdade)
-#   ramo teste e outros  → projeto alfabicho-teste → endereço de teste, com aviso no pé da página,
-#                          fora dos buscadores e sem contador de visitas
-# Só a main publica em alfabicho.com.br. O passo "Trava do endereço" para tudo se isso mudar.
+#   ramo main   → projeto alfabicho → alfabicho.com.br (o jogo de verdade), publicado aqui
+#   ramo teste  → o site pronto vai para o ramo site-de-teste, e o projeto alfabicho-teste publica esse ramo:
+#                 endereço de teste, com aviso no pé da página, fora dos buscadores e sem contador de visitas
+#   outro ramo  → só compila e guarda a compilação por 7 dias
+# Só a main usa a chave da Vercel, e só ela publica em alfabicho.com.br.
 #
 # Segredos necessários (GitHub → Settings → Secrets and variables → Actions):
 #   UNITY_LICENSE   conteúdo do arquivo C:\ProgramData\Unity\Unity_lic.ulf
 #   UNITY_EMAIL     e-mail da conta Unity
 #   UNITY_PASSWORD  senha da conta Unity
-#   VERCEL_TOKEN    token criado em vercel.com/account/tokens
-#                   Melhor ainda: uma chave por ambiente (Settings → Environments → producao e teste),
-#                   com o ambiente producao liberado só para a main. Passos em site/LEIA-ME.md.
+#   VERCEL_TOKEN    token criado em vercel.com/account/tokens (só a main usa)
+#                   Melhor ainda: guardar a chave no ambiente producao, liberado só para a main.
+#                   Passos em site/LEIA-ME.md.
 #
 # Para publicar de novo sem mudar nada: Actions → Publicar site e jogo → Run workflow.
 name: Publicar site e jogo
@@ -40,9 +41,7 @@ permissions:
 
 env:
   VERCEL_ORG_ID: team_9FEf1GozaXhm7cbtWYvtNzgP
-  PROJETO_PRODUCAO: prj_HTuRoBHcpUa41caqwde8ZiSQXrti
-  PROJETO_TESTE: prj_9swlaB1Ey5zYV3WgcmnrA3X2uvKs
-  VERCEL_PROJECT_ID: ${{ github.ref == 'refs/heads/main' && 'prj_HTuRoBHcpUa41caqwde8ZiSQXrti' || 'prj_9swlaB1Ey5zYV3WgcmnrA3X2uvKs' }}
+  VERCEL_PROJECT_ID: prj_HTuRoBHcpUa41caqwde8ZiSQXrti
 
 jobs:
   web:
@@ -51,23 +50,12 @@ jobs:
     timeout-minutes: 150
     environment: ${{ github.ref == 'refs/heads/main' && 'producao' || 'teste' }}
     steps:
-      - name: Trava do endereço
-        run: |
-          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
-            [ "$VERCEL_PROJECT_ID" = "$PROJETO_PRODUCAO" ] && { echo "Ramo main: publica em alfabicho.com.br"; exit 0; }
-            echo "::error::A main só publica no projeto do jogo de verdade"; exit 1
-          fi
-          if [ -z "$VERCEL_PROJECT_ID" ] || [ "$VERCEL_PROJECT_ID" = "$PROJETO_PRODUCAO" ] || [ "$VERCEL_PROJECT_ID" != "$PROJETO_TESTE" ]; then
-            echo "::error::O ramo $GITHUB_REF_NAME não pode publicar em alfabicho.com.br"; exit 1
-          fi
-          echo "Ramo $GITHUB_REF_NAME: publica no endereço de teste"
-
       - name: Conferir segredos
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ github.ref != 'refs/heads/main' && 'nao-usa' || secrets.VERCEL_TOKEN }}
         run: |
           falta=0
           for s in UNITY_LICENSE UNITY_EMAIL UNITY_PASSWORD VERCEL_TOKEN; do
@@ -124,7 +112,8 @@ jobs:
         if: github.ref != 'refs/heads/main'
         run: python3 Tools/marcar_teste.py site "${GITHUB_SHA::7}"
 
-      - name: Publicar na Vercel
+      - name: Publicar em alfabicho.com.br
+        if: github.ref == 'refs/heads/main'
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
@@ -134,11 +123,7 @@ jobs:
           vercel build --prod --token="$VERCEL_TOKEN"
           url=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN")
           echo "Publicado: $url"
-          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
-            echo "### Publicado em produção: https://alfabicho.com.br" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "### Publicado no endereço de teste (alfabicho.com.br não mudou)" >> "$GITHUB_STEP_SUMMARY"
-          fi
+          echo "### Publicado em produção: https://alfabicho.com.br" >> "$GITHUB_STEP_SUMMARY"
           echo "Versão: $url" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Guardar a compilação
@@ -146,6 +131,47 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Alfabicho-WebGL-${{ github.ref == 'refs/heads/main' && 'producao' || 'teste' }}
-          path: site/jogar
+          path: ${{ github.ref == 'refs/heads/main' && 'site/jogar' || 'site' }}
           retention-days: 7
           if-no-files-found: ignore
+
+  # o site de teste pronto fica num ramo só dele, um commit por versão: dá para voltar a qualquer uma
+  guardar:
+    name: Guardar no ramo site-de-teste
+    needs: web
+    if: github.ref == 'refs/heads/teste'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Alfabicho-WebGL-teste
+          path: novo
+      - name: Gravar a versão
+        env:
+          REPO: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          for f in index.html vercel.json jogar/index.html; do
+            [ -f "novo/$f" ] || { echo "::error::Falta $f na compilação"; exit 1; }
+          done
+          grep -q 'id="versao-teste"' novo/jogar/index.html || { echo "::error::Sem a marca de versão de teste"; exit 1; }
+          git init -q pronto
+          cd pronto
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "$REPO"
+          if git ls-remote --exit-code --heads origin site-de-teste > /dev/null; then
+            git fetch -q --depth 1 origin site-de-teste
+            git checkout -q -b site-de-teste FETCH_HEAD
+          else
+            git checkout -q --orphan site-de-teste
+          fi
+          rm -rf site
+          mv ../novo site
+          echo "Site de teste pronto, feito pelo GitHub Actions a partir do ramo teste. Não editar à mão." > LEIA-ME.md
+          git add -A
+          git commit -q --allow-empty -m "Site de teste: compilação ${GITHUB_SHA::7}"
+          git push -q origin site-de-teste
+          echo "### Site de teste guardado: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
