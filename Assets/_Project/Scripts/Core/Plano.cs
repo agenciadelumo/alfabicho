@@ -706,7 +706,9 @@ namespace JogoDasSilabas
         public List<Palavra> Memoria(int pares)
         {
             var res = new List<Palavra>();
-            var com = PorPreferencia(dados.Palavras.Where(p => p.Tem(dia))).OrderBy(p => TemNoSomComum(p, dia) ? 0 : 1).ToList();
+            // no fim da trilha as palavras ainda não usadas são as difíceis (UMBIGO, XAMPU): aqui vale repetir as que ela já lê
+            var com = PorPreferencia(dados.Palavras.Where(p => p.Tem(dia))).OrderBy(p => TemNoSomComum(p, dia) ? 0 : 1)
+                .ThenBy(p => Regra.Pronta(p) ? 0 : 1).ThenBy(p => p.grupo <= 2 ? 0 : 1).ToList();
             Juntar(res, com, pares, p => p.imagem);
             Juntar(res, PorPreferencia(dados.Palavras.Where(p => e.Vista(p.Inicial))), pares, p => p.imagem);
             Juntar(res, PorPreferencia(dados.Palavras), pares, p => p.imagem);
