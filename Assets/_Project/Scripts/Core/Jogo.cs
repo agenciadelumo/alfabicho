@@ -140,8 +140,8 @@ namespace JogoDasSilabas
             Interprete.Criar(camadaInterprete); // avatar de Libras no canto inferior direito (versões em Libras)
         }
 
-        /// <summary>Coloca a Pipoca num ponto da tela (âncora 0..1).</summary>
-        public void PosicionarPipoca(Vector2 ancora, float escala, bool balaoDireita = true, bool visivel = true)
+        /// <summary>Coloca a Pipoca num ponto da tela (âncora 0..1). balaoCima: o balão em cima da cabeça, não do lado.</summary>
+        public void PosicionarPipoca(Vector2 ancora, float escala, bool balaoDireita = true, bool visivel = true, bool balaoCima = false)
         {
             var rt = (RectTransform)Pipoca.transform;
             rt.gameObject.SetActive(visivel);
@@ -149,7 +149,8 @@ namespace JogoDasSilabas
             rt.pivot = new Vector2(0.5f, 0f);
             Anim.Mover(rt, Vector2.zero, 0.5f, Ease.OutBack);
             rt.localScale = Vector3.one * escala;
-            Pipoca.BalaoDireita(balaoDireita);
+            if (balaoCima) Pipoca.BalaoCima(ancora.x * camadaPipoca.rect.width, escala);
+            else Pipoca.BalaoDireita(balaoDireita);
         }
 
         public RectTransform CamadaEfeitos => camadaEfeitos;

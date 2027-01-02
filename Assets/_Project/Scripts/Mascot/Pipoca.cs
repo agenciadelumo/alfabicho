@@ -122,6 +122,20 @@ namespace JogoDasSilabas
             if (fundoBalao != null) fundoBalao.rectTransform.localScale = new Vector3(direita ? 1f : -1f, 1f, 1f);
         }
 
+        /// <summary>
+        /// Balão em cima da cabeça, para telas com um painel logo à direita dela.
+        /// <paramref name="centro"/> é a distância do meio da Pipoca até a beirada esquerda da tela: perto dela, o balão
+        /// chega para a direita para caber inteiro.
+        /// </summary>
+        public void BalaoCima(float centro, float escala)
+        {
+            BalaoDireita(true);
+            balao.anchorMin = balao.anchorMax = new Vector2(0.5f, 0f);
+            balao.pivot = new Vector2(0.5f, 0f);
+            float metade = balao.sizeDelta.x / 2f + 20f;
+            balao.anchoredPosition = new Vector2(Mathf.Max(0f, metade - centro / escala), 450f);
+        }
+
         public void Pose(string nome, bool definirBase = true)
         {
             if (definirBase) poseBase = nome;
@@ -193,11 +207,12 @@ namespace JogoDasSilabas
         // ---------- ações ----------
 
         /// <summary>Diz uma fala do banco (Voz/fala_id) e espera terminar.</summary>
-        public IEnumerator Dizer(string falaId, string pose = FalandoPose)
+        /// <param name="balao">false quando a própria tela já mostra o texto</param>
+        public IEnumerator Dizer(string falaId, string pose = FalandoPose, bool balao = true)
         {
             var f = Banco.Fala(falaId);
             if (f == null) yield break;
-            yield return DizerAudio(f.audio, f.texto, pose);
+            yield return DizerAudio(f.audio, f.texto, pose, balao);
         }
 
         /// <param name="balao">false quando a própria tela já mostra o texto (ex.: apresentação do bichinho)</param>

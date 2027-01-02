@@ -226,7 +226,7 @@ namespace JogoDasSilabas
             TrocarTela(tela =>
             {
                 Som.I.PararMusica();
-                PosicionarPipoca(new Vector2(0.2f, 0.06f), 1.05f);
+                PosicionarPipoca(new Vector2(0.17f, 0.06f), 1f, balaoCima: true);
                 Pipoca.Pose(Pipoca.Comemorando);
 
                 var painel = Pele.Painel(tela, "Painel", new Vector2(960, 720)).rectTransform;
@@ -306,7 +306,7 @@ namespace JogoDasSilabas
                 var nome = Perfis.AtualSeHouver?.apelido;
                 var rotLingua = UIKit.Texto(painel, nome != null ? $"Língua de {nome}:" : "Língua:", 40, Cores.Contorno);
                 rotLingua.rectTransform.Posicionar(new Vector2(0.5f, 0.375f), new Vector2(1000, 56));
-                EscolhaLingua(painel, new Vector2(0, -178), false, 360f, false);
+                EscolhaLingua(painel, new Vector2(0, -178), false, 335f, false); // mais largo entraria embaixo do intérprete
 
                 var creditos = UIKit.Botao(painel, "Creditos", new Vector2(300, 100), Cores.Azul, () => MostrarCreditos(), "Créditos");
                 ((RectTransform)creditos.transform).Posicionar(new Vector2(0.8f, 0.12f), new Vector2(300, 100));
@@ -373,7 +373,7 @@ namespace JogoDasSilabas
         void ChaveMeia(RectTransform pai, string rotulo, float x, float y, Func<bool> ler, Action<bool> gravar)
         {
             var t = UIKit.Texto(pai, rotulo, 44, Cores.Contorno, TextAlignmentOptions.Right);
-            t.rectTransform.Posicionar(new Vector2(x - 0.07f, y), new Vector2(380, 80));
+            t.rectTransform.Posicionar(new Vector2(x - 0.085f, y), new Vector2(360, 80));
             t.enableAutoSizing = true;
             t.fontSizeMin = 26;
             t.fontSizeMax = 44;

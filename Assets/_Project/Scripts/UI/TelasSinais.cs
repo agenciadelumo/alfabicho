@@ -33,7 +33,7 @@ namespace JogoDasSilabas
             var sinal = PainelSinal.Criar(detalhe, "Sinal", 400);
             ((RectTransform)sinal.transform).Posicionar(new Vector2(0.5f, 1f), new Vector2(400, 400), new Vector2(0, -230));
             var palavra = UIKit.Texto(detalhe, "Toque numa figura!", 64, Cores.Contorno);
-            palavra.rectTransform.Posicionar(new Vector2(0.5f, 1f), new Vector2(520, 100), new Vector2(0, -490));
+            palavra.rectTransform.Posicionar(new Vector2(0.5f, 1f), new Vector2(470, 100), new Vector2(0, -490));
             palavra.enableAutoSizing = true;
             palavra.fontSizeMin = 30;
             palavra.fontSizeMax = 72;

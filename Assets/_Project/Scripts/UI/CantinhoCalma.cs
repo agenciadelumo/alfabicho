@@ -154,6 +154,7 @@ namespace JogoDasSilabas
             const float menor = 220f, maior = 460f;
             var balao = UIKit.Imagem(palco, "Balao", Formas.Circulo, Balao);
             balao.rectTransform.Posicionar(new Vector2(0.5f, 0.56f), new Vector2(menor, menor * 1.1f));
+            balao.preserveAspect = false; // oval, como a conta do fio espera (senão o fio fica solto)
             balao.raycastTarget = false;
             var brilho = UIKit.Imagem(balao.transform, "Brilho", Formas.Circulo, new Color(1f, 1f, 1f, 0.45f));
             brilho.rectTransform.anchorMin = new Vector2(0.22f, 0.6f);
