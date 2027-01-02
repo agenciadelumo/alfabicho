@@ -59,7 +59,7 @@ CAPÍTULO 1 - FICHA TÉCNICA
   Voz             ElevenLabs Eleven v4, voz Nandinha (981 áudios)
   Arte            3D de pelúcia, Nano Banana 3 no ElevenLabs; 104 figuras de palavras, 8 cenários
   Libras          VLibras (avatar Guga), 231 vídeos de sinais
-  Código          14061 linhas de C#
+  Código          14132 linhas de C#
   Site            alfabicho.com.br (Vercel); jogo em alfabicho.com.br/jogar
   Repositório     github.com/agenciadelumo/alfabicho (branch main)
   Privacidade     Sem conta, sem anúncios, sem compras; dados só no aparelho (LGPD)
@@ -683,6 +683,17 @@ Kit de interface (9-slice)
     com moldura, painel simples, balão de fala, contador e faixa de título.
   - Ícones em traço marrom: estrela, semente, cadeado, casa, coração, álbum,
     troféu, medalha, mapa, mão, play, certo, som, engrenagem e voltar.
+
+Montagem das telas
+------------------
+  - O tamanho pedido para um painel é a área de papel, livre para títulos e
+    botões. A moldura de madeira fica em volta e ocupa até 62 px a mais.
+  - O texto do botão para antes da costura da borda. Ícone e texto ficam lado
+    a lado no botão comprido e um em cima do outro no quadrado.
+  - Com Libras, nada que se toca ou se lê fica no canto de baixo à direita:
+    são 310 px de largura e uns 430 px de altura do intérprete e seus botões.
+  - Nas telas de resultado, o balão da Pipoca fica em cima da cabeça dela.
+    Quando o título já diz a frase, ela fala sem balão.
 
 Inventário de arte
 ------------------
