@@ -145,7 +145,7 @@ namespace JogoDasSilabas
             var placa = Pele.Painel(area, "Palavra_" + p.id, new Vector2(largura, 150), false);
             var rt = placa.rectTransform;
             rt.Posicionar(new Vector2(0.5f, 0.5f), rt.sizeDelta, pos);
-            var t = UIKit.Texto(rt, p.texto.ToUpperInvariant(), 72, Color.white, TextAlignmentOptions.Center, 0.18f);
+            var t = UIKit.Texto(rt, p.texto.ToUpperInvariant(), 72, Cores.Contorno);
             t.enableAutoSizing = true;
             t.fontSizeMin = 30;
             t.fontSizeMax = 72;
