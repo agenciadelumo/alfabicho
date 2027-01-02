@@ -62,6 +62,12 @@ Os perfis prontos ficam na Área do professor: "Teste: criar perfis de exemplo".
 - [ ] Roleta com Libras: depois de uma figura errada, o sinal de "tente de novo" vai até o fim.
 - [ ] "Uma letra por aula", repetindo uma letra já feita: no fim, a Pipoca chama para a letra que está aberta.
 
+### Montagem das telas com Libras
+- [ ] Ganhar medalha: o intérprete continua claro enquanto sinaliza, por cima do fundo escuro.
+- [ ] Frase comprida (tela inicial): a legenda cabe inteira no cartão do intérprete.
+- [ ] Vila: o balão da Pipoca não cobre nenhuma letra da fileira.
+- [ ] Bichos como figura de palavra: o broche aparece sem letra.
+
 ### Painel do professor
 - [ ] "Já conhece…": marcar e desmarcar uma letra, sair e voltar. A marca continua. Estrelas não mudam.
 - [ ] Sondagem: "Não usar" e Voltar não marcam nada. "Usar" marca só as letras acertadas.

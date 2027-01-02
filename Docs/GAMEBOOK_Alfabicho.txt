@@ -59,7 +59,7 @@ CAPÍTULO 1 - FICHA TÉCNICA
   Voz             ElevenLabs Eleven v4, voz Nandinha (981 áudios)
   Arte            3D de pelúcia, Nano Banana 3 no ElevenLabs; 104 figuras de palavras, 8 cenários
   Libras          VLibras (avatar Guga), 231 vídeos de sinais
-  Código          14132 linhas de C#
+  Código          14267 linhas de C#
   Site            alfabicho.com.br (Vercel); jogo em alfabicho.com.br/jogar
   Repositório     github.com/agenciadelumo/alfabicho (branch main)
   Privacidade     Sem conta, sem anúncios, sem compras; dados só no aparelho (LGPD)
@@ -692,6 +692,14 @@ Montagem das telas
     a lado no botão comprido e um em cima do outro no quadrado.
   - Com Libras, nada que se toca ou se lê fica no canto de baixo à direita:
     são 310 px de largura e uns 430 px de altura do intérprete e seus botões.
+  - O intérprete fica por cima das comemorações, para o sinal nunca escurecer.
+    Quando a legenda é comprida, o cartão dele cresce para cima. Só o Cantinho
+    da Calma cobre tudo.
+  - Palavra ou sílaba em cima de creme, amarelo ou céu claro é sempre marrom.
+    Letra branca com contorno não serve: o contorno some no navegador.
+  - Na Vila, o balão da Pipoca fica abaixo da fileira de letras.
+  - Nas brincadeiras, o bicho que aparece como figura de palavra leva o broche
+    sem letra, para não entregar a resposta.
   - Nas telas de resultado, o balão da Pipoca fica em cima da cabeça dela.
     Quando o título já diz a frase, ela fala sem balão.
 
